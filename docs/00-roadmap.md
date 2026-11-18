@@ -34,8 +34,8 @@ The team works across everything, but the portal needs named owners. This mappin
 
 | Official role | Name | Leads |
 |---|---|---|
-| Team Leader / Coordinator | _TBD_ | Roadmap, scope decisions, clinical-advisor outreach, integration |
-| Business Analyst / Data Scientist | _TBD_ | KPIs, synthetic cohort, Trigger Discovery + Flare models, eval harness, business model |
-| UI/UX / Frontend Developer | _TBD_ | PWA, Bangla UI/voice, verdict card, accessibility, Figma |
-| Backend / Data Engineer | _TBD_ | APIs, Neo4j + pgvector, scrapers/parsers, agents, MCP servers, n8n, deployment |
-| Presentation / Communication Lead | _TBD_ | Storyboard, video, 1-page summary, user interviews, portal documentation |
+| Team Leader / Coordinator | _Ryan Ahmed_ | Roadmap, scope decisions, clinical-advisor outreach, integration |
+| Business Analyst / Data Scientist | _Nusayba Mahfuza Zaman_ | KPIs, synthetic cohort, Trigger Discovery + Flare models, eval harness, business model |
+| UI/UX / Frontend Developer | _Zarin Tasnim_ | PWA, Bangla UI/voice, verdict card, accessibility, Figma |
+| Backend / Data Engineer | _Raiyan Rahman_ | APIs, Neo4j + pgvector, scrapers/parsers, agents, MCP servers, n8n, deployment |
+| Presentation / Communication Lead | _Al- Saihan_ | Storyboard, video, 1-page summary, user interviews, portal documentation |
