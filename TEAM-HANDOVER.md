@@ -2,6 +2,8 @@
 
 **Read this first if you are joining the project.** It explains what HappyGut is, what is already built, how the work follows the AIBC Participants Guide, how to run the code, and what is left to do. It was written on **18 November 2026**, when everything up to [pull request 22](https://github.com/RyanAhmed911/HappyGut/pull/22) was merged into `main`.
 
+> 🆕 **Added since this was written:** weight tracking, medicines & tests, three more MCP servers, Langfuse tracing, n8n workflows and the machine-learning flare model. See [`WHATS-NEW.md`](WHATS-NEW.md) for what they do and how to set them up.
+
 > ⏰ **Deadlines (AIBC Participants Guide):** the team preliminary submission closes on **Fri 20 Nov 2026**, and we plan to submit on **Thu 19 Nov**. Selection is announced on 25 Nov and the finals are on **Sat 26 Dec** at Daffodil International University. Section 8 lists what must happen before the 19th, and almost all of it needs people, not code.
 
 ---
@@ -38,6 +40,8 @@
 | **Flare Pattern Finder** (My patterns) | Shows which foods and habits (high-fat meals, late nights, exam weeks, missed doses) are *linked to* that person's worse days, with the counts. |
 | **My Gut** | Remission and flare periods kept apart on a timeline, side-by-side summaries, and stressful periods such as exams. |
 | **Flare-risk outlook** | A simple points score for the next three days, with every point explained. |
+| **Medicines & tests** | The patient's own medicine schedule and upcoming tests, with doses to tick off on Today and reminders on the phone. Reminders only, never advice. |
+| **Weight** | A weekly weigh-in with the trend; it tells the patient to contact their doctor if weight drops more than 5% in six months (GLIM criterion). |
 | **Food guide and meal ideas** | Every dish with this person's verdict, and a week of ideas built only from dishes rated "likely OK". |
 | **Doctor's report** | A one-page summary to print or show at a visit. |
 | **How it works** (`/about`) | A public page for judges: the flow, the safeguards, the measured results and the data sources. |
@@ -78,20 +82,25 @@ Everything below works when you run the app locally (section 5). Nothing is depl
 | Food guide, meal ideas, doctor's report, meal history | ✅ | |
 | Sign-in with three test accounts for judges, restore records | ✅ | See [`docs/portal/test-credentials.md`](docs/portal/test-credentials.md) |
 | Health profile editing (stricture, lactose intolerance, IBS-like symptoms) | ✅ | Verdicts change immediately |
+| Medicines and tests | ✅ | Own schedule with dose ticks on Today, tests and appointments, reminders on the phone while the app is open or installed, diary hint, doctor's report. No medicine advice |
+| Weight tracking | ✅ | Weekly weigh-ins on My Gut, a Today prompt, a notice past the GLIM weight-loss threshold, in the doctor's report. Rafi's sample records cross the threshold |
 | Personal Gut Graph view | ✅ | On My patterns |
 | "How it works" public page | ✅ | `/about` |
 | Bangla and English throughout | ✅ | A test checks both files have the same keys |
-| Knowledge layer: 61 Bangladeshi dishes, 25 cited Rule Cards | ✅ | All reviewed by an LLM judge against retrieved sentences from papers |
+| Knowledge layer: 109 dishes (Bangladeshi home cooking, fast food, snacks, drinks, fruit), 25 cited Rule Cards | ✅ | All reviewed by an LLM judge against retrieved sentences from papers |
 | Evaluation with measured numbers | ✅ | [`evals/RESULTS.md`](evals/RESULTS.md) |
-| Food-graph MCP server | ✅ | `services/mcp` |
+| MCP servers | ✅ | Four, read-only: food graph, guidelines (cited Rule Cards), evals (results and a red-flag check), journal (one patient's records with their own sign-in). `services/mcp/README.md` |
 | Automated tests and CI | ✅ | About 250 tests; every pull request runs them, plus a secret scan |
 | **Deployment (public link)** | ❌ **Not done** | Needed for judges; see section 8 |
 | Supabase sign-up for real users | ❌ | The test accounts live in memory |
 | Diary saved in Postgres | ❌ | Database tables exist; diary storage on Postgres is not written |
 | Loading the knowledge into Neo4j / Supabase | ❌ | The app reads the seed files directly |
-| Langfuse tracing, n8n workflows, push notifications | ❌ Designed only | |
+| Langfuse tracing | ✅ | Turns on when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set; one trace per meal check with the model calls inside; no photos or names |
+| n8n workflows | ✅ | Four, in `n8n/workflows`: keep-awake health check, nightly refresh, weekly safety self-check, failure email. Need n8n running (Docker locally, a Space in production); see `n8n/README.md` |
+| Server push notifications (reminders while the app is closed) | ❌ Designed only | |
 | Guideline corpus with retrieval (RAG) | ❌ Designed only | Rule Cards carry the cited sentences instead |
-| LightGBM flare model, wearables, voice, federated learning | ❌ Roadmap | |
+| Machine-learning flare model (LightGBM) | ✅ | Second opinion beside the rule-based outlook, top three SHAP reasons; trained on simulated patients; `evals/FLARE_MODEL.md` |
+| Wearables, voice, federated learning | ❌ Roadmap | |
 
 **The test accounts** hold sample patient records made by a simulator, because real patient data may not be used. The app says so once when you first sign in.
 
@@ -154,7 +163,7 @@ The full design, including the parts not built yet, is in [`docs/02-architecture
 ```
 apps/web/           The web app (pages in src/pages, text in src/locales)
 services/api/       FastAPI backend: meal-check flow, diary, insights, sign-in, evaluation
-services/mcp/       Food-graph MCP server
+services/mcp/       MCP servers: food graph, guidelines, evals, journal
 engine/             Verdict engine, red flags, Pattern Finder, periods, simulator (pure Python)
 pipelines/          Seed validator, knowledge graph, dish search
 data/seeds/         Dishes and Rule Cards (YAML), the knowledge the app uses
@@ -272,7 +281,7 @@ More detail on accounts and setup: [`docs/setup.md`](docs/setup.md).
 | "likely OK for you", "likely trigger for you" | "safe", "dangerous" |
 | "linked to your worse days", "likely contributor" | "causes", "caused" |
 | "reviewed by an LLM judge against published sources" | "clinically reviewed", "doctor-approved", "validated" |
-| "recovered 72% of hidden triggers **in simulated patients**" | "72% accurate", "predicts flares" |
+| "recovered 68% of hidden triggers **in simulated patients**" | "68% accurate", "predicts flares" |
 | "sample patient records" | "real patient", "our users" |
 | "competition prototype, not a medical device" | anything that sounds like a diagnosis or treatment |
 
@@ -302,7 +311,7 @@ The full requirement-by-requirement check is in [`docs/portal/guide-checklist.md
 | Part | What we show | Weak spot |
 |---|---|---|
 | Innovation and AI-native design | The AI reads and explains but never decides; a personal pattern model per patient; a Bangladeshi food graph | — |
-| Technical excellence and architecture | Cited rules, LangGraph flow, MCP server, output guard, about 250 tests, measured evaluation | Photo accuracy not measured |
+| Technical excellence and architecture | Cited rules, LangGraph flow, four MCP servers, output guard, about 270 tests, measured evaluation | Photo accuracy not measured |
 | Business value and commercial viability | Clinic licence first, then patient-support programmes and a freemium tier (`docs/01-strategy.md` §6) | **No validation yet:** we need quotes from 2–3 gastroenterologists or dietitians |
 | Global scalability and impact | New cuisines and languages are data, not code; free-tier cloud deployment | Say the next markets clearly in the video |
 | Responsible AI, data sovereignty and presentation | Graded verdicts, red-flag escalation, no medication advice, PII scrub, honest wording | A rehearsed, confident 3-minute delivery |
@@ -312,13 +321,13 @@ The full requirement-by-requirement check is in [`docs/portal/guide-checklist.md
 ### The rule that needs the most care
 The guide forbids "fabricated demos" and "fake or simulated results" (§20.4) but also requires health data to be anonymised (§20.6). So we use **sample patients** for the demo and **always say so**. The dishes, rules, citations and verdicts are real and computed live; only the patients' histories are simulated. Keep this wording in everything you write or record.
 
-### The measured numbers (from `evals/RESULTS.md`, 17 Nov)
+### The measured numbers (from `evals/RESULTS.md`, 19 Nov, 109 dishes)
 
 | What | Result |
 |---|---|
-| Pattern Finder on 200 **simulated** patients with hidden triggers, 120 days of diary | Found 293 of 409 (72%); 80% for food triggers; 52 false reports |
+| Pattern Finder on 200 **simulated** patients with hidden triggers, 120 days of diary | Found 274 of 400 (68%); 70% for food triggers; 71 false reports |
 | Red-flag check, Bangla and English | 29 of 29 emergency phrases caught; 0 of 30 ordinary messages flagged |
-| Verdict engine, 61 dishes × 7 patient profiles | 427 of 427 identical when repeated; every warning cites a rule; stricture rule 11 of 11 |
+| Verdict engine, 109 dishes × 7 patient profiles | 763 of 763 identical when repeated; every warning cites a rule; stricture rule 19 of 19 |
 | Not measured yet | Photo recognition accuracy, agreement with a dietitian, anything on real patients |
 
 ---
@@ -335,7 +344,7 @@ The guide forbids "fabricated demos" and "fake or simulated results" (§20.4) bu
 | 4 | **Record the 3-minute video** | Presentation Lead | Follow `docs/portal/video-script.md` exactly: timings, Bangla screens, a "Sample patient records" caption during the demo. Upload the same file to YouTube and Facebook |
 | 5 | **Rewrite the portal text (v4)** | Presentation Lead + Business Analyst | `docs/portal/submission-text.md` (v3) still describes things the app doesn't do: talking to it by voice, a locally hosted name-removal model, medication and test reminders, weight tracking, wearables, a meal-plan-writing dietitian, guideline retrieval. Rewrite to match section 3, keep each section at least as long as before, and add the measured numbers with the right wording |
 | 6 | **Finish the one-page summary** | Presentation Lead | `docs/portal/one-page-summary.md`: team name, roles, links |
-| 7 | **Reconcile the portal ticks** | Team Leader | Checklist in `docs/portal/submission-scope.md` §4: untick everything marked C (not built), e.g. CrewAI, smolagents, DSPy, fine-tuning, n8n, Langfuse, the Eval Lab |
+| 7 | **Reconcile the portal ticks** | Team Leader | Checklist in `docs/portal/submission-scope.md` §4: untick everything marked C (not built), e.g. CrewAI, smolagents, DSPy, fine-tuning, the research MCP server, Supabase webhooks, the Eval Lab. n8n and Langfuse count only once they run on the deployment |
 | 8 | **Talk to 2–3 clinicians** (even 10-minute calls) | Business Analyst | Ask: would a pre-visit report help? Is the verdict wording right? Get permission to quote one sentence. Add it to the summary and video |
 | 9 | Make the repository public and check git history has no keys | Team Leader | The secret scan has been clean on every pull request |
 
@@ -350,7 +359,7 @@ The guide forbids "fabricated demos" and "fake or simulated results" (§20.4) bu
 | Lower the Pattern Finder's false reports; detect missed doses better (5% today) | `engine/src/happygut_engine/patterns.py`; re-run the evaluation |
 | Real diaries from consenting team members for two weeks (no identity shown) | Would answer the "simulated" concern directly |
 | Push reminders for the nightly diary | `apps/web/src/lib/reminder.ts` |
-| Langfuse tracing, LightGBM flare model | `docs/02-architecture.md`, `docs/portal/submission-scope.md` |
+| Retrain the flare model on real, consented diaries | `services/api/src/happygut_api/flare_model.py`, `evals/FLARE_MODEL.md` |
 | Bangla voice input | **Needs a decision first:** the browser's speech service sends audio to its vendor before our privacy step runs, which breaks rule 6 |
 | Rehearse the 3-minute live pitch (5-minute slot: 1 transition, 3 pitch, 1 scoring) | Guide §9.3 |
 
@@ -412,7 +421,7 @@ The guide makes this **mandatory** (§13.2): every member has a named role, decl
 | **Hero flow** | Photo or text → verdict → logged meal → updated patterns. The product's core; protect it above everything |
 | **Tier A / B / C** | Real and working / real but minimal / designed only (never shown as working) |
 | **Demo mode** | `DEMO_MODE=true`: the backend runs with three in-memory test accounts holding sample records |
-| **MCP** | Model Context Protocol: lets other AI tools query our food graph |
+| **MCP** | Model Context Protocol: lets other AI tools (Claude, a clinician's assistant) read our food graph, Rule Cards, results and, with consent, one patient's records |
 | **PII** | Personally identifying information (names, phone numbers, ID numbers) |
 
 ---

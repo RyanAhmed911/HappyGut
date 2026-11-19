@@ -17,7 +17,8 @@ from datetime import date
 
 from happygut_engine import Component, Diagnosis, DiseaseState, ManualFlare, PersonalEvidence, Profile
 
-from .diary import DiaryEntry, StressPeriodOut
+from .care import AppointmentOut, MedicationOut
+from .diary import DiaryEntry, DiaryFood, StressPeriodOut
 
 
 class NotSupported(Exception):
@@ -83,6 +84,7 @@ class MealCheckRecord:
 
 class Store(Protocol):
     async def patient_for_user(self, user_id: str) -> Patient | None: ...
+    async def all_patients(self) -> list[Patient]: ...
     async def personal_evidence(self, patient_id: str) -> dict[Component, PersonalEvidence]: ...
     async def save_meal_check(self, record: MealCheckRecord) -> None: ...
     async def get_meal_check(self, patient_id: str, meal_check_id: str) -> MealCheckRecord | None: ...
@@ -95,12 +97,26 @@ class Store(Protocol):
     async def save_diary(self, patient_id: str, entry: DiaryEntry) -> None: ...
     async def get_diary(self, patient_id: str, day: date) -> DiaryEntry | None: ...
     async def list_diary(self, patient_id: str) -> list[DiaryEntry]: ...
+    async def pending_foods(self, patient_id: str, day: date) -> list[DiaryFood]: ...
+    async def add_pending_foods(self, patient_id: str, day: date, foods: list[DiaryFood]) -> None: ...
+    async def clear_pending_foods(self, patient_id: str, day: date) -> None: ...
     async def list_stress_periods(self, patient_id: str) -> list[StressPeriodOut]: ...
     async def add_stress_period(self, patient_id: str, period: StressPeriodOut) -> None: ...
     async def delete_stress_period(self, patient_id: str, period_id: str) -> bool: ...
     async def period_decisions(self, patient_id: str) -> PeriodDecisions: ...
     async def save_period_decisions(self, patient_id: str, decisions: PeriodDecisions) -> None: ...
     async def data_version(self, patient_id: str) -> int: ...
+    async def list_weights(self, patient_id: str) -> list[tuple[date, float]]: ...
+    async def save_weight(self, patient_id: str, day: date, kg: float) -> None: ...
+    async def delete_weight(self, patient_id: str, day: date) -> bool: ...
+    async def list_medications(self, patient_id: str) -> list[MedicationOut]: ...
+    async def save_medication(self, patient_id: str, med: MedicationOut) -> None: ...
+    async def delete_medication(self, patient_id: str, medication_id: str) -> bool: ...
+    async def doses_taken(self, patient_id: str, day: date) -> set[tuple[str, str]]: ...
+    async def set_dose(self, patient_id: str, day: date, medication_id: str, time: str, taken: bool) -> None: ...
+    async def list_appointments(self, patient_id: str) -> list[AppointmentOut]: ...
+    async def add_appointment(self, patient_id: str, appointment: AppointmentOut) -> None: ...
+    async def delete_appointment(self, patient_id: str, appointment_id: str) -> bool: ...
 
 
 class MemoryStore:
@@ -113,8 +129,13 @@ class MemoryStore:
         self.feedback: list[tuple[str, str, str]] = []
         self.red_flags: list[tuple[str, list[str]]] = []
         self.diary: dict[str, dict[date, DiaryEntry]] = {}
+        self.pending: dict[str, dict[date, list[DiaryFood]]] = {}  # added from meal checks, waiting for the nightly diary
         self.stress_periods: dict[str, list[StressPeriodOut]] = {}
         self.decisions: dict[str, PeriodDecisions] = {}
+        self.weights: dict[str, dict[date, float]] = {}
+        self.medications: dict[str, dict[str, MedicationOut]] = {}  # patient → id → medicine (insertion order kept)
+        self.doses: dict[str, dict[date, set[tuple[str, str]]]] = {}  # patient → day → {(medicine id, time)} taken
+        self.appointments: dict[str, list[AppointmentOut]] = {}
         self.versions: dict[str, int] = {}
 
     def _bump(self, patient_id: str) -> None:
@@ -124,7 +145,8 @@ class MemoryStore:
         """Forget everything stored for one patient (used to restore a test account's sample records)."""
         for user_id in [u for u, p in self.patients.items() if p.id == patient_id]:
             del self.patients[user_id]
-        for table in (self.personal, self.diary, self.stress_periods, self.decisions):
+        for table in (self.personal, self.diary, self.pending, self.stress_periods, self.decisions, self.weights, self.medications,
+                      self.doses, self.appointments):
             table.pop(patient_id, None)
         self.meal_checks = {k: r for k, r in self.meal_checks.items() if r.patient_id != patient_id}
         self.feedback = [f for f in self.feedback if f[0] != patient_id]
@@ -133,6 +155,9 @@ class MemoryStore:
 
     async def patient_for_user(self, user_id: str) -> Patient | None:
         return self.patients.get(user_id)
+
+    async def all_patients(self) -> list[Patient]:
+        return list(self.patients.values())
 
     async def personal_evidence(self, patient_id: str) -> dict[Component, PersonalEvidence]:
         return self.personal.get(patient_id, {})
@@ -180,6 +205,15 @@ class MemoryStore:
     async def list_diary(self, patient_id: str) -> list[DiaryEntry]:
         return [e for _, e in sorted(self.diary.get(patient_id, {}).items())]
 
+    async def pending_foods(self, patient_id: str, day: date) -> list[DiaryFood]:
+        return list(self.pending.get(patient_id, {}).get(day, []))
+
+    async def add_pending_foods(self, patient_id: str, day: date, foods: list[DiaryFood]) -> None:
+        self.pending.setdefault(patient_id, {}).setdefault(day, []).extend(foods)
+
+    async def clear_pending_foods(self, patient_id: str, day: date) -> None:
+        self.pending.get(patient_id, {}).pop(day, None)
+
     async def list_stress_periods(self, patient_id: str) -> list[StressPeriodOut]:
         return sorted(self.stress_periods.get(patient_id, []), key=lambda p: p.start)
 
@@ -203,6 +237,46 @@ class MemoryStore:
 
     async def data_version(self, patient_id: str) -> int:
         return self.versions.get(patient_id, 0)
+
+    async def list_weights(self, patient_id: str) -> list[tuple[date, float]]:
+        return sorted(self.weights.get(patient_id, {}).items())
+
+    async def save_weight(self, patient_id: str, day: date, kg: float) -> None:
+        self.weights.setdefault(patient_id, {})[day] = kg  # one weigh-in per day; a second one replaces it
+
+    async def delete_weight(self, patient_id: str, day: date) -> bool:
+        return self.weights.get(patient_id, {}).pop(day, None) is not None
+
+    async def list_medications(self, patient_id: str) -> list[MedicationOut]:
+        return list(self.medications.get(patient_id, {}).values())
+
+    async def save_medication(self, patient_id: str, med: MedicationOut) -> None:
+        self.medications.setdefault(patient_id, {})[med.id] = med  # add, or replace when editing
+
+    async def delete_medication(self, patient_id: str, medication_id: str) -> bool:
+        return self.medications.get(patient_id, {}).pop(medication_id, None) is not None
+
+    async def doses_taken(self, patient_id: str, day: date) -> set[tuple[str, str]]:
+        return set(self.doses.get(patient_id, {}).get(day, set()))
+
+    async def set_dose(self, patient_id: str, day: date, medication_id: str, time: str, taken: bool) -> None:
+        marks = self.doses.setdefault(patient_id, {}).setdefault(day, set())
+        if taken:
+            marks.add((medication_id, time))
+        else:
+            marks.discard((medication_id, time))
+
+    async def list_appointments(self, patient_id: str) -> list[AppointmentOut]:
+        return sorted(self.appointments.get(patient_id, []), key=lambda a: (a.date, a.time or ""))
+
+    async def add_appointment(self, patient_id: str, appointment: AppointmentOut) -> None:
+        self.appointments.setdefault(patient_id, []).append(appointment)
+
+    async def delete_appointment(self, patient_id: str, appointment_id: str) -> bool:
+        items = self.appointments.get(patient_id, [])
+        kept = [a for a in items if a.id != appointment_id]
+        self.appointments[patient_id] = kept
+        return len(kept) != len(items)
 
 
 class PostgresStore:
@@ -310,6 +384,15 @@ class PostgresStore:
     async def list_diary(self, patient_id: str) -> list[DiaryEntry]:
         raise NotSupported("diary")
 
+    async def pending_foods(self, patient_id: str, day: date) -> list[DiaryFood]:
+        raise NotSupported("diary")
+
+    async def add_pending_foods(self, patient_id: str, day: date, foods: list[DiaryFood]) -> None:
+        raise NotSupported("diary")
+
+    async def clear_pending_foods(self, patient_id: str, day: date) -> None:
+        raise NotSupported("diary")
+
     async def list_stress_periods(self, patient_id: str) -> list[StressPeriodOut]:
         raise NotSupported("stress_periods")
 
@@ -327,3 +410,39 @@ class PostgresStore:
 
     async def data_version(self, patient_id: str) -> int:
         return 0
+
+    async def all_patients(self) -> list[Patient]:
+        raise NotSupported("jobs")
+
+    async def list_weights(self, patient_id: str) -> list[tuple[date, float]]:
+        raise NotSupported("weights")
+
+    async def save_weight(self, patient_id: str, day: date, kg: float) -> None:
+        raise NotSupported("weights")
+
+    async def delete_weight(self, patient_id: str, day: date) -> bool:
+        raise NotSupported("weights")
+
+    async def list_medications(self, patient_id: str) -> list[MedicationOut]:
+        raise NotSupported("medications")
+
+    async def save_medication(self, patient_id: str, med: MedicationOut) -> None:
+        raise NotSupported("medications")
+
+    async def delete_medication(self, patient_id: str, medication_id: str) -> bool:
+        raise NotSupported("medications")
+
+    async def doses_taken(self, patient_id: str, day: date) -> set[tuple[str, str]]:
+        raise NotSupported("medications")
+
+    async def set_dose(self, patient_id: str, day: date, medication_id: str, time: str, taken: bool) -> None:
+        raise NotSupported("medications")
+
+    async def list_appointments(self, patient_id: str) -> list[AppointmentOut]:
+        raise NotSupported("appointments")
+
+    async def add_appointment(self, patient_id: str, appointment: AppointmentOut) -> None:
+        raise NotSupported("appointments")
+
+    async def delete_appointment(self, patient_id: str, appointment_id: str) -> bool:
+        raise NotSupported("appointments")

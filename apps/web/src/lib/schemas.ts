@@ -122,11 +122,15 @@ export const DiaryFood = z.object({
   name_bn: z.string().nullable().optional(),
   dish_id: z.string().nullable().optional(),
   time_of_day: z.enum(TIMES_OF_DAY),
+  time: z.string().nullable().optional(),
   source: z.enum(["meal_check", "diary"]),
   meal_check_id: z.string().nullable().optional(),
   reactions: z.array(z.enum(REACTIONS)),
 });
 export type DiaryFood = z.infer<typeof DiaryFood>;
+
+export const DiaryAdded = z.object({ day: z.string(), added: z.number(), already: z.boolean() });
+export type DiaryAdded = z.infer<typeof DiaryAdded>;
 
 export const DiaryBody = z.object({
   foods: z.array(DiaryFood),
@@ -185,6 +189,7 @@ export const DiaryDay = z.object({
   prefill: z.array(DiaryFood),
   usual: z.object({ index: z.number().nullable(), bedtime: z.string().nullable(), medication: z.string() }),
   tags: z.array(StressPeriod),
+  doses: z.object({ due: z.number(), taken: z.number() }).nullable().optional(),
 });
 export type DiaryDay = z.infer<typeof DiaryDay>;
 
@@ -310,6 +315,22 @@ export const Risk = z.object({
   upcoming_periods: z.array(
     z.object({ id: z.string(), type: z.string(), name: z.string(), start: z.string(), end: z.string(), days_until: z.number() }),
   ),
+  /** The machine-learning estimate (v1), shown next to the rule-based score; null when the model isn't installed. */
+  model: z
+    .object({
+      version: z.string(),
+      in_flare: z.boolean(),
+      enough_data: z.boolean().optional(),
+      probability: z.number().optional(),
+      level: z.enum(["low", "raised", "high"]).optional(),
+      drivers: z.array(z.object({ feature: z.string(), value: z.number().nullable(), effect: z.number() })).optional(),
+      trained_on: z.string().optional(),
+      test_roc_auc: z.number().nullable().optional(),
+      v0_test_roc_auc: z.number().nullable().optional(),
+      scale_checked: z.boolean().optional(),
+    })
+    .nullable()
+    .optional(),
   is_synthetic: z.boolean(),
 });
 export type Risk = z.infer<typeof Risk>;
@@ -336,9 +357,88 @@ export const Report = z.object({
   contributors: z.array(Pattern),
   risk: Risk,
   meal_verdicts: z.record(z.string(), z.number()),
+  weight: z
+    .object({
+      latest: z.object({ date: z.string(), kg: z.number() }),
+      first_in_range: z.object({ date: z.string(), kg: z.number() }).nullable(),
+      weigh_ins: z.number(),
+      changes: z.array(z.object({ days: z.number(), since: z.string(), from_kg: z.number(), kg: z.number(), percent: z.number() })),
+      loss: z
+        .object({
+          level: z.enum(["notable", "larger"]),
+          window: z.enum(["recent", "long"]),
+          peak: z.object({ date: z.string(), kg: z.number() }),
+          kg: z.number(),
+          percent: z.number(),
+        })
+        .nullable(),
+    })
+    .nullable()
+    .optional(),
+  medications: z.array(z.object({ name: z.string(), times: z.array(z.string()), every_days: z.number(), note: z.string() })).optional(),
+  appointments: z.array(z.lazy(() => Appointment)).optional(),
   is_synthetic: z.boolean(),
 });
 export type Report = z.infer<typeof Report>;
+
+// ---------------------------------------------------------------- medicines and tests
+
+export const EVERY_DAYS = [1, 7, 14, 21, 28, 42, 56] as const;
+export const APPOINTMENT_KINDS = ["blood_test", "stool_test", "colonoscopy", "imaging", "doctor_visit", "other"] as const;
+export const Medication = z.object({
+  id: z.string(),
+  name: z.string(),
+  times: z.array(z.string()),
+  every_days: z.number(),
+  start: z.string(),
+  note: z.string(),
+});
+export type Medication = z.infer<typeof Medication>;
+export type MedicationBody = Omit<Medication, "id">;
+export const Dose = z.object({ medication_id: z.string(), name: z.string(), note: z.string(), time: z.string(), taken: z.boolean() });
+export type Dose = z.infer<typeof Dose>;
+export const Medications = z.object({
+  items: z.array(Medication),
+  today: z.string(),
+  day: z.object({ date: z.string(), doses: z.array(Dose) }),
+});
+export type Medications = z.infer<typeof Medications>;
+export const Appointment = z.object({
+  id: z.string(),
+  kind: z.enum(APPOINTMENT_KINDS),
+  date: z.string(),
+  time: z.string().nullable(),
+  note: z.string(),
+});
+export type Appointment = z.infer<typeof Appointment>;
+export type AppointmentBody = Omit<Appointment, "id">;
+export const Appointments = z.object({ items: z.array(Appointment), today: z.string() });
+
+// ---------------------------------------------------------------- weight
+
+export const WeightPoint = z.object({ date: z.string(), kg: z.number() });
+export type WeightPoint = z.infer<typeof WeightPoint>;
+export const WeightLoss = z.object({
+  level: z.enum(["notable", "larger"]),
+  window: z.enum(["recent", "long"]),
+  peak: WeightPoint,
+  kg: z.number(),
+  percent: z.number(),
+});
+export type WeightLoss = z.infer<typeof WeightLoss>;
+export const Weight = z.object({
+  today: z.string(),
+  entries: z.array(WeightPoint),
+  latest: WeightPoint.nullable(),
+  changes: z.array(z.object({ days: z.number(), since: z.string(), from_kg: z.number(), kg: z.number(), percent: z.number() })),
+  loss: WeightLoss.nullable(),
+  due: z.boolean(),
+  thresholds: z.object({ recent_percent: z.number(), long_percent: z.number(), larger_percent: z.number(), min_kg: z.number(), max_kg: z.number() }),
+  source: z.object({ key: z.string(), citation: z.string(), doi: z.string(), pmid: z.string(), quote: z.string(), licence: z.string() }),
+  version: z.string(),
+  is_synthetic: z.boolean(),
+});
+export type Weight = z.infer<typeof Weight>;
 
 export const FoodMatch = z.object({ dish_id: z.string(), name_en: z.string(), name_bn: z.string(), score: z.number() });
 export type FoodMatch = z.infer<typeof FoodMatch>;

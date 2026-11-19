@@ -7,7 +7,7 @@ import logging
 import uuid
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, replace
-from datetime import date, datetime
+from datetime import date
 from typing import AsyncIterator, Literal
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Request, UploadFile
@@ -15,13 +15,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from happygut_engine import DEFAULT_CONFIG, Diagnosis, ManualFlare, index_for, usual_bedtime
+from happygut_engine import DEFAULT_CONFIG, DEFAULT_WEIGHT_CONFIG, Diagnosis, ManualFlare, index_for, usual_bedtime
 
-from . import __version__, foods, i18n
+from . import __version__, foods, i18n, jobs, tracing
 from .agents import PydanticExplainer, PydanticPerceiver, Unavailable, build_model
 from .auth import AuthError, SupabaseVerifier, Verifier
+from .care import (MAX_APPOINTMENTS, MAX_MEDICATIONS, AppointmentIn, AppointmentOut, DoseIn, MedicationIn, MedicationOut,
+                   doses_for)
 from .demo import PERSONAS, DemoVerifier, TestAccounts, seed_demo, seed_persona
-from .diary import CLOCK, DiaryIn, IndexOut, StressPeriodIn, StressPeriodOut, build_entry, items_of
+from .diary import CLOCK, DiaryAddIn, DiaryFood, DiaryIn, IndexOut, StressPeriodIn, StressPeriodOut, build_entry, items_of
 from .flow import Event, MealCheckFlow
 from .images import ImageRejected, sanitise
 from .insights import SCOPES, Insights
@@ -35,11 +37,17 @@ from .store import MemoryStore, NotSupported, Patient, PostgresStore, Store
 log = logging.getLogger("happygut.api")
 MAX_TEXT = 1000
 DIARY_EDIT_DAYS = 2  # a diary can be filled in up to 2 days late (spec 003 FR-007)
+APPOINTMENT_HORIZON_DAYS = 730  # tests and appointments up to two years ahead
+WEIGHT_BACKFILL_DAYS = 365  # older weigh-ins (e.g. from a clinic visit) can be added up to a year back
 Lang = Literal["bn", "en"]
 
 
 class Feedback(BaseModel):
     answer: Literal["right", "wrong", "not_sure"]
+
+
+class WeightIn(BaseModel):
+    kg: float = Field(ge=DEFAULT_WEIGHT_CONFIG.min_kg, le=DEFAULT_WEIGHT_CONFIG.max_kg)
 
 
 class Credentials(BaseModel):
@@ -133,7 +141,13 @@ def create_app(services: Services | None = None) -> FastAPI:
             for email, password in (s.accounts.generated if s.accounts else {}).items():
                 # Only generated, per-run passwords are printed; configured ones never are.
                 print(f"  test account {email}: no password configured, using {password} for this run", flush=True)
+        # After seeding, so only real meal checks are traced (not the sample history).
+        cfg = s.settings
+        if not tracing.enabled() and tracing.setup(cfg.langfuse_public_key, cfg.langfuse_secret_key, cfg.langfuse_host,
+                                                   environment="demo" if cfg.demo_mode else "production", version=__version__):
+            print(f"  tracing to Langfuse at {cfg.langfuse_host}", flush=True)
         yield
+        tracing.shutdown()  # flush what is queued
 
     settings = services.settings if services else get_settings()
     app = FastAPI(title="HappyGut API", version=__version__, lifespan=lifespan,
@@ -179,7 +193,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         return {
             "status": "ok", "version": __version__, "engine_version": DEFAULT_CONFIG.version,
             "knowledge": {**s.knowledge.counts(), "reviewed_only": s.knowledge.reviewed_only},
-            "storage": type(s.store).__name__, "demo_mode": s.demo is not None, "sign_in": s.accounts is not None,
+            "storage": type(s.store).__name__, "demo_mode": s.demo is not None, "sign_in": s.accounts is not None, "tracing": tracing.enabled(),
             "models": s.models or {"perception": True, "explanation": True},
             "model_names": s.model_names or {},
         }
@@ -303,24 +317,43 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise HTTPException(404, "not_found")
         return {"status": "saved"}
 
+    @app.post("/v1/meal-checks/{meal_check_id}/diary", status_code=201)
+    async def add_to_diary(meal_check_id: uuid.UUID, body: DiaryAddIn, patient: Patient = Depends(current_patient),
+                           s: Services = Depends(svc)) -> dict:
+        """Put a checked meal's dishes in that day's diary at the time the person chose (nothing is added on its own)."""
+        record = await s.store.get_meal_check(patient.id, str(meal_check_id))
+        if record is None:
+            raise HTTPException(404, "not_found")
+        today = s.insights.today()
+        day = body.day or today
+        if day > today:
+            raise HTTPException(422, "future_date")
+        if (today - day).days > DIARY_EDIT_DAYS:
+            raise HTTPException(422, "too_late_to_edit")
+        entry = await s.store.get_diary(patient.id, day)
+        already = [f for f in (entry.foods if entry else await s.store.pending_foods(patient.id, day))
+                   if f.meal_check_id == record.id]
+        if already:
+            return {"day": day.isoformat(), "added": 0, "already": True}
+        foods = []
+        for dish in record.dishes:
+            en, bn = s.knowledge.names(dish["dish_id"]) if dish.get("dish_id") else (dish["name"][:80], None)
+            foods.append(DiaryFood(name=en, name_bn=bn, dish_id=dish.get("dish_id"), time=body.time,
+                                   source="meal_check", meal_check_id=record.id))
+        if entry is not None:
+            # The day's diary is already saved: foods don't change its index, so append them directly.
+            if len(entry.foods) + len(foods) > 40:
+                raise HTTPException(422, "too_many_foods")
+            await s.store.save_diary(patient.id, entry.model_copy(update={"foods": [*entry.foods, *foods]}))
+        else:
+            await s.store.add_pending_foods(patient.id, day, foods)
+        return {"day": day.isoformat(), "added": len(foods), "already": False}
+
     # ------------------------------------------------------------ nightly diary
 
-    def time_of_day(moment: datetime) -> str:
-        hour = moment.hour
-        return "morning" if hour < 11 else "noon" if hour < 15 else "afternoon" if hour < 18 else "evening" if hour < 22 else "night"
-
     async def prefill(patient: Patient, day: date, s: Services, existing_ids: set[str]) -> list[dict]:
-        """Dishes from that day's meal checks that aren't in the diary yet (spec 003 FR-002)."""
-        foods = []
-        for record in await s.store.list_meal_checks(patient.id, 100):
-            local = record.created_at.astimezone(s.insights.tz)
-            if local.date() != day or record.id in existing_ids:
-                continue
-            for dish in record.dishes:
-                en, bn = (s.knowledge.names(dish["dish_id"]) if dish.get("dish_id") else (dish["name"], None))
-                foods.append({"name": en, "name_bn": bn, "dish_id": dish.get("dish_id"), "time_of_day": time_of_day(local),
-                              "source": "meal_check", "meal_check_id": record.id, "reactions": []})
-        return foods
+        """Foods added from meal checks that the saved diary doesn't hold yet (the person chose to add them)."""
+        return [f.model_dump(mode="json") for f in await s.store.pending_foods(patient.id, day) if f.id not in existing_ids]
 
     def check_day(day: date, s: Services) -> date:
         today = s.insights.today()
@@ -338,7 +371,7 @@ def create_app(services: Services | None = None) -> FastAPI:
     async def get_diary(day: date, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
         today = check_day(day, s)
         entry = await s.store.get_diary(patient.id, day)
-        used = {f.meal_check_id for f in entry.foods if f.meal_check_id} if entry else set()
+        used = {f.id for f in entry.foods} if entry else set()
         recent = [e for e in await s.store.list_diary(patient.id) if e.day < day][-14:]
         scores = sorted(e.index.score for e in recent)
         bedtimes = [e.sleep.bedtime for e in recent if e.sleep.bedtime]
@@ -351,6 +384,7 @@ def create_app(services: Services | None = None) -> FastAPI:
                       "bedtime": usual_bedtime(bedtimes),
                       "medication": "taken" if any(e.medication != "na" for e in recent) else "na"},
             "tags": [p.model_dump(mode="json") for p in await s.store.list_stress_periods(patient.id) if p.start <= day <= p.end],
+            "doses": await dose_summary(patient, day, s),
         }
 
     @app.put("/v1/diary/{day}")
@@ -366,6 +400,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         entry = build_entry(body, day, patient.diagnosis, s.insights.now(), today, bedtimes, patient.is_synthetic,
                             s.scrubber.scrub(body.notes).text if body.notes else "")
         await s.store.save_diary(patient.id, entry)
+        await s.store.clear_pending_foods(patient.id, day)  # the form showed them; what the person kept is in the entry
         out: dict = {"entry": entry.model_dump(mode="json"), "red_flag": None, "comparison": None}
         if entry.red_flags:
             # Stop here: no diet or lifestyle feedback, escalate (spec 003 FR-006).
@@ -439,6 +474,123 @@ def create_app(services: Services | None = None) -> FastAPI:
         decisions.manual.append(ManualFlare(body.start, body.end))
         await s.store.save_period_decisions(patient.id, decisions)
         return await s.insights.periods(patient)
+
+    # ------------------------------------------------------------ medicines and tests (reminders and logging only)
+
+    async def dose_summary(patient: Patient, day: date, s: Services) -> dict | None:
+        """How many of the day's scheduled doses the patient ticked, for the diary's dose question."""
+        try:
+            doses = doses_for(await s.store.list_medications(patient.id), day, await s.store.doses_taken(patient.id, day))
+        except NotSupported:
+            return None
+        return {"due": len(doses), "taken": sum(d["taken"] for d in doses)} if doses else None
+
+    async def medications_payload(patient: Patient, s: Services, day: date | None = None) -> dict:
+        today = s.insights.today()
+        day = day or today
+        meds = await s.store.list_medications(patient.id)
+        return {
+            "items": [m.model_dump(mode="json") for m in meds],
+            "today": today.isoformat(),
+            "day": {"date": day.isoformat(), "doses": doses_for(meds, day, await s.store.doses_taken(patient.id, day))},
+        }
+
+    @app.get("/v1/medications")
+    async def medications(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        return await medications_payload(patient, s)
+
+    @app.post("/v1/medications", status_code=201)
+    async def add_medication(body: MedicationIn, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        if len(await s.store.list_medications(patient.id)) >= MAX_MEDICATIONS:
+            raise HTTPException(422, "too_many")
+        med = MedicationOut(id=uuid.uuid4().hex[:12], **body.model_dump())
+        await s.store.save_medication(patient.id, med)
+        return med.model_dump(mode="json")
+
+    @app.put("/v1/medications/{medication_id}")
+    async def edit_medication(medication_id: str, body: MedicationIn, patient: Patient = Depends(current_patient),
+                              s: Services = Depends(svc)) -> dict:
+        if not any(m.id == medication_id for m in await s.store.list_medications(patient.id)):
+            raise HTTPException(404, "not_found")
+        med = MedicationOut(id=medication_id, **body.model_dump())
+        await s.store.save_medication(patient.id, med)
+        return med.model_dump(mode="json")
+
+    @app.delete("/v1/medications/{medication_id}", status_code=204)
+    async def delete_medication(medication_id: str, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> None:
+        if not await s.store.delete_medication(patient.id, medication_id):
+            raise HTTPException(404, "not_found")
+
+    @app.put("/v1/doses/{day}")
+    async def mark_dose(day: date, body: DoseIn, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        today = check_day(day, s)
+        if (today - day).days > DIARY_EDIT_DAYS:
+            raise HTTPException(422, "too_old")
+        meds = await s.store.list_medications(patient.id)
+        if not any(d["medication_id"] == body.medication_id and d["time"] == body.time for d in doses_for(meds, day, set())):
+            raise HTTPException(404, "no_such_dose")
+        await s.store.set_dose(patient.id, day, body.medication_id, body.time, body.taken)
+        return await medications_payload(patient, s, day)
+
+    @app.get("/v1/appointments")
+    async def appointments(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        return {"items": [a.model_dump(mode="json") for a in await s.store.list_appointments(patient.id)],
+                "today": s.insights.today().isoformat()}
+
+    @app.post("/v1/appointments", status_code=201)
+    async def add_appointment(body: AppointmentIn, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        today = s.insights.today()
+        if not -365 <= (body.date - today).days <= APPOINTMENT_HORIZON_DAYS:
+            raise HTTPException(422, "bad_date")
+        if len(await s.store.list_appointments(patient.id)) >= MAX_APPOINTMENTS:
+            raise HTTPException(422, "too_many")
+        item = AppointmentOut(id=uuid.uuid4().hex[:12], **body.model_dump())
+        await s.store.add_appointment(patient.id, item)
+        return item.model_dump(mode="json")
+
+    @app.delete("/v1/appointments/{appointment_id}", status_code=204)
+    async def delete_appointment(appointment_id: str, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> None:
+        if not await s.store.delete_appointment(patient.id, appointment_id):
+            raise HTTPException(404, "not_found")
+
+    # ------------------------------------------------------------ weight
+
+    @app.get("/v1/weights")
+    async def weights(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        return await s.insights.weight(patient)
+
+    @app.put("/v1/weights/{day}")
+    async def save_weight(day: date, body: WeightIn, patient: Patient = Depends(current_patient),
+                          s: Services = Depends(svc)) -> dict:
+        today = check_day(day, s)
+        if (today - day).days > WEIGHT_BACKFILL_DAYS:
+            raise HTTPException(422, "too_old")
+        await s.store.save_weight(patient.id, day, round(body.kg, 1))
+        return await s.insights.weight(patient)
+
+    @app.delete("/v1/weights/{day}", status_code=204)
+    async def delete_weight(day: date, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> None:
+        if not await s.store.delete_weight(patient.id, day):
+            raise HTTPException(404, "not_found")
+
+    # ------------------------------------------------------------ scheduled jobs (n8n)
+
+    def job_auth(authorization: str | None = Header(default=None), s: Services = Depends(svc)) -> Services:
+        if not s.settings.jobs_token:
+            raise HTTPException(404, "jobs_disabled")
+        if not jobs.authorised(authorization, s.settings.jobs_token):
+            raise HTTPException(401, "invalid_job_token")
+        return s
+
+    @app.post("/v1/jobs/nightly")
+    async def job_nightly(s: Services = Depends(job_auth)) -> dict:
+        return await jobs.nightly(s.store, s.insights)
+
+    @app.post("/v1/jobs/selfcheck")
+    async def job_selfcheck(s: Services = Depends(job_auth)) -> dict:
+        if not isinstance(s.knowledge, MemoryKnowledge):
+            raise HTTPException(501, "selfcheck_needs_seed_knowledge")
+        return jobs.selfcheck(s.knowledge)
 
     @app.get("/v1/insights/flare-risk")
     async def risk(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:

@@ -2,10 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Printer } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { TrendChart, useFactorName } from "@/components/insights";
+import { useEvery } from "@/components/care";
+import { signedKg } from "@/components/weight";
 import { LoadError, Logo, PageLoading, useLang } from "@/components/shell";
 import { Button, PageTitle } from "@/components/ui";
 import { api } from "@/lib/api";
-import { dateRange, longDate, num, pct } from "@/lib/format";
+import { dateRange, longDate, num, pct, shortDate } from "@/lib/format";
 import { keys } from "@/lib/hooks";
 import type { DaySummary } from "@/lib/schemas";
 
@@ -24,6 +26,7 @@ export function Report() {
   const name = useFactorName();
   const report = useQuery({ queryKey: ["report"], queryFn: () => api.report(90) });
   const periods = useQuery({ queryKey: keys.periods, queryFn: api.periods });
+  const every = useEvery(); // before the early returns: hooks must run in the same order every render
   if (report.isLoading || periods.isLoading) return <PageLoading />;
   if (report.isError || !report.data || !periods.data) return <LoadError onRetry={() => void report.refetch()} />;
   const r = report.data;
@@ -81,6 +84,57 @@ export function Report() {
               <Row label={t("report.doses_missed")} value={n(r.adherence.missed)} />
               <Row label={t("report.risk_now")} value={`${t(`risk.badge_${r.risk.level}`)} · ${n(r.risk.score)}/${n(100)}`} />
             </dl>
+            {r.weight && (
+              <>
+                <h3 className="mb-1 mt-4 text-[13px] font-bold uppercase tracking-[0.08em] text-ink-faint">{t("weight.report_title")}</h3>
+                <dl>
+                  <Row label={t("weight.report_latest")} value={`${t("weight.kg", { value: num(r.weight.latest.kg, lang, 1) })} · ${shortDate(r.weight.latest.date, lang)}`} />
+                  {r.weight.first_in_range && r.weight.first_in_range.date !== r.weight.latest.date && (
+                    <Row
+                      label={t("weight.report_change", { date: shortDate(r.weight.first_in_range.date, lang) })}
+                      value={`${signedKg(r.weight.latest.kg - r.weight.first_in_range.kg, lang)} ${t("weight.unit_short")}`}
+                    />
+                  )}
+                  <Row label={t("weight.report_weigh_ins")} value={n(r.weight.weigh_ins)} />
+                </dl>
+                {r.weight.loss && (
+                  <p className="mt-1.5 rounded-lg bg-caution-soft px-2.5 py-1.5 text-xs font-semibold text-caution">
+                    {t("weight.report_loss", {
+                      percent: num(r.weight.loss.percent, lang, 1),
+                      kg: num(r.weight.loss.peak.kg, lang, 1),
+                      date: shortDate(r.weight.loss.peak.date, lang),
+                    })}
+                  </p>
+                )}
+              </>
+            )}
+            {(r.medications?.length ?? 0) > 0 && (
+              <>
+                <h3 className="mb-1 mt-4 text-[13px] font-bold uppercase tracking-[0.08em] text-ink-faint">{t("care.report_medicines")}</h3>
+                <ul className="text-sm">
+                  {r.medications?.map((m) => (
+                    <li key={m.name} className="flex justify-between gap-3 border-b border-line py-1.5">
+                      <span className="font-semibold">{m.name}</span>
+                      <span className="text-right text-ink-soft">{m.times.join(", ")} · {every(m.every_days)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-1 text-xs text-ink-faint">{t("care.report_medicines_note")}</p>
+              </>
+            )}
+            {(r.appointments?.length ?? 0) > 0 && (
+              <>
+                <h3 className="mb-1 mt-4 text-[13px] font-bold uppercase tracking-[0.08em] text-ink-faint">{t("care.report_tests")}</h3>
+                <ul className="text-sm">
+                  {r.appointments?.map((a) => (
+                    <li key={a.id} className="flex justify-between gap-3 border-b border-line py-1.5">
+                      <span className="font-semibold">{t(`care.kind_${a.kind}`)}</span>
+                      <span className="text-ink-soft">{shortDate(a.date, lang)}{a.time ? ` · ${a.time}` : ""}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <h3 className="mb-1 mt-4 text-[13px] font-bold uppercase tracking-[0.08em] text-ink-faint">{t("report.meals")}</h3>
             <dl>
               {verdicts.map((v) => (

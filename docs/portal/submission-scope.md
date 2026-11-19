@@ -40,18 +40,20 @@
 | Meal check: photo / Bangla / English text → graded verdict + why + citations + alternative | **A** |
 | Red-flag sentinel + escalation screen | **A** |
 | Stricturing Crohn's hard rules | **A** |
-| Nightly diary: day's foods (pre-filled from meal checks), per-food reactions, stool (Bristol, blood, urgency), HBI / SCCAI, doses, notes | **A** |
+| Nightly diary: day's foods (meals added from a check with one tap; any food or time can be edited), per-food reactions, stool (Bristol, blood, urgency), HBI / SCCAI, doses, notes | **A** |
 | Sleep (bedtime, wake, quality, late-night flag) and stress (0–4, exam / stressful periods) | **A** |
 | Flare Pattern Finder (Bayesian N-of-1 over food components, late / short sleep, stress, exam periods, missed doses) on the simulated demo persona | **A** |
 | Remission / flare periods: timeline + separate Remission and Flare summaries | **A** |
 | "My Gut" screen (trend, periods, "My patterns") | **A** |
 | Flare-risk outlook (rule-based v0) | **A** |
-| Flare-risk outlook v1: LightGBM on the simulated cohort + SHAP drivers | B |
+| Flare-risk outlook v1: LightGBM on the simulated cohort + SHAP drivers, shown beside v0 (ROC AUC 0.658 vs 0.558 on held-out simulated patients) | **A** |
 | Clinician pre-visit PDF | B |
 | "How it works" page (flow, safeguards, data sources, measured results), open without sign-in at `/about` | **A** |
 | Reminders (web push) | B |
 | Food guide (every dish with the person's verdict) and Meal ideas (a week from dishes rated "likely OK"), computed by the engine | **A** |
 | Sign-in with test accounts for judges (three patient types), restore-records action | **A** |
+| Medicines and tests: the patient's own medicine schedule with dose ticks, tests and appointments, reminders on the phone (while the app is open or installed), in the diary and the doctor's report; no medicine advice | **A** |
+| Weight tracking: weekly weigh-ins, trend, change over 30 / 90 / 180 days, a notice to tell the doctor past the GLIM weight-loss threshold, in the doctor's report | **A** |
 | Health profile editing; verdicts change at once (stricture, lactose intolerance, IBS-like symptoms) | **A** |
 | Personal Gut Graph view (SVG) | **A** |
 | Diary reminder notification (while the app is open or installed) | B |
@@ -72,11 +74,14 @@
 | Delta + DuckDB (evaluation results, synthetic cohort) | B |
 | Partitions, retention job | B |
 | Recharts, Streamlit + Plotly | A |
-| D3, Langfuse dashboards | B |
+| D3 | B |
+| Langfuse tracing: one trace per meal check (steps, timings, verdict) with the model calls nested inside; photos and names never sent | **A** once the keys are set on the deployed backend |
 | Calendar heatmap, waterfall chart | B (drop if short on time) |
 | Rule engine, Bayesian statistics | A |
-| Anomaly z-score, LightGBM | B |
-| n8n (reminders, nightly), Supabase webhooks, Realtime, exports, GitHub Actions gate | B |
+| LightGBM (flare-risk v1) | **A** |
+| Anomaly z-score | B |
+| n8n: health check and keep-awake, nightly refresh, weekly safety self-check, failure email (`n8n/workflows`) | **A** once n8n is deployed |
+| Supabase webhooks, Realtime, exports, GitHub Actions gate | B |
 | PII scrub (Presidio + Gemma), row-level security, SSE streaming, REST API | A |
 | ngrok | B |
 
@@ -89,8 +94,8 @@
 | Local Qwen3 14B, Gemma 3 12B, Llama 3.1 8B, DeepSeek-R1 8B (Qwen3-based distill) (GPU jobs on Ubuntu) | A |
 | RAG: contextual, semantic chunking, Graph RAG, KG, hybrid, reranker | A |
 | MCP built: foodgraph | A |
-| MCP built: guidelines, evals, journal | B |
-| MCP built: research | B (thin, synthetic aggregates). If not built → remove (4 built = 8/10) |
+| MCP built: guidelines (cited Rule Cards), evals (results + red-flag check), journal (one patient's records with their own sign-in) | **A** |
+| MCP built: research | **C**: not built (no real patients to aggregate). Untick; 4 servers are built |
 | MCP used: Supabase, Neo4j | A |
 | MCP used: Filesystem, GitHub, Playwright | B |
 | Agent frameworks: LangGraph, Pydantic-AI | A |
@@ -103,7 +108,8 @@
 | Frontend builders: Lovable | A |
 | Frontend builders: v0, Claude Artifacts, Gemini Canvas, Stitch | B (tick only those really used) |
 | Workflow: LangGraph | A |
-| Workflow: n8n, GitHub Actions, Supabase webhooks | B |
+| Workflow: n8n (4 workflows), GitHub Actions CI | **A** |
+| Workflow: Supabase webhooks | **C**: untick |
 | AI-DLC: AGENTS.md, Spec-Kit, Claude Skills | A (set up on day 0) |
 | Model / data cards | B |
 

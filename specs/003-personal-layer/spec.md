@@ -147,7 +147,7 @@ When the flare-risk outlook rises, or a known personal contributor is coming up 
 
 **Nightly diary**
 - **FR-001**: The system MUST send one diary reminder per day at a time the user chooses (default 22:30 local time), and let the user turn it off.
-- **FR-002**: The diary MUST pre-fill every meal checked that day through feature 002, and let the user add, edit or remove foods, each with an approximate time of day.
+- **FR-002**: A meal checked through feature 002 MUST reach the diary only when the user chooses **Add to diary** on the result, at a time that defaults to now and can be changed (decided 2026-11-19: automatic pre-fill logged meals people only looked up). The diary MUST let the user add, edit (swap for a different food, change the time) or remove foods, each with the time it was eaten (HH:MM); the time of day is derived from it.
 - **FR-003**: For each food the user MUST be able to record no reaction, or any of: stomach ache, bloating, urgency, nausea.
 - **FR-004**: The diary MUST record number of stools, the typical Bristol stool type (1–7, chosen from pictures), blood (none / streaks / a lot), mucus, urgency, night-time stools, abdominal pain, general well-being, medication taken (taken / missed / not applicable) and optional free-text notes.
 - **FR-005**: The system MUST calculate the patient-reported HBI (Crohn's) or SCCAI (UC) from the diary answers and store it with the day.
@@ -182,6 +182,8 @@ When the flare-risk outlook rises, or a known personal contributor is coming up 
 - **FR-026**: Free-text notes MUST be scrubbed of personal identifiers inside the backend before any cloud AI call, the same as the meal check.
 - **FR-027**: A simulated cohort (at least 200 patients × 180 days) and a simulated demo persona MUST be generated with known, injected effects for food components, late nights, stress and exam periods, plus confounders and missing days. They MUST be flagged `is_synthetic` and labelled "simulated" wherever shown.
 - **FR-028**: Pattern and period results MUST be recomputed after every saved diary and at least nightly.
+- **FR-029** (added 2026-11-18, D19): The user MUST be able to log their weight (one weigh-in per day, 20–300 kg, up to a year back) and see the trend and the change over 30, 90 and 180 days. When the latest weigh-in is more than 5% below the highest one in the past 6 months, or more than 10% below the highest one 6–12 months back (GLIM criterion), the app MUST show a notice to tell the doctor, citing the source, and the doctor's report MUST include it. The app MUST NOT call this malnutrition or give diet or medication advice about it. A weekly weigh-in prompt appears when the last one is a week old.
+- **FR-030** (added 2026-11-18, D20): The user MUST be able to enter their own medicines (name, 1–4 times, every 1, 7, 14, 21, 28, 42 or 56 days from a start date, optional note) and tests or appointments (kind, date, optional time and note), tick each dose as taken for today or the last two days, and turn on reminders on this device for dose times and for the evening before and the morning of each test. The diary MUST show how many of the day's doses were ticked; the doctor's report MUST list the medicines as entered and the next tests. The app MUST NOT recommend, check or change any medicine or dose, and MUST NOT advise what to do after a missed dose beyond asking the doctor or pharmacist.
 
 ### Key Entities
 

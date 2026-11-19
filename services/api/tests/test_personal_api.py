@@ -162,8 +162,15 @@ def test_diary_prefill_save_and_index(demo):
     day = today_of(client).isoformat()
     before = client.get(f"/v1/diary/{day}").json()
     assert before["entry"] is None and before["editable"] and before["usual"]["bedtime"]
-    prefill = before["prefill"]
-    assert {f["dish_id"] for f in prefill} >= {"dish.kacchi_biryani", "dish.plain_rice"}  # from the meal check above
+    assert before["prefill"] == []  # a meal check is not added to the diary on its own
+
+    check_id = client.get("/v1/meal-checks?limit=1").json()["items"][0]["id"]  # the kacchi + rice check above
+    added = client.post(f"/v1/meal-checks/{check_id}/diary", json={"time": "21:15"})
+    assert added.status_code == 201 and added.json() == {"day": day, "added": 2, "already": False}
+    assert client.post(f"/v1/meal-checks/{check_id}/diary", json={"time": "21:15"}).json()["already"] is True
+    prefill = client.get(f"/v1/diary/{day}").json()["prefill"]
+    assert {f["dish_id"] for f in prefill} == {"dish.kacchi_biryani", "dish.plain_rice"}
+    assert {(f["time"], f["time_of_day"], f["source"]) for f in prefill} == {("21:15", "evening", "meal_check")}
 
     foods = [dict(f, reactions=["stomach_ache"]) if f["dish_id"] == "dish.kacchi_biryani" else f for f in prefill]
     body = {"foods": foods, "stool": {"count": 4, "bristol": 6, "urgency": "hurry"}, "pain": 2, "wellbeing": 2,
@@ -180,6 +187,45 @@ def test_diary_prefill_save_and_index(demo):
     after = client.get(f"/v1/diary/{day}").json()
     assert after["entry"]["index"]["score"] == 8 and after["prefill"] == []  # not offered twice
     assert client.get("/v1/diary/days?limit=1").json()["days"][0]["food_reaction"] is True
+
+
+def test_diary_food_time_and_add_to_saved_day(demo):
+    client, services = demo
+    day = today_of(client).isoformat()
+    saved = client.get(f"/v1/diary/{day}").json()["entry"]  # saved by the test above
+    # Edit a food: swap it for another dish and change its time; the slot follows the time.
+    foods = [dict(f) for f in saved["foods"]]
+    foods[0] |= {"name": "Plain rice", "dish_id": "dish.plain_rice", "time": "07:30", "source": "diary"}
+    body = {k: saved[k] for k in ("stool", "pain", "wellbeing", "medication", "sleep", "stress", "signs")} | {"foods": foods}
+    entry = client.put(f"/v1/diary/{day}?lang=en", json=body).json()["entry"]
+    assert (entry["foods"][0]["time"], entry["foods"][0]["time_of_day"]) == ("07:30", "morning")
+    assert entry["foods"][0]["id"] == foods[0]["id"]
+    late = client.put(f"/v1/diary/{day}?lang=en", json=body | {"foods": [foods[0] | {"time": "01:10"}]}).json()["entry"]
+    assert late["foods"][0]["time_of_day"] == "night"
+    assert client.put(f"/v1/diary/{day}", json=body | {"foods": [foods[0] | {"time": "7:30"}]}).status_code == 422
+
+    # A meal checked after the diary is saved goes straight into the saved day, without changing its index.
+    r = client.post("/v1/meal-checks", data={"text": "plain rice", "lang": "en"})
+    check_id = dict(events(r.text))["done"]["meal_check_id"]
+    assert client.post(f"/v1/meal-checks/{check_id}/diary", json={"time": "13:05"}).json()["added"] == 1
+    after = client.get(f"/v1/diary/{day}").json()
+    assert after["prefill"] == [] and after["entry"]["index"] == late["index"]
+    assert after["entry"]["foods"][-1] | {"id": None} == {"id": None, "name": "Plain rice", "name_bn": after["entry"]["foods"][-1]["name_bn"],
+                                                           "dish_id": "dish.plain_rice", "time_of_day": "noon", "time": "13:05",
+                                                           "source": "meal_check", "meal_check_id": check_id, "reactions": []}
+
+
+def test_add_to_diary_rules(demo):
+    client, _ = demo
+    today = today_of(client)
+    check_id = client.get("/v1/meal-checks?limit=1").json()["items"][0]["id"]
+    assert client.post(f"/v1/meal-checks/{check_id}/diary", json={"time": "25:00"}).status_code == 422
+    assert client.post(f"/v1/meal-checks/{check_id}/diary",
+                       json={"time": "12:00", "day": (today + timedelta(days=1)).isoformat()}).status_code == 422
+    assert client.post(f"/v1/meal-checks/{check_id}/diary",
+                       json={"time": "12:00", "day": (today - timedelta(days=5)).isoformat()}).status_code == 422
+    missing = "00000000-0000-4000-8000-000000000000"
+    assert client.post(f"/v1/meal-checks/{missing}/diary", json={"time": "12:00"}).status_code == 404
 
 
 def test_diary_date_rules(demo):
@@ -312,3 +358,180 @@ def test_changing_the_diagnosis_rescores_the_diary(demo):
     assert day["index"]["name"] == "SCCAI"
     client.patch("/v1/me", json={"diagnosis": "CD"})
     assert client.get("/v1/insights/periods").json()["index_name"] == "HBI"
+
+
+# ---------------------------------------------------------------- weight
+
+def test_weigh_ins_trend_and_the_glim_notice(demo):
+    client, _ = demo
+    nusrat = client.get("/v1/weights").json()
+    assert len(nusrat["entries"]) >= 15 and nusrat["latest"] and nusrat["loss"] is None and not nusrat["due"]
+    assert nusrat["source"]["pmid"] == "30920778" and nusrat["thresholds"]["recent_percent"] == 5.0
+    rafi = client.get("/v1/weights", headers=sign_in(client, "rafi@happygut.test", SIGN_IN["rafi"])).json()
+    assert rafi["loss"]["window"] == "recent" and rafi["loss"]["percent"] > 5.0  # his flare took him past the threshold
+    ayesha = client.get("/v1/weights", headers=sign_in(client, "ayesha@happygut.test", demo[1].accounts.generated["ayesha@happygut.test"])).json()
+    assert ayesha["entries"] == [] and ayesha["latest"] is None and ayesha["due"]
+
+
+def test_saving_replacing_and_deleting_a_weigh_in(demo):
+    client, services = demo
+    ayesha = sign_in(client, "ayesha@happygut.test", services.accounts.generated["ayesha@happygut.test"])
+    today = today_of(client)
+    earlier = (today - timedelta(days=60)).isoformat()
+    assert client.put(f"/v1/weights/{earlier}", json={"kg": 58.0}, headers=ayesha).status_code == 200
+    body = client.put(f"/v1/weights/{today}", json={"kg": 55.04}, headers=ayesha).json()
+    assert body["latest"] == {"date": today.isoformat(), "kg": 55.0} and body["loss"]["percent"] == 5.2
+    assert not body["due"]
+    replaced = client.put(f"/v1/weights/{today}", json={"kg": 57.5}, headers=ayesha).json()
+    assert len(replaced["entries"]) == 2 and replaced["loss"] is None  # one weigh-in per day
+    assert client.delete(f"/v1/weights/{today}", headers=ayesha).status_code == 204
+    assert client.delete(f"/v1/weights/{today}", headers=ayesha).status_code == 404
+    assert client.get("/v1/weights").json()["entries"] != client.get("/v1/weights", headers=ayesha).json()["entries"]
+    client.delete(f"/v1/weights/{earlier}", headers=ayesha)
+
+
+def test_weigh_ins_are_validated(demo):
+    client, _ = demo
+    today = today_of(client)
+    assert client.put(f"/v1/weights/{today}", json={"kg": 5}).status_code == 422
+    assert client.put(f"/v1/weights/{today}", json={"kg": 400}).status_code == 422
+    assert client.put(f"/v1/weights/{today + timedelta(days=1)}", json={"kg": 52}).status_code == 422
+    assert client.put(f"/v1/weights/{today - timedelta(days=400)}", json={"kg": 52}).json()["detail"] == "too_old"
+
+
+def test_report_includes_weight_and_restore_resets_it(demo):
+    client, _ = demo
+    rafi = sign_in(client, "rafi@happygut.test", SIGN_IN["rafi"])
+    report = client.get("/v1/reports/previsit", headers=rafi).json()
+    assert report["weight"]["latest"] and report["weight"]["loss"]["percent"] > 5.0 and report["weight"]["weigh_ins"] >= 10
+    before = client.get("/v1/weights", headers=rafi).json()["entries"]
+    client.put(f"/v1/weights/{today_of(client)}", json={"kg": 70}, headers=rafi)
+    client.post("/v1/account/restore", headers=rafi)
+    assert client.get("/v1/weights", headers=rafi).json()["entries"] == before
+
+
+def test_weights_need_supported_storage():
+    store = PostgresStore("postgresql://unused")
+    import asyncio
+
+    for call in (store.list_weights("p"), store.save_weight("p", date(2026, 1, 1), 50.0), store.delete_weight("p", date(2026, 1, 1))):
+        try:
+            asyncio.run(call)
+        except Exception as exc:  # NotSupported
+            assert type(exc).__name__ == "NotSupported"
+        else:
+            raise AssertionError("expected NotSupported")
+
+
+# ---------------------------------------------------------------- medicines and tests
+
+def test_sample_medicines_doses_and_appointments(demo):
+    client, _ = demo
+    meds = client.get("/v1/medications").json()
+    assert {m["name"] for m in meds["items"]} == {"Azathioprine", "Vitamin D"}
+    doses = meds["day"]["doses"]
+    assert [d["time"] for d in doses] == ["08:00", "09:00"] and not any(d["taken"] for d in doses)  # weekly one is due today
+    appts = client.get("/v1/appointments").json()["items"]
+    assert [a["kind"] for a in appts] == ["colonoscopy", "blood_test", "doctor_visit"]  # sorted by date
+    rafi = client.get("/v1/medications", headers=sign_in(client, "rafi@happygut.test", SIGN_IN["rafi"])).json()
+    assert [d["time"] for d in rafi["day"]["doses"]] == ["08:00", "20:00"]
+
+
+def test_ticking_doses_feeds_the_diary_question(demo):
+    client, services = demo
+    ayesha = sign_in(client, "ayesha@happygut.test", services.accounts.generated["ayesha@happygut.test"])
+    today = today_of(client)
+    med = client.post("/v1/medications", json={"name": "  Budesonide ", "times": ["20:00", "08:00", "08:00"], "start": today.isoformat()},
+                      headers=ayesha).json()
+    assert med["name"] == "Budesonide" and med["times"] == ["08:00", "20:00"] and med["every_days"] == 1
+    assert client.get(f"/v1/diary/{today}", headers=ayesha).json()["doses"] == {"due": 2, "taken": 0}
+    body = client.put(f"/v1/doses/{today}", json={"medication_id": med["id"], "time": "08:00", "taken": True}, headers=ayesha).json()
+    assert [d["taken"] for d in body["day"]["doses"]] == [True, False]
+    assert client.get(f"/v1/diary/{today}", headers=ayesha).json()["doses"] == {"due": 2, "taken": 1}
+    client.put(f"/v1/doses/{today}", json={"medication_id": med["id"], "time": "08:00", "taken": False}, headers=ayesha)
+    assert client.get(f"/v1/diary/{today}", headers=ayesha).json()["doses"]["taken"] == 0
+    # Only scheduled doses can be ticked, and not for the future or long ago.
+    assert client.put(f"/v1/doses/{today}", json={"medication_id": med["id"], "time": "12:00", "taken": True}, headers=ayesha).status_code == 404
+    assert client.put(f"/v1/doses/{today + timedelta(days=1)}", json={"medication_id": med["id"], "time": "08:00", "taken": True},
+                      headers=ayesha).status_code == 422
+    assert client.put(f"/v1/doses/{today - timedelta(days=5)}", json={"medication_id": med["id"], "time": "08:00", "taken": True},
+                      headers=ayesha).json()["detail"] == "too_old"
+    edited = client.put(f"/v1/medications/{med['id']}", json={"name": "Budesonide", "times": ["09:00"], "every_days": 7,
+                                                                "start": today.isoformat(), "note": "with food"}, headers=ayesha).json()
+    assert edited["every_days"] == 7 and edited["note"] == "with food"
+    assert client.delete(f"/v1/medications/{med['id']}", headers=ayesha).status_code == 204
+    assert client.delete(f"/v1/medications/{med['id']}", headers=ayesha).status_code == 404
+    assert client.get(f"/v1/diary/{today}", headers=ayesha).json()["doses"] is None
+
+
+def test_medicine_and_appointment_validation(demo):
+    client, _ = demo
+    today = today_of(client).isoformat()
+    bad = [{"name": "   ", "times": ["08:00"], "start": today}, {"name": "X", "times": [], "start": today},
+           {"name": "X", "times": ["25:00"], "start": today}, {"name": "X", "times": ["08:00"], "every_days": 3, "start": today},
+           {"name": "X" * 61, "times": ["08:00"], "start": today}]
+    for body in bad:
+        assert client.post("/v1/medications", json=body).status_code == 422, body
+    assert client.put("/v1/medications/nope", json={"name": "X", "times": ["08:00"], "start": today}).status_code == 404
+    far = (today_of(client) + timedelta(days=800)).isoformat()
+    assert client.post("/v1/appointments", json={"kind": "colonoscopy", "date": far}).json()["detail"] == "bad_date"
+    assert client.post("/v1/appointments", json={"kind": "massage", "date": today}).status_code == 422
+    assert client.post("/v1/appointments", json={"kind": "other", "date": today, "time": "9am"}).status_code == 422
+
+
+def test_appointments_add_delete_report_and_restore(demo):
+    client, _ = demo
+    rafi = sign_in(client, "rafi@happygut.test", SIGN_IN["rafi"])
+    in_ten = (today_of(client) + timedelta(days=10)).isoformat()
+    added = client.post("/v1/appointments", json={"kind": "colonoscopy", "date": in_ten, "note": " fasting from midnight "}, headers=rafi).json()
+    assert added["note"] == "fasting from midnight" and added["time"] is None
+    report = client.get("/v1/reports/previsit", headers=rafi).json()
+    assert [m["name"] for m in report["medications"]] == ["Mesalamine"]
+    assert [a["kind"] for a in report["appointments"]] == ["stool_test", "doctor_visit", "colonoscopy"]
+    assert client.delete(f"/v1/appointments/{added['id']}", headers=rafi).status_code == 204
+    assert client.delete(f"/v1/appointments/{added['id']}", headers=rafi).status_code == 404
+    client.post("/v1/medications", json={"name": "Extra", "times": ["10:00"], "start": today_of(client).isoformat()}, headers=rafi)
+    client.post("/v1/account/restore", headers=rafi)
+    assert [m["name"] for m in client.get("/v1/medications", headers=rafi).json()["items"]] == ["Mesalamine"]
+    # Accounts never see each other's medicines.
+    assert "Mesalamine" not in {m["name"] for m in client.get("/v1/medications").json()["items"]}
+
+
+# ---------------------------------------------------------------- scheduled jobs (n8n)
+
+def test_jobs_are_off_without_a_token_and_need_the_right_one(demo):
+    client, services = demo
+    assert client.post("/v1/jobs/nightly").status_code == 404  # no JOBS_TOKEN configured
+    from dataclasses import replace
+
+    job_token = "j" * 32
+    app = create_app(replace(services, settings=Settings(seeds_dir=FIXTURE_SEEDS, demo_mode=True, jobs_token=job_token)))
+    with TestClient(app) as jobs_client:
+        assert jobs_client.post("/v1/jobs/nightly").status_code == 401
+        assert jobs_client.post("/v1/jobs/nightly", headers={"Authorization": f"Bearer {'x' * 32}"}).status_code == 401
+        body = jobs_client.post("/v1/jobs/nightly", headers={"Authorization": f"Bearer {job_token}"}).json()
+        assert body["ok"] and body["counts"]["patients"] == 3 and body["counts"]["in_flare"] >= 1
+        assert body["counts"]["weight_notices"] >= 1 and body["counts"]["doses_due_today"] >= 4
+        text = str(body)
+        assert "Nusrat" not in text and "patient-" not in text  # counts only
+        check = jobs_client.post("/v1/jobs/selfcheck", headers={"Authorization": f"Bearer {job_token}"}).json()
+        assert check["passed"] and check["checks"]["red_flags"]["caught"] == check["checks"]["red_flags"]["phrases"]
+
+
+def test_a_short_job_token_is_refused():
+    from happygut_api import jobs
+
+    assert not jobs.authorised("Bearer short", "short")
+    assert jobs.authorised("Bearer " + "k" * 24, "k" * 24)
+
+
+def test_flare_risk_carries_the_model_estimate(demo):
+    from happygut_api import flare_model
+
+    client, _ = demo
+    if flare_model.load() is None:
+        pytest.skip("trained model not present")
+    nusrat = client.get("/v1/insights/flare-risk").json()["model"]
+    assert nusrat["in_flare"] is False and nusrat["level"] in ("low", "raised", "high") and nusrat["scale_checked"] is True
+    rafi = client.get("/v1/insights/flare-risk", headers=sign_in(client, "rafi@happygut.test", SIGN_IN["rafi"])).json()["model"]
+    assert rafi["in_flare"] is True and "probability" not in rafi  # it only looks for new flares
