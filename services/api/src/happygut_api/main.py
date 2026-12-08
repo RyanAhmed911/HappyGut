@@ -23,7 +23,9 @@ from .auth import AuthError, SupabaseVerifier, Verifier
 from .care import (MAX_APPOINTMENTS, MAX_MEDICATIONS, AppointmentIn, AppointmentOut, DoseIn, MedicationIn, MedicationOut,
                    doses_for)
 from .demo import PERSONAS, DemoVerifier, TestAccounts, seed_demo, seed_persona
-from .diary import CLOCK, DiaryAddIn, DiaryFood, DiaryIn, IndexOut, StressPeriodIn, StressPeriodOut, build_entry, items_of
+from .diary import (
+    CLOCK, PORTION_FACTOR, DiaryAddIn, DiaryFood, DiaryIn, IndexOut, StressPeriodIn, StressPeriodOut, build_entry, items_of,
+)
 from .flow import Event, MealCheckFlow
 from .images import ImageRejected, sanitise
 from .insights import SCOPES, Insights
@@ -343,8 +345,10 @@ def create_app(services: Services | None = None) -> FastAPI:
         foods = []
         for dish in record.dishes:
             en, bn = s.knowledge.names(dish["dish_id"]) if dish.get("dish_id") else (dish["name"][:80], None)
+            portion = {"medium": "normal"}.get(dish.get("portion"), dish.get("portion"))
             foods.append(DiaryFood(name=en, name_bn=bn, dish_id=dish.get("dish_id"), time=body.time,
-                                   source="meal_check", meal_check_id=record.id))
+                                   source="meal_check", meal_check_id=record.id,
+                                   portion=portion if portion in PORTION_FACTOR else None))
         if entry is not None:
             # The day's diary is already saved: foods don't change its index, so append them directly.
             if len(entry.foods) + len(foods) > 40:

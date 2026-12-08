@@ -146,11 +146,11 @@ class MealCheckFlow:
                 evidence = DishEvidence(dish_id=f"unresolved:{i}", components={}, perception_confidence=item.confidence,
                                         resolution_confidence=0.0)
                 name = item.name_bn if lang == "bn" and item.name_bn else item.name_en
-                contexts.append(_Pending(item.name_en, name, evidence, resolved=False))
+                contexts.append(_Pending(item.name_en, name, evidence, resolved=False, portion=item.portion))
             else:
                 evidence = self.knowledge.evidence(res.dish_id, item.confidence, res.score)
                 name = res.name_bn if lang == "bn" else res.name_en
-                contexts.append(_Pending(item.name_en, name, evidence, resolved=True))
+                contexts.append(_Pending(item.name_en, name, evidence, resolved=True, portion=item.portion))
         return {"pending": contexts}
 
     async def decide(self, s: State) -> State:
@@ -168,7 +168,7 @@ class MealCheckFlow:
                 en, bn = self.knowledge.names(dv.alternative_id)
                 alt_name = bn if lang == "bn" else en
             ctx = DishContext(perceived_name=p.perceived_name, verdict=dv, resolved=p.resolved, name=p.name,
-                              alternative_name=alt_name)
+                              alternative_name=alt_name, portion=p.portion)
             ctx.evidence = build_evidence(ctx, self.knowledge, lang)
             contexts.append(ctx)
 
@@ -298,6 +298,7 @@ class _Pending:
     name: str
     evidence: DishEvidence
     resolved: bool
+    portion: str | None = None  # small | medium | large, when the photo or text showed it
 
 
 def dishes_payload(contexts: list[DishContext], lang: str) -> list[dict]:
@@ -308,6 +309,7 @@ def dishes_payload(contexts: list[DishContext], lang: str) -> list[dict]:
             "dish_id": v.dish_id if c.resolved else None,
             "name": c.name,
             "perceived_name": c.perceived_name,
+            "portion": c.portion,
             "verdict": v.verdict.value,
             "emoji": v.verdict.emoji,
             "label": i18n.t(lang, f"verdict.{v.verdict.value}"),

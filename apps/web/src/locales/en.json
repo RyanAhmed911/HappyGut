@@ -304,21 +304,26 @@
     "sure_possible": "How sure: not sure yet. More diary days will tell.",
     "sure_not_linked": "How sure: no link seen so far.",
     "sure_not_enough_data": "How sure: too early to say.",
-    "window_food": "We look at the same day and the next day (6–48 hours after eating). Only high levels count.",
+    "window_food": "We look at the same day and the next day (6–48 hours after eating).",
     "window_sleep": "We look at the day after that night, and the day after it.",
     "window_stress": "We look at the same day and the two days after.",
     "window_period": "We look at each day inside the period, and the day after.",
     "window_medication": "We look at the three days after a missed dose. Talk to your doctor about missed doses.",
     "overlap": "Mostly happened together with: {{list}}. We can't tell them apart yet.",
-    "footer": "These are patterns in your own diary, not proven causes. A \"worse day\" means your score was at least 2 points above your recent usual, or a food bothered you. Please discuss them with your doctor, and never change your medicines because of this page.",
+    "footer": "These are patterns in your own diary, not proven causes. A \"worse day\" means your score was at least 2 points above your recent usual; foods you marked as bothering you are noted, but your scores decide. Please discuss these with your doctor, and never change your medicines because of this page.",
     "how_title": "How this works",
     "how_1": "Each night's diary gives one day of data: what you ate, how you slept, your stress, and your symptom score.",
-    "how_2": "For each food type and habit, we count how often a worse day followed it, and how often on other days.",
-    "how_3": "A statistical model (Bayesian, built only from your own diary) works out how sure we can be. At least 3 occurrences are needed.",
+    "how_2": "For each food type we add up how much you had each day (every dish, by portion size) and compare your scores on high days with low days. Habits are compared the same way.",
+    "how_3": "A statistical model (Bayesian, built only from your own diary) looks at foods, sleep, stress and missed doses together, so one isn't blamed for another, and works out how sure we can be. A food needs at least 5 high days before we call it likely.",
     "how_4": "The result is a pattern, not a cause. Things that happen together, like late nights in exam weeks, are flagged as overlapping.",
     "overlap_short": "Mostly together with: {{list}}",
     "graph_title": "Personal Gut Graph",
-    "graph_note": "Numbers show how sure we are of a link (0–100). Thicker lines mean a stronger link."
+    "graph_note": "Numbers show how sure we are of a link (0–100). Thicker lines mean a stronger link.",
+    "after_high_days": "High-amount days",
+    "after_low_days": "Low-amount days",
+    "sentence_day_total": "On days you had a lot of it overall, a worse day followed {{hits}} out of {{n}} times. On low days: {{bhits}} out of {{bn}}.",
+    "basis_day_total": "Found from the day's total: every dish with this in it, counted by portion size, so several medium dishes can add up. Late nights, stress and missed doses are taken into account, so they aren't blamed on food.",
+    "basis_one_dish": "Found on days you had a dish high in this."
   },
   "risk": {
     "title": "Next {{days}} days",
@@ -657,7 +662,13 @@
     "data_4_title": "What leaves our server",
     "data_4_text": "The meal photo and text with identifying details removed go to the AI model. Diary entries stay on our side.",
     "back_app": "Back to Today",
-    "sign_in": "Sign in"
+    "sign_in": "Sign in",
+    "real_title": "Realistic diaries: food triggers found",
+    "real_intro": "The same {{patients}} simulated patients with real-life diary mistakes: forgotten dishes, the wrong food blamed, small and large portions, calm days skipped, and onion and garlic adding up over several medium dishes.",
+    "real_before": "Previous version",
+    "real_after": "Current version",
+    "real_days": "{{days}} days",
+    "real_summary": "After {{days}} days: {{after}} of {{of}} food triggers found, up from {{before}}; wrong food alerts {{false_after}}, against {{false_before}} before."
   },
   "weight": {
     "title": "Weight",
@@ -874,5 +885,11 @@
     "history_hint": "Every change since the server started.",
     "history_empty": "No changes yet.",
     "member_role_bn": "Role (Bangla)"
+  },
+  "portion": {
+    "label": "How much",
+    "small": "Small",
+    "normal": "Normal",
+    "large": "Large"
   }
 }

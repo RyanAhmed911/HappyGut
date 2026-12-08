@@ -6,7 +6,7 @@ The portal asks for at least one login, one row per role or user type. HappyGut 
 
 | Role / user type | Username (email) | Password | What a judge sees |
 |---|---|---|---|
-| Patient: Crohn's disease, in remission | `nusrat@happygut.test` | *(yours)* | Four months of records. High-fat meals, late nights and exam weeks are linked to her worse days; flare risk is raised with exams three days away. Kacchi biryani is a likely trigger because of her own history. |
+| Patient: Crohn's disease, in remission | `nusrat@happygut.test` | *(yours)* | Four months of realistic records (portions, a few forgotten dishes, milk tea she wrongly blames). Onion and garlic adding up over the day, high-fat dishes and late nights are linked to her worse days; milk is not, despite her ticks. Kacchi biryani and masoor dal are likely triggers because of her own history. Walkthrough: [`../demo-nusrat.md`](../demo-nusrat.md). |
 | Patient: ulcerative colitis, in a flare | `rafi@happygut.test` | *(yours)* | Four months of records, eight days into a flare. Verdicts are stricter in a flare; very spicy food is his personal trigger; the index is SCCAI instead of HBI. |
 | New patient: Crohn's with a stricture | `ayesha@happygut.test` | *(yours)* | No records yet: the first-day experience. The stricture safety rule already applies (leafy greens, seeds and nuts are likely triggers), and patterns appear after two weeks of diaries. |
 

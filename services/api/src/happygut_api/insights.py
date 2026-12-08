@@ -30,17 +30,20 @@ from happygut_engine import (
 )
 from happygut_engine.flare_features import features as flare_features
 from happygut_engine.flare_risk import DEFAULT_RISK_CONFIG
-from happygut_engine.patterns import DEFAULT_PATTERN_CONFIG, LIKELY, POSSIBLE
+from happygut_engine.patterns import LIKELY, PATTERNS_V02, POSSIBLE, dose_cutoffs
 from happygut_engine.periods import DEFAULT_PERIOD_CONFIG, FLARE, REMISSION, Period
 from happygut_engine.weight import DEFAULT_WEIGHT_CONFIG, WeightEntry, weight_trend
 from happygut_engine.weight import SOURCE as WEIGHT_SOURCE
 
 from . import flare_model
-from .diary import DiaryEntry, StressPeriodOut
+from .diary import PORTION_FACTOR, DiaryEntry, StressPeriodOut
 from .knowledge import Knowledge
 from .store import NotSupported, Patient, PeriodDecisions, Store
 
 SCOPES = ("all", REMISSION, FLARE)
+# The Pattern Finder the app runs. v0.2: food links from the day's total (level x portion over every dish)
+# and from one strong dish; "bothered me" marks are not proof (evals/RESULTS.md section 1c).
+PATTERN_CONFIG = PATTERNS_V02
 MIN_DAYS_FOR_PATTERNS = 14
 MIN_DAYS_FOR_MODEL = 14  # the model was trained from day 14 of each diary
 BEFORE_FLARE_DAYS = 7
@@ -76,8 +79,10 @@ class Insights:
 
     # ------------------------------------------------------------ inputs
 
-    def _components(self, entry: DiaryEntry) -> tuple[dict[Component, Level], bool]:
+    def _components(self, entry: DiaryEntry) -> tuple[dict[Component, Level], dict[Component, float], bool]:
+        """The day's strongest level and total dose (level x portion, summed over dishes) per component."""
         comps: dict[Component, Level] = {}
+        doses: dict[Component, float] = {}
         resolved = False
         for food in entry.foods:
             if not food.dish_id:
@@ -87,10 +92,12 @@ class Insights:
             except KeyError:
                 continue
             resolved = True
+            factor = PORTION_FACTOR[food.portion or "normal"]
             for comp, level in evidence.components.items():
                 if level is not None:
                     comps[comp] = max(comps.get(comp, Level.NONE), level)
-        return comps, resolved or not entry.foods
+                    doses[comp] = doses.get(comp, 0.0) + int(level) * factor
+        return comps, doses, resolved or not entry.foods
 
     async def bundle(self, patient: Patient) -> Bundle:
         version = await self.store.data_version(patient.id)
@@ -106,9 +113,10 @@ class Insights:
         kinds = kind_by_day(periods)
         records = []
         for e in entries:
-            comps, has_food_log = self._components(e)
+            comps, doses, has_food_log = self._components(e)
             records.append(DayRecord(
                 day=e.day, index=e.index.score, food_reaction=any(f.reactions for f in e.foods), components=comps,
+                doses=doses,
                 has_food_log=has_food_log and bool(e.foods), late_night=e.late_night, sleep_hours=e.sleep_hours,
                 sleep_quality=e.sleep.quality, stress=e.stress,
                 period_types=frozenset(p.type for p in stress if p.start <= e.day <= p.end),
@@ -120,7 +128,7 @@ class Insights:
 
     def _patterns(self, b: Bundle, scope: str) -> list[PatternResult]:
         if scope not in b.patterns:
-            b.patterns[scope] = find_patterns(b.records, None if scope == "all" else scope)
+            b.patterns[scope] = find_patterns(b.records, None if scope == "all" else scope, config=PATTERN_CONFIG)
         return b.patterns[scope]
 
     # ------------------------------------------------------------ used by the meal check
@@ -129,7 +137,7 @@ class Insights:
         b = await self.bundle(patient)
         if len(b.records) < MIN_DAYS_FOR_PATTERNS:
             return {}
-        return personal_evidence(self._patterns(b, "all"))
+        return personal_evidence(self._patterns(b, "all"), PATTERN_CONFIG)
 
     def _flare_status(self, p: Period, d: PeriodDecisions) -> str:
         return "confirmed" if p.source == "user" or p.start in d.confirmed else "pending"
@@ -164,21 +172,23 @@ class Insights:
         enough = len(scoped) >= MIN_DAYS_FOR_PATTERNS
         results = []
         if enough:
+            cutoffs = dose_cutoffs(b.records, PATTERN_CONFIG)
             for p in self._patterns(b, scope):
-                on = [r.index for r in scoped if r.index is not None and exposure(r, p.factor, DEFAULT_PATTERN_CONFIG)]
-                off = [r.index for r in scoped if r.index is not None and exposure(r, p.factor, DEFAULT_PATTERN_CONFIG) is False]
+                cut = cutoffs if p.basis == "day_total" else None
+                on = [r.index for r in scoped if r.index is not None and exposure(r, p.factor, PATTERN_CONFIG, cut)]
+                off = [r.index for r in scoped if r.index is not None and exposure(r, p.factor, PATTERN_CONFIG, cut) is False]
                 results.append({
                     "factor": p.factor, "group": p.group, "label": p.label, "exposures": p.exposures, "hits": p.hits,
                     "baseline_days": p.baseline_days, "baseline_hits": p.baseline_hits,
                     "exposed_rate": p.exposed_rate, "baseline_rate": p.baseline_rate, "probability": p.probability,
                     "ci_low": p.ci_low, "ci_high": p.ci_high, "window_days": list(p.window_days),
-                    "overlaps_with": list(p.overlaps_with),
+                    "overlaps_with": list(p.overlaps_with), "basis": p.basis or None,
                     "avg_index_exposed": round(statistics.mean(on), 1) if on else None,
                     "avg_index_unexposed": round(statistics.mean(off), 1) if off else None,
                 })
         return {
             "scope": scope, "days_logged": len(scoped), "min_days": MIN_DAYS_FOR_PATTERNS, "enough_data": enough,
-            "index_name": b.index, "results": results, "version": DEFAULT_PATTERN_CONFIG.version,
+            "index_name": b.index, "results": results, "version": PATTERN_CONFIG.version,
             "is_synthetic": patient.is_synthetic,
         }
 
@@ -202,7 +212,8 @@ class Insights:
         }
 
     def _before_flares(self, b: Bundle) -> list[dict]:
-        watched = [p.factor for p in self._patterns(b, "all") if p.label in (LIKELY, POSSIBLE)] if len(b.records) >= MIN_DAYS_FOR_PATTERNS else []
+        watched = [p for p in self._patterns(b, "all") if p.label in (LIKELY, POSSIBLE)] if len(b.records) >= MIN_DAYS_FOR_PATTERNS else []
+        cutoffs = dose_cutoffs(b.records, PATTERN_CONFIG)
         by_day = {r.day: r for r in b.records}
         out = []
         for p in b.periods:
@@ -210,10 +221,11 @@ class Insights:
                 continue
             window = [by_day[d] for d in (p.start - timedelta(days=i) for i in range(1, BEFORE_FLARE_DAYS + 1)) if d in by_day]
             factors = []
-            for factor in watched:
-                count = sum(1 for r in window if exposure(r, factor, DEFAULT_PATTERN_CONFIG))
+            for w in watched:
+                cut = cutoffs if w.basis == "day_total" else None
+                count = sum(1 for r in window if exposure(r, w.factor, PATTERN_CONFIG, cut))
                 if count:
-                    factors.append({"factor": factor, "count": count})
+                    factors.append({"factor": w.factor, "count": count})
             factors.sort(key=lambda f: -f["count"])
             out.append({"flare_start": p.start.isoformat(), "days_logged": len(window), "factors": factors[:6]})
         return out
@@ -248,7 +260,8 @@ class Insights:
         upcoming = [p for p in b.stress_periods if today < p.start <= today + timedelta(days=horizon)]
         enough = len(b.records) >= MIN_DAYS_FOR_PATTERNS
         as_of = max(b.records[-1].day, today - timedelta(days=1)) if b.records else today
-        out = flare_risk(b.records, self._patterns(b, "all") if enough else [], [p.type for p in upcoming], as_of)
+        out = flare_risk(b.records, self._patterns(b, "all") if enough else [], [p.type for p in upcoming], as_of,
+                         pattern_config=PATTERN_CONFIG)
         return {
             "model": self._flare_model(b, as_of, bool(upcoming)),
             "score": out.score, "level": out.level, "horizon_days": out.horizon_days, "as_of": out.as_of.isoformat(),

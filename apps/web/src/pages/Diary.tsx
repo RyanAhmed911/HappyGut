@@ -10,7 +10,7 @@ import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { addDays, clock, longDate, nowClock, num, shortDate, slotOf } from "@/lib/format";
 import { PERSONAL_KEYS, useToday } from "@/lib/hooks";
-import { REACTIONS, TIMES_OF_DAY, type DiaryBody, type DiaryDay, type DiaryFood, type DiarySaved, type FoodMatch } from "@/lib/schemas";
+import { PORTIONS, REACTIONS, TIMES_OF_DAY, type DiaryBody, type DiaryDay, type DiaryFood, type DiarySaved, type FoodMatch } from "@/lib/schemas";
 
 const STEPS = ["food", "stool", "feel", "sleep", "review"] as const;
 
@@ -228,7 +228,20 @@ function FoodRow({ food, onChange, onEdit, onRemove }: { food: DiaryFood; onChan
           </button>
         </div>
       </div>
-      <div className="mt-2.5 flex flex-wrap gap-1.5">
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label={t("portion.label")}>
+        <span className="mr-0.5 text-xs font-semibold text-ink-soft">{t("portion.label")}</span>
+        {PORTIONS.map((p) => (
+          <Chip
+            key={p}
+            selected={(food.portion ?? "normal") === p}
+            onClick={() => onChange({ ...food, portion: p })}
+            className="min-h-8 px-2.5 py-1 text-xs"
+          >
+            {t(`portion.${p}`)}
+          </Chip>
+        ))}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-1.5">
         {REACTIONS.map((r) => (
           <Chip
             key={r}

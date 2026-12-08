@@ -26,6 +26,23 @@ Scope = tiers A and B in [`portal/submission-scope.md`](portal/submission-scope.
 | Nov 18 | **6. Video** | — | 180s video on YouTube + Facebook, 1-page summary | 🟡 Script: [`portal/video-script.md`](portal/video-script.md); summary draft: [`portal/one-page-summary.md`](portal/one-page-summary.md). Recording is open |
 | Nov 19 | **7. Reconcile & submit** | — | Checklist in `portal/submission-scope.md` §4 done; submitted a day early | ⏳ |
 
+## Finals build plan (Dec 8 → Dec 14): personal food-trigger learning
+
+Selected for the finals; the team's demo day is **15 Dec 2026**. Goal: show on stage how one person's pattern gets recognised from a messy diary, with measured proof. Research behind it: `reports/Personalised IBD food trigger learning.md` (outside this repo). No new features after **14 Dec**.
+
+| Day | Step | Done means | Status |
+|---|---|---|---|
+| Dec 8 | **F1. Realistic simulator + hard-mode exam** | The simulator can make real diary mistakes (portions, triggers that build up over the day, forgotten dishes, wrong blame, food beliefs, skipped calm days, plain food after bad days, daily habits); `evals/RESULTS.md` §1b measures the Pattern Finder on them | ✅ v0.1 finds 14% of food triggers in hard mode (0 of 26 onion/garlic) against 70% on perfect diaries: the "before" |
+| Dec 8 | **F2. Pattern Finder v0.2** | Day totals (level × portion), a per-person Bayesian dose model that weighs foods and habits together, ticks are not proof; measured against v0.1 on the same patients (§1c) and on 200 new ones | ✅ 14% → 39% of food triggers, false food alerts 17 → 15; 38% on patients it wasn't tuned on (decision AR16, spec 003 FR-014a–015a) |
+| Dec 8 | **F3. App on v0.2 + portions** | The app runs v0.2; portion picker in the diary, photo portion kept; pattern cards explain "day's total" findings; About page shows the before/after chart; Bangla and English | ✅ Engine, API and web tests pass |
+| Dec 8 | **F4. Nusrat demo diary** | Nusrat's 4 months are realistic and show each feature against a known truth ([`demo-nusrat.md`](demo-nusrat.md)) | ✅ |
+| Dec 9–10 | **F5. Story mode** | Scrub through Nusrat's 4 months: what the app knew at week 2, 4, 8, 12, then reveal the hidden truth | ⏳ |
+| Dec 10–11 | **F6. "Why was this day bad?"** | Tap a bad day: the likely reasons from her own model (big onion/garlic total, slept at 2 am) | ⏳ |
+| Dec 11–12 | **F7. 3-day food test** | Suggest "more of X for 3 days, then none for 3", with a result screen; simulated first to show it confirms real triggers | ⏳ |
+| Dec 13 | **F8. Polish** | Bangla check of every new screen; final evaluation run; slides numbers | ⏳ |
+| Dec 14 | **F9. Rehearse, freeze** | Demo rehearsed twice; no new features | ⏳ |
+| After Dec 15 | Roadmap | Recipe datasets for more dishes (licences in `03-data.md` first), the pooled model across users (priors from many people), Postgres storage for the diary, real-user pilot with consent | — |
+
 **Cut order if behind:** smolagents → CrewAI → DSPy → embedding fine-tune → research MCP → dietitian agent → LightGBM outlook (keep the Bayesian Pattern Finder) → per-period patterns (keep the period timeline). Never cut: hero flow, nightly diary, evals, video.
 
 ## Role mapping (mandatory, see [`portal/guide-checklist.md`](portal/guide-checklist.md))

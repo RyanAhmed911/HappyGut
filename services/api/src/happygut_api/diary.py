@@ -13,6 +13,9 @@ from happygut_engine import DiaryItems, Diagnosis, check_red_flags, index_for, i
 
 TimeOfDay = Literal["morning", "noon", "afternoon", "evening", "night"]
 Reaction = Literal["stomach_ache", "bloating", "urgency", "nausea"]
+Portion = Literal["small", "normal", "large"]
+# How a portion scales the dish's components in the day's total (the Pattern Finder's dose).
+PORTION_FACTOR: dict[str, float] = {"small": 0.6, "normal": 1.0, "large": 1.5}
 PeriodType = Literal["exam", "work", "family", "fasting", "travel", "menstruation", "other"]
 CLOCK = r"^([01]\d|2[0-3]):[0-5]\d$"
 
@@ -34,6 +37,7 @@ class DiaryFood(BaseModel):
     source: Literal["meal_check", "diary"] = "diary"
     meal_check_id: str | None = None
     reactions: list[Reaction] = Field(default_factory=list, max_length=4)
+    portion: Portion | None = None  # None = not given (counted as normal)
 
     @model_validator(mode="after")
     def _slot_from_time(self) -> "DiaryFood":

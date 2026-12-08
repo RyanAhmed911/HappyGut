@@ -35,6 +35,23 @@ def test_cohort_scoring_runs_and_is_reproducible():
     assert set(first["horizons"]) == set(evaluate.HORIZONS)
 
 
+def test_hard_mode_keeps_habits_and_redraws_food_truth():
+    knowledge = MemoryKnowledge.from_seeds(evaluate.SEEDS)
+    menu = build_menu(knowledge)
+    candidates = evaluate.food_candidates(menu)
+    quantiles = evaluate.dose_quantiles(menu)
+    for i in range(12):
+        base, truth = evaluate.patient_config(i, candidates)
+        hard, hard_truth = evaluate.hard_config(i, base, truth, menu, quantiles)
+        habits = lambda t: {f for f in t if not f.startswith("food:")}  # noqa: E731
+        assert habits(hard_truth) == habits(truth)
+        assert len(hard_truth) == len(truth)
+        assert all(e.dose is not None and e.dose >= 1.0 for e in hard.food_effects.values())
+        assert hard.portions and hard.forget_food_rate > 0
+    first = evaluate.evaluate_patient((5, menu, candidates, quantiles))
+    assert first == evaluate.evaluate_patient((5, menu, candidates, quantiles))
+
+
 def test_the_apps_copy_of_the_results_matches_the_report():
     summary = json.loads((evaluate.ROOT / "evals" / "summary.json").read_text(encoding="utf-8"))
     web = json.loads((evaluate.ROOT / "apps" / "web" / "src" / "data" / "evaluation.json").read_text(encoding="utf-8"))

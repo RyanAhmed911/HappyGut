@@ -223,6 +223,48 @@ export function About() {
         </div>
         <p className="border-t border-line bg-saffron-soft/50 px-4 py-3 text-[13px] text-ink-soft">{t("about.simulated_note")}</p>
       </Card>
+
+      {"realistic" in e && e.realistic && (
+        <Card className="mt-3">
+          <p className="flex items-center gap-2 font-bold">
+            <FlaskConical className="h-4 w-4 text-brand" />
+            {t("about.real_title")}
+          </p>
+          <p className="mt-1 text-sm text-ink-soft">{t("about.real_intro", { patients: n(e.realistic.patients) })}</p>
+          <div className="mt-3 flex gap-4 text-xs font-semibold text-ink-soft">
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-ink-faint/50" />{t("about.real_before")}</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-brand" />{t("about.real_after")}</span>
+          </div>
+          <ul className="mt-2 space-y-2.5 tabular">
+            {e.realistic.horizons.map((h) => (
+              <li key={h.days} className="grid grid-cols-[4.5rem_1fr] items-center gap-x-3 text-sm">
+                <span className="font-semibold">{t("about.real_days", { days: n(h.days) })}</span>
+                <span className="space-y-1">
+                  {([["before", h.before, "bg-ink-faint/50"], ["after", h.after, "bg-brand"]] as const).map(([k, v, tone]) => (
+                    <span key={k} className="flex items-center gap-2">
+                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-paper-deep">
+                        <span className={`block h-full rounded-full ${tone}`} style={{ width: `${(100 * v) / h.of}%` }} />
+                      </span>
+                      <span className="w-10 text-right text-xs font-semibold">{pct(v / h.of, lang)}</span>
+                    </span>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {(() => {
+            const last = e.realistic.horizons[e.realistic.horizons.length - 1]!;
+            return (
+              <p className="mt-3 text-sm text-ink-soft">
+                {t("about.real_summary", {
+                  days: n(last.days), before: n(last.before), after: n(last.after), of: n(last.of),
+                  false_before: n(last.false_before), false_after: n(last.false_after),
+                })}
+              </p>
+            );
+          })()}
+        </Card>
+      )}
       <p className="mt-3 text-sm text-ink-soft">
         <span className="font-semibold text-ink">{t("about.not_yet_title")}:</span> {t("about.not_yet_text")}
       </p>

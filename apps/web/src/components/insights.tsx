@@ -241,6 +241,7 @@ export function PatternCard({ p, indexName }: { p: Pattern; indexName: string })
   const [open, setOpen] = useState(false);
   const n = (v: number, d = 0): string => num(v, lang, d);
   const enough = p.label !== "not_enough_data";
+  const dayTotal = p.basis === "day_total";
   return (
     <div className="rounded-2xl border border-line bg-card p-4 shadow-card">
       <button type="button" className="flex w-full items-start gap-3 text-left" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
@@ -259,7 +260,7 @@ export function PatternCard({ p, indexName }: { p: Pattern; indexName: string })
           </span>
           <span className="mt-1 block text-sm text-ink-soft">
             {enough
-              ? t("patterns.sentence", { hits: n(p.hits), n: n(p.exposures), bhits: n(p.baseline_hits), bn: n(p.baseline_days) })
+              ? t(dayTotal ? "patterns.sentence_day_total" : "patterns.sentence", { hits: n(p.hits), n: n(p.exposures), bhits: n(p.baseline_hits), bn: n(p.baseline_days) })
               : t("patterns.not_enough", { n: n(p.exposures), need: n(3) })}
           </span>
           {enough && p.overlaps_with.length > 0 && (
@@ -273,8 +274,8 @@ export function PatternCard({ p, indexName }: { p: Pattern; indexName: string })
 
       {enough && (
         <div className="mt-3 space-y-1.5 pl-14">
-          <RateBar rate={p.hits / Math.max(1, p.exposures)} tone={p.label === "likely_contributor" ? "bg-trigger" : p.label === "possible" ? "bg-saffron" : "bg-ok"} label={t("patterns.after_this")} value={`${n(p.hits)}/${n(p.exposures)}`} />
-          <RateBar rate={p.baseline_hits / Math.max(1, p.baseline_days)} tone="bg-ink-faint/50" label={t("patterns.other_days")} value={`${n(p.baseline_hits)}/${n(p.baseline_days)}`} />
+          <RateBar rate={p.hits / Math.max(1, p.exposures)} tone={p.label === "likely_contributor" ? "bg-trigger" : p.label === "possible" ? "bg-saffron" : "bg-ok"} label={t(dayTotal ? "patterns.after_high_days" : "patterns.after_this")} value={`${n(p.hits)}/${n(p.exposures)}`} />
+          <RateBar rate={p.baseline_hits / Math.max(1, p.baseline_days)} tone="bg-ink-faint/50" label={t(dayTotal ? "patterns.after_low_days" : "patterns.other_days")} value={`${n(p.baseline_hits)}/${n(p.baseline_days)}`} />
         </div>
       )}
 
@@ -284,6 +285,7 @@ export function PatternCard({ p, indexName }: { p: Pattern; indexName: string })
             <div>{t("patterns.avg_index", { index: indexName, a: n(p.avg_index_exposed, 1), b: n(p.avg_index_unexposed, 1) })}</div>
           )}
           <div>{t(`patterns.sure_${p.label}`)}</div>
+          {p.basis && <div>{t(`patterns.basis_${p.basis}`)}</div>}
           <div>{t(`patterns.window_${p.group}`)}</div>
           {p.overlaps_with.length > 0 && (
             <div className="rounded-lg bg-saffron-soft px-3 py-2 text-caution">

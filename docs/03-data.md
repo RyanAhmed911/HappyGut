@@ -450,6 +450,8 @@ HappyGut's prototype combines six types of data source, each with a documented l
   - Guideline-informed population prior → posterior + 90% credible interval
   - "Likely trigger" when P(rate > baseline) > 0.8 with ≥ 3 exposures
   - Confounders (stress, missed doses) handled by stratification
+  - **v0.2 (2026-12-08, running in the app):** a second detector for the day's total. Dose per day = level (1/2/3) × portion (small 0.6, normal 1, large 1.5) summed over the day's dishes; per-patient Bayesian ridge regression of the symptom index (against the patient's own 14-day median) on every component's dose today and yesterday plus late nights, high stress, missed doses and stressful periods, so habits are weighed together with food instead of stratified. "Bothered me" ticks are no longer outcomes. Likely when P(high-dose day ≥ 0.5 index points worse) > 0.95 with ≥ 5 high-dose days (architecture AR16, spec 003 FR-014a–015a)
+  - Measured on a **hard-mode** simulated cohort: the same patients with realistic diaries (portions, dose-based triggers, 12% forgotten dishes, wrong blame on 30% of bad days without a food cause, believed-bad dishes, skipped calm days, plain food after bad days). All simulated, labelled so (`evals/RESULTS.md` §1b–1c)
 - Flare Early Warning (classical ML): LightGBM, target = flare onset within 7 days
   - Features: 7/14-day HBI/SCCAI mean and slope, stool frequency, blood flag, missed doses, stress, sleep, weight change, trigger-exposure load
   - Patient-grouped time split (no leakage) · isotonic calibration · SHAP top factors per alert

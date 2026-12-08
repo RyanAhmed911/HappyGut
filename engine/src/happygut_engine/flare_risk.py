@@ -12,7 +12,9 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Sequence
 
-from .patterns import (DEFAULT_PATTERN_CONFIG, LIKELY, POSSIBLE, DayRecord, PatternConfig, PatternResult, exposure)
+from .patterns import (
+    DEFAULT_PATTERN_CONFIG, LIKELY, POSSIBLE, DayRecord, PatternConfig, PatternResult, dose_cutoffs, exposure,
+)
 
 LOW, RAISED, HIGH = "low", "raised", "high"
 
@@ -86,12 +88,13 @@ def flare_risk(
     # factors that mostly happen on the same days (high fat and red meat in the same dish).
     factor_points = 0
     counted: list[PatternResult] = []
+    cutoffs = dose_cutoffs(records, pattern_config) if any(p.basis == "day_total" for p in patterns) else None
     for p in patterns:
         if p.label not in (LIKELY, POSSIBLE) or p.group == "medication":
             continue
         if any(c.group == p.group == "sleep" or c.factor in p.overlaps_with or p.factor in c.overlaps_with for c in counted):
             continue
-        count = sum(1 for r in recent if exposure(r, p.factor, pattern_config))
+        count = sum(1 for r in recent if exposure(r, p.factor, pattern_config, cutoffs if p.basis == "day_total" else None))
         if not count:
             continue
         per = risk.likely_factor_points if p.label == LIKELY else risk.possible_factor_points

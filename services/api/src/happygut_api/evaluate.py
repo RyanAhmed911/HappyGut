@@ -25,8 +25,11 @@ from happygut_engine import (
     Component, DayRecord, Diagnosis, DiseaseState, Level, Profile, Verdict, assess_meal, check_red_flags,
     detect_periods, find_patterns, hbi, is_late_night, kind_by_day, sleep_hours,
 )
-from happygut_engine.patterns import HIGH_STRESS, LATE_NIGHT, LIKELY, MISSED_DOSE, POOR_SLEEP, SHORT_SLEEP
-from happygut_engine.simulate import Effect, MenuItem, SimConfig, SimDay, StressPeriod, simulate
+from happygut_engine.patterns import (
+    DEFAULT_PATTERN_CONFIG, HIGH_STRESS, LATE_NIGHT, LIKELY, MISSED_DOSE, PATTERNS_V02, POOR_SLEEP, SHORT_SLEEP,
+    PatternConfig,
+)
+from happygut_engine.simulate import Effect, MenuItem, SimConfig, SimDay, StressPeriod, day_dose, simulate
 
 from . import __version__
 from .demo import build_menu
@@ -85,6 +88,42 @@ def patient_config(i: int, candidates: list[Component]) -> tuple[SimConfig, froz
     ), frozenset(truth)
 
 
+# ---------------------------------------------------------------- hard mode
+# The same patients with realistic diaries (see ``happygut_engine.simulate``): portions; food triggers
+# that fire on the day's total dose, so medium-level dishes (onion and garlic in most curries) add up to
+# a trigger; forgotten foods; wrong blame on bad days; a believed-bad dish marked when eaten; calm days
+# logged less often; bland eating after a bad day. Habits are unchanged; only the food truth is redrawn.
+
+HARD_FOODS = (Component.CAPSAICIN_SPICE, Component.CAFFEINE, Component.FAT, Component.FRUCTANS, Component.GOS,
+              Component.LACTOSE)
+HARD_BEHAVIOUR = {"portions": True, "forget_food_rate": 0.12, "false_blame_rate": 0.3, "calm_day_skip_rate": 0.10,
+                  "bland_after_bad_rate": 0.4}
+
+
+def dose_quantiles(menu: list[MenuItem]) -> dict[Component, list[float]]:
+    """Sorted daily doses of each hard-mode component, from five simulated people with no effects."""
+    by_name = {m.name: m for m in menu}
+    days = [d for s in range(5) for d in simulate(SimConfig(days=DAYS, seed=900 + s, portions=True), menu)]
+    return {c: sorted(day_dose([(by_name[f.name], f.portion) for f in d.eaten], c) for d in days) for c in HARD_FOODS}
+
+
+def hard_config(i: int, base: SimConfig, truth: frozenset[str], menu: list[MenuItem],
+                quantiles: dict[Component, list[float]]) -> tuple[SimConfig, frozenset[str]]:
+    """Patient ``i`` in hard mode: same habits and number of food triggers, realistic food truth and logging."""
+    rng = random.Random(30_000 + i)
+    foods: dict[Component, Effect] = {}
+    for c in rng.sample(HARD_FOODS, k=sum(1 for f in truth if f.startswith("food:"))):
+        q = quantiles[c]
+        threshold = q[int(rng.uniform(0.55, 0.8) * (len(q) - 1))]  # the top 20-45% of this person's days
+        foods[c] = Effect(round(rng.uniform(1.6, 2.6), 2), round(rng.uniform(0.65, 0.9), 2), dose=max(threshold, 1.0))
+    common = sorted((m for m in menu if not m.rich), key=lambda m: (-m.weight, m.name))[:20]
+    beliefs = frozenset({rng.choice(common).name}) if rng.random() < 0.4 else frozenset()
+    config = replace(base, food_effects=foods, belief_foods=beliefs, belief_mark_rate=0.5 if beliefs else 0.0,
+                     **HARD_BEHAVIOUR)
+    habits = frozenset(f for f in truth if not f.startswith("food:"))
+    return config, habits | {f"food:{c.value}" for c in foods}
+
+
 def records(sim: list[SimDay], menu: dict[str, MenuItem], config: SimConfig) -> list[DayRecord]:
     """Diary days as the Pattern Finder sees them (the same conversion the app does)."""
     scores = {START + timedelta(days=s.offset): hbi(s.items).score for s in sim if s.logged}
@@ -95,11 +134,13 @@ def records(sim: list[SimDay], menu: dict[str, MenuItem], config: SimConfig) -> 
             continue
         d = START + timedelta(days=s.offset)
         comps: dict[Component, Level] = {}
+        doses: dict[Component, float] = {}
         for f in s.foods:
             for c, lvl in menu[f.name].components.items():
                 comps[c] = max(comps.get(c, Level.NONE), lvl)
+                doses[c] = doses.get(c, 0.0) + int(lvl or 0) * f.portion
         out.append(DayRecord(
-            d, index=scores[d], food_reaction=any(f.reactions for f in s.foods), components=comps,
+            d, index=scores[d], food_reaction=any(f.reactions for f in s.foods), components=comps, doses=doses,
             late_night=is_late_night(s.bedtime, bedtimes), sleep_hours=sleep_hours(s.bedtime, s.wake_time),
             sleep_quality=s.sleep_quality, stress=s.stress,
             period_types=frozenset(p.type for p in config.stress_periods if p.start <= s.offset <= p.end),
@@ -126,14 +167,20 @@ def is_companion(factor: str, truth: frozenset[str], in_flare: bool, overlaps: t
     return any(o in truth for o in overlaps)
 
 
-def evaluate_patient(args: tuple[int, list[MenuItem], list[Component]]) -> dict:
-    i, menu, candidates = args
+def evaluate_patient(args: tuple) -> dict:
+    # (i, menu, candidates[, dose quantiles for hard mode or None[, Pattern Finder settings]])
+    i, menu, candidates, *rest = args
+    quantiles = rest[0] if rest else None
+    pattern_config = rest[1] if len(rest) > 1 and rest[1] is not None else DEFAULT_PATTERN_CONFIG
     config, truth = patient_config(i, candidates)
+    if quantiles is not None:
+        config, truth = hard_config(i, config, truth, menu, quantiles)
     sim = simulate(config, menu)
     by_name = {m.name: m for m in menu}
     out: dict = {"truth": sorted(truth), "horizons": {}}
     for h in HORIZONS:
-        results = find_patterns(records([s for s in sim if s.offset < h], by_name, replace(config, days=h)))
+        results = find_patterns(records([s for s in sim if s.offset < h], by_name, replace(config, days=h)),
+                                config=pattern_config)
         flagged = {r.factor for r in results if r.label == LIKELY}
         overlaps = {r.factor: r.overlaps_with for r in results}
         related = {f for f in flagged - truth if is_companion(f, truth, bool(config.flare_windows), overlaps[f])}
@@ -142,9 +189,11 @@ def evaluate_patient(args: tuple[int, list[MenuItem], list[Component]]) -> dict:
     return out
 
 
-def cohort(patients: int, menu: list[MenuItem], workers: int) -> dict:
+def cohort(patients: int, menu: list[MenuItem], workers: int, hard: bool = False,
+           pattern_config: PatternConfig | None = None) -> dict:
     candidates = food_candidates(menu)
-    jobs = [(i, menu, candidates) for i in range(patients)]
+    quantiles = dose_quantiles(menu) if hard else None
+    jobs = [(i, menu, candidates, quantiles, pattern_config) for i in range(patients)]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         rows = list(pool.map(evaluate_patient, jobs, chunksize=4))
     group = lambda f: f.split(":", 1)[0]  # noqa: E731
@@ -173,7 +222,16 @@ def cohort(patients: int, menu: list[MenuItem], workers: int) -> dict:
             "no_contributor_patients_with_any_report": sum(1 for r in clean if r["horizons"][h]["false"] or r["horizons"][h]["related"]),
             "recall_by_group": recall_by_group,
         }
-    return {"patients": patients, "days": DAYS, "food_candidates": [c.value for c in candidates], "by_horizon": by_horizon,
+    last = HORIZONS[-1]
+    recall_by_food = {}
+    for c in sorted({f for r in rows for f in r["truth"] if group(f) == "food"}):
+        total = sum(1 for r in rows if c in r["truth"])
+        found = sum(1 for r in rows if c in r["horizons"][last]["hits"])
+        recall_by_food[c.split(":", 1)[1]] = {"found": found, "of": total, "recall": round(found / total, 3)}
+    return {"patients": patients, "days": DAYS, "hard": hard,
+            "pattern_version": (pattern_config or DEFAULT_PATTERN_CONFIG).version,
+            "food_candidates": [c.value for c in (HARD_FOODS if hard else candidates)], "by_horizon": by_horizon,
+            "recall_by_food": recall_by_food,
             "contributors_per_patient": round(statistics.mean(len(r["truth"]) for r in rows), 2)}
 
 
@@ -284,6 +342,112 @@ def pct(n: int, d: int) -> str:
     return f"{100 * n / d:.0f}%" if d else "n/a"
 
 
+def hard_markdown(easy: dict, hard: dict) -> list[str]:
+    """Section 1b: the same patients with realistic diaries."""
+    h, e = hard["by_horizon"][str(HORIZONS[-1])], easy["by_horizon"][str(HORIZONS[-1])]
+    lines = [
+        "",
+        "### 1b. Hard mode: the same patients with realistic diaries",
+        "",
+        "Real diaries are messier than section 1. Hard mode keeps every patient's habits and number of food triggers, and adds: "
+        "small / normal / large portions; food triggers that fire when the **day's total dose** passes a personal threshold, so "
+        "medium-level dishes can add up to a trigger (onion and garlic are at medium in most curries); 12% of foods eaten but not logged; "
+        "a food wrongly marked on 30% of bad days with no food cause; for 40% of patients, a dish they believe is bad and mark when eaten; "
+        "calm days skipped more often; and plain food more likely after a bad day. "
+        f"Food triggers are drawn from: {', '.join(hard['food_candidates'])}.",
+        "",
+        "| Days of diary | Hidden contributors | Found | Recall | Companion reports | False reports | Precision |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for hz, row in hard["by_horizon"].items():
+        lines.append(f"| {hz} | {row['true_contributors']} | {row['found']} | {pct(row['found'], row['true_contributors'])} | "
+                     f"{row['related_reports']} | {row['false_reports']} | {pct(row['found'], row['found'] + row['false_reports'])} |")
+    hf, ef = h["recall_by_group"]["food"], e["recall_by_group"]["food"]
+    lines += [
+        "",
+        f"At {HORIZONS[-1]} days, food recall falls from {pct(ef['found'], ef['of'])} (section 1) to {pct(hf['found'], hf['of'])} in hard mode, "
+        f"with {h['food_false_reports']} false food reports across {h['patients_with_a_false_food_report']} of {hard['patients']} patients.",
+        "",
+        f"Food triggers found at {HORIZONS[-1]} days, by component:",
+        "",
+        "| Component | Section 1 found | Hard mode found |",
+        "|---|---|---|",
+    ]
+    for comp in sorted(set(easy["recall_by_food"]) | set(hard["recall_by_food"])):
+        a, b = easy["recall_by_food"].get(comp), hard["recall_by_food"].get(comp)
+        cell = lambda r: f"{r['found']} of {r['of']} ({pct(r['found'], r['of'])})" if r else "not tested"  # noqa: E731
+        lines.append(f"| {comp} | {cell(a)} | {cell(b)} |")
+    lines += [
+        "",
+        "> **Why the drop:** `patterns-v0.1` counts a food only on days when one dish is high in it, so a dose built up from "
+        "medium-level dishes is invisible to it, and wrongly marked foods count as worse days. Hard mode is the baseline the "
+        "next Pattern Finder version is measured against.",
+    ]
+    return lines
+
+
+def v02_markdown(easy: dict, hard: dict, easy2: dict, hard2: dict) -> list[str]:
+    """Section 1c: Pattern Finder v0.2 against v0.1 on the same patients."""
+    def food(row: dict) -> str:
+        f = row["recall_by_group"]["food"]
+        return f"{f['found']} of {f['of']} ({pct(f['found'], f['of'])})"
+
+    lines = [
+        "",
+        "### 1c. Pattern Finder v0.2 against v0.1",
+        "",
+        f"`{easy2['pattern_version']}` changes how food links are found; habits are scored as before. "
+        "(1) \"Bothered me\" marks no longer count as worse days: only symptom scores decide. "
+        "(2) Two food detectors, and the stronger finding is reported: *one strong dish* (the v0.1 comparison, now needing "
+        "5 exposures and a 90% link probability) and *the day's total*: a small per-person Bayesian regression of the symptom "
+        "index (against the person's own recent median) on every component's daily dose (level x portion, today and yesterday) "
+        "and the habits (late nights, high stress, missed doses, stressful periods), fitted together so a habit isn't blamed "
+        "on food. A food is a likely contributor when P(a high-dose day is at least 0.5 index points worse than a low-dose day) "
+        "> 95% and the person had at least 5 high-dose days. Same patients, same simulated diaries, same scoring as above.",
+        "",
+        "| Days of diary | Section 1, v0.1 food found | Section 1, v0.2 food found | Hard mode, v0.1 food found | Hard mode, v0.2 food found |",
+        "|---|---|---|---|---|",
+    ]
+    for hz in hard["by_horizon"]:
+        lines.append(f"| {hz} | {food(easy['by_horizon'][hz])} | {food(easy2['by_horizon'][hz])} | "
+                     f"{food(hard['by_horizon'][hz])} | {food(hard2['by_horizon'][hz])} |")
+    last = str(HORIZONS[-1])
+    rows = [("Section 1", easy, easy2), ("Hard mode", hard, hard2)]
+    lines += [
+        "",
+        f"At {last} days:",
+        "",
+        "| Diaries | Version | All contributors found | False reports | False food reports (patients) |",
+        "|---|---|---|---|---|",
+    ]
+    for name, v1, v2 in rows:
+        for label, c in (("v0.1", v1), ("v0.2", v2)):
+            r = c["by_horizon"][last]
+            lines.append(f"| {name} | {label} | {r['found']} of {r['true_contributors']} ({pct(r['found'], r['true_contributors'])}) | "
+                         f"{r['false_reports']} | {r['food_false_reports']} ({r['patients_with_a_false_food_report']}) |")
+    lines += [
+        "",
+        f"Hard mode, food triggers found at {last} days, by component:",
+        "",
+        "| Component | v0.1 | v0.2 |",
+        "|---|---|---|",
+    ]
+    for comp in sorted(hard["recall_by_food"]):
+        a, b = hard["recall_by_food"][comp], hard2["recall_by_food"].get(comp)
+        lines.append(f"| {comp} | {a['found']} of {a['of']} | {b['found'] if b else 0} of {a['of']} |")
+    lines += [
+        "",
+        "> **Reading this:** v0.1's section 1 food recall leans on \"bothered me\" marks, which the section 1 simulation makes "
+        "always truthful; v0.2 ignores marks, so it finds fewer there but raises far fewer false food alarms. On realistic "
+        "diaries (hard mode) v0.2 finds more food triggers with fewer false alarms. v0.2's settings were chosen on the first "
+        "80 hard-mode patients; as a check, on 200 different hard-mode patients (300-499, run on 2026-12-08) it found 66 of "
+        "173 food triggers at 120 days (38%) against v0.1's 24 (14%), with 16 false food reports against 26. "
+        "In hard mode almost no food is flagged in the first month: the model waits for enough high-dose days. All of this "
+        "is simulated; it shows the method works on data with known answers, not that it works on real people.",
+    ]
+    return lines
+
+
 def markdown(s: dict) -> str:
     c, r, v, n = s["cohort"], s["red_flags"], s["verdicts"], s["dish_names"]
     lines = [
@@ -335,6 +499,10 @@ def markdown(s: dict) -> str:
     names = {"food": "Food component", "sleep": "Late nights", "stress": "High-stress days", "period": "Exam periods", "medication": "Missed doses"}
     for g, row in last["recall_by_group"].items():
         lines.append(f"| {names[g]} | {row['found']} | {row['of']} | {pct(row['found'], row['of'])} |")
+    if "cohort_hard" in s:
+        lines += hard_markdown(c, s["cohort_hard"])
+    if "cohort_hard_v02" in s:
+        lines += v02_markdown(c, s["cohort_hard"], s["cohort_v02"], s["cohort_hard_v02"])
     lines += [
         "",
         "## 2. Red-flag sentinel",
@@ -419,11 +587,12 @@ def knowledge_counts(knowledge: MemoryKnowledge) -> dict:
 
 
 def for_web(s: dict) -> dict:
-    """The few numbers the app's "How it works" page shows."""
-    c = s["cohort"]
+    """The few numbers the app's "How it works" page shows (for the Pattern Finder version the app runs)."""
+    c = s.get("cohort_v02", s["cohort"])
     last = c["by_horizon"][str(HORIZONS[-1])]
-    return {
+    out = {
         "date": s["date"],
+        "pattern_version": c.get("pattern_version", s.get("pattern_version")),
         "cohort": {
             "patients": c["patients"], "days": c["days"],
             "horizons": [{"days": int(h), "found": r["found"], "of": r["true_contributors"], "false_reports": r["false_reports"]}
@@ -438,14 +607,26 @@ def for_web(s: dict) -> dict:
                                    "of": s["verdicts"]["stricture_rule"]["dishes_with_fibre_skins_seeds_nuts"]}},
         "knowledge": {"dishes": s["knowledge"]["dishes"], "rule_cards": s["knowledge"]["rule_cards"]},
     }
+    if "cohort_hard" in s and "cohort_hard_v02" in s:  # realistic diaries: the previous version against this one
+        old, new = s["cohort_hard"], s["cohort_hard_v02"]
+        food = lambda row: row["recall_by_group"]["food"]  # noqa: E731
+        out["realistic"] = {
+            "patients": new["patients"], "days": new["days"],
+            "horizons": [{"days": int(h), "of": food(row)["of"], "before": food(old["by_horizon"][h])["found"],
+                          "after": food(row)["found"], "false_before": old["by_horizon"][h]["food_false_reports"],
+                          "false_after": row["food_false_reports"]}
+                         for h, row in new["by_horizon"].items()],
+        }
+    return out
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--patients", type=int, default=200)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--no-hard", action="store_true", help="skip hard mode (section 1b)")
+    parser.add_argument("--no-v02", action="store_true", help="skip the Pattern Finder v0.2 comparison (section 1c)")
     args = parser.parse_args()
-    from happygut_engine.patterns import DEFAULT_PATTERN_CONFIG
 
     knowledge = MemoryKnowledge.from_seeds(SEEDS)
     menu = build_menu(knowledge)
@@ -460,6 +641,11 @@ def main() -> None:
         "engine_latency": engine_latency(knowledge),
         "knowledge": knowledge_counts(knowledge),
     }
+    if not args.no_hard:
+        summary["cohort_hard"] = cohort(args.patients, menu, args.workers, hard=True)
+        if not args.no_v02:
+            summary["cohort_v02"] = cohort(args.patients, menu, args.workers, pattern_config=PATTERNS_V02)
+            summary["cohort_hard_v02"] = cohort(args.patients, menu, args.workers, hard=True, pattern_config=PATTERNS_V02)
     summary = json.loads(json.dumps(summary))  # horizon keys become strings, as they are when read back
     out = ROOT / "evals"
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

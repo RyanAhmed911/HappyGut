@@ -1,11 +1,13 @@
 {
-  "date": "2026-11-19",
+  "date": "2026-12-08",
   "version": "0.1.0",
   "pattern_version": "patterns-v0.1",
   "simulated_cohort": true,
   "cohort": {
     "patients": 200,
     "days": 120,
+    "hard": false,
+    "pattern_version": "patterns-v0.1",
     "food_candidates": [
       "capsaicin_spice",
       "fat",
@@ -221,6 +223,38 @@
         }
       }
     },
+    "recall_by_food": {
+      "capsaicin_spice": {
+        "found": 24,
+        "of": 27,
+        "recall": 0.889
+      },
+      "fat": {
+        "found": 21,
+        "of": 26,
+        "recall": 0.808
+      },
+      "gos": {
+        "found": 23,
+        "of": 23,
+        "recall": 1.0
+      },
+      "lactose": {
+        "found": 24,
+        "of": 28,
+        "recall": 0.857
+      },
+      "red_processed_meat": {
+        "found": 15,
+        "of": 29,
+        "recall": 0.517
+      },
+      "skins_seeds_nuts": {
+        "found": 14,
+        "of": 40,
+        "recall": 0.35
+      }
+    },
     "contributors_per_patient": 2
   },
   "red_flags": {
@@ -314,12 +348,774 @@
   "engine_latency": {
     "runs": 300,
     "dishes_per_meal": 3,
-    "p50_ms": 0.16,
-    "p90_ms": 0.18
+    "p50_ms": 0.22,
+    "p90_ms": 0.22
   },
   "knowledge": {
     "dishes": 109,
     "rule_cards": 25,
     "rule_cards_with_quote": 25
+  },
+  "cohort_hard": {
+    "patients": 200,
+    "days": 120,
+    "hard": true,
+    "pattern_version": "patterns-v0.1",
+    "food_candidates": [
+      "capsaicin_spice",
+      "caffeine",
+      "fat",
+      "fructans",
+      "gos",
+      "lactose"
+    ],
+    "by_horizon": {
+      "21": {
+        "food_false_reports": 8,
+        "patients_with_a_false_food_report": 6,
+        "true_contributors": 400,
+        "found": 59,
+        "related_reports": 66,
+        "false_reports": 18,
+        "precision_strict": 0.413,
+        "precision": 0.766,
+        "recall": 0.147,
+        "patients_with_a_false_report": 13,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 4,
+        "recall_by_group": {
+          "food": {
+            "found": 3,
+            "of": 173,
+            "recall": 0.017
+          },
+          "sleep": {
+            "found": 10,
+            "of": 74,
+            "recall": 0.135
+          },
+          "stress": {
+            "found": 24,
+            "of": 60,
+            "recall": 0.4
+          },
+          "period": {
+            "found": 22,
+            "of": 54,
+            "recall": 0.407
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "30": {
+        "food_false_reports": 9,
+        "patients_with_a_false_food_report": 7,
+        "true_contributors": 400,
+        "found": 73,
+        "related_reports": 85,
+        "false_reports": 28,
+        "precision_strict": 0.392,
+        "precision": 0.723,
+        "recall": 0.182,
+        "patients_with_a_false_report": 16,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 8,
+        "recall_by_group": {
+          "food": {
+            "found": 1,
+            "of": 173,
+            "recall": 0.006
+          },
+          "sleep": {
+            "found": 18,
+            "of": 74,
+            "recall": 0.243
+          },
+          "stress": {
+            "found": 27,
+            "of": 60,
+            "recall": 0.45
+          },
+          "period": {
+            "found": 27,
+            "of": 54,
+            "recall": 0.5
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "60": {
+        "food_false_reports": 13,
+        "patients_with_a_false_food_report": 10,
+        "true_contributors": 400,
+        "found": 106,
+        "related_reports": 108,
+        "false_reports": 26,
+        "precision_strict": 0.442,
+        "precision": 0.803,
+        "recall": 0.265,
+        "patients_with_a_false_report": 18,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 6,
+        "recall_by_group": {
+          "food": {
+            "found": 12,
+            "of": 173,
+            "recall": 0.069
+          },
+          "sleep": {
+            "found": 30,
+            "of": 74,
+            "recall": 0.405
+          },
+          "stress": {
+            "found": 33,
+            "of": 60,
+            "recall": 0.55
+          },
+          "period": {
+            "found": 31,
+            "of": 54,
+            "recall": 0.574
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "90": {
+        "food_false_reports": 20,
+        "patients_with_a_false_food_report": 16,
+        "true_contributors": 400,
+        "found": 133,
+        "related_reports": 146,
+        "false_reports": 29,
+        "precision_strict": 0.432,
+        "precision": 0.821,
+        "recall": 0.333,
+        "patients_with_a_false_report": 21,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 8,
+        "recall_by_group": {
+          "food": {
+            "found": 24,
+            "of": 173,
+            "recall": 0.139
+          },
+          "sleep": {
+            "found": 35,
+            "of": 74,
+            "recall": 0.473
+          },
+          "stress": {
+            "found": 42,
+            "of": 60,
+            "recall": 0.7
+          },
+          "period": {
+            "found": 32,
+            "of": 54,
+            "recall": 0.593
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "120": {
+        "food_false_reports": 17,
+        "patients_with_a_false_food_report": 15,
+        "true_contributors": 400,
+        "found": 160,
+        "related_reports": 186,
+        "false_reports": 34,
+        "precision_strict": 0.421,
+        "precision": 0.825,
+        "recall": 0.4,
+        "patients_with_a_false_report": 24,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 11,
+        "recall_by_group": {
+          "food": {
+            "found": 24,
+            "of": 173,
+            "recall": 0.139
+          },
+          "sleep": {
+            "found": 46,
+            "of": 74,
+            "recall": 0.622
+          },
+          "stress": {
+            "found": 52,
+            "of": 60,
+            "recall": 0.867
+          },
+          "period": {
+            "found": 36,
+            "of": 54,
+            "recall": 0.667
+          },
+          "medication": {
+            "found": 2,
+            "of": 39,
+            "recall": 0.051
+          }
+        }
+      }
+    },
+    "recall_by_food": {
+      "caffeine": {
+        "found": 7,
+        "of": 25,
+        "recall": 0.28
+      },
+      "capsaicin_spice": {
+        "found": 3,
+        "of": 30,
+        "recall": 0.1
+      },
+      "fat": {
+        "found": 2,
+        "of": 21,
+        "recall": 0.095
+      },
+      "fructans": {
+        "found": 0,
+        "of": 26,
+        "recall": 0.0
+      },
+      "gos": {
+        "found": 4,
+        "of": 34,
+        "recall": 0.118
+      },
+      "lactose": {
+        "found": 8,
+        "of": 37,
+        "recall": 0.216
+      }
+    },
+    "contributors_per_patient": 2
+  },
+  "cohort_v02": {
+    "patients": 200,
+    "days": 120,
+    "hard": false,
+    "pattern_version": "patterns-v0.2",
+    "food_candidates": [
+      "capsaicin_spice",
+      "fat",
+      "gos",
+      "lactose",
+      "red_processed_meat",
+      "skins_seeds_nuts"
+    ],
+    "by_horizon": {
+      "21": {
+        "food_false_reports": 2,
+        "patients_with_a_false_food_report": 2,
+        "true_contributors": 400,
+        "found": 107,
+        "related_reports": 100,
+        "false_reports": 10,
+        "precision_strict": 0.493,
+        "precision": 0.915,
+        "recall": 0.268,
+        "patients_with_a_false_report": 7,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 3,
+        "recall_by_group": {
+          "food": {
+            "found": 7,
+            "of": 173,
+            "recall": 0.04
+          },
+          "sleep": {
+            "found": 25,
+            "of": 74,
+            "recall": 0.338
+          },
+          "stress": {
+            "found": 37,
+            "of": 60,
+            "recall": 0.617
+          },
+          "period": {
+            "found": 38,
+            "of": 54,
+            "recall": 0.704
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "30": {
+        "food_false_reports": 5,
+        "patients_with_a_false_food_report": 5,
+        "true_contributors": 400,
+        "found": 130,
+        "related_reports": 141,
+        "false_reports": 26,
+        "precision_strict": 0.438,
+        "precision": 0.833,
+        "recall": 0.325,
+        "patients_with_a_false_report": 16,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 7,
+        "recall_by_group": {
+          "food": {
+            "found": 13,
+            "of": 173,
+            "recall": 0.075
+          },
+          "sleep": {
+            "found": 30,
+            "of": 74,
+            "recall": 0.405
+          },
+          "stress": {
+            "found": 47,
+            "of": 60,
+            "recall": 0.783
+          },
+          "period": {
+            "found": 40,
+            "of": 54,
+            "recall": 0.741
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "60": {
+        "food_false_reports": 17,
+        "patients_with_a_false_food_report": 17,
+        "true_contributors": 400,
+        "found": 163,
+        "related_reports": 184,
+        "false_reports": 40,
+        "precision_strict": 0.421,
+        "precision": 0.803,
+        "recall": 0.407,
+        "patients_with_a_false_report": 27,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 6,
+        "recall_by_group": {
+          "food": {
+            "found": 34,
+            "of": 173,
+            "recall": 0.197
+          },
+          "sleep": {
+            "found": 49,
+            "of": 74,
+            "recall": 0.662
+          },
+          "stress": {
+            "found": 45,
+            "of": 60,
+            "recall": 0.75
+          },
+          "period": {
+            "found": 34,
+            "of": 54,
+            "recall": 0.63
+          },
+          "medication": {
+            "found": 1,
+            "of": 39,
+            "recall": 0.026
+          }
+        }
+      },
+      "90": {
+        "food_false_reports": 20,
+        "patients_with_a_false_food_report": 18,
+        "true_contributors": 400,
+        "found": 193,
+        "related_reports": 211,
+        "false_reports": 34,
+        "precision_strict": 0.441,
+        "precision": 0.85,
+        "recall": 0.482,
+        "patients_with_a_false_report": 23,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 8,
+        "recall_by_group": {
+          "food": {
+            "found": 57,
+            "of": 173,
+            "recall": 0.329
+          },
+          "sleep": {
+            "found": 53,
+            "of": 74,
+            "recall": 0.716
+          },
+          "stress": {
+            "found": 45,
+            "of": 60,
+            "recall": 0.75
+          },
+          "period": {
+            "found": 38,
+            "of": 54,
+            "recall": 0.704
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "120": {
+        "food_false_reports": 18,
+        "patients_with_a_false_food_report": 17,
+        "true_contributors": 400,
+        "found": 227,
+        "related_reports": 269,
+        "false_reports": 40,
+        "precision_strict": 0.424,
+        "precision": 0.85,
+        "recall": 0.568,
+        "patients_with_a_false_report": 22,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 9,
+        "recall_by_group": {
+          "food": {
+            "found": 66,
+            "of": 173,
+            "recall": 0.382
+          },
+          "sleep": {
+            "found": 62,
+            "of": 74,
+            "recall": 0.838
+          },
+          "stress": {
+            "found": 54,
+            "of": 60,
+            "recall": 0.9
+          },
+          "period": {
+            "found": 44,
+            "of": 54,
+            "recall": 0.815
+          },
+          "medication": {
+            "found": 1,
+            "of": 39,
+            "recall": 0.026
+          }
+        }
+      }
+    },
+    "recall_by_food": {
+      "capsaicin_spice": {
+        "found": 14,
+        "of": 27,
+        "recall": 0.519
+      },
+      "fat": {
+        "found": 11,
+        "of": 26,
+        "recall": 0.423
+      },
+      "gos": {
+        "found": 14,
+        "of": 23,
+        "recall": 0.609
+      },
+      "lactose": {
+        "found": 16,
+        "of": 28,
+        "recall": 0.571
+      },
+      "red_processed_meat": {
+        "found": 7,
+        "of": 29,
+        "recall": 0.241
+      },
+      "skins_seeds_nuts": {
+        "found": 4,
+        "of": 40,
+        "recall": 0.1
+      }
+    },
+    "contributors_per_patient": 2
+  },
+  "cohort_hard_v02": {
+    "patients": 200,
+    "days": 120,
+    "hard": true,
+    "pattern_version": "patterns-v0.2",
+    "food_candidates": [
+      "capsaicin_spice",
+      "caffeine",
+      "fat",
+      "fructans",
+      "gos",
+      "lactose"
+    ],
+    "by_horizon": {
+      "21": {
+        "food_false_reports": 1,
+        "patients_with_a_false_food_report": 1,
+        "true_contributors": 400,
+        "found": 77,
+        "related_reports": 82,
+        "false_reports": 14,
+        "precision_strict": 0.445,
+        "precision": 0.846,
+        "recall": 0.193,
+        "patients_with_a_false_report": 10,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 3,
+        "recall_by_group": {
+          "food": {
+            "found": 0,
+            "of": 173,
+            "recall": 0.0
+          },
+          "sleep": {
+            "found": 18,
+            "of": 74,
+            "recall": 0.243
+          },
+          "stress": {
+            "found": 33,
+            "of": 60,
+            "recall": 0.55
+          },
+          "period": {
+            "found": 26,
+            "of": 54,
+            "recall": 0.481
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "30": {
+        "food_false_reports": 1,
+        "patients_with_a_false_food_report": 1,
+        "true_contributors": 400,
+        "found": 113,
+        "related_reports": 115,
+        "false_reports": 29,
+        "precision_strict": 0.44,
+        "precision": 0.796,
+        "recall": 0.282,
+        "patients_with_a_false_report": 17,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 6,
+        "recall_by_group": {
+          "food": {
+            "found": 2,
+            "of": 173,
+            "recall": 0.012
+          },
+          "sleep": {
+            "found": 33,
+            "of": 74,
+            "recall": 0.446
+          },
+          "stress": {
+            "found": 45,
+            "of": 60,
+            "recall": 0.75
+          },
+          "period": {
+            "found": 33,
+            "of": 54,
+            "recall": 0.611
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "60": {
+        "food_false_reports": 7,
+        "patients_with_a_false_food_report": 7,
+        "true_contributors": 400,
+        "found": 155,
+        "related_reports": 166,
+        "false_reports": 36,
+        "precision_strict": 0.434,
+        "precision": 0.812,
+        "recall": 0.388,
+        "patients_with_a_false_report": 21,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 5,
+        "recall_by_group": {
+          "food": {
+            "found": 28,
+            "of": 173,
+            "recall": 0.162
+          },
+          "sleep": {
+            "found": 47,
+            "of": 74,
+            "recall": 0.635
+          },
+          "stress": {
+            "found": 44,
+            "of": 60,
+            "recall": 0.733
+          },
+          "period": {
+            "found": 36,
+            "of": 54,
+            "recall": 0.667
+          },
+          "medication": {
+            "found": 0,
+            "of": 39,
+            "recall": 0.0
+          }
+        }
+      },
+      "90": {
+        "food_false_reports": 21,
+        "patients_with_a_false_food_report": 21,
+        "true_contributors": 400,
+        "found": 188,
+        "related_reports": 197,
+        "false_reports": 41,
+        "precision_strict": 0.441,
+        "precision": 0.821,
+        "recall": 0.47,
+        "patients_with_a_false_report": 31,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 6,
+        "recall_by_group": {
+          "food": {
+            "found": 55,
+            "of": 173,
+            "recall": 0.318
+          },
+          "sleep": {
+            "found": 47,
+            "of": 74,
+            "recall": 0.635
+          },
+          "stress": {
+            "found": 47,
+            "of": 60,
+            "recall": 0.783
+          },
+          "period": {
+            "found": 38,
+            "of": 54,
+            "recall": 0.704
+          },
+          "medication": {
+            "found": 1,
+            "of": 39,
+            "recall": 0.026
+          }
+        }
+      },
+      "120": {
+        "food_false_reports": 15,
+        "patients_with_a_false_food_report": 15,
+        "true_contributors": 400,
+        "found": 217,
+        "related_reports": 243,
+        "false_reports": 43,
+        "precision_strict": 0.431,
+        "precision": 0.835,
+        "recall": 0.542,
+        "patients_with_a_false_report": 28,
+        "no_contributor_patients": 37,
+        "no_contributor_patients_with_any_report": 7,
+        "recall_by_group": {
+          "food": {
+            "found": 67,
+            "of": 173,
+            "recall": 0.387
+          },
+          "sleep": {
+            "found": 56,
+            "of": 74,
+            "recall": 0.757
+          },
+          "stress": {
+            "found": 55,
+            "of": 60,
+            "recall": 0.917
+          },
+          "period": {
+            "found": 38,
+            "of": 54,
+            "recall": 0.704
+          },
+          "medication": {
+            "found": 1,
+            "of": 39,
+            "recall": 0.026
+          }
+        }
+      }
+    },
+    "recall_by_food": {
+      "caffeine": {
+        "found": 10,
+        "of": 25,
+        "recall": 0.4
+      },
+      "capsaicin_spice": {
+        "found": 10,
+        "of": 30,
+        "recall": 0.333
+      },
+      "fat": {
+        "found": 3,
+        "of": 21,
+        "recall": 0.143
+      },
+      "fructans": {
+        "found": 10,
+        "of": 26,
+        "recall": 0.385
+      },
+      "gos": {
+        "found": 20,
+        "of": 34,
+        "recall": 0.588
+      },
+      "lactose": {
+        "found": 14,
+        "of": 37,
+        "recall": 0.378
+      }
+    },
+    "contributors_per_patient": 2
   }
 }

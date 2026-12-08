@@ -1,42 +1,43 @@
 {
-  "date": "2026-11-19",
+  "date": "2026-12-08",
+  "pattern_version": "patterns-v0.2",
   "cohort": {
     "patients": 200,
     "days": 120,
     "horizons": [
       {
         "days": 21,
-        "found": 116,
+        "found": 107,
         "of": 400,
-        "false_reports": 21
+        "false_reports": 10
       },
       {
         "days": 30,
-        "found": 145,
+        "found": 130,
         "of": 400,
-        "false_reports": 38
+        "false_reports": 26
       },
       {
         "days": 60,
-        "found": 188,
+        "found": 163,
         "of": 400,
-        "false_reports": 61
+        "false_reports": 40
       },
       {
         "days": 90,
-        "found": 227,
+        "found": 193,
         "of": 400,
-        "false_reports": 65
+        "false_reports": 34
       },
       {
         "days": 120,
-        "found": 274,
+        "found": 227,
         "of": 400,
-        "false_reports": 71
+        "false_reports": 40
       }
     ],
     "food": {
-      "found": 121,
+      "found": 66,
       "of": 173
     }
   },
@@ -59,5 +60,51 @@
   "knowledge": {
     "dishes": 109,
     "rule_cards": 25
+  },
+  "realistic": {
+    "patients": 200,
+    "days": 120,
+    "horizons": [
+      {
+        "days": 21,
+        "of": 173,
+        "before": 3,
+        "after": 0,
+        "false_before": 8,
+        "false_after": 1
+      },
+      {
+        "days": 30,
+        "of": 173,
+        "before": 1,
+        "after": 2,
+        "false_before": 9,
+        "false_after": 1
+      },
+      {
+        "days": 60,
+        "of": 173,
+        "before": 12,
+        "after": 28,
+        "false_before": 13,
+        "false_after": 7
+      },
+      {
+        "days": 90,
+        "of": 173,
+        "before": 24,
+        "after": 55,
+        "false_before": 20,
+        "false_after": 21
+      },
+      {
+        "days": 120,
+        "of": 173,
+        "before": 24,
+        "after": 67,
+        "false_before": 17,
+        "false_after": 15
+      }
+    ]
   }
 }

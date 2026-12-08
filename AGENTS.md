@@ -2,7 +2,7 @@
 
 This file is the shared memory for every coding agent on this repo (Claude Code, Cursor, Lovable, Codex and others). `CLAUDE.md` imports it.
 
-HappyGut is an AI-native chronic-care companion for people with Inflammatory Bowel Disease (Crohn's disease, ulcerative colitis), built for the International AI Builders Congress 2026 (HealthSphere AI · ChronicCare AI). Team preliminary deadline: **2026-11-20** (selection announced 2026-11-25, per the AIBC Participants Guide). Finals: **2026-12-26**.
+HappyGut is an AI-native chronic-care companion for people with Inflammatory Bowel Disease (Crohn's disease, ulcerative colitis), built for the International AI Builders Congress 2026 (HealthSphere AI · ChronicCare AI). Team preliminary deadline: **2026-11-20** (selection announced 2026-11-25, per the AIBC Participants Guide). Finals demo day: **2026-12-15** (team date; the Participants Guide listed 2026-12-26). Finals plan: `docs/00-roadmap.md`.
 
 ## Read first
 - `.specify/memory/constitution.md`: the rules (they override everything else)

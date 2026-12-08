@@ -9,12 +9,27 @@ The model: each day has a hidden symptom load. It starts from a calm baseline, r
 scripted flare windows, and gets a bump (with some probability) after each injected
 factor. The load is then turned into diary answers, so the clinical index is computed
 by the same code as for a real diary.
+
+Real diaries are messier than that. The "realism" settings (all off by default, so existing
+results don't change) add what goes wrong in practice:
+
+- portions: each food is eaten as a small, normal or large portion;
+- dose effects: a component bothers the person once the day's total dose passes a threshold, so
+  medium-level foods (onion and garlic in most curries) can add up to a trigger;
+- forgotten foods: eaten but not logged;
+- wrong blame: a food is marked as the culprit on a bad day it didn't cause, and foods the
+  person already believes are bad get marked whether or not they were;
+- selective logging: calm days are skipped more often than bad days;
+- bland eating after a bad day (reverse causation: plain rice looks "protective").
+
+All realism randomness comes from a second generator, so switching it off reproduces the
+original diaries exactly.
 """
 
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Mapping, Sequence
 
 from .indices import DiaryItems
@@ -40,6 +55,15 @@ class Effect:
     probability: float = 0.75
     next_day: float = 0.4  # share of the load carried into the next day
     min_level: Level = Level.HIGH  # food effects: the level at which the component bothers this person
+    # Food effects only: if set, the effect fires (at most once a day) when the day's total dose of the
+    # component reaches this value, instead of when one dish reaches ``min_level``. Dose = sum over the
+    # foods eaten of level (low 1, medium 2, high 3) x portion.
+    dose: float | None = None
+
+
+def day_dose(foods: Sequence[tuple["MenuItem", float]], component: Component) -> float:
+    """Total dose of a component over a day's foods, as (menu item, portion) pairs."""
+    return sum(int(item.components.get(component) or 0) * portion for item, portion in foods)
 
 
 @dataclass(frozen=True)
@@ -78,6 +102,28 @@ class SimConfig:
     forced_missed_doses: frozenset[int] = frozenset()
     forced_foods: Mapping[int, tuple[str, ...]] = field(default_factory=dict)  # evening meal items by name
     calm_days: frozenset[int] = frozenset()  # no random late nights, rich meals or missed doses
+    # Realism (all off by default; see the module docstring)
+    portions: bool = False  # small 0.6 / normal 1.0 / large 1.5 portions
+    forget_food_rate: float = 0.0  # chance an eaten food is left out of the log
+    false_blame_rate: float = 0.0  # on a bad day with no food effect, chance a logged food is marked anyway
+    belief_foods: frozenset[str] = frozenset()  # dishes the person believes are bad for them
+    belief_mark_rate: float = 0.0  # chance a believed-bad dish is marked when eaten and the day is a bit worse
+    calm_day_skip_rate: float = 0.0  # extra chance a calm day is not logged
+    bland_after_bad_rate: float = 0.0  # after a bad day, chance each meal is picked from bland dishes only
+    bad_day_load: float = 3.0  # load at or above which a day counts as "bad" for the behaviours above
+    realism_seed: int = 0  # added to ``seed`` for the second random generator
+    # Daily habits: (dish, meal, chance per day), e.g. a cup of milk tea most mornings. Drawn from the
+    # realism generator: without portions or dose effects the rest of the history is unchanged; with
+    # them, the extra dish changes the day's totals and so the history from then on.
+    daily_foods: tuple[tuple[str, str, float], ...] = ()
+
+
+PORTIONS = ((0.6, 0.25), (1.0, 0.55), (1.5, 0.20))  # (portion, probability)
+BLAND_COMPONENTS = (Component.FAT, Component.CAPSAICIN_SPICE)
+
+
+def is_bland(item: "MenuItem") -> bool:
+    return all((item.components.get(c) or Level.NONE) <= Level.LOW for c in BLAND_COMPONENTS)
 
 
 @dataclass(frozen=True)
@@ -85,6 +131,7 @@ class SimFood:
     name: str
     time_of_day: str
     reactions: tuple[str, ...] = ()
+    portion: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -101,6 +148,8 @@ class SimDay:
     late_night: bool
     in_flare: bool
     load: float
+    eaten: tuple[SimFood, ...] = ()  # the truth: everything eaten (``foods`` is what was logged)
+    fired: tuple[str, ...] = ()  # the truth: injected factors that raised this day's load
 
 
 def _clock(minutes: float) -> str:
@@ -128,7 +177,9 @@ def _items(load: float, rng: random.Random) -> DiaryItems:
 
 def simulate(config: SimConfig, menu: Sequence[MenuItem]) -> list[SimDay]:
     rng = random.Random(config.seed)
+    rr = random.Random(config.seed * 7919 + 104_729 + config.realism_seed)  # realism only (see docstring)
     plain = [m for m in menu if not m.rich]
+    bland = [m for m in plain if is_bland(m)]
     rich = [m for m in menu if m.rich]
     by_name = {m.name: m for m in menu}
 
@@ -139,7 +190,13 @@ def simulate(config: SimConfig, menu: Sequence[MenuItem]) -> list[SimDay]:
     def period_types(d: int) -> set[str]:
         return {p.type for p in config.stress_periods if p.start <= d <= p.end}
 
+    def portion() -> float:
+        if not config.portions:
+            return 1.0
+        return rr.choices([p for p, _ in PORTIONS], weights=[w for _, w in PORTIONS])[0]
+
     carry = 0.0
+    previous_bad = False
     out: list[SimDay] = []
     for d in range(config.days):
         in_period = period_types(d)
@@ -161,15 +218,23 @@ def simulate(config: SimConfig, menu: Sequence[MenuItem]) -> list[SimDay]:
                 for name in config.forced_foods[d]:
                     meals.append((by_name[name], meal))
                 continue
-            if meal != "morning" and not calm and rich and rng.random() < config.rich_meal_rate / 2:
+            # After a bad day, people often eat plain food (reverse causation for the Pattern Finder).
+            pool = plain
+            if previous_bad and config.bland_after_bad_rate and bland and rr.random() < config.bland_after_bad_rate:
+                pool = bland
+            if pool is plain and meal != "morning" and not calm and rich and rng.random() < config.rich_meal_rate / 2:
                 item = pick(rich, meal)
-            item = item or pick(plain, meal)
+            item = item or pick(pool, meal) or pick(plain, meal)
             if item is not None:
                 meals.append((item, meal))
             if meal != "morning" and plain and rng.random() < 0.55:  # a side dish
-                side = pick(plain, meal)
+                side = pick(pool, meal) or pick(plain, meal)
                 if side is not None and side.name not in {m.name for m, _ in meals}:
                     meals.append((side, meal))
+        for name, meal, chance in config.daily_foods:
+            if name in by_name and name not in {m.name for m, _ in meals} and rr.random() < chance:
+                meals.append((by_name[name], meal))
+        portions = [portion() for _ in meals]
 
         # Symptom load
         load = config.baseline_load + rng.gauss(0, config.noise) + carry
@@ -186,30 +251,60 @@ def simulate(config: SimConfig, menu: Sequence[MenuItem]) -> list[SimDay]:
             return True
 
         bothered: set[str] = set()
-        fired: set[Component] = set()
+        fired: list[str] = []
+        fired_foods: set[Component] = set()
+        eaten_pairs = [(m, p) for (m, _), p in zip(meals, portions)]
+        for comp, effect in config.food_effects.items():  # dose effects: at most once a day, on the day's total
+            if effect.dose is None or not eaten_pairs:
+                continue
+            if day_dose(eaten_pairs, comp) >= effect.dose and apply(effect):
+                fired_foods.add(comp)
+                fired.append(f"food:{comp.value}")
+                top = max(eaten_pairs, key=lambda e: int(e[0].components.get(comp) or 0) * e[1])
+                bothered.add(top[0].name)
         for item, _meal in meals:
             for comp, effect in config.food_effects.items():
+                if effect.dose is not None:
+                    continue
                 level = item.components.get(comp)
-                if level is not None and level >= effect.min_level and comp not in fired:
+                if level is not None and level >= effect.min_level and comp not in fired_foods:
                     if apply(effect):
-                        fired.add(comp)
+                        fired_foods.add(comp)
+                        fired.append(f"food:{comp.value}")
                         bothered.add(item.name)
-        if late:
-            apply(config.late_night_effect)
-        if stress >= 3:
-            apply(config.high_stress_effect)
+        if late and apply(config.late_night_effect):
+            fired.append("sleep:late_night")
+        if stress >= 3 and apply(config.high_stress_effect):
+            fired.append("stress:high")
         for kind in in_period:
-            apply(config.period_effects.get(kind))
-        if missed:
-            apply(config.missed_dose_effect)
+            if apply(config.period_effects.get(kind)):
+                fired.append(f"period:{kind}")
+        if missed and apply(config.missed_dose_effect):
+            fired.append("medication:missed_dose")
         load = max(0.0, load)
+        bad = load >= config.bad_day_load
 
-        foods = tuple(
+        eaten = tuple(
             SimFood(item.name, meal,
                     (rng.choice(("stomach_ache", "bloating", "urgency")),)
-                    if item.name in bothered and rng.random() < config.reaction_mark_rate else ())
-            for item, meal in meals
+                    if item.name in bothered and rng.random() < config.reaction_mark_rate else (),
+                    portion=p)
+            for (item, meal), p in zip(meals, portions)
         )
+
+        # What reaches the diary: forgotten foods, beliefs and wrong blame
+        foods = eaten
+        if config.forget_food_rate:
+            foods = tuple(f for f in foods if rr.random() >= config.forget_food_rate)
+        if config.belief_foods and config.belief_mark_rate and load >= config.baseline_load + 1.0:
+            foods = tuple(replace(f, reactions=f.reactions or ("stomach_ache",))
+                          if f.name in config.belief_foods and rr.random() < config.belief_mark_rate else f
+                          for f in foods)
+        if (config.false_blame_rate and bad and not fired_foods and foods
+                and not any(f.reactions for f in foods) and rr.random() < config.false_blame_rate):
+            k = rr.randrange(len(foods))
+            blamed = (rr.choice(("stomach_ache", "bloating", "urgency")),)
+            foods = tuple(replace(f, reactions=blamed) if i == k else f for i, f in enumerate(foods))
 
         # Sleep the night before this day
         bed = (25 * 60 + 15 + rng.uniform(0, 110)) if late else (23 * 60 + 20 + rng.gauss(0, 22))
@@ -217,10 +312,15 @@ def simulate(config: SimConfig, menu: Sequence[MenuItem]) -> list[SimDay]:
         quality = "poor" if late and rng.random() < 0.6 else rng.choice(("good", "good", "ok", "ok", "poor") if in_flare
                                                                         else ("good", "good", "ok"))
 
-        logged = d >= config.days - config.keep_last_days_logged or rng.random() >= config.missing_day_rate
+        keep = d >= config.days - config.keep_last_days_logged
+        logged = keep or rng.random() >= config.missing_day_rate
+        if logged and not keep and not bad and config.calm_day_skip_rate and rr.random() < config.calm_day_skip_rate:
+            logged = False
         out.append(SimDay(
             offset=d, logged=logged, foods=foods, items=_items(load, rng), bedtime=_clock(bed),
             wake_time=_clock(bed + hours * 60), sleep_quality=quality, stress=int(stress),
             medication="missed" if missed else "taken", late_night=late, in_flare=in_flare, load=round(load, 2),
+            eaten=eaten, fired=tuple(fired),
         ))
+        previous_bad = bad
     return out

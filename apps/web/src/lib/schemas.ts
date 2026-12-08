@@ -114,6 +114,7 @@ export type Health = z.infer<typeof Health>;
 
 export const TIMES_OF_DAY = ["morning", "noon", "afternoon", "evening", "night"] as const;
 export const REACTIONS = ["stomach_ache", "bloating", "urgency", "nausea"] as const;
+export const PORTIONS = ["small", "normal", "large"] as const;
 export const PERIOD_TYPES = ["exam", "work", "family", "fasting", "travel", "menstruation", "other"] as const;
 
 export const DiaryFood = z.object({
@@ -126,6 +127,7 @@ export const DiaryFood = z.object({
   source: z.enum(["meal_check", "diary"]),
   meal_check_id: z.string().nullable().optional(),
   reactions: z.array(z.enum(REACTIONS)),
+  portion: z.enum(PORTIONS).nullable().optional(),
 });
 export type DiaryFood = z.infer<typeof DiaryFood>;
 
@@ -236,6 +238,8 @@ export const Pattern = z.object({
   overlaps_with: z.array(z.string()),
   avg_index_exposed: z.number().nullable(),
   avg_index_unexposed: z.number().nullable(),
+  // Food, Pattern Finder v0.2: from the day's total amount, or from days with one dish high in it.
+  basis: z.enum(["day_total", "one_dish"]).nullable().optional(),
 });
 export type Pattern = z.infer<typeof Pattern>;
 

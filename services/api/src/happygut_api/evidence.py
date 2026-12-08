@@ -27,6 +27,7 @@ class DishContext:
     name: str  # in the patient's language
     alternative_name: str | None = None
     evidence: list[dict] = field(default_factory=list)
+    portion: str | None = None  # as perceived: small | medium | large
 
     @property
     def dish_id(self) -> str:
