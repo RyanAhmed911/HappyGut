@@ -130,6 +130,13 @@ def test_persona_history_periods_and_patterns(demo):
     patterns = client.get("/v1/insights/patterns").json()
     by = {r["factor"]: r for r in patterns["results"]}
     assert patterns["enough_data"] and by["food:fat"]["label"] == "likely_contributor"  # injected truth
+    # Day-level evidence for the cards: the days it happened, the last few with what followed, dishes for foods.
+    fat = by["food:fat"]
+    assert len(fat["days"]) >= fat["exposures"]  # every day it happened; counted ones need a logged follow-up
+    assert fat["recent"] and all(r["outcome"] in {"worse", "fine", "unknown"} for r in fat["recent"])
+    assert fat["recent"][0]["foods"] and fat["top_dishes"][0]["name"]
+    assert by["sleep:late_night"]["recent"][0]["sleep"]["bedtime"]
+    assert len(patterns["timeline"]) == patterns["days_logged"] and {"date", "index", "worse"} <= set(patterns["timeline"][0])
     assert by["sleep:late_night"]["label"] in {"likely_contributor", "possible"}
     assert by["period:exam"]["avg_index_exposed"] > by["period:exam"]["avg_index_unexposed"]
     assert by["food:capsaicin_spice"]["label"] != "likely_contributor"  # no injected effect

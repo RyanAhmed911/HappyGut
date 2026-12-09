@@ -32,7 +32,9 @@ Start the servers (`docs/setup.md`), open http://localhost:5173 and sign in as `
 | | **Late nights** and **poor sleep** | Habits, weighed together with food |
 | **My patterns → Possible** | **Red meat**, marked "often happens together with fat" | Foods eaten together (kacchi has both); the app doesn't pretend to separate them |
 | **My patterns → Not linked so far** | **Lactose**, even though she ticked milk tea **31 times** | "Bothered me" ticks are not proof; scores decide |
-| Open any food card | "Found from the day's total…" or "Found on days you had a dish high in this." | The explanation of each finding |
+| Open the onion/garlic card | **Your last 110 diary days**: daily score as columns (dark = worse day), red marks under the days with a lot of onion/garlic; the marks cluster under the dark columns. **The last times**: e.g. "8 Dec · Red lentil dal (Large), Chotpoti (Small) · Worse that day". **Mostly from**: panta bhat, red lentil dal, khichuri. Then "Found from the day's total…" | Day-level evidence: what she ate, how much, and what followed |
+| Open the late-nights card | The last times with bedtime and hours slept ("Bed at 2:26 am · 5.8 h sleep · Worse that day") | The same for habits |
+| **Personal Gut Graph** (right column) | One row per link: grey dot = how often other days were worse, coloured dot = how often a worse day followed it. Point at a row for the counts. Stays in view while the list scrolls | The overview |
 | **Patterns → ⓘ How it works** | Steps 2 and 3 describe day totals, portions and the combined model | |
 | **Check a meal** (type `kacchi biryani`, then `masoor dal`, then `dudh cha`) | Kacchi 🔴 (fat). Masoor dal 🔴 (onion/garlic from her own history). Milk tea 🟢, despite her belief | Her learned links reach the meal verdict |
 | **About → Realistic diaries: food triggers found** | Grey bars (previous version) against green bars (current version) for 21–120 days of diary | The before/after proof on 200 simulated patients |

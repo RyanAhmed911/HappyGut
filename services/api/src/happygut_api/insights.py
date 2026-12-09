@@ -27,6 +27,7 @@ from happygut_engine import (
     index_name,
     kind_by_day,
     personal_evidence,
+    worse_days,
 )
 from happygut_engine.flare_features import features as flare_features
 from happygut_engine.flare_risk import DEFAULT_RISK_CONFIG
@@ -46,6 +47,8 @@ SCOPES = ("all", REMISSION, FLARE)
 PATTERN_CONFIG = PATTERNS_V02
 MIN_DAYS_FOR_PATTERNS = 14
 MIN_DAYS_FOR_MODEL = 14  # the model was trained from day 14 of each diary
+RECENT_DAYS_SHOWN = 4  # the last times a factor happened, shown on its card with what followed
+TOP_DISHES_SHOWN = 4
 BEFORE_FLARE_DAYS = 7
 
 
@@ -171,12 +174,16 @@ class Insights:
         scoped = [r for r in b.records if scope == "all" or r.period_kind == scope]
         enough = len(scoped) >= MIN_DAYS_FOR_PATTERNS
         results = []
+        timeline: list[dict] = []
         if enough:
             cutoffs = dose_cutoffs(b.records, PATTERN_CONFIG)
+            worse = worse_days(b.records, PATTERN_CONFIG)
+            timeline = [{"date": r.day.isoformat(), "index": r.index, "worse": r.day in worse} for r in scoped]
             for p in self._patterns(b, scope):
                 cut = cutoffs if p.basis == "day_total" else None
                 on = [r.index for r in scoped if r.index is not None and exposure(r, p.factor, PATTERN_CONFIG, cut)]
                 off = [r.index for r in scoped if r.index is not None and exposure(r, p.factor, PATTERN_CONFIG, cut) is False]
+                exposed_days = [r.day for r in scoped if exposure(r, p.factor, PATTERN_CONFIG, cut)]
                 results.append({
                     "factor": p.factor, "group": p.group, "label": p.label, "exposures": p.exposures, "hits": p.hits,
                     "baseline_days": p.baseline_days, "baseline_hits": p.baseline_hits,
@@ -185,12 +192,65 @@ class Insights:
                     "overlaps_with": list(p.overlaps_with), "basis": p.basis or None,
                     "avg_index_exposed": round(statistics.mean(on), 1) if on else None,
                     "avg_index_unexposed": round(statistics.mean(off), 1) if off else None,
+                    **self._day_details(b, p, exposed_days, worse),
                 })
         return {
             "scope": scope, "days_logged": len(scoped), "min_days": MIN_DAYS_FOR_PATTERNS, "enough_data": enough,
-            "index_name": b.index, "results": results, "version": PATTERN_CONFIG.version,
+            "index_name": b.index, "results": results, "version": PATTERN_CONFIG.version, "timeline": timeline,
             "is_synthetic": patient.is_synthetic,
         }
+
+    def _day_details(self, b: Bundle, p: PatternResult, exposed: list[date], worse: set[date]) -> dict:
+        """Day-level evidence for a pattern card: the days it happened, the last few with what followed,
+        and for foods the dishes it came from. Facts from the diary only; the client words them."""
+        entries = {e.day: e for e in b.entries}
+        logged = {r.day for r in b.records if r.index is not None}
+        group, _, name = p.factor.partition(":")
+        component = Component(name) if group == "food" else None
+
+        def dishes(entry: DiaryEntry) -> list[tuple[str, str, str | None, str | None, int]]:
+            out = []
+            for f in entry.foods:
+                if not f.dish_id or component is None:
+                    continue
+                try:
+                    level = self.knowledge.evidence(f.dish_id, 1.0, 1.0).components.get(component)
+                except KeyError:
+                    continue
+                needed = Level.LOW if p.basis == "day_total" else PATTERN_CONFIG.food_min_level
+                if level is not None and level >= needed:
+                    out.append((f.dish_id, f.name, f.name_bn, f.portion, int(level)))
+            return out
+
+        recent = []
+        for d in sorted(exposed, reverse=True)[:RECENT_DAYS_SHOWN]:
+            e = entries.get(d)
+            window = [d + timedelta(days=o) for o in p.window_days]
+            seen = [w for w in window if w in logged]
+            worse_on = next((w for w in window if w in worse), None)
+            item: dict = {"date": d.isoformat(), "outcome": "unknown" if not seen else "worse" if worse_on else "fine",
+                          "worse_after_days": (worse_on - d).days if worse_on else None}
+            if e is not None and component is not None:
+                item["foods"] = [{"name": n, "name_bn": bn, "portion": por, "level": lvl}
+                                 for _, n, bn, por, lvl in sorted(dishes(e), key=lambda x: -x[4])[:4]]
+            elif e is not None and group == "sleep":
+                item["sleep"] = {"bedtime": e.sleep.bedtime, "hours": e.sleep_hours, "quality": e.sleep.quality}
+            elif e is not None and group == "stress":
+                item["stress"] = e.stress
+            elif group == "period":
+                item["period"] = next((s.name for s in b.stress_periods if s.type == name and s.start <= d <= s.end), None)
+            recent.append(item)
+
+        top: list[dict] = []
+        if component is not None:
+            counts: dict[str, list] = {}
+            for d in exposed:
+                if d in entries:
+                    for dish_id, n, bn, _, _ in {x[0]: x for x in dishes(entries[d])}.values():
+                        counts.setdefault(dish_id, [n, bn, 0])[2] += 1
+            top = [{"name": n, "name_bn": bn, "days": c}
+                   for n, bn, c in sorted(counts.values(), key=lambda x: (-x[2], x[0]))[:TOP_DISHES_SHOWN]]
+        return {"days": [d.isoformat() for d in exposed], "recent": recent, "top_dishes": top}
 
     def _summary(self, b: Bundle, kind: str) -> dict:
         pairs = [(e, r) for e, r in zip(b.entries, b.records) if r.period_kind == kind]

@@ -28,7 +28,7 @@ Scope = tiers A and B in [`portal/submission-scope.md`](portal/submission-scope.
 
 ## Finals build plan (Dec 8 → Dec 14): personal food-trigger learning
 
-Selected for the finals; the team's demo day is **15 Dec 2026**. Goal: show on stage how one person's pattern gets recognised from a messy diary, with measured proof. Research behind it: `reports/Personalised IBD food trigger learning.md` (outside this repo). No new features after **14 Dec**.
+Selected for the finals; the team's demo day is **15 Dec 2026**. Who owns what (four people this week; Ryan is ill), what's cut, research briefs and how we keep the work credible: [`team-plan.md`](team-plan.md). Goal: show on stage how one person's pattern gets recognised from a messy diary, with measured proof. Research behind it: `reports/Personalised IBD food trigger learning.md` (outside this repo). No new features after **14 Dec**.
 
 | Day | Step | Done means | Status |
 |---|---|---|---|
@@ -36,9 +36,13 @@ Selected for the finals; the team's demo day is **15 Dec 2026**. Goal: show on s
 | Dec 8 | **F2. Pattern Finder v0.2** | Day totals (level × portion), a per-person Bayesian dose model that weighs foods and habits together, ticks are not proof; measured against v0.1 on the same patients (§1c) and on 200 new ones | ✅ 14% → 39% of food triggers, false food alerts 17 → 15; 38% on patients it wasn't tuned on (decision AR16, spec 003 FR-014a–015a) |
 | Dec 8 | **F3. App on v0.2 + portions** | The app runs v0.2; portion picker in the diary, photo portion kept; pattern cards explain "day's total" findings; About page shows the before/after chart; Bangla and English | ✅ Engine, API and web tests pass |
 | Dec 8 | **F4. Nusrat demo diary** | Nusrat's 4 months are realistic and show each feature against a known truth ([`demo-nusrat.md`](demo-nusrat.md)) | ✅ |
-| Dec 9–10 | **F5. Story mode** | Scrub through Nusrat's 4 months: what the app knew at week 2, 4, 8, 12, then reveal the hidden truth | ⏳ |
-| Dec 10–11 | **F6. "Why was this day bad?"** | Tap a bad day: the likely reasons from her own model (big onion/garlic total, slept at 2 am) | ⏳ |
-| Dec 11–12 | **F7. 3-day food test** | Suggest "more of X for 3 days, then none for 3", with a result screen; simulated first to show it confirms real triggers | ⏳ |
+| Dec 9 | **F4b. Patterns page redesign** | Linear overview chart instead of the radial graph; the overview stays in view while the list scrolls; each card shows a day strip, the last times it happened with what followed, and which dishes it came from; "not linked" folds away | ✅ |
+| Dec 9–10 | **F5. Story mode** (Raiyan) | Scrub through Nusrat's 4 months: what the app knew at week 2, 4, 8, 12, then reveal the hidden truth | ⏳ |
+| Dec 10–11 | **F6. "Why was this day bad?"** (Raiyan) | Tap a bad day: the likely reasons from her own model (big onion/garlic total, slept at 2 am) | ⏳ |
+| Dec 11–12 | **F7. 3-day food test**, simple version if on track (Raiyan; Zarin measures it) | Suggest "more of X for 3 days, then none for 3", with a result screen; simulated first to show it confirms real triggers | ⏳ |
+| Dec 9–12 | **F7b. Food data** (Tajvi) | Licences recorded, ingredient amounts and sources for the demo dishes, portions in local units; Bangla pass on 13 Dec | ⏳ |
+| Dec 9–12 | **F7d. Evaluation and live link** (Zarin) | "Which mistake hurts most", learning curve, live link deployed on 11 Dec, food-test accuracy if on track | ⏳ |
+| Dec 9–14 | **F7c. Evidence, people and pitch** (Nusayba) | Claims list, usability test, clinician feedback call, consent draft, slides, demo script, backup video, Q&A | ⏳ |
 | Dec 13 | **F8. Polish** | Bangla check of every new screen; final evaluation run; slides numbers | ⏳ |
 | Dec 14 | **F9. Rehearse, freeze** | Demo rehearsed twice; no new features | ⏳ |
 | After Dec 15 | Roadmap | Recipe datasets for more dishes (licences in `03-data.md` first), the pooled model across users (priors from many people), Postgres storage for the diary, real-user pilot with consent | — |

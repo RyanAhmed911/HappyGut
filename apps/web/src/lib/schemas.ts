@@ -223,6 +223,21 @@ export const Days = z.object({ days: z.array(DaySummary), today: z.string(), is_
 export const PatternLabel = z.enum(["likely_contributor", "possible", "not_linked", "not_enough_data"]);
 export type PatternLabel = z.infer<typeof PatternLabel>;
 
+// Day-level evidence on a pattern card: the last times the factor happened and what followed.
+export const PatternRecent = z.object({
+  date: z.string(),
+  outcome: z.enum(["worse", "fine", "unknown"]),
+  worse_after_days: z.number().nullable(),
+  foods: z.array(z.object({ name: z.string(), name_bn: z.string().nullable().optional(), portion: z.enum(PORTIONS).nullable().optional(), level: z.number() })).optional(),
+  sleep: z.object({ bedtime: z.string().nullable().optional(), hours: z.number().nullable().optional(), quality: z.string().nullable().optional() }).optional(),
+  stress: z.number().nullable().optional(),
+  period: z.string().nullable().optional(),
+});
+export type PatternRecent = z.infer<typeof PatternRecent>;
+
+export const TimelineDay = z.object({ date: z.string(), index: z.number().nullable(), worse: z.boolean() });
+export type TimelineDay = z.infer<typeof TimelineDay>;
+
 export const Pattern = z.object({
   factor: z.string(),
   group: z.string(),
@@ -240,6 +255,9 @@ export const Pattern = z.object({
   avg_index_unexposed: z.number().nullable(),
   // Food, Pattern Finder v0.2: from the day's total amount, or from days with one dish high in it.
   basis: z.enum(["day_total", "one_dish"]).nullable().optional(),
+  days: z.array(z.string()).optional(),
+  recent: z.array(PatternRecent).optional(),
+  top_dishes: z.array(z.object({ name: z.string(), name_bn: z.string().nullable().optional(), days: z.number() })).optional(),
 });
 export type Pattern = z.infer<typeof Pattern>;
 
@@ -251,6 +269,7 @@ export const Patterns = z.object({
   index_name: z.string(),
   results: z.array(Pattern),
   is_synthetic: z.boolean(),
+  timeline: z.array(TimelineDay).optional(),
 });
 export type Patterns = z.infer<typeof Patterns>;
 

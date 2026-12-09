@@ -2,9 +2,10 @@ import { BedDouble, Brain, CalendarClock, ChevronDown, Cpu, GraduationCap, Pill,
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cn";
-import { num } from "@/lib/format";
+import { clock, num, shortDate } from "@/lib/format";
 import { factorKey } from "@/lib/i18n";
-import type { DaySummary, Pattern, PatternLabel, Risk, RiskDriver } from "@/lib/schemas";
+import type { DaySummary, Pattern, PatternLabel, PatternRecent, Risk, RiskDriver, TimelineDay } from "@/lib/schemas";
+import { DayStrip, MARK } from "./PatternCharts";
 import { useLang } from "./shell";
 import type { TrendChartProps } from "./TrendChart";
 import { Badge, type Tone } from "./ui";
@@ -234,7 +235,48 @@ function RateBar({ rate, tone, label, value }: { rate: number; tone: string; lab
   );
 }
 
-export function PatternCard({ p, indexName }: { p: Pattern; indexName: string }) {
+function RecentDay({ r, group }: { r: PatternRecent; group: string }) {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const what =
+    r.foods && r.foods.length
+      ? r.foods
+          .map((f) => `${lang === "bn" && f.name_bn ? f.name_bn : f.name}${f.portion && f.portion !== "normal" ? ` (${t(`portion.${f.portion}`)})` : ""}`)
+          .join(", ")
+      : r.sleep
+        ? [r.sleep.bedtime ? t("patterns.recent_bed", { time: clock(r.sleep.bedtime, lang) }) : null,
+           r.sleep.hours != null ? t("patterns.recent_hours", { hours: num(r.sleep.hours, lang, 1) }) : null,
+           r.sleep.quality ? t(`diary.quality_${r.sleep.quality}`) : null].filter(Boolean).join(" · ")
+        : r.stress != null
+          ? `${t("diary.stress")}: ${t(`diary.stress_${r.stress}`)}`
+          : r.period
+            ? r.period
+            : group === "medication"
+              ? t("patterns.recent_missed")
+              : "";
+  const outcome =
+    r.outcome === "worse"
+      ? r.worse_after_days === 0
+        ? t("patterns.outcome_same_day")
+        : r.worse_after_days === 1
+          ? t("patterns.outcome_next_day")
+          : t("patterns.outcome_later", { n: num(r.worse_after_days ?? 0, lang) })
+      : t(`patterns.outcome_${r.outcome}`);
+  return (
+    <li className="grid grid-cols-[3.25rem_1fr] items-start gap-x-3 py-1.5 sm:grid-cols-[3.5rem_1fr_auto]">
+      <span className="pt-0.5 text-xs font-semibold text-ink-soft tabular-nums">{shortDate(r.date, lang)}</span>
+      <span className="min-w-0 text-[13px] text-ink">{what || "—"}</span>
+      <Badge
+        tone={r.outcome === "worse" ? "trigger" : r.outcome === "fine" ? "ok" : "unsure"}
+        className="col-start-2 mt-1 justify-self-start sm:col-start-auto sm:mt-0 sm:justify-self-end"
+      >
+        {outcome}
+      </Badge>
+    </li>
+  );
+}
+
+export function PatternCard({ p, indexName, timeline = [] }: { p: Pattern; indexName: string; timeline?: TimelineDay[] }) {
   const { t } = useTranslation();
   const lang = useLang();
   const name = useFactorName();
@@ -279,8 +321,40 @@ export function PatternCard({ p, indexName }: { p: Pattern; indexName: string })
         </div>
       )}
 
+      {open && (p.days?.length ?? 0) > 0 && timeline.length > 0 && (
+        <section className="mt-4 border-t border-line pt-3 sm:pl-14">
+          <h4 className="mb-2 text-xs font-bold uppercase tracking-[0.06em] text-ink-faint">{t("patterns.strip_title", { n: n(timeline.length) })}</h4>
+          <DayStrip timeline={timeline} days={p.days ?? []} tone={MARK[p.label]} />
+        </section>
+      )}
+
+      {open && (p.recent?.length ?? 0) > 0 && (
+        <section className="mt-3 sm:pl-14">
+          <h4 className="mb-1 text-xs font-bold uppercase tracking-[0.06em] text-ink-faint">{t("patterns.recent_title")}</h4>
+          <ul className="divide-y divide-line">
+            {p.recent!.map((r) => (
+              <RecentDay key={r.date} r={r} group={p.group} />
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {open && (p.top_dishes?.length ?? 0) > 0 && (
+        <section className="mt-3 sm:pl-14">
+          <h4 className="mb-1.5 text-xs font-bold uppercase tracking-[0.06em] text-ink-faint">{t("patterns.top_dishes")}</h4>
+          <div className="flex flex-wrap gap-1.5">
+            {p.top_dishes!.map((d) => (
+              <span key={d.name} className="rounded-lg bg-paper px-2.5 py-1 text-xs text-ink">
+                {lang === "bn" && d.name_bn ? d.name_bn : d.name}
+                <span className="ml-1.5 text-ink-faint">{t("patterns.top_dish_days", { n: n(d.days) })}</span>
+              </span>
+            ))}
+          </div>
+        </section>
+      )}
+
       {open && (
-        <dl className="mt-3 space-y-1.5 border-t border-line pt-3 pl-14 text-sm text-ink-soft">
+        <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-sm text-ink-soft sm:pl-14">
           {p.avg_index_exposed !== null && p.avg_index_unexposed !== null && (
             <div>{t("patterns.avg_index", { index: indexName, a: n(p.avg_index_exposed, 1), b: n(p.avg_index_unexposed, 1) })}</div>
           )}

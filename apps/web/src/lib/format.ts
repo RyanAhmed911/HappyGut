@@ -36,6 +36,10 @@ export function shortDate(iso: string, lang: string): string {
   return new Intl.DateTimeFormat(locale(lang), { day: "numeric", month: "short" }).format(parseDay(iso));
 }
 
+export function monthShort(iso: string, lang: string): string {
+  return new Intl.DateTimeFormat(locale(lang), { month: "short" }).format(parseDay(iso));
+}
+
 export function longDate(iso: string, lang: string): string {
   return new Intl.DateTimeFormat(locale(lang), { weekday: "long", day: "numeric", month: "long" }).format(parseDay(iso));
 }
