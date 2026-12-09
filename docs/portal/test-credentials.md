@@ -11,7 +11,7 @@ The portal asks for at least one login, one row per role or user type. HappyGut 
 | New patient: Crohn's with a stricture | `ayesha@happygut.test` | *(yours)* | No records yet: the first-day experience. The stricture safety rule already applies (leafy greens, seeds and nuts are likely triggers), and patterns appear after two weeks of diaries. |
 
 **Suggested note for the portal's description field:**
-"Sign in at the live link with any account below. Each is a different patient type with sample data. Try: Check a meal (type `kacchi biryani, borhani, firni`), fill in tonight's diary, open My patterns and My Gut, and switch on 'stricture' under Settings → Health profile to see verdicts change. Settings → Restore original records puts an account back as it was."
+"Sign in at the live link with any account below. Each is a different patient type with sample data. Try: Check a meal (type `kacchi biryani, borhani, firni`), fill in tonight's diary, open My patterns and My Gut, and switch on 'stricture' under Settings → Health profile to see verdicts change. Settings → Restore original records (then Yes, restore) puts an account back as it was."
 
 ## Good to know
 - Several judges can use the same account at once; they share its records. **Settings → Restore original records** resets one account, and restarting the backend resets all three.

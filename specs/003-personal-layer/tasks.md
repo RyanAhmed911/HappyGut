@@ -23,7 +23,7 @@
 ## Web (`apps/web`)
 - [x] T015 Nightly diary (5 steps, Bristol chart, per-food reactions, warning signs, result with score) [US1, US2]
 - [x] T016 My patterns (scopes, counts, rate bars, overlap, explanation sheet) and flare-risk card [US3]
-- [x] T017 My Gut (trend with flare shading, timeline, Remission / Flare tabs, week before each flare, proposals, manual flare, stressful periods) [US4]
+- [x] T017 My Gut (trend with flare shading, timeline, remission / flare side-by-side table, week before each flare, proposals, manual flare, stressful periods) [US4]
 - [x] T018 Doctor's report (printable) [US5]
 - [x] T019 Bangla strings reviewed by the LLM judge (`data/review/llm_judge/bangla.md`)
 - [x] T023 Personal Gut Graph view on My patterns
@@ -33,6 +33,8 @@
 - [x] T027 Sample-data notice shown once at entry; per-screen labels removed (Constitution V, v2.0.0)
 - [x] T028 Weight tracking (FR-029): weekly weigh-ins, trend and changes, GLIM-based notice, Today prompt, doctor's report; sample weigh-ins for the test accounts
 - [x] T029 Medicines and tests (FR-030): own schedule, dose ticks, tests and appointments, on-device reminders, diary hint, doctor's report; sample schedules for the test accounts
+- [x] T030 Usual foods as one-tap diary additions (FR-002, FR-008): `usual.foods` on `GET /v1/diary/{day}`; past days worded "that day"
+- [x] T031 Whole-site UX round (`docs/research/site-ux-review.md`): verdict confidence in words, one outlook on Today, Food guide grouped by verdict, questions for the visit on the report, two-tap delete, confirmed Restore, side-by-side remission / flare table, Meal history filter
 
 ## Proof (step 4)
 - [ ] T020 Simulated cohort (≥ 200 patients × 180 days) and the recovery metrics SC-002 to SC-004 in the Eval Lab

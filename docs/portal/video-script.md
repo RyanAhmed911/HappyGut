@@ -158,7 +158,7 @@ Keep the caption **"Real app · sample patient records"** in the top corner for 
 
 ### Before recording the app
 1. Use the **deployed** app if it is ready (judges will open the same link); otherwise the local app with a Gemini key in `.env`.
-2. Sign in as `nusrat@happygut.test`. In Settings, tap **Restore original records** before every take so the diary for today is empty.
+2. Sign in as `nusrat@happygut.test`. In Settings, tap **Restore original records**, then **Yes, restore**, before every take so the diary for today is empty.
 3. Switch the app to **বাংলা**. Close every other notification on the phone (Do Not Disturb).
 4. For the photo shot, buy a real plate of kacchi, borhani and firni. Try the photo check 2–3 times first. If the model names the dishes reliably, use the photo; if not, type the dishes in Bangla. **Never fake or edit a result.**
 5. After the verdict, tap **Add to diary** (the time defaults to now). Only added meals appear in the nightly diary.
