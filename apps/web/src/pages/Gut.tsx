@@ -1,12 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarPlus, Flame, GraduationCap, Leaf, Plus, Trash2 } from "lucide-react";
+import { CalendarPlus, Flame, GraduationCap, Leaf, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import { FactorIcon, PeriodStrip, TrendChart, useFactorName } from "@/components/insights";
 import { WeightSection } from "@/components/weight";
 import { LoadError, PageLoading, useLang } from "@/components/shell";
-import { Badge, Button, Card, Chip, Empty, Field, inputClass, PageTitle, SectionTitle, Sheet, Tabs } from "@/components/ui";
+import { Badge, Button, Card, Chip, Empty, Field, inputClass, PageTitle, RemoveButton, SectionTitle, Sheet, Tabs } from "@/components/ui";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { dateRange, daysBetween, num, shortDate } from "@/lib/format";
@@ -20,30 +20,63 @@ function useRefreshPersonal(): () => void {
   };
 }
 
-function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
-  return (
-    <div className="rounded-xl border border-line bg-card p-3.5 shadow-card">
-      <p className="text-xs font-semibold text-ink-faint">{label}</p>
-      <p className="tabular mt-0.5 text-2xl font-bold">{value}</p>
-      {sub && <p className="text-xs text-ink-faint">{sub}</p>}
-    </div>
-  );
-}
-
-function SummaryTiles({ s, indexName }: { s: PeriodSummary; indexName: string }) {
+/**
+ * Remission and flare in one table, so the two can be read across a row instead of
+ * remembered between tabs (tabs hide what a comparison needs to show).
+ */
+function CompareTable({ r, f, indexName }: { r: PeriodSummary; f: PeriodSummary; indexName: string }) {
   const { t } = useTranslation();
   const lang = useLang();
-  const n = (v: number | null | undefined, d = 0): string => (v === null || v === undefined ? "–" : num(v, lang, d));
-  if (!s.days) return <Empty title={t("gut.no_days_of_kind")} />;
+  const n = (s: PeriodSummary, v: number | null | undefined, d = 0): string => (!s.days || v === null || v === undefined ? "–" : num(v, lang, d));
+  const rows: { label: string; hint?: string; value: (s: PeriodSummary) => string; sub?: (s: PeriodSummary) => string }[] = [
+    { label: t("gut.stat_days"), value: (s) => n(s, s.days), sub: (s) => (s.days ? t("gut.stat_periods", { n: n(s, s.periods) }) : "") },
+    { label: t("gut.stat_avg", { index: indexName }), value: (s) => n(s, s.avg_index, 1), sub: (s) => (s.days ? t("gut.stat_worst", { n: n(s, s.worst_index) }) : "") },
+    { label: t("gut.stat_stools"), value: (s) => n(s, s.avg_stools, 1) },
+    { label: t("gut.stat_blood"), value: (s) => n(s, s.days_with_blood) },
+    { label: t("gut.stat_pain"), hint: t("gut.stat_pain_scale"), value: (s) => n(s, s.avg_pain, 1) },
+    { label: t("gut.stat_sleep"), value: (s) => n(s, s.avg_sleep_hours, 1), sub: (s) => (s.days ? t("gut.stat_late", { n: n(s, s.late_nights) }) : "") },
+  ];
   return (
-    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-2">
-      <StatTile label={t("gut.stat_days")} value={n(s.days)} sub={t("gut.stat_periods", { n: n(s.periods) })} />
-      <StatTile label={t("gut.stat_avg", { index: indexName })} value={n(s.avg_index, 1)} sub={t("gut.stat_worst", { n: n(s.worst_index) })} />
-      <StatTile label={t("gut.stat_stools")} value={n(s.avg_stools, 1)} />
-      <StatTile label={t("gut.stat_blood")} value={n(s.days_with_blood)} />
-      <StatTile label={t("gut.stat_pain")} value={n(s.avg_pain, 1)} sub={t("gut.stat_pain_scale")} />
-      <StatTile label={t("gut.stat_sleep")} value={n(s.avg_sleep_hours, 1)} sub={t("gut.stat_late", { n: n(s.late_nights) })} />
-    </div>
+    <Card className="overflow-hidden p-0">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="border-b border-line">
+            <th scope="col" className="px-4 py-3 text-left"><span className="sr-only">{t("gut.compare")}</span></th>
+            <th scope="col" className="w-[30%] bg-ok-soft/60 px-3 py-3 text-center font-bold text-ok">
+              <span className="inline-flex items-center gap-1.5"><Leaf className="h-4 w-4" />{t("gut.kind_remission")}</span>
+            </th>
+            <th scope="col" className="w-[30%] bg-trigger-soft/60 px-3 py-3 text-center font-bold text-trigger">
+              <span className="inline-flex items-center gap-1.5"><Flame className="h-4 w-4" />{t("gut.kind_flare")}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line/70">
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row" className="px-4 py-2.5 text-left font-semibold text-ink-soft">
+                {row.label}
+                {row.hint && <span className="block text-xs font-normal text-ink-faint">{row.hint}</span>}
+              </th>
+              {[r, f].map((s, k) => (
+                <td key={k} className={cn("px-3 py-2.5 text-center", k === 0 ? "bg-ok-soft/25" : "bg-trigger-soft/25")}>
+                  <span className="tabular block text-lg font-bold leading-tight">{row.value(s)}</span>
+                  {row.sub?.(s) && <span className="block text-xs text-ink-faint">{row.sub(s)}</span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {(r.patterns_available || f.patterns_available) && (
+        <div className="flex flex-wrap gap-x-5 gap-y-1 border-t border-line px-4 py-3">
+          {(["remission", "flare"] as const).map((k) => (k === "remission" ? r : f).patterns_available && (
+            <Link key={k} to="/patterns" className="text-sm font-semibold text-brand">
+              {t(`gut.patterns_in_${k}`)} →
+            </Link>
+          ))}
+        </div>
+      )}
+    </Card>
   );
 }
 
@@ -130,7 +163,6 @@ export function Gut() {
   const name = useFactorName();
   const { hash } = useLocation();
   const [range, setRange] = useState<"30" | "90" | "180">("90");
-  const [kind, setKind] = useState<"remission" | "flare">("remission");
   const [addingPeriod, setAddingPeriod] = useState(false);
   const [markingFlare, setMarkingFlare] = useState(false);
 
@@ -204,7 +236,7 @@ export function Gut() {
               <div className="mt-3">
                 <PeriodStrip days={days.data.days} />
               </div>
-              <p className="mt-3 text-xs text-ink-faint">{t("gut.chart_note", { index: data.index_name, at: n(data.thresholds.active_at) })}</p>
+              <p className="mt-3 text-xs text-ink-faint">{t("gut.chart_note", { index: data.index_name, full: t(`gut.index_full_${data.index_name}`), at: n(data.thresholds.active_at) })}</p>
             </>
           ) : (
             <p className="py-8 text-center text-sm text-ink-soft">{t("gut.keep_logging", { need: n(data.min_days) })}</p>
@@ -214,29 +246,12 @@ export function Gut() {
         )}
       </Card>
 
-      </div>
 
-      {/* Remission vs flare, kept apart */}
-      <div className="lg:col-span-4 lg:[&>div:first-child]:mt-0">
+      {/* Remission vs flare, kept apart but read side by side */}
       <SectionTitle>{t("gut.compare")}</SectionTitle>
-      <Tabs
-        value={kind}
-        onChange={setKind}
-        tabs={[
-          { value: "remission", label: <span className="inline-flex items-center gap-1.5"><Leaf className="h-4 w-4" />{t("gut.kind_remission")}</span> },
-          { value: "flare", label: <span className="inline-flex items-center gap-1.5"><Flame className="h-4 w-4" />{t("gut.kind_flare")}</span> },
-        ]}
-      />
-      <div className="animate-rise mt-3" key={kind}>
-        <SummaryTiles s={data.summaries[kind]} indexName={data.index_name} />
-        {data.summaries[kind].patterns_available && (
-          <Link to="/patterns" className="mt-3 inline-block text-sm font-semibold text-brand">
-            {t(`gut.patterns_in_${kind}`)} →
-          </Link>
-        )}
-      </div>
+      <CompareTable r={data.summaries.remission} f={data.summaries.flare} indexName={data.index_name} />
 
-      {kind === "flare" && data.before_flares.length > 0 && (
+      {data.before_flares.length > 0 && (
         <>
           <SectionTitle>{t("gut.before_flares")}</SectionTitle>
           <div className="space-y-2.5">
@@ -264,14 +279,7 @@ export function Gut() {
         </>
       )}
 
-
-      <div className="mt-6">
-        <WeightSection />
-      </div>
-      </div>
-
       {/* Period list */}
-      <div className="lg:col-span-6">
       <SectionTitle
         action={
           <button type="button" className="text-sm font-semibold text-brand" onClick={() => setMarkingFlare(true)}>
@@ -311,8 +319,13 @@ export function Gut() {
 
       </div>
 
+      <div className="lg:col-span-4">
+      <div className="mt-6 lg:mt-0">
+        <WeightSection />
+      </div>
+
       {/* Stressful periods */}
-      <div id="periods" className="scroll-mt-20 lg:col-span-6">
+      <div id="periods" className="scroll-mt-20">
         <SectionTitle
           action={
             <button type="button" className="text-sm font-semibold text-brand" onClick={() => setAddingPeriod(true)}>
@@ -339,9 +352,7 @@ export function Gut() {
                     </p>
                   </div>
                   {until > 0 ? <Badge tone="brand">{t("gut.in_days", { n: n(until) })}</Badge> : p.end >= today ? <Badge tone="caution">{t("gut.now")}</Badge> : null}
-                  <button type="button" aria-label={t("app.remove")} disabled={remove.isPending} onClick={() => remove.mutate(p.id)} className="rounded-full p-1.5 text-ink-faint hover:bg-paper-deep hover:text-trigger">
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <RemoveButton what={p.name} disabled={remove.isPending} onRemove={() => remove.mutate(p.id)} />
                 </div>
               );
             })}
@@ -352,6 +363,7 @@ export function Gut() {
             {t("gut.add_period")}
           </Button>
         )}
+      </div>
       </div>
 
       </div>

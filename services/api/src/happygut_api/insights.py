@@ -49,6 +49,8 @@ MIN_DAYS_FOR_PATTERNS = 14
 MIN_DAYS_FOR_MODEL = 14  # the model was trained from day 14 of each diary
 RECENT_DAYS_SHOWN = 4  # the last times a factor happened, shown on its card with what followed
 TOP_DISHES_SHOWN = 4
+HUNCH_MIN_TICKS = 3  # a dish ticked "bothered me" at least this often is shown as one of the person's hunches
+HUNCHES_SHOWN = 4
 BEFORE_FLARE_DAYS = 7
 
 
@@ -175,6 +177,7 @@ class Insights:
         enough = len(scoped) >= MIN_DAYS_FOR_PATTERNS
         results = []
         timeline: list[dict] = []
+        hunches: list[dict] = []
         if enough:
             cutoffs = dose_cutoffs(b.records, PATTERN_CONFIG)
             worse = worse_days(b.records, PATTERN_CONFIG)
@@ -194,11 +197,41 @@ class Insights:
                     "avg_index_unexposed": round(statistics.mean(off), 1) if off else None,
                     **self._day_details(b, p, exposed_days, worse),
                 })
+            hunches = self._hunches(b, scope, self._patterns(b, scope))
         return {
             "scope": scope, "days_logged": len(scoped), "min_days": MIN_DAYS_FOR_PATTERNS, "enough_data": enough,
             "index_name": b.index, "results": results, "version": PATTERN_CONFIG.version, "timeline": timeline,
+            "hunches": hunches,
             "is_synthetic": patient.is_synthetic,
         }
+
+    def _hunches(self, b: Bundle, scope: str, patterns: list[PatternResult]) -> list[dict]:
+        """Dishes the person often ticked as bothering them, against what their diary shows: for each,
+        which of its components (medium or high in the dish) are linked to worse days. People's own
+        guesses are often wrong; this lets them compare."""
+        kinds = {r.day: r.period_kind for r in b.records}
+        label = {p.factor: p.label for p in patterns}
+        ticks: dict[str, list] = {}
+        for e in b.entries:
+            if scope != "all" and kinds.get(e.day) != scope:
+                continue
+            for f in e.foods:
+                if f.dish_id:
+                    row = ticks.setdefault(f.dish_id, [f.name, f.name_bn, 0, 0])
+                    row[3] += 1
+                    row[2] += bool(f.reactions)
+        out = []
+        for dish_id, (name, name_bn, n_ticks, eaten) in sorted(ticks.items(), key=lambda kv: (-kv[1][2], kv[0])):
+            if n_ticks < HUNCH_MIN_TICKS or len(out) >= HUNCHES_SHOWN:
+                continue
+            try:
+                comps = self.knowledge.evidence(dish_id, 1.0, 1.0).components
+            except KeyError:
+                continue
+            linked = sorted(f"food:{c.value}" for c, lvl in comps.items()
+                            if lvl is not None and lvl >= Level.MEDIUM and label.get(f"food:{c.value}") in (LIKELY, POSSIBLE))
+            out.append({"name": name, "name_bn": name_bn, "ticks": n_ticks, "eaten": eaten, "linked": linked})
+        return out
 
     def _day_details(self, b: Bundle, p: PatternResult, exposed: list[date], worse: set[date]) -> dict:
         """Day-level evidence for a pattern card: the days it happened, the last few with what followed,

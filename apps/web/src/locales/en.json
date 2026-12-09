@@ -12,7 +12,11 @@
     "yes": "Yes",
     "see_all": "See all",
     "today": "Today",
-    "yesterday": "Yesterday"
+    "yesterday": "Yesterday",
+    "cancel": "Cancel",
+    "remove_confirm": "Remove?",
+    "remove_what": "Remove {{what}}",
+    "remove_confirm_what": "Tap again to remove {{what}}"
   },
   "nav": {
     "today": "Today",
@@ -121,10 +125,6 @@
     "step_looking": "Looking at your meal…",
     "step_judging": "Found these. Weighing the evidence…",
     "verdict_for_meal": "This meal",
-    "confidence": "Confidence: {{value}}",
-    "conf_high": "high",
-    "conf_medium": "medium",
-    "conf_low": "low",
     "we_need_to_know": "We need a little more",
     "evidence_guideline": "IBD guidelines",
     "evidence_personal": "Your own diary",
@@ -161,7 +161,10 @@
     "legend_likely_trigger": "Guidance or your own diary links it to symptoms.",
     "legend_not_sure": "We don't have enough evidence, so we say so.",
     "legend_sources": "Every verdict shows its reasons: published IBD guidance, what is in the food, and your own diary.",
-    "legend_engine": "The verdict is computed by tested rules. The AI only reads the plate and words the explanation."
+    "legend_engine": "The verdict is computed by tested rules. The AI only reads the plate and words the explanation.",
+    "recognised_high": "We recognised what's in this meal",
+    "recognised_medium": "We think we recognised what's in this meal",
+    "recognised_low": "We're not sure what's in this meal"
   },
   "redflag": {
     "because": "Because you reported",
@@ -275,7 +278,15 @@
     "reaction_logged": "Food reaction logged",
     "index_note": "{{index}} is calculated from your answers only (no doctor's examination). It is for tracking, not diagnosis.",
     "edit": "Edit answers",
-    "see_patterns": "See my patterns"
+    "see_patterns": "See my patterns",
+    "q_food_past": "What did you eat that day?",
+    "q_stool_past": "How were your stools that day?",
+    "q_sleep_past": "How did you sleep the night before?",
+    "q_stress_past": "How stressed were you that day?",
+    "medication_past": "That day's doses",
+    "signs_past": "Any of these that day?",
+    "your_score_past": "That day's {{index}} score",
+    "usual_foods": "Your usual foods: tap to add"
   },
   "patterns": {
     "title": "My patterns",
@@ -318,18 +329,12 @@
     "how_4": "The result is a pattern, not a cause. Things that happen together, like late nights in exam weeks, are flagged as overlapping.",
     "overlap_short": "Mostly together with: {{list}}",
     "graph_title": "Personal Gut Graph",
-    "graph_note": "Numbers show how sure we are of a link (0–100). Thicker lines mean a stronger link.",
     "after_high_days": "High-amount days",
     "after_low_days": "Low-amount days",
     "sentence_day_total": "On days you had a lot of it overall, a worse day followed {{hits}} out of {{n}} times. On low days: {{bhits}} out of {{bn}}.",
     "basis_day_total": "Found from the day's total: every dish with this in it, counted by portion size, so several medium dishes can add up. Late nights, stress and missed doses are taken into account, so they aren't blamed on food.",
     "basis_one_dish": "Found on days you had a dish high in this.",
-    "overview_sub": "How often a worse day followed each one, against other days.",
-    "legend_other": "Other days",
     "overview_tip": "a worse day followed {{a}} of {{n}} times; other days {{b}} of {{m}}",
-    "overview_note": "Further right means a worse day followed more often. Point at or tap a row for the counts.",
-    "overview_more": "Show {{n}} more (not linked)",
-    "overview_less": "Show only the linked ones",
     "strip_title": "Your last {{n}} diary days",
     "strip_aria": "{{n}} diary days; this happened on {{k}} of them",
     "strip_score": "score {{score}}",
@@ -349,7 +354,32 @@
     "top_dish_days": "{{n}} days",
     "show_group": "Show {{n}}",
     "hide_group": "Hide",
-    "legend_after_coloured": "After this (colour: how strong the link is)"
+    "ring_likely_contributor": "Likely",
+    "ring_possible": "Possible",
+    "ring_not_linked": "No link so far",
+    "side_food": "Foods",
+    "side_habits": "Habits",
+    "graph_days": "{{n}} days",
+    "graph_hint": "Closer to the middle means more strongly linked. Bigger dot: it happened more often. Thicker line: worse days followed it more often. Tap a dot to see its days.",
+    "summary_title": "What your diary says so far",
+    "summary_likely": "Likely linked to your worse days ({{n}})",
+    "summary_possible": "Possible, not sure yet ({{n}})",
+    "summary_none": "Nothing clear yet. Keep logging.",
+    "hunches_title": "Your hunches vs your diary",
+    "hunches_sub": "Foods you often marked as bothering you, and what your diary shows.",
+    "hunch_ticks": "marked {{n}} of {{m}} times",
+    "hunch_linked": "Linked in your diary: {{list}}",
+    "hunch_no_link": "No link found in your diary so far",
+    "hunches_note": "Many people's guesses about food turn out to be wrong. Your diary helps you check them.",
+    "not_linked_note": "No link to your worse days so far. A varied diet matters, so check with your dietitian before cutting any of these out.",
+    "show_details": "Show details",
+    "chip_days": "{{n}} days",
+    "next_title": "What you can do next",
+    "next_log": "Keep filling in your nightly diary. The \"possible\" links get clearer with every day they happen.",
+    "next_log_cta": "Tonight's diary",
+    "next_report": "Show these links to your doctor at your next visit.",
+    "next_report_cta": "Doctor's report",
+    "next_dietitian": "Talk to your doctor or dietitian before cutting any food out. Cutting foods without need can make eating harder."
   },
   "risk": {
     "title": "Next {{days}} days",
@@ -362,7 +392,7 @@
     "why": "What is driving it",
     "calm": "Nothing unusual in the last few days.",
     "not_enough": "Keep filling in the diary. The outlook needs about two weeks of data.",
-    "driver_trend": "Your score is {{value}} points above your usual",
+    "driver_trend": "Your daily symptom score is {{value}} points above your usual",
     "driver_factor": "{{factor}}: {{count}}× in the last {{days}} days",
     "driver_upcoming": "{{name}} start in {{days}} days",
     "driver_missed": "Missed doses this week: {{count}}",
@@ -405,7 +435,10 @@
       "red_meat_days_3": "Red or processed meat days (last 3): {{value}}",
       "flare_days_30": "Flare days in the last 30: {{value}}",
       "days_since_flare": "Days since your last flare: {{value}}"
-    }
+    },
+    "points": "+{{n}} pts",
+    "points_title": "Points this adds to the outlook score",
+    "ml_second": "Second opinion"
   },
   "gut": {
     "title": "My Gut",
@@ -417,10 +450,10 @@
     "proposal_text": "Your {{index}} score was {{at}} or more on at least {{need}} of {{of}} days. Your answer decides.",
     "proposal_yes": "Yes, it's a flare",
     "proposal_no": "No, it isn't",
-    "trend": "{{index}} score over time",
+    "trend": "Daily symptom score ({{index}})",
     "all": "All",
     "score_value": "Score {{value}}",
-    "chart_note": "Dashed line: {{index}} {{at}}, the level counted as active disease. Shaded: flare periods.",
+    "chart_note": "{{index}} ({{full}}) is the symptom score doctors use. Higher means more symptoms. Dashed line: {{at}}, the level counted as active disease. Shaded: flare periods.",
     "no_days": "No diary days yet.",
     "keep_logging": "Keep logging for {{need}} days to see your periods.",
     "timeline": "Timeline of periods",
@@ -468,11 +501,14 @@
     "period_name_ph": "e.g. Final exams",
     "in_days": "in {{n}} days",
     "now": "now",
-    "footer": "Periods are proposed from your daily {{index}} score: a flare when the score is active on 3 of 4 days, remission after 7 calm days. You confirm or reject every flare, and you can mark your own."
+    "footer": "Periods are proposed from your daily {{index}} score: a flare when the score is active on 3 of 4 days, remission after 7 calm days. You confirm or reject every flare, and you can mark your own.",
+    "index_full_HBI": "Harvey-Bradshaw Index",
+    "index_full_SCCAI": "Simple Clinical Colitis Activity Index"
   },
   "history": {
     "title": "Meal history",
-    "subtitle": "Every meal you checked, with its verdict and evidence."
+    "subtitle": "Every meal you checked, with its verdict and evidence.",
+    "filter": "Show meals by verdict"
   },
   "report": {
     "title": "Doctor's report",
@@ -496,7 +532,17 @@
     "contributors_note": "Counts are days followed by a worse day. Patterns from the patient's own diary; not proven causes.",
     "footer": "{{index}} is patient-reported (no examination items). Periods are proposed from the daily score and confirmed by the patient.",
     "generated": "Generated on {{date}} by HappyGut",
-    "sample_data": "Generated from sample data in a demonstration account."
+    "sample_data": "Generated from sample data in a demonstration account.",
+    "questions": "Questions for this visit",
+    "questions_hint": "Built from your diary. Untick any you don't want to ask; they won't be printed.",
+    "own_questions": "My own questions",
+    "q_foods": "My diary links {{foods}} to my worse days. Is it worth testing one of them, with a dietitian's help?",
+    "q_habits": "My worse days often follow {{habits}}. Could this matter for my disease?",
+    "q_blood": "I saw blood in my stool on {{n}} days. Does this need checking?",
+    "q_weight": "I have lost {{percent}}% of my weight. Should we look into this?",
+    "q_missed": "I missed doses on {{n}} days. What should I do when I miss one?",
+    "q_flares": "I had {{n}} flares in this period. Is my care plan still right for me?",
+    "q_diet": "Is there anything I should eat more of, or less of, right now?"
   },
   "settings": {
     "title": "Settings",
@@ -528,7 +574,9 @@
     "account": "Account",
     "restore": "Restore original records",
     "restore_note": "Puts this account's diary, meals and profile back to how they were at the start.",
-    "restored": "Records restored."
+    "restored": "Records restored.",
+    "restore_warn": "This puts back the original sample records: diary, meal checks, medicines, tests, weight and periods. Anything added or changed in this account is lost.",
+    "restore_yes": "Yes, restore"
   },
   "factor": {
     "food_fat": "High-fat meals",
@@ -621,7 +669,11 @@
     "breakfast": "Breakfast",
     "lunch": "Lunch",
     "dinner": "Dinner",
-    "footer": "Verdicts come from HappyGut's rules engine using IBD guidance and your own diary. They change when your profile, your diary or your flare state changes. These are ideas, not a prescribed diet; a dietitian can tailor a plan to you."
+    "footer": "Verdicts come from HappyGut's rules engine using IBD guidance and your own diary. They change when your profile, your diary or your flare state changes. These are ideas, not a prescribed diet; a dietitian can tailor a plan to you.",
+    "show_all": "Show all {{n}}",
+    "show_less": "Show fewer",
+    "from_diary": "From your diary",
+    "from_diary_note": "Dishes whose verdict uses your own diary: something in them has been linked to your worse days. Links, not proof."
   },
   "reminder": {
     "title": "How was your gut today?",

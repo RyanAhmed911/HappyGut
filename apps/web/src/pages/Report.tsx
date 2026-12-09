@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Printer } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TrendChart, useFactorName } from "@/components/insights";
 import { useEvery } from "@/components/care";
@@ -9,7 +10,8 @@ import { Button, PageTitle } from "@/components/ui";
 import { api } from "@/lib/api";
 import { dateRange, longDate, num, pct, shortDate } from "@/lib/format";
 import { keys } from "@/lib/hooks";
-import type { DaySummary } from "@/lib/schemas";
+import { cn } from "@/lib/cn";
+import type { DaySummary, Report as ReportData } from "@/lib/schemas";
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
@@ -18,6 +20,63 @@ function Row({ label, value }: { label: string; value: string }) {
       <dd className="text-right font-semibold">{value}</dd>
     </div>
   );
+}
+
+/** Questions built from the person's own record. Question lists given just before a visit help
+ * patients ask more (Cochrane review CD004565); the patient unticks any they don't want printed. */
+function useVisitQuestions(r: ReportData): string[] {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const name = useFactorName();
+  const list = (factors: string[]): string => {
+    const names = factors.slice(0, 3).map((f) => (lang === "en" ? name(f).replace(/^\p{Lu}(?!\p{Lu})/u, (c) => c.toLowerCase()) : name(f)));
+    return new Intl.ListFormat(lang === "bn" ? "bn-BD" : "en-GB", { type: "conjunction" }).format(names);
+  };
+  const likely = r.contributors.filter((c) => c.label === "likely_contributor");
+  const foods = likely.filter((c) => c.group === "food").map((c) => c.factor);
+  const habits = likely.filter((c) => c.group === "sleep" || c.group === "stress").map((c) => c.factor);
+  const flares = r.periods.filter((p) => p.kind === "flare").length;
+  const n = (v: number): string => num(v, lang);
+  return [
+    foods.length ? t("report.q_foods", { foods: list(foods) }) : null,
+    habits.length ? t("report.q_habits", { habits: list(habits) }) : null,
+    r.days_with_blood ? t("report.q_blood", { n: n(r.days_with_blood) }) : null,
+    r.weight?.loss ? t("report.q_weight", { percent: num(r.weight.loss.percent, lang, 1) }) : null,
+    r.adherence.missed ? t("report.q_missed", { n: n(r.adherence.missed) }) : null,
+    flares ? t("report.q_flares", { n: n(flares) }) : null,
+    t("report.q_diet"),
+  ].filter((q): q is string => q !== null);
+}
+
+function VisitQuestions({ questions }: { questions: string[] }) {
+  const { t } = useTranslation();
+  const [off, setOff] = useState<Set<number>>(new Set());
+  const flip = (i: number): void => setOff((s) => { const next = new Set(s); if (next.has(i)) next.delete(i); else next.add(i); return next; });
+  return (
+    <div className="mt-5">
+      <h3 className="mb-1 text-[13px] font-bold uppercase tracking-[0.08em] text-ink-faint">{t("report.questions")}</h3>
+      <p className="no-print mb-2 text-xs text-ink-faint">{t("report.questions_hint")}</p>
+      <ol className="space-y-1.5 text-sm">
+        {questions.map((q, i) => (
+          <li key={q} className={cn(off.has(i) && "opacity-45 print:hidden")}>
+            <label className="flex cursor-pointer items-start gap-2.5">
+              <input type="checkbox" checked={!off.has(i)} onChange={() => flip(i)} className="no-print mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-brand)]" />
+              <span className="hidden print:inline">☐</span>
+              <span className="leading-snug">{q}</span>
+            </label>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 text-xs font-semibold text-ink-soft">{t("report.own_questions")}</p>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="h-7 border-b border-dashed border-line" />
+      ))}
+    </div>
+  );
+}
+
+function Questions({ report }: { report: ReportData }) {
+  return <VisitQuestions questions={useVisitQuestions(report)} />;
 }
 
 export function Report() {
@@ -76,6 +135,7 @@ export function Report() {
               <Row label={t("gut.stat_blood")} value={n(r.days_with_blood)} />
               <Row label={t("report.flares")} value={n(flares.length)} />
             </dl>
+            <Questions report={r} />
           </div>
           <div>
             <h3 className="mb-1 text-[13px] font-bold uppercase tracking-[0.08em] text-ink-faint">{t("report.adherence")}</h3>

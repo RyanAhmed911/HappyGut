@@ -159,3 +159,31 @@ def build_entry(
         index=IndexOut(name=score.name, score=score.score, parts=score.parts),
         sleep_hours=hours, late_night=late, red_flags=diary_red_flags(data), is_synthetic=is_synthetic,
     )
+
+
+USUAL_FOOD_MIN_DAYS = 4  # a food logged on at least this many of the recent days is offered as a one-tap "usual"
+USUAL_FOODS_SHOWN = 6
+
+
+def usual_foods(entries: list["DiaryEntry"]) -> list[dict]:
+    """Foods the person logs again and again (e.g. daily tea), most frequent first, each with its
+    most common time. The diary offers them as one-tap additions so a habit isn't forgotten."""
+    seen: dict[str, dict] = {}
+    for entry in entries:
+        counted: set[str] = set()
+        for food in entry.foods:
+            key = food.dish_id or food.name.strip().lower()
+            if key in counted:
+                continue
+            counted.add(key)
+            item = seen.setdefault(key, {"name": food.name, "name_bn": food.name_bn, "dish_id": food.dish_id, "days": 0, "times": {}})
+            item["days"] += 1
+            slot = (food.time_of_day, food.time)
+            item["times"][slot] = item["times"].get(slot, 0) + 1
+    usual = sorted((v for v in seen.values() if v["days"] >= USUAL_FOOD_MIN_DAYS), key=lambda v: (-v["days"], v["name"]))
+    out = []
+    for item in usual[:USUAL_FOODS_SHOWN]:
+        (time_of_day, time), _ = max(item["times"].items(), key=lambda kv: kv[1])
+        out.append({"name": item["name"], "name_bn": item["name_bn"], "dish_id": item["dish_id"], "days": item["days"],
+                    "time_of_day": time_of_day, "time": time})
+    return out

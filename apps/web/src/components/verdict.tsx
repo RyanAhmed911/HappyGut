@@ -52,7 +52,6 @@ export function VerdictPill({ verdict }: { verdict: VerdictCode }) {
 /** The big verdict for the whole meal. */
 export function VerdictHero({ verdict, confidence, note }: { verdict: VerdictCode; confidence: number; note?: string }) {
   const { t } = useTranslation();
-  const lang = useLang();
   const Icon = ICON[verdict];
   return (
     <div className={cn("animate-pop relative overflow-hidden rounded-2xl p-6", SURFACE[verdict])}>
@@ -66,9 +65,8 @@ export function VerdictHero({ verdict, confidence, note }: { verdict: VerdictCod
           <p className="text-sm font-semibold opacity-80">{t("check.verdict_for_meal")}</p>
           <p className="text-[26px] font-bold leading-tight">{t(`verdict.${verdict}`)}</p>
           <p className="mt-0.5 text-sm opacity-85">
-            {t("check.confidence", { value: t(confidence >= 0.8 ? "check.conf_high" : confidence >= 0.5 ? "check.conf_medium" : "check.conf_low") })}
-            {" · "}
-            {num(Math.round(confidence * 100), lang)}%
+            {/* confidence = how sure we are of what is in the meal (perception and dish match), not a chance of symptoms */}
+            {t(confidence >= 0.8 ? "check.recognised_high" : confidence >= 0.5 ? "check.recognised_medium" : "check.recognised_low")}
           </p>
         </div>
       </div>

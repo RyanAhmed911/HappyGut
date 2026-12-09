@@ -247,3 +247,17 @@ def test_diagnose_without_keys(monkeypatch, capsys):
     assert code == 1 and "GEMINI_API_KEY: NOT SET" in out and "skipped" in out
     assert diagnose._hint("ModelHTTPError [m] HTTP 404: not found").startswith("This model name isn't available")
     assert diagnose._redact("key=abc123 failed", ["abc123"]) == "key=<key> failed"
+
+
+def test_usual_foods_counts_days_not_repeats():
+    from types import SimpleNamespace
+    from happygut_api.diary import DiaryFood, usual_foods
+
+    def day(n: int, foods: list[DiaryFood]):
+        return SimpleNamespace(foods=foods)  # usual_foods only reads the foods
+
+    tea = lambda t: DiaryFood(name="Milk tea", dish_id="dish.dudh_cha", time=t)
+    entries = [day(n, [tea("08:00"), tea("17:00")]) for n in range(1, 5)] + [day(5, [DiaryFood(name="Fuchka")])]
+    usual = usual_foods(entries)
+    assert [u["dish_id"] for u in usual] == ["dish.dudh_cha"]  # fuchka once is not a habit
+    assert usual[0]["days"] == 4 and usual[0]["time_of_day"] in {"morning", "afternoon"}

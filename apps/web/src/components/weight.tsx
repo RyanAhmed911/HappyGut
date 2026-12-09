@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronRight, Plus, Scale, Trash2, TriangleAlert } from "lucide-react";
+import { ChevronRight, Plus, Scale, TriangleAlert } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -9,7 +9,7 @@ import { num, shortDate } from "@/lib/format";
 import { keys, PERSONAL_KEYS } from "@/lib/hooks";
 import type { Weight, WeightLoss } from "@/lib/schemas";
 import { useLang } from "./shell";
-import { Button, Card, Field, inputClass, Sheet } from "./ui";
+import { Button, Card, Field, inputClass, RemoveButton, Sheet } from "./ui";
 
 const LazyWeightChart = lazy(() => import("./WeightChart"));
 /** Colour a change as a drop only when it is more than everyday scale noise. */
@@ -157,15 +157,7 @@ export function WeightSection() {
                 <span className="text-ink-soft">{shortDate(e.date, lang)}</span>
                 <span className="flex items-center gap-2">
                   <span className="tabular font-semibold">{t("weight.kg", { value: num(e.kg, lang, 1) })}</span>
-                  <button
-                    type="button"
-                    aria-label={t("app.remove")}
-                    disabled={remove.isPending}
-                    onClick={() => remove.mutate(e.date)}
-                    className="rounded-lg p-1.5 text-ink-faint hover:bg-paper-deep hover:text-trigger"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  <RemoveButton small what={shortDate(e.date, lang)} disabled={remove.isPending} onRemove={() => remove.mutate(e.date)} />
                 </span>
               </li>
             ))}

@@ -25,6 +25,7 @@ from .care import (MAX_APPOINTMENTS, MAX_MEDICATIONS, AppointmentIn, Appointment
 from .demo import PERSONAS, DemoVerifier, TestAccounts, seed_demo, seed_persona
 from .diary import (
     CLOCK, PORTION_FACTOR, DiaryAddIn, DiaryFood, DiaryIn, IndexOut, StressPeriodIn, StressPeriodOut, build_entry, items_of,
+    usual_foods,
 )
 from .flow import Event, MealCheckFlow
 from .images import ImageRejected, sanitise
@@ -391,7 +392,8 @@ def create_app(services: Services | None = None) -> FastAPI:
             "prefill": await prefill(patient, day, s, used),
             "usual": {"index": scores[len(scores) // 2] if scores else None,
                       "bedtime": usual_bedtime(bedtimes),
-                      "medication": "taken" if any(e.medication != "na" for e in recent) else "na"},
+                      "medication": "taken" if any(e.medication != "na" for e in recent) else "na",
+                      "foods": usual_foods(recent)},
             "tags": [p.model_dump(mode="json") for p in await s.store.list_stress_periods(patient.id) if p.start <= day <= p.end],
             "doses": await dose_summary(patient, day, s),
         }

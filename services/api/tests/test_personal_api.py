@@ -137,6 +137,8 @@ def test_persona_history_periods_and_patterns(demo):
     assert fat["recent"][0]["foods"] and fat["top_dishes"][0]["name"]
     assert by["sleep:late_night"]["recent"][0]["sleep"]["bedtime"]
     assert len(patterns["timeline"]) == patterns["days_logged"] and {"date", "index", "worse"} <= set(patterns["timeline"][0])
+    for h in patterns["hunches"]:  # dishes she often ticked, and which of their components her diary links
+        assert h["ticks"] >= 3 and h["eaten"] >= h["ticks"] and all(f in by for f in h["linked"])
     assert by["sleep:late_night"]["label"] in {"likely_contributor", "possible"}
     assert by["period:exam"]["avg_index_exposed"] > by["period:exam"]["avg_index_unexposed"]
     assert by["food:capsaicin_spice"]["label"] != "likely_contributor"  # no injected effect
@@ -170,6 +172,9 @@ def test_diary_prefill_save_and_index(demo):
     before = client.get(f"/v1/diary/{day}").json()
     assert before["entry"] is None and before["editable"] and before["usual"]["bedtime"]
     assert before["prefill"] == []  # a meal check is not added to the diary on its own
+    usual = before["usual"]["foods"]  # foods she logs most days are offered as one-tap additions
+    assert 0 < len(usual) <= 6 and all(u["days"] >= 4 for u in usual)
+    assert [u["days"] for u in usual] == sorted((u["days"] for u in usual), reverse=True)
 
     check_id = client.get("/v1/meal-checks?limit=1").json()["items"][0]["id"]  # the kacchi + rice check above
     added = client.post(f"/v1/meal-checks/{check_id}/diary", json={"time": "21:15"})

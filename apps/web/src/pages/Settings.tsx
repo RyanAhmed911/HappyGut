@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Globe, LogOut, RotateCcw, ShieldCheck, Stethoscope } from "lucide-react";
+import { Bell, Globe, LogOut, RotateCcw, ShieldCheck, Stethoscope, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LangToggle, useLang, useProfile } from "@/components/shell";
@@ -18,6 +18,7 @@ export function SettingsPage() {
   const health = useQuery({ queryKey: ["health"], queryFn: api.health });
   const [notify, setNotify] = useState(reminder.enabled());
   const [blocked, setBlocked] = useState(false);
+  const [confirming, setConfirming] = useState(false); // restoring erases her own changes, so it takes a second, explicit tap
   const update = useMutation({
     mutationFn: api.updateMe,
     onSuccess: (data) => {
@@ -155,10 +156,28 @@ export function SettingsPage() {
           <SectionTitle>{t("settings.account")}</SectionTitle>
           <Card>
             <p className="text-sm text-ink-soft">{t("settings.restore_note")}</p>
-            <Button variant="secondary" className="mt-3 w-full" disabled={restore.isPending} onClick={() => restore.mutate()}>
-              <RotateCcw className={restore.isPending ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
-              {t("settings.restore")}
-            </Button>
+            {confirming ? (
+              <div role="alertdialog" aria-labelledby="restore-warn" className="animate-rise mt-3 rounded-xl border border-trigger/30 bg-trigger-soft p-3.5">
+                <p id="restore-warn" className="flex gap-2 text-sm font-semibold text-ink">
+                  <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-trigger" />
+                  {t("settings.restore_warn")}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Button variant="danger" size="sm" className="grow whitespace-nowrap" disabled={restore.isPending} onClick={() => restore.mutate(undefined, { onSettled: () => setConfirming(false) })}>
+                    <RotateCcw className={restore.isPending ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
+                    {t("settings.restore_yes")}
+                  </Button>
+                  <Button variant="outline" size="sm" className="grow whitespace-nowrap" autoFocus onClick={() => setConfirming(false)}>
+                    {t("app.cancel")}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <Button variant="secondary" className="mt-3 w-full" onClick={() => { restore.reset(); setConfirming(true); }}>
+                <RotateCcw className="h-4 w-4" />
+                {t("settings.restore")}
+              </Button>
+            )}
             {restore.isSuccess && <p className="mt-2 text-sm text-ok">{t("settings.restored")}</p>}
           </Card>
         </>

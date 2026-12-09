@@ -1,7 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Minus, Plus, X } from "lucide-react";
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import { Minus, Plus, Trash2, X } from "lucide-react";
+import { type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cn";
 import { num } from "@/lib/format";
@@ -255,6 +255,50 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
       </div>
       {children}
     </div>
+  );
+}
+
+// ---------------------------------------------------------------- RemoveButton
+
+/**
+ * Two taps to delete: the first turns the bin into a red "Remove?", the second removes.
+ * It falls back to the bin after 4 s or when focus leaves, so a stray tap never deletes anything.
+ */
+export function RemoveButton({ onRemove, disabled, what, small }: { onRemove: () => void; disabled?: boolean; what?: string; small?: boolean }) {
+  const { t } = useTranslation();
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const id = window.setTimeout(() => setArmed(false), 4000);
+    return () => window.clearTimeout(id);
+  }, [armed]);
+  const icon = small ? "h-3.5 w-3.5" : "h-4 w-4";
+  if (armed) {
+    return (
+      <button
+        type="button"
+        autoFocus
+        disabled={disabled}
+        aria-label={what ? t("app.remove_confirm_what", { what }) : t("app.remove_confirm")}
+        onClick={() => { setArmed(false); onRemove(); }}
+        onBlur={() => setArmed(false)}
+        className="animate-rise inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-trigger px-2.5 text-xs font-semibold text-white hover:bg-trigger/90"
+      >
+        <Trash2 className="h-3.5 w-3.5" />
+        {t("app.remove_confirm")}
+      </button>
+    );
+  }
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      aria-label={what ? t("app.remove_what", { what }) : t("app.remove")}
+      onClick={() => setArmed(true)}
+      className="shrink-0 rounded-lg p-1.5 text-ink-faint hover:bg-paper-deep hover:text-trigger disabled:opacity-40"
+    >
+      <Trash2 className={icon} />
+    </button>
   );
 }
 

@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Bell, CalendarPlus, Pencil, Pill, Plus, ShieldCheck, Trash2, X } from "lucide-react";
+import { Bell, CalendarPlus, Pencil, Pill, Plus, ShieldCheck, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DoseList, useAppointments, useEvery, useMedications, useWhen } from "@/components/care";
 import { LoadError, PageLoading, useLang } from "@/components/shell";
-import { Button, Card, Chip, Empty, Field, inputClass, PageTitle, SectionTitle, Sheet, Toggle } from "@/components/ui";
+import { Button, Card, Chip, Empty, Field, inputClass, PageTitle, RemoveButton, SectionTitle, Sheet, Toggle } from "@/components/ui";
 import { api } from "@/lib/api";
 import { clock, shortDate } from "@/lib/format";
 import { keys } from "@/lib/hooks";
@@ -213,9 +213,7 @@ export function CarePage() {
                   <button type="button" aria-label={t("care.edit_medicine")} onClick={() => setEditing(m)} className="rounded-lg p-1.5 text-ink-faint hover:bg-paper-deep hover:text-ink">
                     <Pencil className="h-4 w-4" />
                   </button>
-                  <button type="button" aria-label={t("app.remove")} disabled={removeMed.isPending} onClick={() => removeMed.mutate(m.id)} className="rounded-lg p-1.5 text-ink-faint hover:bg-paper-deep hover:text-trigger">
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <RemoveButton what={m.name} disabled={removeMed.isPending} onRemove={() => removeMed.mutate(m.id)} />
                 </div>
               ))}
             </Card>
@@ -251,9 +249,7 @@ export function CarePage() {
                       {a.note && ` · ${a.note}`}
                     </p>
                   </div>
-                  <button type="button" aria-label={t("app.remove")} disabled={removeTest.isPending} onClick={() => removeTest.mutate(a.id)} className="rounded-lg p-1.5 text-ink-faint hover:bg-paper-deep hover:text-trigger">
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <RemoveButton what={t(`care.kind_${a.kind}`)} disabled={removeTest.isPending} onRemove={() => removeTest.mutate(a.id)} />
                 </div>
               ))}
             </Card>

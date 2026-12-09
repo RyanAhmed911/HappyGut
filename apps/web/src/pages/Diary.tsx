@@ -10,7 +10,7 @@ import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { addDays, clock, longDate, nowClock, num, shortDate, slotOf } from "@/lib/format";
 import { PERSONAL_KEYS, useToday } from "@/lib/hooks";
-import { PORTIONS, REACTIONS, TIMES_OF_DAY, type DiaryBody, type DiaryDay, type DiaryFood, type DiarySaved, type FoodMatch } from "@/lib/schemas";
+import { PORTIONS, REACTIONS, TIMES_OF_DAY, type DiaryBody, type DiaryDay, type DiaryFood, type DiarySaved, type FoodMatch, type UsualFood } from "@/lib/schemas";
 
 const STEPS = ["food", "stool", "feel", "sleep", "review"] as const;
 
@@ -262,6 +262,7 @@ function FoodRow({ food, onChange, onEdit, onRemove }: { food: DiaryFood; onChan
 function Result({ saved, date, onEdit }: { saved: DiarySaved; date: string; onEdit: () => void }) {
   const { t } = useTranslation();
   const lang = useLang();
+  const today = useToday();
   const navigate = useNavigate();
   if (saved.red_flag) {
     return (
@@ -283,7 +284,7 @@ function Result({ saved, date, onEdit }: { saved: DiarySaved; date: string; onEd
       <p className="text-ink-soft">{longDate(date, lang)}</p>
 
       <Card className="animate-rise mt-6">
-        <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink-faint">{t("diary.your_score", { index: entry.index.name })}</p>
+        <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink-faint">{t(date === today ? "diary.your_score" : "diary.your_score_past", { index: entry.index.name })}</p>
         <p className={cn("tabular mt-1 text-6xl font-bold", tone === "trigger" ? "text-trigger" : tone === "ok" ? "text-ok" : "text-brand")}>{num(entry.index.score, lang)}</p>
         <p className="mt-2 text-[15px] text-ink-soft">
           {comparison
@@ -374,6 +375,12 @@ export function Diary() {
   const dates = today ? [today, addDays(today, -1), addDays(today, -2)] : [];
   const stepName = STEPS[step]!;
   const n = (v: number): string => num(v, lang);
+  // Questions say "today" only for today; an earlier day is "that day".
+  const dq = (key: string): string => t(date === today ? `diary.${key}` : `diary.${key}_past`);
+  const has = (u: UsualFood): boolean => form.foods.some((f) => (u.dish_id ? f.dish_id === u.dish_id : f.name.toLowerCase() === u.name.toLowerCase()));
+  const usualLeft = day.data.usual.foods.filter((u) => !has(u));
+  const addUsual = (u: UsualFood): void =>
+    set("foods", [...form.foods, { name: u.name, name_bn: u.name_bn, dish_id: u.dish_id, time: u.time, time_of_day: u.time_of_day, source: "diary", reactions: [] }]);
 
   return (
     <div>
@@ -412,7 +419,7 @@ export function Diary() {
       <fieldset disabled={!editable} className="animate-rise min-w-0" key={stepName}>
         {stepName === "food" && (
           <div>
-            <h2 className="text-xl font-bold">{t("diary.q_food")}</h2>
+            <h2 className="text-xl font-bold">{dq("q_food")}</h2>
             <p className="mb-4 mt-1 text-sm text-ink-soft">{t("diary.q_food_hint")}</p>
             {byTime.length === 0 && <p className="mb-3 rounded-xl border border-dashed border-line px-4 py-6 text-center text-sm text-ink-soft">{t("diary.no_food")}</p>}
             {byTime.map(([time, foods]) => (
@@ -431,6 +438,20 @@ export function Diary() {
                 </ul>
               </div>
             ))}
+            {usualLeft.length > 0 && (
+              <div className="mb-3 rounded-xl bg-paper-deep px-3.5 py-3">
+                <p className="mb-2 text-xs font-semibold text-ink-soft">{t("diary.usual_foods")}</p>
+                <div className="flex flex-wrap gap-2">
+                  {usualLeft.map((u) => (
+                    <Chip key={u.dish_id ?? u.name} className="min-h-9 gap-1.5 text-[13px]" onClick={() => addUsual(u)}>
+                      <Plus className="h-3.5 w-3.5 text-brand" />
+                      {lang === "bn" && u.name_bn ? u.name_bn : u.name}
+                      {u.time && <span className="text-ink-faint">· {clock(u.time, lang)}</span>}
+                    </Chip>
+                  ))}
+                </div>
+              </div>
+            )}
             <Button variant="secondary" className="w-full" onClick={() => setSheet({ index: null })}>
               <Plus className="h-4 w-4" />
               {t("diary.add_food")}
@@ -448,7 +469,7 @@ export function Diary() {
 
         {stepName === "stool" && (
           <div>
-            <h2 className="mb-4 text-xl font-bold">{t("diary.q_stool")}</h2>
+            <h2 className="mb-4 text-xl font-bold">{dq("q_stool")}</h2>
             <Field label={t("diary.stool_count")}>
               <Stepper label={t("diary.stool_count")} value={form.stool.count} onChange={(v) => set("stool", { ...form.stool, count: v, night_count: Math.min(form.stool.night_count, v) })} />
             </Field>
@@ -486,13 +507,13 @@ export function Diary() {
                 options={[0, 1, 2, 3, 4].map((v) => ({ value: v, label: <span className="text-xl">{["😀", "🙂", "😕", "😣", "😫"][v]}</span>, hint: t(`diary.wellbeing_${v}`) }))}
               />
             </Field>
-            <Field label={t("diary.medication")} hint={t("diary.medication_hint")}>
+            <Field label={dq("medication")} hint={t("diary.medication_hint")}>
               <Segmented value={form.medication} onChange={(v) => set("medication", v)} options={(["taken", "missed", "na"] as const).map((v) => ({ value: v, label: t(`diary.med_${v}`) }))} />
               {day.data.doses && (
                 <p className="mt-2 text-xs text-ink-faint">{t("care.diary_ticked", { taken: num(day.data.doses.taken, lang), due: num(day.data.doses.due, lang) })}</p>
               )}
             </Field>
-            <Field label={t("diary.signs")} hint={t("diary.signs_hint")}>
+            <Field label={dq("signs")} hint={t("diary.signs_hint")}>
               <div className="space-y-2">
                 {(["fever", "vomiting", "no_stool_or_gas", "dizzy_or_little_urine"] as const).map((key) => (
                   <Toggle key={key} label={t(`diary.sign_${key}`)} checked={form.signs[key]} onChange={(v) => set("signs", { ...form.signs, [key]: v })} />
@@ -504,7 +525,7 @@ export function Diary() {
 
         {stepName === "sleep" && (
           <div>
-            <h2 className="mb-4 text-xl font-bold">{t("diary.q_sleep")}</h2>
+            <h2 className="mb-4 text-xl font-bold">{dq("q_sleep")}</h2>
             <div className="grid grid-cols-2 gap-3">
               <Field label={t("diary.bedtime")} hint={day.data.usual.bedtime ? t("diary.usual", { time: clock(day.data.usual.bedtime, lang) }) : undefined}>
                 <input type="time" className={inputClass} value={form.sleep.bedtime ?? ""} onChange={(e) => set("sleep", { ...form.sleep, bedtime: e.target.value || null })} />
@@ -516,7 +537,7 @@ export function Diary() {
             <Field label={t("diary.sleep_quality")}>
               <Segmented value={form.sleep.quality} onChange={(v) => set("sleep", { ...form.sleep, quality: v })} options={(["good", "ok", "poor"] as const).map((v) => ({ value: v, label: t(`diary.quality_${v}`) }))} />
             </Field>
-            <h2 className="mb-4 mt-8 text-xl font-bold">{t("diary.q_stress")}</h2>
+            <h2 className="mb-4 mt-8 text-xl font-bold">{dq("q_stress")}</h2>
             <Field label={t("diary.stress")}>
               <Segmented value={form.stress} onChange={(v) => set("stress", v)} options={[0, 1, 2, 3, 4].map((v) => ({ value: v, label: n(v), hint: t(`diary.stress_${v}`) }))} />
             </Field>
@@ -547,7 +568,7 @@ export function Diary() {
                   [t("diary.stool_count"), n(form.stool.count)],
                   [t("diary.bristol"), form.stool.bristol ? n(form.stool.bristol) : "–"],
                   [t("diary.pain"), t(`diary.pain_${form.pain}`)],
-                  [t("diary.medication"), t(`diary.med_${form.medication}`)],
+                  [dq("medication"), t(`diary.med_${form.medication}`)],
                   [t("diary.bedtime"), form.sleep.bedtime ? clock(form.sleep.bedtime, lang) : "–"],
                   [t("diary.stress"), form.stress === null ? "–" : n(form.stress)],
                 ].map(([k, v]) => (

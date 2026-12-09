@@ -1,5 +1,5 @@
 import { BedDouble, Brain, CalendarClock, ChevronDown, Cpu, GraduationCap, Pill, TrendingUp, Utensils } from "lucide-react";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cn";
 import { clock, num, shortDate } from "@/lib/format";
@@ -116,7 +116,9 @@ export function RiskCard({ risk, compact }: { risk: Risk; compact?: boolean }) {
                 )}
               </span>
               <span className="flex-1">{text(d)}</span>
-              <span className="tabular text-xs font-bold text-ink-faint">+{num(d.points, lang)}</span>
+              <span className="tabular whitespace-nowrap text-xs font-bold text-ink-faint" title={t("risk.points_title")}>
+                {t("risk.points", { n: num(d.points, lang) })}
+              </span>
             </li>
           ))}
         </ul>
@@ -124,18 +126,40 @@ export function RiskCard({ risk, compact }: { risk: Risk; compact?: boolean }) {
         <p className="mt-4 text-sm text-ink-soft">{t("risk.calm")}</p>
       )}
       {risk.level !== "low" && <p className="mt-4 rounded-xl bg-paper px-3.5 py-2.5 text-xs text-ink-soft">{t("risk.advice")}</p>}
-      {risk.model && <ModelEstimate model={risk.model} />}
+      {risk.model && <ModelEstimate model={risk.model} folded={compact} />}
     </div>
   );
 }
 
 /** The machine-learning estimate (v1) with its own top drivers (SHAP values), as a second opinion. */
-function ModelEstimate({ model }: { model: NonNullable<Risk["model"]> }) {
+function ModelEstimate({ model, folded }: { model: NonNullable<Risk["model"]>; folded?: boolean }) {
   const { t } = useTranslation();
   const lang = useLang();
   const value = (v: number | null): string => (v === null ? "–" : num(v, lang, Number.isInteger(v) ? 0 : 1));
+  const body = <ModelBody model={model} value={value} />;
+  // On Today one clear outlook comes first; the second opinion is one tap away.
+  if (folded)
+    return (
+      <details className="group mt-4 border-t border-line pt-3">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold uppercase tracking-[0.08em] text-ink-faint">
+          <span className="flex items-center gap-1.5">
+            <Cpu className="h-3.5 w-3.5" />
+            {t("risk.ml_second")}
+            {model.level && model.enough_data && !model.in_flare && <Badge tone={RISK_TONE[model.level]} className="normal-case tracking-normal">{t(`risk.badge_${model.level}`)}</Badge>}
+          </span>
+          <ChevronDown className="h-4 w-4 transition group-open:rotate-180" />
+        </summary>
+        {body}
+      </details>
+    );
+  return <div className="mt-4 border-t border-line pt-4">{body}</div>;
+}
+
+function ModelBody({ model, value }: { model: NonNullable<Risk["model"]>; value: (v: number | null) => string }) {
+  const { t } = useTranslation();
+  const lang = useLang();
   return (
-    <div className="mt-4 border-t border-line pt-4">
+    <div className="pt-1">
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-ink-faint">
           <Cpu className="h-3.5 w-3.5" />
@@ -276,7 +300,7 @@ function RecentDay({ r, group }: { r: PatternRecent; group: string }) {
   );
 }
 
-export function PatternCard({ p, indexName, timeline = [] }: { p: Pattern; indexName: string; timeline?: TimelineDay[] }) {
+export function PatternCard({ p, indexName, timeline = [], focused = false }: { p: Pattern; indexName: string; timeline?: TimelineDay[]; focused?: boolean }) {
   const { t } = useTranslation();
   const lang = useLang();
   const name = useFactorName();
@@ -284,8 +308,14 @@ export function PatternCard({ p, indexName, timeline = [] }: { p: Pattern; index
   const n = (v: number, d = 0): string => num(v, lang, d);
   const enough = p.label !== "not_enough_data";
   const dayTotal = p.basis === "day_total";
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!focused) return;
+    setOpen(true);
+    root.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [focused]);
   return (
-    <div className="rounded-2xl border border-line bg-card p-4 shadow-card">
+    <div ref={root} id={`pattern-${p.factor.replace(":", "-")}`} className={cn("scroll-mt-24 rounded-2xl border bg-card p-4 shadow-card transition", focused ? "border-brand/50 ring-2 ring-brand/15" : "border-line")}>
       <button type="button" className="flex w-full items-start gap-3 text-left" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
         <span
           className={cn(

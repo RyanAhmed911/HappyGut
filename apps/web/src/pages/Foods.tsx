@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Search, Sparkles, User } from "lucide-react";
+import { BookOpen, ChevronDown, Search, Sparkles, User } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -11,8 +11,49 @@ import { cn } from "@/lib/cn";
 import { longDate, num } from "@/lib/format";
 import type { GuideItem } from "@/lib/schemas";
 
-const FILTERS = ["all", "likely_ok", "caution", "likely_trigger"] as const;
+const FILTERS = ["all", "personal", "likely_ok", "caution", "likely_trigger"] as const;
 type Filter = (typeof FILTERS)[number];
+const GROUPS = ["likely_ok", "caution", "likely_trigger", "not_sure"] as const;
+const PREVIEW = 6; // dishes shown per group before "Show all"
+
+/** Is any part of this dish's verdict from the person's own diary? */
+const personal = (i: GuideItem): boolean => i.components.some((c) => c.source === "personal");
+
+function DishList({ items }: { items: GuideItem[] }) {
+  return (
+    <Card className="overflow-hidden p-0">
+      <ul className="grid gap-px bg-line md:grid-cols-2 xl:grid-cols-3">
+        {items.map((item) => (
+          <GuideRow key={item.dish_id} item={item} />
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+/** One verdict group, previewed and expandable, so the page reads as an overview first. */
+function Group({ verdict, items }: { verdict: (typeof GROUPS)[number]; items: GuideItem[] }) {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const [open, setOpen] = useState(false);
+  const shown = open ? items : items.slice(0, PREVIEW);
+  return (
+    <section className="mt-6" aria-labelledby={`group-${verdict}`}>
+      <h2 id={`group-${verdict}`} className="mb-2 flex items-center gap-2 text-[15px] font-bold">
+        <VerdictDot verdict={verdict} className="h-5 w-5" />
+        {t(`verdict.${verdict}`)}
+        <span className="font-semibold text-ink-faint">· {num(items.length, lang)}</span>
+      </h2>
+      <DishList items={shown} />
+      {items.length > PREVIEW && (
+        <button type="button" onClick={() => setOpen(!open)} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand" aria-expanded={open}>
+          {open ? t("foods.show_less") : t("foods.show_all", { n: num(items.length, lang) })}
+          <ChevronDown className={cn("h-4 w-4 transition", open && "rotate-180")} />
+        </button>
+      )}
+    </section>
+  );
+}
 
 function GuideRow({ item }: { item: GuideItem }) {
   const { t } = useTranslation();
@@ -57,13 +98,16 @@ export function Foods() {
 
   const counts = useMemo(() => {
     const out: Record<string, number> = { all: guide.data?.length ?? 0 };
-    for (const item of guide.data ?? []) out[item.verdict] = (out[item.verdict] ?? 0) + 1;
+    for (const item of guide.data ?? []) {
+      out[item.verdict] = (out[item.verdict] ?? 0) + 1;
+      if (personal(item)) out.personal = (out.personal ?? 0) + 1;
+    }
     return out;
   }, [guide.data]);
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return (guide.data ?? []).filter(
-      (i) => (filter === "all" || i.verdict === filter) && (!needle || i.name_en.toLowerCase().includes(needle) || i.name_bn.includes(needle)),
+      (i) => (filter === "all" || (filter === "personal" ? personal(i) : i.verdict === filter)) && (!needle || i.name_en.toLowerCase().includes(needle) || i.name_bn.includes(needle)),
     );
   }, [guide.data, filter, q]);
 
@@ -87,19 +131,19 @@ export function Foods() {
           <div className="mt-3 flex flex-wrap gap-2 lg:mt-0">
             {FILTERS.map((f) => (
               <Chip key={f} selected={filter === f} className="min-h-9 text-[13px]" onClick={() => setFilter(f)}>
-                {f === "all" ? t("foods.all") : t(`verdict.${f}`)} · {num(counts[f] ?? 0, lang)}
+                {f === "personal" && <User className="h-3.5 w-3.5" />}
+                {f === "all" ? t("foods.all") : f === "personal" ? t("foods.from_diary") : t(`verdict.${f}`)} · {num(counts[f] ?? 0, lang)}
               </Chip>
             ))}
           </div>
           </div>
-          {shown.length ? (
-            <Card className="mt-4 overflow-hidden p-0">
-              <ul className="grid gap-px bg-line md:grid-cols-2 xl:grid-cols-3">
-                {shown.map((item) => (
-                  <GuideRow key={item.dish_id} item={item} />
-                ))}
-              </ul>
-            </Card>
+          {filter === "personal" && shown.length > 0 && <p className="mt-3 text-sm text-ink-soft">{t("foods.from_diary_note")}</p>}
+          {shown.length && filter === "all" && !q.trim() ? (
+            GROUPS.filter((g) => counts[g]).map((g) => <Group key={g} verdict={g} items={shown.filter((i) => i.verdict === g)} />)
+          ) : shown.length ? (
+            <div className="mt-4">
+              <DishList items={shown} />
+            </div>
           ) : (
             <div className="mt-4">
               <Empty title={t("foods.none")}>

@@ -183,13 +183,29 @@ export const StressPeriod = z.object({
 });
 export type StressPeriod = z.infer<typeof StressPeriod>;
 
+/** A food the person logs on most days, offered as a one-tap addition in the diary. */
+export const UsualFood = z.object({
+  name: z.string(),
+  name_bn: z.string().nullable(),
+  dish_id: z.string().nullable(),
+  days: z.number(),
+  time_of_day: z.enum(TIMES_OF_DAY),
+  time: z.string().nullable(),
+});
+export type UsualFood = z.infer<typeof UsualFood>;
+
 export const DiaryDay = z.object({
   date: z.string(),
   today: z.string(),
   editable: z.boolean(),
   entry: DiaryEntry.nullable(),
   prefill: z.array(DiaryFood),
-  usual: z.object({ index: z.number().nullable(), bedtime: z.string().nullable(), medication: z.string() }),
+  usual: z.object({
+    index: z.number().nullable(),
+    bedtime: z.string().nullable(),
+    medication: z.string(),
+    foods: z.array(UsualFood).default([]),
+  }),
   tags: z.array(StressPeriod),
   doses: z.object({ due: z.number(), taken: z.number() }).nullable().optional(),
 });
@@ -270,6 +286,8 @@ export const Patterns = z.object({
   results: z.array(Pattern),
   is_synthetic: z.boolean(),
   timeline: z.array(TimelineDay).optional(),
+  // Dishes the person often ticked as bothering them, and which of their components the diary links.
+  hunches: z.array(z.object({ name: z.string(), name_bn: z.string().nullable().optional(), ticks: z.number(), eaten: z.number(), linked: z.array(z.string()) })).optional(),
 });
 export type Patterns = z.infer<typeof Patterns>;
 
