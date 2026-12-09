@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-09",
+  "patients": 200,
+  "first_patient": 200,
+  "simulated_cohort": true,
+  "pattern_version": "patterns-v0.2",
+  "table": {
+    "true_likely_contributor": {
+      "tested": 67,
+      "linked": 49,
+      "unclear": 17,
+      "not_linked": 1,
+      "incomplete": 0,
+      "no_plan": 0
+    },
+    "true_possible": {
+      "tested": 45,
+      "linked": 22,
+      "unclear": 20,
+      "not_linked": 3,
+      "incomplete": 0,
+      "no_plan": 0
+    },
+    "true_any": {
+      "tested": 112,
+      "linked": 71,
+      "unclear": 37,
+      "not_linked": 4,
+      "incomplete": 0,
+      "no_plan": 0
+    },
+    "false_likely_contributor": {
+      "tested": 21,
+      "linked": 4,
+      "unclear": 6,
+      "not_linked": 11,
+      "incomplete": 0,
+      "no_plan": 0
+    },
+    "false_possible": {
+      "tested": 216,
+      "linked": 9,
+      "unclear": 53,
+      "not_linked": 154,
+      "incomplete": 0,
+      "no_plan": 0
+    },
+    "false_any": {
+      "tested": 237,
+      "linked": 13,
+      "unclear": 59,
+      "not_linked": 165,
+      "incomplete": 0,
+      "no_plan": 0
+    }
+  }
+}

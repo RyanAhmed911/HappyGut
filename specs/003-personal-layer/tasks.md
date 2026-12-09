@@ -34,6 +34,9 @@
 - [x] T028 Weight tracking (FR-029): weekly weigh-ins, trend and changes, GLIM-based notice, Today prompt, doctor's report; sample weigh-ins for the test accounts
 - [x] T029 Medicines and tests (FR-030): own schedule, dose ticks, tests and appointments, on-device reminders, diary hint, doctor's report; sample schedules for the test accounts
 - [x] T030 Usual foods as one-tap diary additions (FR-002, FR-008): `usual.foods` on `GET /v1/diary/{day}`; past days worded "that day"
+- [x] T032 Story mode (FR-031): `engine/story.py`, `GET /v1/insights/story`, `/patterns/story`
+- [x] T033 "Why was this day worse?" (FR-032): `engine/explain.py`, `GET /v1/insights/day/{day}`, the why sheet on Today, the diary and pattern cards; `worse` on `GET /v1/diary/days`
+- [x] T034 3-day food test (FR-033): `engine/food_test.py`, `GET /v1/insights/food-test`, `/patterns/test`, `happygut_api.evaluate_food_test` (`evals/FOOD_TEST.md`)
 - [x] T031 Whole-site UX round (`docs/research/site-ux-review.md`): verdict confidence in words, one outlook on Today, Food guide grouped by verdict, questions for the visit on the report, two-tap delete, confirmed Restore, side-by-side remission / flare table, Meal history filter
 
 ## Proof (step 4)

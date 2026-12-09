@@ -56,3 +56,17 @@ def test_the_apps_copy_of_the_results_matches_the_report():
     summary = json.loads((evaluate.ROOT / "evals" / "summary.json").read_text(encoding="utf-8"))
     web = json.loads((evaluate.ROOT / "apps" / "web" / "src" / "data" / "evaluation.json").read_text(encoding="utf-8"))
     assert web == evaluate.for_web(summary)
+
+
+def test_food_test_evaluation_runs_and_the_apps_copy_matches():
+    from happygut_api import evaluate_food_test as eft
+
+    summary = eft.run(patients=3, workers=1, first=eft.FIRST_UNTUNED)
+    assert summary["simulated_cohort"] and summary["first_patient"] == 200
+    for key in ("true_any", "false_any"):
+        row = summary["table"][key]
+        assert row["tested"] == sum(row[o] for o in (*eft.OUTCOMES, "no_plan"))
+    assert all(r["outcome"] in {*eft.OUTCOMES, "no_plan"} for r in summary["rows"])
+    report = json.loads((evaluate.ROOT / "evals" / "food_test.json").read_text(encoding="utf-8"))
+    web = json.loads((evaluate.ROOT / "apps" / "web" / "src" / "data" / "food_test.json").read_text(encoding="utf-8"))
+    assert web == eft.for_web(report)

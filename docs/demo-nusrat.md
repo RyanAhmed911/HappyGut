@@ -45,6 +45,9 @@ Start the servers (`docs/setup.md`), open http://localhost:5173 and sign in as `
 | **Food guide** | Grouped by verdict, six dishes each with "Show all"; the "From your diary" filter lists dishes whose verdict uses her diary | Her learned links in every dish |
 | **Doctor's report → Questions for this visit** | Built from her record: linked foods and habits, blood days, missed doses, flares, a diet question; unticked ones don't print | Helps her talk to the doctor; no medicine advice |
 | **My Gut → Remission and flare, side by side** | One table: e.g. stools per day 1.4 against 3.2, days with blood 3 against 9 | Periods kept apart, compared at a glance |
+| **My patterns → Watch these appear, week by week** | Week 2: not enough diary. Week 8: late nights likely. Week 10: onion/garlic likely. Week 14: fat likely. Press play, then **Reveal the hidden truth**: fat, onion/garlic and late nights found; exam weeks not found; poor sleep and short sleep "come together with the real ones"; lentils, skins/seeds and fibre are false links; milk tea "doesn't, and the app didn't link it" | Story mode: the pattern appears over time, and the app is checked against the truth |
+| **Today → "8 Dec was worse than usual"** (also the diary for 8 Dec, and "Why?" on pattern cards) | Score 6 against her usual 2. Onion/garlic about 36% (large red lentil dal, chotpoti; chicken curry the day before), red meat and fat from the kacchi the day before, late night (bed at 1:58) | Why was this day bad, from her own model |
+| **My patterns → What you can do next → Plan a test** | Onion/garlic: days 1–3 with more (panta bhat, bhortas, momo), days 4–6 without, fat and the other suspects kept low, day 4 not counted. **Her test days (simulated)**: 2, 4, 5, then 2, 0, 1: **Linked**, 3.2 points higher | The food test, and the answer to "isn't this just correlation?" |
 | **About → Realistic diaries: food triggers found** | Grey bars (previous version) against green bars (current version) for 21–120 days of diary | The before/after proof on 200 simulated patients |
 
 ## What the app gets wrong, and why that's fine to say
@@ -52,7 +55,8 @@ Start the servers (`docs/setup.md`), open http://localhost:5173 and sign in as `
 - **The Food guide leans cautious for her:** 69 of 109 dishes are "likely trigger". If a judge asks, say the verdict is graded and explained per dish, and the app sends her to a dietitian before cutting foods; showing how strong each diary link is comes next.
 - **Exam weeks show as "not linked".** Their effect is small, and late nights during exams take part of the credit. With more diary weeks or a marked exam period it can still appear.
 - **Some "possible" foods are not real triggers:** lentils and beans (GOS), skins/seeds, fibre. "Possible" means "watch this", not a finding. A "possible" from the day-total detector can only make a dish 🟡, never 🔴.
-- It needed most of the 4 months to be sure about onion/garlic. That's the honest pace of learning from a diary, and why the 3-day food test is the next feature.
+- It needed most of the 4 months to be sure about onion/garlic. That's the honest pace of learning from a diary, and why the 3-day food test exists.
+- **The food test is simulated for her.** Her test days come from the same simulation with her hidden truth; a live six-day tracking flow is after 15 Dec. On 200 simulated patients one round confirms 63% of real triggers and leaves a third "unclear" (`evals/FOOD_TEST.md`).
 
 ## Same diary, old version
 

@@ -13,6 +13,8 @@ import { Foods } from "./pages/Foods";
 import { Gut } from "./pages/Gut";
 import { History, HistoryDetail } from "./pages/History";
 import { Patterns } from "./pages/Patterns";
+import { Story } from "./pages/Story";
+import { FoodTest } from "./pages/FoodTest";
 import { Report } from "./pages/Report";
 import { SettingsPage } from "./pages/Settings";
 import { Today } from "./pages/Today";
@@ -57,6 +59,8 @@ export function App() {
         <Route path="diary/:date" element={<Diary />} />
         <Route path="care" element={<CarePage />} />
         <Route path="patterns" element={<Patterns />} />
+        <Route path="patterns/story" element={<Story />} />
+        <Route path="patterns/test" element={<FoodTest />} />
         <Route path="gut" element={<Gut />} />
         <Route path="foods" element={<Foods />} />
         <Route path="history" element={<History />} />

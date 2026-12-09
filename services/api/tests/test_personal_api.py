@@ -551,3 +551,80 @@ def test_flare_risk_carries_the_model_estimate(demo):
     assert nusrat["in_flare"] is False and nusrat["level"] in ("low", "raised", "high") and nusrat["scale_checked"] is True
     rafi = client.get("/v1/insights/flare-risk", headers=sign_in(client, "rafi@happygut.test", SIGN_IN["rafi"])).json()["model"]
     assert rafi["in_flare"] is True and "probability" not in rafi  # it only looks for new flares
+
+
+# ---------------------------------------------------------------- roadmap F5-F7
+
+
+def test_story_mode_replays_the_diary_and_reveals_the_truth(demo):
+    client, _ = demo
+    story = client.get("/v1/insights/story").json()
+    steps = story["steps"]
+    assert story["is_synthetic"] and len(steps) >= 8
+    assert [s["week"] for s in steps] == sorted(s["week"] for s in steps) and steps[-1]["is_now"]
+    assert [s["days_logged"] for s in steps] == sorted(s["days_logged"] for s in steps)
+    assert len(story["timeline"]) == steps[-1]["days_logged"]
+    # The last step is the Patterns page's own result.
+    page = {r["factor"]: r["label"] for r in client.get("/v1/insights/patterns").json()["results"]}
+    assert {f["factor"]: f["label"] for f in steps[-1]["found"]} == {f: l for f, l in page.items()
+                                                                     if l in ("likely_contributor", "possible")}
+    truth = story["truth"]
+    assert {t["factor"] for t in truth["factors"]} == {"food:fat", "food:fructans", "sleep:late_night", "period:exam"}
+    fat = next(t for t in truth["factors"] if t["factor"] == "food:fat")
+    assert fat["how"] == "one_dish" and fat["label"] == "likely_contributor" and fat["first_likely_week"]
+    assert all(a["factor"] not in {t["factor"] for t in truth["factors"]} for a in truth["also_flagged"])
+
+
+def test_why_was_this_day_worse(demo):
+    client, _ = demo
+    days = client.get("/v1/diary/days").json()["days"]
+    linked = {r["factor"] for r in client.get("/v1/insights/patterns").json()["results"]
+              if r["label"] in ("likely_contributor", "possible")}
+    worse = [d for d in days if d["worse"]]
+    assert worse and not all(d["worse"] for d in days)
+    explained = 0
+    for d in worse[-6:]:
+        why = client.get(f"/v1/insights/day/{d['date']}").json()
+        assert why["worse"] and why["index"] == d["index"] and why["rise"] >= 2 and why["enough_data"]
+        assert all(r["factor"] in linked and r["points"] >= 0.5 for r in why["reasons"]) and len(why["reasons"]) <= 4
+        assert sum(r["share"] for r in why["reasons"]) + why["unexplained_share"] == pytest.approx(1, abs=0.01)
+        for r in why["reasons"]:
+            if r["factor"].startswith("food:"):
+                assert all(x["when"] in {"day", "day_before"} and x["level"] >= 2 for x in r["dishes"])
+        explained += bool(why["reasons"])
+    assert explained >= 3
+    calm = next(d for d in days if not d["worse"] and d["index"] is not None)
+    assert client.get(f"/v1/insights/day/{calm['date']}").json()["worse"] is False
+    future = today_of(client) + timedelta(days=2)
+    assert client.get(f"/v1/insights/day/{future.isoformat()}").status_code == 422
+
+
+def test_food_test_plan_and_simulated_result(demo):
+    client, _ = demo
+    test = client.get("/v1/insights/food-test").json()
+    assert test["available"] and test["factor"] == test["candidates"][0]["factor"]
+    plan = test["plan"]
+    assert [d["phase"] for d in plan["days"]] == ["more"] * 3 + ["without"] * 3
+    assert [d["scored"] for d in plan["days"]] == [True, True, True, False, True, True]
+    assert all(f["name"] and f["meal"] in {"morning", "noon", "evening"} for d in plan["days"] for f in d["foods"])
+    assert test["factor"] not in plan["held_low"]
+    sim = test["simulated"]  # Nusrat is simulated: her test days are simulated too, with her hidden truth
+    assert sim["outcome"] in {"linked", "not_linked", "unclear"} and len(sim["days"]) == 6
+    assert client.get("/v1/insights/food-test").json()["simulated"] == sim  # repeatable
+
+    fat = client.get("/v1/insights/food-test?factor=food:fat").json()
+    assert fat["available"] and fat["plan"]["basis"] in {"one_dish", "day_total"}
+    nothing = client.get("/v1/insights/food-test?factor=food:alcohol").json()
+    assert not nothing["available"] and nothing["reason"] == "not_linked"
+    assert client.get("/v1/insights/food-test?factor=sleep:late_night").status_code == 422
+
+
+def test_food_test_is_not_offered_in_a_flare_or_without_a_diary(demo):
+    client, services = demo
+    rafi = sign_in(client, "rafi@happygut.test", SIGN_IN["rafi"])
+    test = client.get("/v1/insights/food-test", headers=rafi).json()
+    assert not test["available"] and test["reason"] in {"in_flare", "nothing_linked"} and test["plan"] is None
+    ayesha = sign_in(client, "ayesha@happygut.test", services.accounts.generated["ayesha@happygut.test"])
+    assert client.get("/v1/insights/food-test", headers=ayesha).json()["reason"] == "not_enough_data"
+    story = client.get("/v1/insights/story", headers=ayesha).json()
+    assert story["steps"] == [] and story["truth"] is None

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-09",
+  "patients": 200,
+  "first_patient": 200,
+  "pattern_version": "patterns-v0.2",
+  "real": {
+    "tested": 112,
+    "linked": 71,
+    "unclear": 37,
+    "not_linked": 4,
+    "no_plan": 0
+  },
+  "false": {
+    "tested": 237,
+    "linked": 13,
+    "unclear": 59,
+    "not_linked": 165,
+    "no_plan": 0
+  }
+}

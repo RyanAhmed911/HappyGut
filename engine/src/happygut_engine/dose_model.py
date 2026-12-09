@@ -67,8 +67,46 @@ def _solve(a: list[list[float]], b: list[float]) -> list[float]:
     return [m[i][n] / m[i][i] for i in range(n)]
 
 
-def fit(days: Sequence["DayRecord"], ridge: float = 5.0) -> dict[Component, DoseEffect]:
-    """Fit the model on one person's diary. Empty when there is too little data."""
+# Habit features, in the order ``Fitted.features`` appends them after today's and yesterday's food doses.
+HABITS = ("late_today", "late_yesterday", "stress_today", "stress_yesterday", "missed_dose", "period")
+
+
+@dataclass
+class Fitted:
+    """One person's fitted model: everything needed to read effects and to explain a single day."""
+
+    comps: list[Component]
+    by_day: dict
+    rows: list  # (DayRecord, target) pairs the model was fitted on
+    means: list[float]
+    sds: list[float]
+    beta: list[float]  # on standardised features
+    y_mean: float
+    a: list[list[float]]
+    s2: float
+
+    def features(self, r: "DayRecord") -> list[float]:
+        from .patterns import day_dose  # noqa: PLC0415 (patterns imports this module)
+
+        prev = self.by_day.get(r.day - timedelta(days=1))
+        prev_food = prev if prev is not None and prev.has_food_log else None
+        x = [day_dose(r, c) if r.has_food_log else 0.0 for c in self.comps]
+        x += [day_dose(prev_food, c) if prev_food else 0.0 for c in self.comps]
+        x += [float(bool(r.late_night)), float(bool(prev and prev.late_night))]
+        x += [float((r.stress or 0) >= 3), float(prev is not None and (prev.stress or 0) >= 3)]
+        x.append(float(any((p := self.by_day.get(r.day - timedelta(days=k))) is not None and p.medication == "missed"
+                           for k in (1, 2, 3))))
+        x.append(float(bool(r.period_types)))
+        return x
+
+    def contributions(self, r: "DayRecord") -> list[float]:
+        """Each feature's part of the model's prediction for day ``r``, in index points, against this
+        person's average day (features are centred, so an average day adds 0)."""
+        return [(v - mu) / s * b for v, mu, s, b in zip(self.features(r), self.means, self.sds, self.beta)]
+
+
+def fit_model(days: Sequence["DayRecord"], ridge: float = 5.0) -> Fitted | None:
+    """Fit the model on one person's diary. None when there is too little data."""
     from .patterns import day_dose  # noqa: PLC0415 (patterns imports this module)
 
     records = sorted(days, key=lambda r: r.day)
@@ -82,39 +120,38 @@ def fit(days: Sequence["DayRecord"], ridge: float = 5.0) -> dict[Component, Dose
             rows.append((r, r.index - statistics.median(history[-HISTORY:])))
         history.append(r.index)
     if len(rows) < MIN_ROWS:
-        return {}
+        return None
     comps = [c for c in Component if sum(1 for r, _ in rows if day_dose(r, c) > 0) >= MIN_DAYS_EATEN]
     if not comps:
-        return {}
-
-    def features(r: "DayRecord") -> list[float]:
-        prev = by_day.get(r.day - timedelta(days=1))
-        prev_food = prev if prev is not None and prev.has_food_log else None
-        x = [day_dose(r, c) for c in comps]
-        x += [day_dose(prev_food, c) if prev_food else 0.0 for c in comps]
-        x += [float(bool(r.late_night)), float(bool(prev and prev.late_night))]
-        x += [float((r.stress or 0) >= 3), float(prev is not None and (prev.stress or 0) >= 3)]
-        x.append(float(any((p := by_day.get(r.day - timedelta(days=k))) is not None and p.medication == "missed"
-                           for k in (1, 2, 3))))
-        x.append(float(bool(r.period_types)))
-        return x
-
-    x_raw = [features(r) for r, _ in rows]
+        return None
+    model = Fitted(comps, by_day, rows, [], [], [], 0.0, [], 0.0)
+    x_raw = [model.features(r) for r, _ in rows]
     y = [v for _, v in rows]
     n, p = len(x_raw), len(x_raw[0])
     cols = list(zip(*x_raw))
-    means = [sum(col) / n for col in cols]
-    sds = [max(1e-6, math.sqrt(sum((v - mu) ** 2 for v in col) / n)) for col, mu in zip(cols, means)]
-    z = [[(v - mu) / s for v, mu, s in zip(row, means, sds)] for row in x_raw]
-    y_mean = sum(y) / n
-    yc = [v - y_mean for v in y]
+    model.means = [sum(col) / n for col in cols]
+    model.sds = [max(1e-6, math.sqrt(sum((v - mu) ** 2 for v in col) / n)) for col, mu in zip(cols, model.means)]
+    z = [[(v - mu) / s for v, mu, s in zip(row, model.means, model.sds)] for row in x_raw]
+    model.y_mean = sum(y) / n
+    yc = [v - model.y_mean for v in y]
 
-    a = [[sum(z[k][i] * z[k][j] for k in range(n)) + (ridge if i == j else 0.0) for j in range(p)] for i in range(p)]
+    model.a = [[sum(z[k][i] * z[k][j] for k in range(n)) + (ridge if i == j else 0.0) for j in range(p)] for i in range(p)]
     b = [sum(z[k][i] * yc[k] for k in range(n)) for i in range(p)]
-    beta = _solve(a, b)
-    resid = [yc[k] - sum(z[k][i] * beta[i] for i in range(p)) for k in range(n)]
-    s2 = sum(e * e for e in resid) / max(1, n - p)
+    model.beta = _solve(model.a, b)
+    resid = [yc[k] - sum(z[k][i] * model.beta[i] for i in range(p)) for k in range(n)]
+    model.s2 = sum(e * e for e in resid) / max(1, n - p)
+    return model
 
+
+def fit(days: Sequence["DayRecord"], ridge: float = 5.0) -> dict[Component, DoseEffect]:
+    """Each component's effect (high-dose day vs low-dose day). Empty when there is too little data."""
+    from .patterns import day_dose  # noqa: PLC0415
+
+    model = fit_model(days, ridge)
+    if model is None:
+        return {}
+    comps, rows, a, sds, beta, s2 = model.comps, model.rows, model.a, model.sds, model.beta, model.s2
+    n, p = len(rows), len(beta)
     out: dict[Component, DoseEffect] = {}
     nc = len(comps)
     for i, c in enumerate(comps):

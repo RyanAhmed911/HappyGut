@@ -12,6 +12,9 @@ export const keys = {
   days: (limit: number) => ["days", limit] as const,
   diary: (date: string) => ["diary", date] as const,
   patterns: (scope: string) => ["patterns", scope] as const,
+  story: ["story"] as const,
+  whyDay: (date: string) => ["whyDay", date] as const,
+  foodTest: (factor: string) => ["foodTest", factor] as const,
   mealChecks: ["mealChecks"] as const,
   stressPeriods: ["stressPeriods"] as const,
   weights: ["weights"] as const,
@@ -20,7 +23,7 @@ export const keys = {
 };
 
 /** Query keys to refresh after the diary, a period or a stressful period changes. */
-export const PERSONAL_KEYS = [["risk"], ["periods"], ["days"], ["patterns"], ["diary"], ["me"], ["report"], ["foodGuide"], ["mealPlan"], ["weights"], ["medications"], ["appointments"]] as const;
+export const PERSONAL_KEYS = [["risk"], ["periods"], ["days"], ["patterns"], ["story"], ["whyDay"], ["foodTest"], ["diary"], ["me"], ["report"], ["foodGuide"], ["mealPlan"], ["weights"], ["medications"], ["appointments"]] as const;
 
 /** A dish's name in the chosen language: known dishes come from the food guide, others keep what was typed. */
 export function useDishName(lang: string): (dish: { dish_id: string | null; name: string }) => string {

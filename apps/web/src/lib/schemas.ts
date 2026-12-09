@@ -230,6 +230,7 @@ export const DaySummary = z.object({
   period_kind: z.string().nullable(),
   tags: z.array(z.string()),
   food_reaction: z.boolean(),
+  worse: z.boolean().optional(), // well above the person's recent usual: "Why was this day worse?" is offered
 });
 export type DaySummary = z.infer<typeof DaySummary>;
 export const Days = z.object({ days: z.array(DaySummary), today: z.string(), is_synthetic: z.boolean() });
@@ -290,6 +291,114 @@ export const Patterns = z.object({
   hunches: z.array(z.object({ name: z.string(), name_bn: z.string().nullable().optional(), ticks: z.number(), eaten: z.number(), linked: z.array(z.string()) })).optional(),
 });
 export type Patterns = z.infer<typeof Patterns>;
+
+// Story mode (roadmap F5): what the Pattern Finder knew after each step of the diary.
+export const StoryStep = z.object({
+  week: z.number(),
+  until: z.string(),
+  days_logged: z.number(),
+  enough_data: z.boolean(),
+  is_now: z.boolean(),
+  counts: z.record(z.string(), z.number()),
+  found: z.array(z.object({ factor: z.string(), label: PatternLabel, probability: z.number(), basis: z.string().nullable(), exposures: z.number() })),
+});
+export type StoryStep = z.infer<typeof StoryStep>;
+export const TruthHow = z.enum(["one_dish", "day_total", "habit", "period"]);
+export const Story = z.object({
+  index_name: z.string(),
+  min_days: z.number(),
+  version: z.string(),
+  timeline: z.array(TimelineDay),
+  steps: z.array(StoryStep),
+  // A simulated persona's hidden truth, revealed at the end (null for anyone else).
+  truth: z
+    .object({
+      factors: z.array(z.object({ factor: z.string(), how: TruthHow, label: PatternLabel.nullable(), first_likely_week: z.number().nullable() })),
+      also_flagged: z.array(z.object({ factor: z.string(), label: PatternLabel, companion: z.boolean() })),
+      beliefs: z.array(z.object({ name: z.string(), name_bn: z.string().nullable().optional(), eaten: z.number(), ticks: z.number(), linked: z.array(z.string()) })),
+    })
+    .nullable(),
+  is_synthetic: z.boolean(),
+});
+export type Story = z.infer<typeof Story>;
+
+// "Why was this day worse?" (roadmap F6)
+const When = z.enum(["day", "day_before"]);
+export const WhyReason = z.object({
+  factor: z.string(),
+  label: PatternLabel,
+  points: z.number(),
+  share: z.number(),
+  on_day: z.boolean(),
+  day_before: z.boolean(),
+  dose: z.number().nullable().optional(),
+  dose_day_before: z.number().nullable().optional(),
+  high_dose: z.number().nullable().optional(),
+  dishes: z.array(z.object({ name: z.string(), name_bn: z.string().nullable().optional(), portion: z.enum(PORTIONS).nullable().optional(), level: z.number(), when: When })).optional(),
+  nights: z.array(z.object({ when: When, bedtime: z.string().nullable() })).optional(),
+  stress: z.array(z.object({ when: When, level: z.number() })).optional(),
+  period: z.string().nullable().optional(),
+});
+export type WhyReason = z.infer<typeof WhyReason>;
+export const WhyDay = z.object({
+  date: z.string(),
+  index_name: z.string(),
+  index: z.number().nullable(),
+  usual: z.number().nullable(),
+  rise: z.number().nullable(),
+  worse: z.boolean(),
+  enough_data: z.boolean(),
+  food_logged: z.boolean(),
+  reasons: z.array(WhyReason),
+  unexplained_share: z.number(),
+  period_kind: z.string().nullable().optional(),
+  version: z.string(),
+  is_synthetic: z.boolean(),
+});
+export type WhyDay = z.infer<typeof WhyDay>;
+
+// 3-day food test (roadmap F7)
+export const FoodTestOutcome = z.enum(["linked", "not_linked", "unclear", "incomplete"]);
+export type FoodTestOutcome = z.infer<typeof FoodTestOutcome>;
+export const FoodTest = z.object({
+  index_name: z.string(),
+  candidates: z.array(z.object({ factor: z.string(), label: PatternLabel, basis: z.string().nullable() })),
+  factor: z.string().nullable(),
+  label: PatternLabel.nullable(),
+  available: z.boolean(),
+  reason: z.enum(["not_enough_data", "nothing_linked", "not_linked", "in_flare", "stricture", "no_plan"]).nullable(),
+  rules: z.object({ more_days: z.number(), without_days: z.number(), unscored: z.array(z.number()), min_effect: z.number(), lead_in_days: z.number() }),
+  plan: z
+    .object({
+      basis: z.enum(["day_total", "one_dish"]),
+      target_high: z.number(),
+      target_low: z.number(),
+      held_low: z.array(z.string()),
+      days: z.array(
+        z.object({
+          number: z.number(),
+          phase: z.enum(["more", "without"]),
+          scored: z.boolean(),
+          dose: z.number(),
+          foods: z.array(z.object({ dish_id: z.string(), name: z.string(), name_bn: z.string().nullable().optional(), meal: z.enum(["morning", "noon", "evening"]), level: z.number() })),
+        }),
+      ),
+    })
+    .nullable(),
+  simulated: z
+    .object({
+      days: z.array(z.object({ number: z.number(), index: z.number() })),
+      outcome: FoodTestOutcome,
+      more_average: z.number().nullable(),
+      without_average: z.number().nullable(),
+      difference: z.number().nullable(),
+      probability: z.number().nullable(),
+      noise_sd: z.number(),
+    })
+    .nullable(),
+  is_synthetic: z.boolean(),
+});
+export type FoodTest = z.infer<typeof FoodTest>;
 
 export const Period = z.object({
   kind: z.enum(["remission", "flare", "settling"]),

@@ -40,7 +40,7 @@ from .auth import AuthError
 from .care import AppointmentOut, MedicationOut, doses_for
 from .diary import DiaryFood, DiaryIn, Sleep, Stool, StressPeriodOut, build_entry
 from .flow import MealCheckFlow
-from .insights import Insights
+from .insights import Insights, Simulation
 from .knowledge import MemoryKnowledge
 from .store import MemoryStore, Patient
 
@@ -64,13 +64,19 @@ SAMPLE_APPOINTMENTS = {
     "uc_flare": [("stool_test", 2, "09:00"), ("doctor_visit", 6, "18:30")],
 }
 
-# What is really true for Nusrat (the app never sees this; the demo guide compares against it).
+# What is really true for Nusrat (the Pattern Finder never sees this; story mode reveals it at the end and the
+# demo guide compares against it). Values say how each one works, as codes the app words in Bangla and English:
+# one_dish (one rich dish: kacchi biryani), day_total (the day's total of onion and garlic, from several medium
+# dishes), habit (late nights), period (exam weeks).
 NUSRAT_TRUTH = {
-    "food:fat": "one rich dish (kacchi biryani)",
-    "food:fructans": "the day's total of onion and garlic, from several medium dishes",
-    "sleep:late_night": "late nights",
-    "period:exam": "exam weeks",
+    "food:fat": "one_dish",
+    "food:fructans": "day_total",
+    "sleep:late_night": "habit",
+    "period:exam": "period",
 }
+# Rafi: very spicy food and high-stress days (see ``_config``).
+RAFI_TRUTH = {"food:capsaicin_spice": "one_dish", "stress:high": "habit"}
+TRUTHS = {"cd_remission": NUSRAT_TRUTH, "uc_flare": RAFI_TRUTH}
 NUSRAT_BELIEF = "dish.dudh_cha"  # she ticks milk tea as bothering her; lactose has no effect on her
 NUSRAT_SEED = 20
 FRUCTANS_DAY_DOSE = 5.0  # about the 65th percentile of a day's fructans total on this menu
@@ -252,6 +258,7 @@ async def seed_persona(persona: Persona, store: MemoryStore, knowledge: MemoryKn
     """(Re)create one test account's sample patient in the in-memory store."""
     store.clear_patient(persona.patient_id)
     insights.forget(persona.patient_id)
+    insights.simulations.pop(persona.patient_id, None)
     patient = Patient(persona.patient_id, persona.diagnosis, DiseaseState.REMISSION, persona.phenotypes, "bn", is_synthetic=True,
                       display_name=persona.name)
     store.patients[persona.user_id] = patient
@@ -262,6 +269,8 @@ async def seed_persona(persona: Persona, store: MemoryStore, knowledge: MemoryKn
         return patient
     config, upcoming = _config(persona.history, menu)
     sims = simulate(config, menu)
+    insights.simulations[patient.id] = Simulation(config, menu, dict(TRUTHS.get(persona.history, {})),
+                                                  tuple(config.belief_foods))
 
     bedtimes: list[str] = []
     for sim in sims:

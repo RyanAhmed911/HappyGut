@@ -7,8 +7,9 @@ shapes the outputs; the client turns the numbers into sentences from fixed templ
 
 from __future__ import annotations
 
+import asyncio
 import statistics
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -18,6 +19,7 @@ from happygut_engine import (
     DayRecord,
     DiseaseState,
     Level,
+    index_for,
     PatternResult,
     PersonalEvidence,
     detect_periods,
@@ -29,7 +31,12 @@ from happygut_engine import (
     personal_evidence,
     worse_days,
 )
+from happygut_engine import dose_model
+from happygut_engine import food_test as ft
+from happygut_engine.explain import explain_day
 from happygut_engine.flare_features import features as flare_features
+from happygut_engine.simulate import MenuItem, SimConfig
+from happygut_engine.story import story as story_steps
 from happygut_engine.flare_risk import DEFAULT_RISK_CONFIG
 from happygut_engine.patterns import LIKELY, PATTERNS_V02, POSSIBLE, dose_cutoffs
 from happygut_engine.periods import DEFAULT_PERIOD_CONFIG, FLARE, REMISSION, Period
@@ -52,6 +59,23 @@ TOP_DISHES_SHOWN = 4
 HUNCH_MIN_TICKS = 3  # a dish ticked "bothered me" at least this often is shown as one of the person's hunches
 HUNCHES_SHOWN = 4
 BEFORE_FLARE_DAYS = 7
+DISHES_PER_REASON = 4
+# Stricturing Crohn's: the test never asks for more of these (Constitution rule 4).
+STRICTURE_COMPONENTS = frozenset({Component.INSOLUBLE_FIBRE, Component.SKINS_SEEDS_NUTS})
+# Habits that come with a true habit in the simulator (and in life): reported apart in the story's reveal.
+COMPANIONS = {"sleep:late_night": ("sleep:short", "sleep:poor_quality"), "period:exam": ("stress:high", "sleep:late_night",
+              "sleep:short", "sleep:poor_quality", "medication:missed_dose")}
+
+
+@dataclass(frozen=True)
+class Simulation:
+    """A simulated persona's hidden truth and simulator settings (demo accounts only), for the story's
+    reveal and for simulating a food test."""
+
+    config: SimConfig
+    menu: list[MenuItem]
+    truth: dict[str, str]  # factor -> how it works (a code the client words: one_dish, day_total, habit, period)
+    beliefs: tuple[str, ...] = ()  # dish ids the person believes upset them, which don't
 
 
 @dataclass
@@ -63,6 +87,7 @@ class Bundle:
     stress_periods: list[StressPeriodOut]
     index: str
     patterns: dict[str, list[PatternResult]]
+    cache: dict = field(default_factory=dict)  # story, the dose model, food-test results: rebuilt when the diary changes
 
 
 class Insights:
@@ -70,6 +95,7 @@ class Insights:
         self.store, self.knowledge = store, knowledge
         self.tz = ZoneInfo(timezone)
         self._cache: dict[str, tuple[int, Bundle]] = {}
+        self.simulations: dict[str, Simulation] = {}
 
     def forget(self, patient_id: str) -> None:
         self._cache.pop(patient_id, None)
@@ -162,8 +188,10 @@ class Insights:
     async def days(self, patient: Patient, limit: int = 180) -> list[dict]:
         b = await self.bundle(patient)
         out = []
+        worse = worse_days(b.records, PATTERN_CONFIG)
         for e, r in list(zip(b.entries, b.records))[-limit:]:
             out.append({
+                "worse": e.day in worse,
                 "date": e.day.isoformat(), "index": e.index.score, "stools": e.stool.count, "pain": e.pain,
                 "wellbeing": e.wellbeing, "blood": e.stool.blood, "sleep_hours": e.sleep_hours, "late_night": e.late_night,
                 "stress": e.stress, "medication": e.medication, "period_kind": r.period_kind,
@@ -458,3 +486,199 @@ class Insights:
         in_range = [e for e in w["entries"] if e["date"] >= since.isoformat()]
         return {"latest": w["latest"], "first_in_range": in_range[0] if in_range else None, "weigh_ins": len(in_range),
                 "changes": w["changes"], "loss": w["loss"]}
+
+    # ------------------------------------------------------------ story mode (roadmap F5)
+
+    async def story(self, patient: Patient) -> dict:
+        """What the Pattern Finder knew after week 2, 4, 6 ... of the diary, rerun on the diary up to each
+        step; for a simulated persona, the hidden truth to reveal at the end."""
+        b = await self.bundle(patient)
+        if "story" not in b.cache:
+            final = self._patterns(b, "all") if len(b.records) >= MIN_DAYS_FOR_PATTERNS else None
+            b.cache["story"] = await asyncio.to_thread(story_steps, b.records, PATTERN_CONFIG, final=final)
+        steps = b.cache["story"]
+        worse = worse_days(b.records, PATTERN_CONFIG)
+        out_steps = []
+        for st in steps:
+            counts = {label: sum(1 for r in st.results if r.label == label) for label in (LIKELY, POSSIBLE, "not_linked", "not_enough_data")}
+            out_steps.append({
+                "week": st.week, "until": st.until.isoformat(), "days_logged": st.days_logged, "enough_data": st.enough_data,
+                "is_now": st.is_now, "counts": counts,
+                "found": [{"factor": r.factor, "label": r.label, "probability": r.probability, "basis": r.basis or None,
+                           "exposures": r.exposures} for r in st.results if r.label in (LIKELY, POSSIBLE)],
+            })
+        return {
+            "index_name": b.index, "min_days": MIN_DAYS_FOR_PATTERNS, "version": PATTERN_CONFIG.version,
+            "timeline": [{"date": r.day.isoformat(), "index": r.index, "worse": r.day in worse} for r in b.records],
+            "steps": out_steps, "truth": self._truth(patient, b, steps), "is_synthetic": patient.is_synthetic,
+        }
+
+    def _truth(self, patient: Patient, b: Bundle, steps) -> dict | None:
+        sim = self.simulations.get(patient.id)
+        if sim is None or not patient.is_synthetic or not steps:
+            return None
+        final = {r.factor: r for r in steps[-1].results}
+
+        def first_likely(factor: str) -> int | None:
+            return next((st.week for st in steps if any(r.factor == factor and r.label == LIKELY for r in st.results)), None)
+
+        factors = [{"factor": f, "how": how, "label": final[f].label if f in final else None,
+                    "first_likely_week": first_likely(f)} for f, how in sim.truth.items()]
+        flagged = [r for r in steps[-1].results if r.label in (LIKELY, POSSIBLE) and r.factor not in sim.truth]
+        companions = {c for f in sim.truth for c in COMPANIONS.get(f, ())}
+        also = [{"factor": r.factor, "label": r.label,
+                 "companion": r.factor in companions or any(o in sim.truth for o in r.overlaps_with)} for r in flagged]
+        beliefs = []
+        for dish_id in sim.beliefs:
+            eaten = [f for e in b.entries for f in e.foods if f.dish_id == dish_id]
+            if not eaten:
+                continue
+            try:
+                comps = self.knowledge.evidence(dish_id, 1.0, 1.0).components
+            except KeyError:
+                continue
+            linked = sorted(f"food:{c.value}" for c, lvl in comps.items() if lvl is not None and lvl >= Level.MEDIUM
+                            and f"food:{c.value}" in final and final[f"food:{c.value}"].label in (LIKELY, POSSIBLE))
+            beliefs.append({"name": eaten[0].name, "name_bn": eaten[0].name_bn, "eaten": len(eaten),
+                            "ticks": sum(1 for f in eaten if f.reactions), "linked": linked})
+        return {"factors": factors, "also_flagged": also, "beliefs": beliefs}
+
+    # ------------------------------------------------------------ why was this day worse? (roadmap F6)
+
+    def _model(self, b: Bundle) -> dose_model.Fitted | None:
+        if "model" not in b.cache:
+            b.cache["model"] = dose_model.fit_model(b.records, PATTERN_CONFIG.ridge)
+        return b.cache["model"]
+
+    async def explain(self, patient: Patient, day: date) -> dict:
+        b = await self.bundle(patient)
+        enough = len(b.records) >= MIN_DAYS_FOR_PATTERNS
+        patterns = {p.factor: p for p in (self._patterns(b, "all") if enough else [])}
+        linked = {f for f, p in patterns.items() if p.label in (LIKELY, POSSIBLE)}
+        one_dish = {}
+        for f in linked:
+            p = patterns[f]
+            if p.group == "food" and p.basis != "day_total":
+                on = [r.index for r in b.records if r.index is not None and exposure(r, f, PATTERN_CONFIG)]
+                off = [r.index for r in b.records if r.index is not None and exposure(r, f, PATTERN_CONFIG) is False]
+                if on and off:
+                    one_dish[f] = round(statistics.mean(on) - statistics.mean(off), 2)
+        ex = explain_day(b.records, day, linked, PATTERN_CONFIG.ridge, self._model(b) if enough else None, one_dish)
+        entries = {e.day: e for e in b.entries}
+        reasons = []
+        for r in ex.reasons:
+            item = {"factor": r.factor, "label": patterns[r.factor].label, "points": r.points, "share": r.share,
+                    "on_day": r.on_day, "day_before": r.day_before, "dose": r.dose, "dose_day_before": r.dose_day_before,
+                    "high_dose": r.high_dose}
+            item.update(self._reason_details(b, entries, r, day))
+            reasons.append(item)
+        return {
+            "date": day.isoformat(), "index_name": b.index, "index": ex.index, "usual": ex.usual, "rise": ex.rise,
+            "worse": ex.worse, "enough_data": ex.enough_data, "food_logged": ex.food_logged, "reasons": reasons,
+            "period_kind": next((r.period_kind for r in b.records if r.day == day), None),
+            "unexplained_share": ex.unexplained_share, "version": PATTERN_CONFIG.version, "is_synthetic": patient.is_synthetic,
+        }
+
+    def _reason_details(self, b: Bundle, entries: dict, r, day: date) -> dict:
+        """The diary facts behind a reason: which dishes, what time she went to bed, which period."""
+        group, _, name = r.factor.partition(":")
+        before = day - timedelta(days=1)
+        if group == "food":
+            comp = Component(name)
+            dishes = []
+            for when, d in (("day", day), ("day_before", before)):
+                e = entries.get(d)
+                for f in (e.foods if e else []):
+                    if not f.dish_id:
+                        continue
+                    try:
+                        level = self.knowledge.evidence(f.dish_id, 1.0, 1.0).components.get(comp)
+                    except KeyError:
+                        continue
+                    if level is not None and level >= Level.MEDIUM:
+                        dishes.append({"name": f.name, "name_bn": f.name_bn, "portion": f.portion, "level": int(level),
+                                       "when": when})
+            dishes.sort(key=lambda x: (x["when"] != "day", -x["level"]))
+            return {"dishes": dishes[:DISHES_PER_REASON]}
+        if r.factor == "sleep:late_night":
+            nights = []
+            for when, d in (("day", day), ("day_before", before)):
+                e = entries.get(d)
+                if e is not None and e.late_night:
+                    nights.append({"when": when, "bedtime": e.sleep.bedtime})
+            return {"nights": nights}
+        if r.factor == "stress:high":
+            return {"stress": [{"when": w, "level": entries[d].stress} for w, d in (("day", day), ("day_before", before))
+                               if d in entries and (entries[d].stress or 0) >= PATTERN_CONFIG.high_stress_at]}
+        if group == "period":
+            return {"period": next((p.name for p in b.stress_periods if p.type == name and p.start <= day <= p.end), None)}
+        return {}
+
+    # ------------------------------------------------------------ 3-day food test (roadmap F7)
+
+    async def food_test(self, patient: Patient, factor: str | None) -> dict:
+        """A test plan for a linked food from the person's own dishes, whether it can be offered, and for a
+        simulated persona the result of simulated test days (labelled simulated)."""
+        b = await self.bundle(patient)
+        enough = len(b.records) >= MIN_DAYS_FOR_PATTERNS
+        patterns = self._patterns(b, "all") if enough else []
+        foods = [p for p in patterns if p.group == "food" and p.label in (LIKELY, POSSIBLE)]
+        chosen = next((p for p in foods if p.factor == factor), None) if factor else (foods[0] if foods else None)
+        base = {"index_name": b.index, "candidates": [{"factor": p.factor, "label": p.label, "basis": p.basis or None}
+                                                      for p in foods],
+                "factor": chosen.factor if chosen else factor, "label": chosen.label if chosen else None,
+                "plan": None, "simulated": None, "is_synthetic": patient.is_synthetic,
+                "rules": {"more_days": ft.MORE_DAYS, "without_days": ft.WITHOUT_DAYS,
+                          "unscored": list(ft.UNSCORED), "min_effect": ft.MIN_EFFECT,
+                          "lead_in_days": ft.LEAD_IN_DAYS}}
+        if not enough:
+            return {**base, "available": False, "reason": "not_enough_data"}
+        if chosen is None:
+            return {**base, "available": False, "reason": "not_linked" if factor else "nothing_linked"}
+        comp = Component(chosen.factor.split(":", 1)[1])
+        if await self.effective_state(patient) == DiseaseState.FLARE:
+            return {**base, "available": False, "reason": "in_flare"}
+        if "stricturing" in patient.phenotypes and comp in STRICTURE_COMPONENTS:
+            return {**base, "available": False, "reason": "stricture"}
+        dishes = self._own_dishes(b)
+        hold = [Component(p.factor.split(":", 1)[1]) for p in foods]
+        plan = ft.make_plan(b.records, dishes, comp, chosen.basis or "one_dish", hold)
+        if plan is None:
+            return {**base, "available": False, "reason": "no_plan"}
+        names = {e_f.dish_id: (e_f.name, e_f.name_bn) for e in b.entries for e_f in e.foods if e_f.dish_id}
+        days = [{"number": d.number, "phase": d.phase, "scored": d.scored, "dose": d.dose,
+                 "foods": [{"dish_id": dish_id, "name": names[dish_id][0], "name_bn": names[dish_id][1], "meal": meal,
+                            "level": int(next(x for x in dishes if x.dish_id == dish_id).components.get(comp) or 0)}
+                           for dish_id, meal in d.foods]} for d in plan.days]
+        out = {**base, "available": True, "reason": None,
+               "plan": {"basis": plan.basis, "target_high": plan.target_high, "target_low": plan.target_low, "days": days,
+                        "held_low": sorted(f"food:{c.value}" for c in hold if c != comp)}}
+        sim = self.simulations.get(patient.id)
+        if sim is not None and patient.is_synthetic:
+            key = ("food_test", chosen.factor)
+            if key not in b.cache:
+                test = await asyncio.to_thread(ft.simulate_test, sim.config, sim.menu, plan)
+                indices = {n + 1: index_for(patient.diagnosis, d.items).score for n, d in enumerate(test)}
+                res = ft.score(plan, indices, ft.noise_sd(b.records))
+                b.cache[key] = {"days": [{"number": n, "index": v} for n, v in indices.items()], "outcome": res.outcome,
+                                "more_average": res.more_average, "without_average": res.without_average,
+                                "difference": res.difference, "probability": res.probability, "noise_sd": res.noise_sd}
+            out["simulated"] = b.cache[key]
+        return out
+
+    def _own_dishes(self, b: Bundle) -> list[ft.Dish]:
+        seen: dict[str, list] = {}
+        for e in b.entries:
+            for f in e.foods:
+                if f.dish_id:
+                    row = seen.setdefault(f.dish_id, [set(), 0])
+                    row[0].add(f.time_of_day)
+                    row[1] += 1
+        out = []
+        for dish_id, (meals, n) in seen.items():
+            try:
+                comps = self.knowledge.evidence(dish_id, 1.0, 1.0).components
+            except KeyError:
+                continue
+            out.append(ft.Dish(dish_id, frozenset(meals), {c: lvl for c, lvl in comps.items() if lvl is not None}, n))
+        return out

@@ -86,6 +86,9 @@ export const api = {
   deleteStressPeriod: (id: string) => raw(`/v1/stress-periods/${id}`, { method: "DELETE" }),
 
   patterns: (scope: string) => json(S.Patterns, `/v1/insights/patterns?scope=${scope}`),
+  story: () => json(S.Story, "/v1/insights/story"),
+  whyDay: (date: string) => json(S.WhyDay, `/v1/insights/day/${date}`),
+  foodTest: (factor?: string) => json(S.FoodTest, `/v1/insights/food-test${factor ? `?factor=${encodeURIComponent(factor)}` : ""}`),
   periods: () => json(S.Periods, "/v1/insights/periods"),
   decidePeriod: (start: string, decision: "confirm" | "reject") =>
     json(S.Periods, "/v1/insights/periods/decision", send("POST", { start, decision })),

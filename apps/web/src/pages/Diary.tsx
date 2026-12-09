@@ -10,6 +10,7 @@ import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { addDays, clock, longDate, nowClock, num, shortDate, slotOf } from "@/lib/format";
 import { PERSONAL_KEYS, useToday } from "@/lib/hooks";
+import { WhyDayPrompt, WhyIfWorse } from "@/components/why";
 import { PORTIONS, REACTIONS, TIMES_OF_DAY, type DiaryBody, type DiaryDay, type DiaryFood, type DiarySaved, type FoodMatch, type UsualFood } from "@/lib/schemas";
 
 const STEPS = ["food", "stool", "feel", "sleep", "review"] as const;
@@ -301,6 +302,7 @@ function Result({ saved, date, onEdit }: { saved: DiarySaved; date: string; onEd
           {entry.completed_late && <Badge>{t("diary.filled_late")}</Badge>}
           {entry.foods.some((f) => f.reactions.length) && <Badge tone="trigger">{t("diary.reaction_logged")}</Badge>}
         </div>
+        {delta >= 2 && <WhyDayPrompt date={date} variant="link" className="mt-3" />}
         <p className="mt-4 text-xs text-ink-faint">{t("diary.index_note", { index: entry.index.name })}</p>
       </Card>
 
@@ -401,6 +403,8 @@ export function Diary() {
           {t("diary.tagged", { name: tag.name })}
         </p>
       ))}
+
+      {day.data.entry && <WhyIfWorse date={date} className="mb-4" />}
 
       {!editable && <p className="mb-4 rounded-xl bg-unsure-soft px-4 py-3 text-sm text-unsure">{t("diary.too_late")}</p>}
 

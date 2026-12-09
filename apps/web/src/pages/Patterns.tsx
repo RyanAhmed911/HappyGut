@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, FileText, Info, NotebookPen, Share2, Stethoscope } from "lucide-react";
+import { ChevronDown, FileText, FlaskConical, History, Info, NotebookPen, Share2, Stethoscope } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { GutGraph } from "@/components/GutGraph";
 import { FactorIcon, PatternCard, RiskCard, useFactorName } from "@/components/insights";
+import { WhyDaySheet } from "@/components/why";
 import { LoadError, useLang, useProfile } from "@/components/shell";
 import { Button, Card, Empty, PageTitle, SectionTitle, Sheet, Skeleton, Tabs } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -36,6 +37,7 @@ export function Patterns() {
   const name = useFactorName();
   const data = patterns.data;
   const [selected, setSelected] = useState<string | null>(null);
+  const [whyDate, setWhyDate] = useState<string | null>(null);
   // Picking a link in the graph or the summary opens its card (unfolding its group if needed).
   const select = (factor: string): void => {
     const label = data?.results.find((r) => r.factor === factor)?.label;
@@ -164,6 +166,7 @@ export function Patterns() {
                             indexName={data.index_name}
                             timeline={data.timeline ?? []}
                             focused={selected === p.factor}
+                            onWhy={setWhyDate}
                           />
                         ))}
                       </div>
@@ -186,6 +189,8 @@ export function Patterns() {
       </div>
 
       <p className="mt-8 rounded-2xl bg-paper-deep/70 p-4 text-sm text-ink-soft">{t("patterns.footer")}</p>
+
+      <WhyDaySheet date={whyDate} open={whyDate !== null} onOpenChange={(o) => !o && setWhyDate(null)} />
 
       <Sheet open={how} onOpenChange={setHow} title={t("patterns.how_title")}>
         <ol className="space-y-3 text-[15px] text-ink-soft">
@@ -267,6 +272,18 @@ function Summary({ data, onSelect }: { data: PatternsData; onSelect: (factor: st
           <p className="mt-2 text-xs text-ink-soft">{t("patterns.hunches_note")}</p>
         </div>
       )}
+
+      <Link
+        to="/patterns/story"
+        className="mt-4 flex items-center gap-3 rounded-xl border border-brand/25 bg-brand-tint px-3.5 py-3 text-sm transition hover:border-brand/50"
+      >
+        <History className="h-5 w-5 shrink-0 text-brand" />
+        <span className="flex-1">
+          <span className="block font-semibold text-ink">{t("patterns.story_cta")}</span>
+          <span className="text-[13px] text-ink-soft">{t("patterns.story_cta_sub")}</span>
+        </span>
+        <span className="font-semibold text-brand">→</span>
+      </Link>
     </div>
   );
 }
@@ -276,6 +293,7 @@ function NextSteps() {
   const { t } = useTranslation();
   const steps = [
     { icon: NotebookPen, text: t("patterns.next_log"), to: "/diary", cta: t("patterns.next_log_cta") },
+    { icon: FlaskConical, text: t("patterns.next_test"), to: "/patterns/test", cta: t("patterns.next_test_cta") },
     { icon: FileText, text: t("patterns.next_report"), to: "/report", cta: t("patterns.next_report_cta") },
     { icon: Stethoscope, text: t("patterns.next_dietitian") },
   ];

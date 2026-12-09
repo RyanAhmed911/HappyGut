@@ -5,11 +5,12 @@ import { Link } from "react-router";
 import { RiskCard, TrendChart } from "@/components/insights";
 import { TodayCare } from "@/components/care";
 import { TodayWeight } from "@/components/weight";
+import { WhyDayPrompt } from "@/components/why";
 import { LoadError, useLang, useProfile } from "@/components/shell";
 import { Card, SectionTitle, Skeleton } from "@/components/ui";
 import { VerdictDot } from "@/components/verdict";
 import { api } from "@/lib/api";
-import { dayOfTimestamp, longDate, num, shortDate, timeOfDay } from "@/lib/format";
+import { addDays, dayOfTimestamp, longDate, num, shortDate, timeOfDay } from "@/lib/format";
 import { keys, useDishName, useToday } from "@/lib/hooks";
 
 export function Today() {
@@ -29,6 +30,9 @@ export function Today() {
   const entry = diary.data?.entry;
   const upcoming = risk.data?.upcoming_periods[0];
   const recent = checks.data?.slice(0, 4) ?? [];
+  // The last diary day, if it was worse than usual and recent (yesterday or the day before): offer "why?".
+  const lastDay = days.data?.days.at(-1);
+  const recentWorse = lastDay?.worse && today && lastDay.date >= addDays(today, -2) ? lastDay.date : null;
   const checkedToday = checks.data?.filter((c) => today && dayOfTimestamp(c.created_at) === today).length ?? 0;
 
   return (
@@ -101,6 +105,7 @@ export function Today() {
           </p>
         </Link>
       </div>
+      {recentWorse && <WhyDayPrompt date={recentWorse} className="mt-4" />}
       <TodayCare />
       <TodayWeight />
 
@@ -131,7 +136,7 @@ export function Today() {
           days.data.days.length ? (
             <>
               <TrendChart days={days.data.days} periods={periods.data.periods} activeAt={periods.data.thresholds.active_at} height={170} />
-              <p className="mt-1 px-1 text-xs text-ink-faint">{t("gut.chart_note", { index: periods.data.index_name, at: num(periods.data.thresholds.active_at, lang) })}</p>
+              <p className="mt-1 px-1 text-xs text-ink-faint">{t("gut.chart_note", { index: periods.data.index_name, full: t(`gut.index_full_${periods.data.index_name}`), at: num(periods.data.thresholds.active_at, lang) })}</p>
             </>
           ) : (
             <p className="py-6 text-center text-sm text-ink-soft">{t("gut.no_days")}</p>

@@ -1,8 +1,9 @@
-import { BedDouble, Brain, CalendarClock, ChevronDown, Cpu, GraduationCap, Pill, TrendingUp, Utensils } from "lucide-react";
+import { BedDouble, Brain, CalendarClock, ChevronDown, Cpu, FlaskConical, GraduationCap, Pill, TrendingUp, Utensils } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { cn } from "@/lib/cn";
-import { clock, num, shortDate } from "@/lib/format";
+import { addDays, clock, num, shortDate } from "@/lib/format";
 import { factorKey } from "@/lib/i18n";
 import type { DaySummary, Pattern, PatternLabel, PatternRecent, Risk, RiskDriver, TimelineDay } from "@/lib/schemas";
 import { DayStrip, MARK } from "./PatternCharts";
@@ -259,7 +260,7 @@ function RateBar({ rate, tone, label, value }: { rate: number; tone: string; lab
   );
 }
 
-function RecentDay({ r, group }: { r: PatternRecent; group: string }) {
+function RecentDay({ r, group, onWhy }: { r: PatternRecent; group: string; onWhy?: (date: string) => void }) {
   const { t } = useTranslation();
   const lang = useLang();
   const what =
@@ -290,17 +291,31 @@ function RecentDay({ r, group }: { r: PatternRecent; group: string }) {
     <li className="grid grid-cols-[3.25rem_1fr] items-start gap-x-3 py-1.5 sm:grid-cols-[3.5rem_1fr_auto]">
       <span className="pt-0.5 text-xs font-semibold text-ink-soft tabular-nums">{shortDate(r.date, lang)}</span>
       <span className="min-w-0 text-[13px] text-ink">{what || "—"}</span>
-      <Badge
-        tone={r.outcome === "worse" ? "trigger" : r.outcome === "fine" ? "ok" : "unsure"}
-        className="col-start-2 mt-1 justify-self-start sm:col-start-auto sm:mt-0 sm:justify-self-end"
-      >
-        {outcome}
-      </Badge>
+      <span className="col-start-2 mt-1 flex items-center gap-2 justify-self-start sm:col-start-auto sm:mt-0 sm:justify-self-end">
+        <Badge tone={r.outcome === "worse" ? "trigger" : r.outcome === "fine" ? "ok" : "unsure"}>{outcome}</Badge>
+        {r.outcome === "worse" && onWhy && (
+          <button type="button" onClick={() => onWhy(addDays(r.date, r.worse_after_days ?? 0))} className="text-xs font-semibold text-brand underline-offset-2 hover:underline">
+            {t("why.short")}
+          </button>
+        )}
+      </span>
     </li>
   );
 }
 
-export function PatternCard({ p, indexName, timeline = [], focused = false }: { p: Pattern; indexName: string; timeline?: TimelineDay[]; focused?: boolean }) {
+export function PatternCard({
+  p,
+  indexName,
+  timeline = [],
+  focused = false,
+  onWhy,
+}: {
+  p: Pattern;
+  indexName: string;
+  timeline?: TimelineDay[];
+  focused?: boolean;
+  onWhy?: (date: string) => void;
+}) {
   const { t } = useTranslation();
   const lang = useLang();
   const name = useFactorName();
@@ -363,7 +378,7 @@ export function PatternCard({ p, indexName, timeline = [], focused = false }: { 
           <h4 className="mb-1 text-xs font-bold uppercase tracking-[0.06em] text-ink-faint">{t("patterns.recent_title")}</h4>
           <ul className="divide-y divide-line">
             {p.recent!.map((r) => (
-              <RecentDay key={r.date} r={r} group={p.group} />
+              <RecentDay key={r.date} r={r} group={p.group} onWhy={onWhy} />
             ))}
           </ul>
         </section>
@@ -394,6 +409,14 @@ export function PatternCard({ p, indexName, timeline = [], focused = false }: { 
           {p.overlaps_with.length > 0 && (
             <div className="rounded-lg bg-saffron-soft px-3 py-2 text-caution">
               {t("patterns.overlap", { list: p.overlaps_with.map(name).join(lang === "bn" ? " ও " : ", ") })}
+            </div>
+          )}
+          {p.group === "food" && (p.label === "likely_contributor" || p.label === "possible") && (
+            <div className="pt-1">
+              <Link to={`/patterns/test?factor=${encodeURIComponent(p.factor)}`} className="inline-flex items-center gap-1.5 font-semibold text-brand">
+                <FlaskConical className="h-4 w-4" />
+                {t("patterns.test_cta")} →
+              </Link>
             </div>
           )}
         </dl>

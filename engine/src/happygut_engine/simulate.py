@@ -116,6 +116,9 @@ class SimConfig:
     # realism generator: without portions or dose effects the rest of the history is unchanged; with
     # them, the extra dish changes the day's totals and so the history from then on.
     daily_foods: tuple[tuple[str, str, float], ...] = ()
+    # Whole-day menus (day offset -> (dish, meal) pairs, normal portions), e.g. the days of a planned food test.
+    # They replace the day's random meals and daily habits.
+    fixed_days: Mapping[int, tuple[tuple[str, str], ...]] = field(default_factory=dict)
 
 
 PORTIONS = ((0.6, 0.25), (1.0, 0.55), (1.5, 0.20))  # (portion, probability)
@@ -212,7 +215,8 @@ def simulate(config: SimConfig, menu: Sequence[MenuItem]) -> list[SimDay]:
             stress = 3
 
         meals: list[tuple[MenuItem, str]] = []
-        for meal in TIMES_OF_DAY:
+        fixed = config.fixed_days.get(d)
+        for meal in TIMES_OF_DAY if fixed is None else ():
             item = None
             if meal == "evening" and d in config.forced_foods:
                 for name in config.forced_foods[d]:
@@ -231,10 +235,12 @@ def simulate(config: SimConfig, menu: Sequence[MenuItem]) -> list[SimDay]:
                 side = pick(pool, meal) or pick(plain, meal)
                 if side is not None and side.name not in {m.name for m, _ in meals}:
                     meals.append((side, meal))
-        for name, meal, chance in config.daily_foods:
+        if fixed is not None:
+            meals = [(by_name[name], meal) for name, meal in fixed]
+        for name, meal, chance in config.daily_foods if fixed is None else ():
             if name in by_name and name not in {m.name for m, _ in meals} and rr.random() < chance:
                 meals.append((by_name[name], meal))
-        portions = [portion() for _ in meals]
+        portions = [portion() for _ in meals] if fixed is None else [1.0] * len(meals)
 
         # Symptom load
         load = config.baseline_load + rng.gauss(0, config.noise) + carry

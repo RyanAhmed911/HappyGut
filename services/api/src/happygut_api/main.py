@@ -457,6 +457,21 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise HTTPException(422, "bad_scope")
         return await s.insights.patterns(patient, scope)
 
+    @app.get("/v1/insights/story")
+    async def story(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        return await s.insights.story(patient)
+
+    @app.get("/v1/insights/day/{day}")
+    async def why_day(day: date, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        if day > s.insights.today():
+            raise HTTPException(422, "future_date")
+        return await s.insights.explain(patient, day)
+
+    @app.get("/v1/insights/food-test")
+    async def food_test(factor: str | None = Query(default=None, pattern=r"^food:[a-z_]+$"),
+                        patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        return await s.insights.food_test(patient, factor)
+
     @app.get("/v1/insights/periods")
     async def periods(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
         return await s.insights.periods(patient)
