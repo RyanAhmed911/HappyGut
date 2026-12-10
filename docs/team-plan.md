@@ -28,6 +28,30 @@ We have 4 build days (9–12 Dec) × 4 people = **16 person-days**, minus about 
 | | Consent draft, Bangla and English | Nusayba |
 | **After the 15th** | Pooled priors and hierarchical model, "cluster" label, gram-level doses, all 109 dishes, recipe dataset ingestion, flare model on v0.2, sensitivity analysis, Eval Lab page, photo portion study, onboarding tour, Postgres diary storage, real-user pilot and ethics review | — |
 
+## Status on 10 Dec
+
+What's in git (the only status we can check from the repo; work kept elsewhere isn't counted here):
+
+| Owner | Done | Not in the repo yet |
+|---|---|---|
+| Raiyan | Story mode, "why was this day bad?", the 3-day food test, and its accuracy on 200 untuned simulated patients ([`../evals/FOOD_TEST.md`](../evals/FOOD_TEST.md)); on branch `feat/story-why-food-test`, waiting to merge after `feat/realistic-simulator` | Merging both into `main` |
+| Tajvi | — | Licences in `03-data.md`, ingredient amounts for the ~30 demo dishes, FODMAP levels, local portions, Bangla pass (13 Dec) |
+| Zarin | — | Mistakes chart, learning curve, live link (due 11 Dec) |
+| Nusayba | — | Claims list, clinician call, usability test, consent draft, slides, script, backup video, Q&A |
+
+## Proposed after the judging review (10 Dec)
+
+The judges give points for RAG and for picking a different model for each task. We have neither at runtime yet. The full review, with a scorecard and sources, is in [`research/judging-review.md`](research/judging-review.md). These are proposals: agree them in the morning meeting before anyone starts, and they come after merging and the live link.
+
+| What | Owner | Effort |
+|---|---|---|
+| Model router: a model per task (photo, typed meal, explanation), steps up to a stronger model only when needed, logs why; a "How this answer was made" panel | Raiyan; Zarin builds a 60-meal test in Bangla and English | ~1 day |
+| Hybrid RAG on the 7 CC BY papers our Rule Cards cite (more only after their licences are recorded), shown in the meal explanation; "Not sure" when nothing relevant is found; recall@5, MRR and faithfulness against keyword-only search | Raiyan builds; Tajvi finds and records papers; Zarin measures | ~1–1.5 days |
+| AI transparency page: each model, what data it sees, its measured accuracy; mapped to WHO guidance and Bangladesh's data protection ordinance; export and delete my data | Nusayba writes; Raiyan builds | ~half a day |
+| NRB or international collaborator with a named role (criterion 5 names it) | Nusayba | People work |
+| Prices in BDT, first clinics, proof of demand | Nusayba with Tajvi | No code |
+| "Ask HappyGut" assistant | Raiyan | Only if router and RAG are merged by 12 Dec |
+
 ## Who owns what
 
 | Stream | Owner | Owns | Demo moment it delivers |
