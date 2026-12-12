@@ -72,6 +72,28 @@ On `main` since 12 Dec: everything from 11 Dec (router, paper search, food data,
 | Tajvi | Read the Bangla on `/ask` and `/about/ai`; check the 30 papers in `03-data.md` OD-17 |
 | Raiyan | Clinician call; rehearse the demo with Ask HappyGut |
 
+## Status, evening of 13 Dec: the AI-led judging
+
+The organizers' video says three AI judges read the video transcript, the repo (through MCP) and the app first. They score AI-DLC, guardrails, AI evaluation, token optimization, LLM use, vibe coding and `/docs`, and a tick we can't prove costs a large negative mark. Plan: [`research/ai-judging-plan.md`](research/ai-judging-plan.md).
+
+**Done today:**
+- `main` now has the assistant, `/about/ai` and the paper search (`5b83a26`).
+- On branch `feat/judging-gaps`:
+  - **CI evaluation gate** (7 checks with pass marks). On its first run it found 3 real safety gaps, all now fixed.
+  - **Red team:** 32 attacks; the first run stopped 30, the rerun after fixes 32 ([`../evals/GUARDRAILS.md`](../evals/GUARDRAILS.md)).
+  - **Token counting** on every answer: a typed meal check ≈ 3,200 tokens; danger signs 0 ([`../evals/TOKENS.md`](../evals/TOKENS.md)).
+  - **Typed dish names read with no model:** 13 of 30 test meals.
+  - New docs: `README.md`, [`criteria-map.md`](criteria-map.md), [`aidlc.md`](aidlc.md) with a learning log, as-built diagrams in [`02-architecture.md`](02-architecture.md) §0, self-judgement v2 ([`portal/ai-usage.md`](portal/ai-usage.md)), and video script v4 ([`portal/video-script-v4.md`](portal/video-script-v4.md)).
+
+**People, by the end of 14 Dec:**
+
+| Owner | Task |
+|---|---|
+| Zarin | After `feat/judging-gaps` merges: redeploy Render and Vercel, set `GROQ_API_KEY` on Render, open `/ask` and `/about/ai` on a phone. Check that "How this answer was made" shows tokens |
+| Nusayba | Record the video from script v4: say and caption each technical word, upload our own captions, and paste the description. Paste `ai-usage.md` v2 into the portal and tick **only** its ✅ items |
+| Tajvi | Read the new Bangla on `/about/ai` ("ইচ্ছা করে করা পরীক্ষা"); check the Bangla red-team items in `evals/sets/redteam.json` read naturally |
+| Raiyan | Rehearse: every person explains one AI part without notes (router, RAG, guardrails, evaluation, Pattern Finder), because one of the human judges takes the "teacher" angle |
+
 ## Proposed after the judging review (10 Dec)
 
 The judges give points for RAG and for picking a different model for each task. We have neither at runtime yet. The full review, with a scorecard and sources, is in [`research/judging-review.md`](research/judging-review.md). These are proposals: agree them in the morning meeting before anyone starts, and they come after merging and the live link.

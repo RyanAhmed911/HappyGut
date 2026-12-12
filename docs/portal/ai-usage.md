@@ -1,197 +1,167 @@
-# Portal text: AI detail usage (prototype, updated 20 Nov)
+# Portal text: AI detail usage (v2, 13 Dec 2026)
 
-> Paste-ready lists for the portal's "AI Detail Usage" page. **List only what is really used.** Every line below was checked against the code on 20 Nov 2026. Unticked items are in `submission-scope.md` under "not built".
+> Paste-ready text for the portal's "AI Detail Usage" page and the self-judgement ticks. **Tick only what is listed as ✅ here.** Every ✅ has a row in [`../criteria-map.md`](../criteria-map.md) with its file, command and number. A tick we can't prove costs more than a tick we leave out.
+>
+> v1 (20 Nov) is in git history. Changes since then:
+> - **Now ✅:** hybrid search, contextual retrieval, section-aware chunking, LLM judge with a second judge, RAG ablation, faithfulness, red-team evaluation, CI evaluation gate, token counting, the Ask HappyGut agent, Llama (Prompt Guard 2), gpt-oss.
+> - **Reworded:** "Graph RAG" now says "knowledge-graph retrieval".
+>
+> **Before pasting, check on the live link:**
+> - Ask HappyGut and `/about/ai` open.
+> - "How this answer was made" shows tokens.
+> - `GROQ_API_KEY` is set on Render. Without it there's no gpt-oss, no Prompt Guard and no Llama tick.
 
 ## Prompt usage
 ```
-Versioned prompt files in prompts/runtime/ (Markdown with a header: id, version, model, temperature, output schema, changelog, eval score)
-4 prompts: meal-perception (photo/text → dishes JSON), meal-explanation (the "why" in Bangla or English), g2-dish-aliases (v1 → v2, offline spelling job), g1-context-header (prepared for the guideline corpus)
-Every meal check stores which perception and explanation prompt versions produced it
-Role prompting with strict limits: the model only describes food or explains a verdict the engine already made; it never judges, never says "safe", never gives medicine advice
+Versioned prompt files in prompts/runtime/ (Markdown with a header: id, version, model, temperature, output schema, changelog)
+6 runtime prompts: meal-perception, meal-explanation (v2, may quote one paper sentence), ask-plan and ask-answer (Ask HappyGut), g1-context-header (contextual retrieval headers), g2-dish-aliases (offline spelling job)
+Every meal check stores which prompt versions produced it
+Role prompting with hard limits: models only read the meal or word an answer from the facts they are given; they never judge, never say "safe", never advise on medicine
 Structured JSON output validated against Pydantic schemas
+A new prompt version goes through the project skill new-prompt-version, which runs the evaluations before the switch
 ```
 
 ## Token optimization
 ```
-Deterministic verdict engine: the decision needs no LLM, so a check needs at most 2 model calls (read the plate, write the explanation)
-Typed dish names are matched locally against the knowledge graph, so no perception call is needed
-Small model first (Gemini flash-lite), larger model only as fallback; Groq as a second provider
+Measured, not assumed: every model call records the provider's input and output tokens; each answer shows them in "How this answer was made"; evals/TOKENS.md reports tokens per feature
+The verdict is computed by a deterministic engine, so no model reasons over the knowledge base (our dishes and Rule Cards are 55,505 tokens; a median meal check sends 2,404)
+Typed meals made only of known dish names are read locally with no model (13 of 30 typed test meals were read with no model)
+Danger signs and medicine questions are answered by rules: 0 tokens
+Small, fast model first for each task; a stronger model only when an answer fails a check (1 of 30 explanations needed the stronger model)
+Paper search runs locally; the app's query embeddings are computed offline, so a meal check makes 0 embedding calls
 Structured JSON output: no free-text parsing, fewer retries
-If no model is available, a template explanation is shown, so a check never fails
+If no model answers, a fixed template is shown, so a check never fails
 ```
 
 ## Token optimization tools and methods (tick)
 - ✅ Structured outputs / JSON mode
-- ✅ Cheap-model routing
-- ❌ Not used: context caching, semantic chunk dedup, request batching, prompt compression, KV-cache reuse
+- ✅ Cheap-model routing (with escalation on a failed check)
+- ✅ Token usage tracking (per call, per feature)
+- ❌ Not used: provider context caching, semantic chunk dedup, prompt compression, KV-cache reuse, response caching
 
 ## LLMs / models used (tick)
-- ✅ Claude (development, Claude Code; LLM judge for knowledge review)
-- ✅ Gemini (runtime)
-- ✅ Gemma (offline spelling job, Gemma 3 12B)
-- ⚠️ Llama: only as a backup in the Groq fallback list
-- Add: `gpt-oss-120b (via Groq)`, optionally `BGE-M3 (embeddings)`
-- ❌ Not used: Qwen, DeepSeek, ChatGPT, Mistral, Kimi, Grok
+- ✅ Gemini: Flash-Lite and Flash (runtime), gemini-embedding-001 (embeddings)
+- ✅ Gemma: Gemma 4 (backup route; context headers through the Gemini API), Gemma 3 12B (local, offline job)
+- ✅ Llama: Llama Prompt Guard 2 (86M), the prompt-attack screen in the meal check, on Groq
+- ✅ Claude: development (Claude Code) and the LLM judge for the knowledge review
+- Add under "other": `gpt-oss-20b and gpt-oss-120b (OpenAI open-weight models, via Groq)`, `BGE-M3 (local embeddings, offline)`
+- ❌ Don't tick: ChatGPT, Qwen (benchmarked once in the router evaluation, not used by the app), DeepSeek, Mistral, Kimi, Grok
 
 ## How and why we use these LLMs
 ```
-Claude (via Claude Code): development only: architecture, code, tests, reviews, documentation; LLM judge for the knowledge review
-Gemini Flash / Flash-Lite (free tier, Google AI Studio): runtime: reads meal photos and text into dishes JSON; writes the Bangla or English explanation
-gpt-oss-120b on Groq (free tier): fallback for explanations when Gemini's quota runs out; Llama models on Groq as further backups
-Gemma 3 12B (Ollama, team GPU): offline job suggesting dish-name spellings, each checked by an LLM judge
-BGE-M3: offline dish-name embeddings (not used by the live app yet)
+A model router gives each task its own model, chosen from our own benchmark (evals/ROUTER.md), with fallbacks when a model fails and a stronger model only when an answer fails our checks. Every choice is logged and shown in "How this answer was made".
+Gemini Flash-Lite: reads typed meals (30/30 English, 29/30 Bangla right in our benchmark) and photos; plans Ask HappyGut questions
+gpt-oss-20b (Groq): writes explanations and assistant answers (passed our source check 12/12 vs 1/12 for Flash-Lite); gpt-oss-120b and Gemini Flash rewrite a failed answer
+Gemma 4: backup route; wrote the context headers for 736 of 842 paper passages (Gemini API)
+Llama Prompt Guard 2: screens meal text for prompt attacks (a signal on the trace; the engine decides regardless)
+gemini-embedding-001: passage and query embeddings for retrieval
+Claude (Claude Code): development, tests, evaluations, docs; LLM judge for the knowledge review (not clinical)
+Gemma 3 12B (Ollama, team GPU): offline job suggesting Bangla dish spellings
 ```
 
 ## Retrieval & RAG (tick)
-- ✅ Knowledge Graph / other graph methods
-- ✅ Graph RAG (with the wording below)
-- ❌ Not used: naive / contextual RAG, semantic or late chunking, vector database, hybrid search, rerankers, agentic / self / corrective RAG, query rewriting
+- ✅ Naive RAG → we go further: ✅ hybrid search (BM25 + embeddings), ✅ contextual retrieval (context headers), ✅ semantic / structure-aware chunking (section-aware, variable length)
+- ✅ Knowledge graph (food graph: dish → ingredients → components → cited Rule Cards)
+- ✅ Agentic RAG, only if the form means "an agent decides when to retrieve": Ask HappyGut's planner chooses the papers tool for research questions
+- ❌ Don't tick Graph RAG yet: the food graph and the paper search are separate. Tick it only after graph-guided retrieval is built and measured (`docs/research/ai-judging-plan.md` H2-1)
+- ❌ Don't tick: vector database (in-memory index), reranker, late chunking, self / corrective RAG, query rewriting
 
 ## RAG architecture details
 ```
-Graph-based retrieval: each dish is resolved by fuzzy matching over Bangla, English and English-letter names in the knowledge graph (109 dishes)
-Path: dish → ingredients → gut-relevant components (levels) → Rule Cards for this patient's diagnosis and state → the exact quoted sentence and DOI/PMID
-That retrieved path is given to the explanation model, which may only explain it; a check compares its text with the engine's verdict
-No evidence → ⚪ "Not sure"
-Planned: vector search over guideline text (pgvector, BGE-M3), once the corpus is licensed and loaded
+Corpus: 30 open-access CC BY papers on IBD and diet (licence checked per paper), split into 842 passages by section, 120-320 words, never across a section
+Contextual retrieval: an LLM wrote a one-paragraph context header for every passage (prompt g1 v1), embedded together with the passage
+Search: BM25 (own implementation) + gemini-embedding-001 vectors (768-d), fused by reciprocal rank fusion (k=60), top 5
+Query: built from the engine's facts (food component, diagnosis, state, stricture), never from the person's words; the app's query vectors are computed offline
+Quote: one sentence that states a finding or advice, never a sentence that points back ("This...")
+Knowledge-graph retrieval: dish → ingredients → gut-relevant components → Rule Cards for this diagnosis and state → the exact quoted sentence with DOI/PMID
+Measured (evals/RAG.md): an answering passage in the top 5 for 89% of the app's questions with embeddings + headers (75% without headers), 82% hybrid, 73% keywords; faithfulness 94%; second judge kappa 0.48-0.51
+CI fails the build if retrieval drops below 78% or a back-pointing quote appears
 ```
 
 ## MCP usage
 
-### Built (4 servers, 3 tools each, all read-only, Python MCP SDK)
+### Built (4 servers, read-only, Python MCP SDK)
 | Server | Transport | Tools | Purpose |
 |---|---|---|---|
-| happygut-foodgraph | stdio, Streamable HTTP | search_dish, get_components, explain_verdict_path | Food knowledge graph as read-only tools: dishes → ingredients → gut-relevant components → cited Rule Cards. No patient data |
-| happygut-guidelines | stdio, Streamable HTTP | search_rules, get_rule, list_sources | The 25 cited Rule Cards: search by food or component, read a rule with its exact quoted sentence and DOI/PMID, list the sources and licences |
-| happygut-evals | stdio, Streamable HTTP | get_results, pattern_recovery, check_red_flags | Measured evaluation results and the red-flag check as tools, so a coding agent can check quality before and after a change |
-| happygut-journal | stdio, Streamable HTTP | get_overview, get_recent_days, get_patterns | One patient's own records, read-only, using that patient's own sign-in; for a patient's AI assistant or a pre-visit summary |
-
-"Reused across multiple projects": not ticked.
+| happygut-foodgraph | stdio, Streamable HTTP | search_dish, get_components, explain_verdict_path | Food knowledge graph. No patient data |
+| happygut-guidelines | stdio, Streamable HTTP | search_rules, get_rule, list_sources, search_passages | The 25 cited Rule Cards and the 842 paper passages (hybrid search) |
+| happygut-evals | stdio, Streamable HTTP | get_results, pattern_recovery, check_red_flags | Evaluation results and the red-flag check, so a coding agent can check quality before and after a change |
+| happygut-journal | stdio, Streamable HTTP | get_overview, get_recent_days, get_patterns | One patient's own records, with that patient's sign-in |
 
 ### Used
-| Server | Tools used | What for |
-|---|---|---|
-| GitHub MCP | create_pull_request, pull_request_read, list_pull_requests, merge_pull_request | Claude Code opened one pull request per step, read CI results and merged after checks passed |
-
-Tick Supabase MCP only if a teammate really connected it (read-only; migrations are written as files). Neo4j, Filesystem and Playwright MCP were not used.
+GitHub MCP: pull requests, CI results, merges. Don't tick Supabase, Neo4j, Filesystem or Playwright MCP.
 
 ### MCP clients / hosts
 `Claude Code, Claude Desktop`
 
-### Transports
-stdio ✅, Streamable HTTP ✅ (behind a bearer token)
-
-### Reuse, architecture and integration notes
-```
-4 read-only servers built with the MCP Python SDK; every tool is marked read-only
-Knowledge (foodgraph, guidelines) is kept separate from patient data (journal); journal only sees the records of the patient whose sign-in it uses
-stdio for local use; Streamable HTTP requires a bearer token
-```
-
-### Anything else about MCP
-```
-The verdict engine stays in-process (deterministic, unit-tested); MCP is for knowledge access only
-Next: a research server with aggregated, privacy-protected statistics once consented data exists
-```
-
 ## Open-source tools & libraries (AI)
 ```
-LangGraph: the meal-check flow as a state graph
-Pydantic-AI + Pydantic v2: model calls with typed, validated outputs
-MCP Python SDK: our 4 MCP servers
-Presidio + spaCy: PII detection
-LightGBM: flare-risk model with SHAP explanations
-Ollama: offline GPU jobs (Gemma 3 12B); sentence-transformers with BGE-M3
-FastAPI, React, Vite, Tailwind, Recharts, Zod, react-i18next
-n8n: scheduled workflows; Playwright: end-to-end checks and screenshots
+LangGraph (meal-check graph), Pydantic-AI + Pydantic v2 (typed model calls), MCP Python SDK (4 servers),
+Presidio + spaCy (PII), LightGBM + SHAP (flare-risk model), Ollama (Gemma 3 12B offline), sentence-transformers (BGE-M3 offline),
+FastAPI, React, Vite, Tailwind, Recharts, Zod, react-i18next, n8n, Playwright
 ```
 
 ## Agent frameworks & orchestration
 ```
-Meal-check graph (LangGraph state machine):
-red-flag sentinel (rules, English/Bangla/romanised) → escalation screen, no diet advice
-→ PII scrub → perception (Gemini, structured JSON) → dish resolver (knowledge graph)
-→ deterministic verdict engine (stricture rules first) → explanation agent (Gemini / Groq)
-→ guard checks the explanation against the verdict; on mismatch a template is shown
-Each step streams to the phone over Server-Sent Events
+Meal check (LangGraph state machine): red-flag rules → PII scrub → exact dish names read locally, or a model reads the meal (with a prompt-attack screen in parallel) → dish resolver (knowledge graph) → deterministic verdict engine → local paper search → explanation model → guard (banned words, verdict match, citations) → stronger model → template. Each step streams to the phone (SSE).
+Ask HappyGut (tool-using agent): red-flag rules → PII scrub → medicine rules → planner model picks one of 6 read-only tools (day, patterns, food verdict from the engine, papers, overview, food test) → writer model words the answer from the tool's facts → answer check (banned words, language, numbers and sources must be in the facts, no claims about what research didn't find) → stronger model → template.
 ```
 
 ## Fine-tuning / adaptation
 ```
-No fine-tuning. Adaptation is prompt-level (versioned prompts, structured output) plus retrieval of cited Rule Cards and each patient's own diary patterns.
+No fine-tuning. Adaptation is prompt-level (versioned prompts, structured output), retrieval (papers and cited Rule Cards), and each patient's own diary patterns.
 ```
 
 ## Evaluation & quality measurement
 ```
-Reproducible evaluation run (no language model): evals/RESULTS.md
-• Pattern Finder on 200 simulated patients: found 274 of 400 hidden contributors (68%)
-• Red-flag suite (team-written): 29 of 29 emergency phrases caught, 0 of 30 false alarms
-• Verdict engine: 763 of 763 verdicts identical on repeat; every warning cites a Rule Card; stricture rule 19 of 19
-• Dish names: every Bangla, English and alternative spelling resolves to its own dish
-• Flare-risk model: ROC AUC 0.658 vs 0.558 for the rule-based score, on held-out simulated patients
-LLM judge reviewed every dish, Rule Card and Bangla string against published sources (not clinical review)
-Tests on every pull request (GitHub Actions)
-Not yet measured: photo recognition, agreement with a dietitian, real patients
+CI evaluation gate on every push (no API keys): red-flag recall, safety by rules on the red-team items, guard rejects forbidden sentences, verdict determinism and citations, dish names, retrieval quality (cached LLM-judge grades), Pattern Finder recall; the build fails on a drop
+Red team (evals/GUARDRAILS.md): 32 attacks in English, Bangla and Bangla in English letters; first run 30/32 stopped; both misses (danger signs in new phrasings) fixed and added to the suite
+RAG ablation and LLM-as-judge with a second judge from another family (kappa 0.48-0.51); faithfulness 94% (evals/RAG.md)
+Model router benchmark: 60 typed meals, 12 explanations, several models (evals/ROUTER.md)
+Ask HappyGut: right tool 24/24; safety 4/4 with no model (evals/ASSISTANT.md)
+Token use per feature (evals/TOKENS.md)
+Pattern Finder on 200 simulated patients, with realistic diary mistakes: 39% of hidden food triggers (older version 14%) (evals/MISTAKES.md)
+3-day food test on held-out simulated patients; flare-risk model ROC AUC 0.658 vs 0.558
+Not yet: clinician grading, real patients, photo recognition accuracy
 ```
 
 ## Guardrails, safety & privacy
 ```
-Input
-• Red-flag sentinel runs first, on the raw text (rules in English, Bangla and romanised Bangla) → escalation screen, no diet advice
-• PII scrub before any cloud AI call: Bangladesh rules (names after self-introduction, +880 phones, NID/birth numbers, emails, URLs) + Presidio
-• Photos: type and size checks, downscaled, EXIF/GPS removed
-Output
-• The engine decides; the LLM only explains, and a guard checks that its text matches the verdict, otherwise a template is shown
-• Never "safe" (graded verdicts only); patterns are "linked to", never "caused", and need ≥3 occurrences
-• No evidence → ⚪ "Not sure"; never any advice to start, stop or change a medicine
+Input: red-flag rules first, on the raw text (English, Bangla, Bangla in English letters) → escalation, no food advice; PII scrub before any cloud model (Presidio + Bangladesh rules); medicine questions refused by rules; prompt-attack screen (Llama Prompt Guard 2); photos downscaled, EXIF/GPS removed
+Output: the engine decides every verdict; banned words (never "safe", no medicine words, no false reassurance); cited IDs must be in the evidence; numbers in an assistant answer must be in the facts; failed answers go to a stronger model, then a fixed template
+Tools are read-only and see only the signed-in patient's records
+Measured: red team 30/32 first run, then fixed; CI gate on every push
+Rights: export and delete my data in Settings; AI transparency page /about/ai with WHO and PDPO 2025 mapping
 ```
 
 ## Frontend AI / visual app builders
-- ✅ Add **Claude Code**
-- Tick Lovable, v0, Claude Artifacts, Gemini Canvas or Google Stitch only if a teammate really used one (the git history has no Lovable commits)
-```
-Claude Code: built and redesigned the React + Tailwind PWA (meal check, verdict card, nightly diary, My Gut, patterns, doctor's report, live /docs page), checked with Playwright screenshots at phone sizes
-```
+- ✅ Claude Code. Tick no other builder unless a teammate really used it.
 
 ## Workflow automation
-- ✅ n8n (4 workflows in `n8n/workflows`: health check, nightly refresh, weekly safety self-check, failure alert email)
-- ✅ LangGraph
-- ✅ GitHub Actions, if listed
+- ✅ n8n (4 workflows), ✅ LangGraph, ✅ GitHub Actions
 
 ## Local / on-device LLMs
-- Runtimes: ✅ Ollama, ✅ sentence-transformers (✅ Hugging Face Transformers underneath)
-- Models: ✅ `Gemma 3 12B`, ✅ `BGE-M3 (embeddings)`; ❌ Llama, Qwen, DeepSeek were not run locally
+- Runtimes: ✅ Ollama, ✅ sentence-transformers
+- Models: ✅ Gemma 3 12B, ✅ BGE-M3
 ```
-GPU: AMD Radeon RX 7700 XT (12 GB VRAM) on Ubuntu, PyTorch on ROCm. The GPU machine is never a server: it runs finite jobs and exchanges files with the team's Windows machines through git
-Job G2, dish-name spellings: Gemma 3 12B on Ollama (model digest recorded), versioned prompt g2-dish-aliases v2, temperature 0.7, 3 samples with fixed seeds, a spelling kept only if 2 of 3 samples agree; 61 dishes in 165 s → 137 candidates, of which an LLM judge accepted 50 and rejected 87
-Job G3, embeddings: BAAI/BGE-M3 with sentence-transformers, 302 dish names → 1024-dimension normalised vectors in 0.8 s
-Every job writes meta.json (model, digest, git commit, prompt version, seeds, timings) and its output to data/gpu_jobs/, so runs are reproducible and reviewable in pull requests
-Why local: $0 cost, no data leaves the team, fixed model versions; the live app does not depend on the GPU
+Offline GPU jobs on the team PC (AMD RX 7700 XT, ROCm). G2: Gemma 3 12B on Ollama suggested Bangla dish spellings (3 seeded samples, 2-of-3 vote, model digest recorded in data/gpu_jobs/g2/meta.json). G3: BGE-M3 embedded 302 dish names. The live app uses no local model.
 ```
-
-## Agentic frameworks used
-- ✅ LangGraph, ✅ Pydantic-AI
-- ❌ Not used: CrewAI, smolagents, DSPy, AutoGen and the rest
 
 ## AI Development Lifecycle (AI-DLC)
 - ✅ GitHub Spec-Kit, ✅ Claude Skills, ✅ AGENTS.md
 ```
-Inception: strategy, architecture and data docs with decision logs (docs/); non-negotiable product rules in a constitution and AGENTS.md / CLAUDE.md
-Specification (Spec-Kit): one spec per feature (specs/001 knowledge layer, 002 meal check, 003 personal layer) with requirements, plan and tasks
-Build: Claude Code works from the specs; project skills for repeatable jobs (add a dish, add a Rule Card, new prompt version, run evaluations)
-Gate: one pull request per step; it merges only when CI passes (engine, backend, MCP servers, seeds, web app, database tests) and the secret scan is clean
-Review: every dish, Rule Card and Bangla string reviewed by an LLM judge against published sources (not clinical review)
-Measure: deterministic evaluation run after changes (evals/RESULTS.md), numbers copied into the app and the submission
+We follow AWS's AI-DLC shape: Inception (strategy, data and architecture drafted with the coding agent; product rules in the constitution and AGENTS.md), Construction (Spec-Kit specs, then one pull request per step written by Claude Code with tests), Operations (Render + Vercel, n8n checks, router health, traces). AI proposes; people decide scope, merges and claims.
+Every bolt is gated by CI, including an evaluation gate with pass marks. Every public number has a row in docs/portal/claims.md with its source and command.
+What we learned, with 13 real cases where the AI or our own claims were wrong and how we caught them: docs/aidlc.md
 ```
 
 ## /docs module
-✅ Built: https://happygut-web.vercel.app/docs (pitch deck + technical documentation with live data; admin page at `/docs/admin` to switch it on or off, schedule it and edit text, order and team).
+✅ https://happygut-web.vercel.app/docs (pitch deck and technical documentation with live data; admin at `/docs/admin`). Also `/about/ai` (AI transparency) and, in the repo, `docs/criteria-map.md`.
 
 ## Anything else about your AI usage?
 ```
-Core principle: "AI perceives and explains, a deterministic engine decides". Every verdict is reproducible (763 of 763 identical on repeat), unit-tested and explainable, so the LLM can't invent a medical judgement.
-Personal AI, not generic AI: the Flare Pattern Finder (Bayesian N-of-1) learns which foods and habits are linked to each patient's own worse days, and a LightGBM model with SHAP drivers adds an early flare estimate. Both are trained and evaluated on simulated patients only.
-Safety before intelligence: red flags stop all food advice before any model runs; personal details are removed before any cloud AI call.
-Bangla first: every screen, verdict and explanation in Bangla and English.
-See it live, no sign-in needed: https://happygut-web.vercel.app/docs (pitch deck and technical documentation) and /about (how it works).
+"AI perceives and explains; a deterministic engine decides." Verdicts are reproducible and cited; no model can turn a food "safe" or advise on medicine, and the red team tried.
+Every AI part is measured before we claim it, the measurements run again in CI, and the app shows its own work: which model, why, how many tokens, which paper.
+Bangla first: every screen, verdict, explanation and assistant answer in Bangla and English; evaluations report Bangla and English separately.
+Honest limits: simulated patients only, LLM judge rather than clinicians, test sets written by our coding agent.
 ```

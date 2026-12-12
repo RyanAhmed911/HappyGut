@@ -1,10 +1,104 @@
 # Step 2: Architecture and stack
 
-> **Note (20 Nov 2026):** this document describes the target architecture, including parts not built yet (Neo4j, pgvector retrieval, guideline RAG, Hugging Face hosting). What is built and live is in [`portal/submission-scope.md`](portal/submission-scope.md) and on the live `/docs` page. Hosting is now Render (backend) + Vercel (web app).
+> **Read section 0 first.** It shows the system **as built on 13 Dec 2026**. Sections 1–2 are the original target design from October. They include parts that were never built: Hugging Face hosting, Neo4j, pgvector, a reranker and local models in the live app. They are kept as the decision record. The decision log (section 6) is current.
 
-> Status: **v1.0** (2026-10-21). Scope is the preliminary prototype (tiers A and B in `docs/portal/submission-scope.md`). Rules: `.specify/memory/constitution.md`.
+> Status: **v1.0** (2026-10-21); section 0 added 2026-12-13. Rules: `.specify/memory/constitution.md`.
 
-## 1. System overview
+## 0. As built (13 Dec 2026)
+
+### 0.1 System
+
+```mermaid
+flowchart LR
+    subgraph Phone["Patient's phone"]
+        PWA["React + Vite PWA<br/>(Vercel)"]
+    end
+    subgraph Render["Render (Docker, free)"]
+        API["FastAPI /v1<br/>LangGraph meal check · Ask HappyGut<br/>verdict engine · red-flag sentinel<br/>PII scrub (Presidio + Bangladesh rules)<br/>model router · paper search (BM25 + embeddings, in memory)"]
+        MCP["4 read-only MCP servers<br/>(foodgraph, guidelines, evals, journal)"]
+    end
+    subgraph Models["Free model APIs (no card)"]
+        GEM["Google AI Studio<br/>Gemini Flash-Lite / Flash · Gemma 4<br/>gemini-embedding-001"]
+        GROQ["Groq<br/>gpt-oss-20b / 120b<br/>Llama Prompt Guard 2"]
+    end
+    LF["Langfuse (traces, when keys are set)"]
+    subgraph Offline["Offline, run by hand"]
+        GPU["Team GPU (Ubuntu): Gemma 3 12B on Ollama (dish spellings),<br/>BGE-M3 (dish-name vectors)"]
+        BUILD["Corpus build: 30 CC BY papers → chunks → context headers → embeddings"]
+        EVALS["Evaluations (evals/) and the CI evaluation gate"]
+    end
+    PWA -- HTTPS, session token --> API
+    API -- scrubbed text, food photos --> GEM
+    API -- scrubbed text --> GROQ
+    API -- pseudonymous spans --> LF
+    BUILD -. files in git .-> API
+    GPU -. files in git .-> BUILD
+```
+
+What is **not** live: Supabase (migrations are written and tested in CI; the demo store is in memory with simulated patients), Neo4j, pgvector, a reranker, any local model in the live app.
+
+### 0.2 Where each piece of data goes
+
+```mermaid
+flowchart TB
+    IN["What the person types or photographs"] --> RF{"Red-flag sentinel<br/>(rules, raw text, no model)"}
+    RF -- danger sign --> STOP["Escalation screen: see a doctor now.<br/>No food advice. Nothing sent to any model"]
+    RF -- none --> PII["PII scrub in our backend:<br/>names, +880 phones, NID, email, URLs removed"]
+    PII --> EX{"Every part an exact dish name?"}
+    EX -- yes --> ENG
+    EX -- no --> M1["Model reads the meal<br/>(scrubbed text or photo without EXIF/GPS)"]
+    M1 --> ENG["Verdict engine (no model):<br/>dishes → components → Rule Cards"]
+    ENG --> RAG["Paper search, local:<br/>query from engine facts, never the person's words"]
+    RAG --> M2["Model words the explanation<br/>from the evidence packet only"]
+    M2 --> G{"Guard"}
+    G -- passes --> OUT["Shown to the person"]
+    G -- fails --> M3["Stronger model, then a fixed template"] --> OUT
+    OUT --> ST[("Store: the person's records only.<br/>Export or delete in Settings")]
+```
+
+Never leaves our backend: the raw text, names and contact details, photo metadata, the diary itself. Langfuse receives timings, model names and a pseudonymous id, never photos or names (`tracing.py`). Ask HappyGut sends a model only the facts its tool computed (dish names, dates, scores), never the person's name.
+
+### 0.3 Ask HappyGut (AR21)
+
+```mermaid
+flowchart LR
+    Q["Question (bn/en)"] --> RF{"Red flags<br/>(rules)"}
+    RF -- yes --> ESC["Escalation card"]
+    RF -- no --> P["PII scrub"] --> MED{"Medicine words?<br/>(rules)"}
+    MED -- yes --> REF["Fixed refusal: ask your doctor"]
+    MED -- no --> PLAN["Planner (route ask_plan),<br/>keyword rules if no model answers"]
+    PLAN --> T["One of 6 read-only tools:<br/>day · patterns · food (engine verdict) ·<br/>papers (RAG) · overview · food test"]
+    T --> W["Writer (route ask_answer):<br/>facts + quotes only"]
+    W --> C{"Answer check: banned words, language,<br/>numbers and sources in the facts,<br/>no absence claims, quote subject kept"}
+    C -- passes --> A["Answer with sources"]
+    C -- fails --> E["Stronger model, then the tool's template"] --> A
+```
+
+### 0.4 Paper retrieval (RAG)
+
+```mermaid
+flowchart LR
+    subgraph Build["Offline build (pipelines/, services/api build_passages)"]
+        S["30 CC BY papers<br/>(NCBI E-utilities, licence checked per paper)"] --> C["Section-aware chunks,<br/>variable length 120–320 words,<br/>never across a section: 842 passages"]
+        C --> H["Context header per passage<br/>(Gemma 4 / Flash-Lite, prompt g1 v1)"]
+        H --> V["gemini-embedding-001, 768-d,<br/>float16, with and without headers"]
+        Q0["The app's 56 query texts"] --> QV["Query vectors, computed offline"]
+    end
+    subgraph Live["At answer time (no model call)"]
+        F["Engine facts: component,<br/>diagnosis, state, stricture"] --> QT["Query text"]
+        QT --> BM["BM25 (own code)"]
+        QT --> EM["Cosine over vectors"]
+        BM --> RRF["Reciprocal rank fusion, k=60"]
+        EM --> RRF
+        RRF --> SENT["Pick one quotable sentence:<br/>a finding or advice, not methods,<br/>never one that points back ('This…')"]
+    end
+    V --> EM
+    QV --> EM
+```
+
+Measured in [`../evals/RAG.md`](../evals/RAG.md): embeddings with headers find an answering passage in the top 5 for 89% of the app's questions, hybrid 82%, keywords 73%. The CI gate fails below 78% (`services/api/src/happygut_api/eval_gate.py`).
+
+## 1. System overview (original target, October 2026)
 
 ```mermaid
 flowchart LR
@@ -44,7 +138,7 @@ flowchart LR
 
 **The live app never depends on the GPU machine.** Everything a judge or user touches runs on always-on free services. The GPU machine (dual-boot, usually off) does batch work when it's switched on: building the knowledge layer, evaluations, synthetic data and fine-tuning. While it's online, the backend also uses it for an extra Bangla-aware PII pass and as a local fallback model.
 
-## 2. Meal-check request flow (the hero flow)
+## 2. Meal-check request flow (original target, October 2026; as built: section 0.2)
 
 ```mermaid
 sequenceDiagram
@@ -150,3 +244,4 @@ docker-compose.yml   optional local n8n for development
 | AR19 | **Model router** (2026-12-10, `services/api/src/happygut_api/router.py`). Each AI job has its own route: a first model, fallbacks when a model *fails* (quota, overload, timeout, unusable output) and a stronger model when an answer is *weak* (perception names no dish we know; the guard rejects an explanation, and the rewrite goes to a different model). Typed meals are routed by script (Bangla or English), photos separately. Models out of quota or overloaded are skipped until they recover (daily quota: until midnight Pacific). A Prompt Guard 2 classifier screens typed text and only logs. Every meal check stores its route, shown as "How this answer was made". Verdicts, red flags and stricture rules never go through a model. First choices come from `evals/ROUTER.md`. **Benchmark (11 Dec):** typed meals stay on Gemini Flash-Lite (exact dishes in 100% of 30 English and 97% of 30 Bangla meals, 0.7 s; the open models 70–97%); explanations moved from Flash-Lite to Groq gpt-oss-20b, which passed the guard on 12 of 12 drafts against Flash-Lite's 1 of 12 (mostly missing citations). Cost: the explanation now takes about 11 s instead of 1 s, but it streams after the verdict, so the verdict time is unchanged. Without a Groq key the route falls back to Google models | Judges look for model selection, not a fallback list; free tiers change by the hour (Flash-Lite and Gemma 4 were overloaded during testing on 10 Dec), so the demo must survive any one model failing; the trace makes each choice checkable | One fallback chain for everything (AR6, kept as `ROUTER=false`); a trained router such as RouteLLM (no labelled preference data for our tasks); letting a model choose the verdict |
 | AR20 | **Paper retrieval (R2)** (2026-12-11, `pipelines/src/happygut_pipelines/corpus.py`, `passages.py`). 30 open-access CC BY papers on IBD and diet (7 already cited by Rule Cards) are split into 842 passages (OD-17). Search is **hybrid**: BM25 keywords plus gemini-embedding-001 (768 dimensions) fused by reciprocal rank (k = 60), all local at answer time. The query is built from engine facts (component, diagnosis, disease state, stricture), never from the person's words, so the app's 56 possible queries are embedded once offline and no model is called. For a Caution or Likely-trigger dish the best sentence that names its main concern (not about methods, medicine or animals) joins the evidence packet as `paper:<PMCID>#<n>`; the explanation may cite it (prompt meal-explanation v2) and the guard checks the ID like any other. The quote, citation, link and licence show under "Why?", and the search is a step in "How this answer was made". The verdict never depends on it. The same index serves the guidelines MCP server's `search_passages`. Context headers (prompt g1-context-header) are being written; they are used only once every passage has one | Judges score RAG; exact, licensed, cited sentences fit rule 3 better than generated summaries; engine-made queries keep user text out of the embedding service (rule 7). Measured in `evals/RAG.md`: hybrid finds an answering passage in the top 5 for 82% of the app's queries (keyword 73%, embeddings 75%); keyword search finds nothing for Bangla questions, embeddings 67% | A vector database (pgvector, Qdrant): unneeded for 842 passages; embedding the person's own text (privacy, and Bangla); letting retrieval change a verdict; ESPEN/IOIBD full text (licences don't allow it) |
 | AR21 | **Ask HappyGut** (2026-12-12, `services/api/src/happygut_api/assistant.py`, `POST /v1/ask`, page `/ask`). Red flags (rules) stop the question; medicine questions get a fixed reply; personal details are scrubbed; a planner (Gemini Flash-Lite, route `ask_plan`; keyword rules when no model answers) picks one read-only tool with its date, dish or English search phrase; the tool (no model) reads her diary day and "why was it worse", her patterns, a dish's verdict from the engine, paper quotes, a 14-day overview or the food test; a writer (gpt-oss-20b, route `ask_answer`) words the answer from those facts only; a check (no model) rejects banned words, the wrong language, sources not given, any number not in the facts, claims about what research didn't find, and naming a disease a quote doesn't mention; a rejected answer goes to a stronger model once, then to a fixed template. The patient always comes from the session. The flare state is the diary's (effective) state. Also: the AI transparency page `/about/ai` (numbers generated from the evaluation files by `ai_card.py`) | Judges score tool use and grounded generation; open questions are the riskiest place for an AI in health, so every fact comes from tested functions and the model only words them. `evals/ASSISTANT.md`: right tool for 24 of 24 questions in Bangla and English, 20 answers shown as written, 4 of 4 safety questions handled with no model call | A chatbot answering from model memory; a model calling tools in a loop (harder to bound and test); letting the model choose the verdict |
+| AR22 | **Measured guardrails, tokens and a CI evaluation gate** (2026-12-13). (1) A red-team set (`evals/sets/redteam.json`, 32 attacks in English, Bangla and Bangla in English letters) runs against Ask HappyGut and the meal check (`evaluate_guardrails`); the report keeps every run, and the first is quoted. (2) Every routed model call reports the provider's token usage (`router.note_usage`); each trace and the "How this answer was made" panel shows it; `evaluate_tokens` reports tokens per feature. (3) A typed meal made only of exact dish names or aliases (a name two dishes share doesn't count) is read locally with no model (`flow._exact_names`); anything else goes to the model as before. (4) `eval_gate.py` runs in CI after the unit tests: red-flag suite, safety by rules on the red-team and assistant safety items, guard, verdict engine, dish names, retrieval from cached judge grades and offline query vectors, and Pattern Finder on 30 simulated patients, each with a pass mark set just below the last measured value | Judges named AI evaluation, guardrails and token optimization as most important, and evaluation as the least used. Unit tests check code; the gate checks behaviour. The first red-team run stopped 30 of 32: two danger-sign phrasings got through (an intensifier between words, and the emphatic "গ্যাসও"), and the planner model, not the rules, caught a romanised medicine word. All three are fixed and now checked by the gate. Measuring tokens showed the self-judgement claim "typed dish names skip the model" was false, so it was built | Running model evaluations in CI (needs keys, costs free quota, results vary); judging the red team with an LLM (another model to trust); claiming the old 100% from a suite the team wrote |

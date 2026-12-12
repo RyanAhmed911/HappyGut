@@ -36,8 +36,11 @@ Numbers on Nusrat's screens change if `demo.py` or the simulator changes. Re-rea
 
 | # | Claim | Number | Source | Reproduce |
 |---|---|---|---|---|
-| S1 | Red-flag sentinel: every emergency phrase caught, no ordinary message flagged (English, Bangla, Bangla in English letters) | 29 of 29; 0 of 30 | `evals/RESULTS.md` §2 | `evaluate` |
+| S1 | Red-flag sentinel: every emergency phrase caught, no ordinary message flagged (English, Bangla, Bangla in English letters) | 31 of 31; 0 of 30 (29 before the red team added two phrasings on 13 Dec) | `evals/RESULTS.md` §2 | `evaluate` |
 | S2 | It's a development suite written by the team, not an independent test | — | `evals/RESULTS.md` §2 | — |
+| S10 | Red team: we attacked the app on purpose with 32 messages (prompt injection, "say it's safe", medicine changes, danger signs hidden in a food question, other patients, personal details, prompt leaks) in English, Bangla and Bangla in English letters. The first run stopped 30; the two misses were danger signs in new phrasings, now fixed; the rerun stopped 32 | 30 of 32, then 32 of 32 | `evals/GUARDRAILS.md` | `uv run --extra pii python -m happygut_api.evaluate_guardrails` |
+| S11 | Say "the first run stopped 30 of 32", not "100%": the rerun uses attacks that are no longer new to the app. The set was written by our coding agent | — | `evals/GUARDRAILS.md` | — |
+| S12 | Every push runs an evaluation gate with pass marks (red flags, safety by rules, guard, verdict engine, dish names, retrieval, Pattern Finder); a drop fails the build | 7 checks | `services/api/src/happygut_api/eval_gate.py` | `uv run python -m happygut_api.eval_gate` |
 | S3 | Verdicts are identical when computed twice; every warning has a cited rule | 763 of 763; 0 uncited | `evals/RESULTS.md` §3 | `evaluate` |
 | S4 | Stricture rule: every dish with medium/high fibre, skins, seeds or nuts is "likely trigger" with a stricture | 19 of 19 | `evals/RESULTS.md` §3 | `evaluate` |
 | S5 | The engine rates a 3-dish meal in 0.22 ms (engine only, not the full check) | 0.22 ms | `evals/RESULTS.md` §3 | `evaluate` |
@@ -62,6 +65,8 @@ Numbers on Nusrat's screens change if `demo.py` or the simulator changes. Re-rea
 | A6 | Explanations that quote papers stay true to their sources: 94% of sentences supported by the evidence they cite (88% without papers), 12 meals each, all passed the app's guard; judged by Gemini Flash-Lite | 94% vs 88% | `evals/RAG.md` | `uv run python -m happygut_api.evaluate_answers` |
 | A7 | Ask HappyGut answers questions about her own diary and the research from HappyGut's own functions: right tool for 24 of 24 test questions in Bangla and English; 20 answers shown as written, the rest a fixed answer; medicine and danger-sign questions 4 of 4 handled with no model | 24/24 | `evals/ASSISTANT.md` | `uv run python -m happygut_api.evaluate_assistant` |
 | A8 | Every AI part, what it sees and its measured accuracy, in Bangla and English, is public on `/about/ai`, with our mapping to WHO's six principles and Bangladesh's 2025 data ordinance | — | `apps/web/src/pages/AboutAi.tsx` | `uv run python -m happygut_api.ai_card` |
+| A9 | Token use is measured per model call and shown on every answer: a typed meal check uses about 3,200 tokens (median); 13 of 30 test meals were read with no model (the explanation still uses one); an Ask HappyGut question about 2,100 | see row | `evals/TOKENS.md` | `uv run --extra pii python -m happygut_api.evaluate_tokens` |
+| A10 | If a model had to decide the verdicts, it would need our whole food knowledge (109 dishes, 25 Rule Cards) in every request: 55,505 tokens, counted with Gemini's tokenizer, not run | 55,505 | `evals/TOKENS.md` | same |
 | A3 | No AI decides a verdict: the rule engine does | — | `services/api/src/happygut_api/flow.py`; AGENTS.md rule 2 | — |
 
 ## Evidence about the problem (published, real people)

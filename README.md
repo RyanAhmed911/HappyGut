@@ -1,23 +1,93 @@
 # HappyGut
 
-**An AI-native chronic-care companion for people living with Crohn's disease and ulcerative colitis.**
-HappyGut learns what *your* gut tolerates. Snap any meal, in Bangla or English, and in seconds see whether it's likely to trigger *you*, why, and what to eat instead. It also warns you and your doctor before a flare builds.
+**An AI-native companion for people living with Crohn's disease and ulcerative colitis (IBD), built for Bangladesh, in Bangla and English.**
 
-International AI Builders Congress 2026 · HealthSphere AI · ChronicCare AI
+Type or photograph a meal and see in seconds whether it is likely to bother *you*, why, with a cited sentence from research, and what to eat instead. A nightly diary lets HappyGut learn which foods and habits are linked to *your* worse days. It warns you and your doctor early, and it stops all food advice when a danger sign appears.
 
-> **New to the team?** Start with [`TEAM-HANDOVER.md`](TEAM-HANDOVER.md): what is built, how to run it, how we follow the Participants Guide and what is left. Then read [`WHATS-NEW.md`](WHATS-NEW.md) for everything added since, with setup steps.
+International AI Builders Congress 2026 · HealthSphere AI · ChronicCare AI · **Live app:** https://happygut-web.vercel.app (three test accounts with simulated patients: [`docs/portal/test-credentials.md`](docs/portal/test-credentials.md))
 
-## Project docs
+> **Reviewing the project?** [`docs/criteria-map.md`](docs/criteria-map.md) maps each judging topic (AI-DLC, guardrails, AI evaluation, token optimization, LLM use, vibe coding, RAG, MCP, docs, local AI) to the code, the command that reproduces it, the measured number and its limits.
+
+> HappyGut is a self-management support tool, not a medical device. It doesn't diagnose, treat, or replace a clinician. All patients in the app and in the evaluations are **simulated**.
+
+## The core idea: AI perceives and explains, a tested engine decides
+
+```mermaid
+flowchart LR
+    A["Meal: text or photo<br/>Bangla or English"] --> R{"Red-flag rules"}
+    R -- danger sign --> D["See a doctor now<br/>(no food advice, no model)"]
+    R -- ok --> P["PII scrub"] --> M["AI reads the meal<br/>(skipped when every part is a known dish name)"]
+    M --> E["Verdict engine (no AI):<br/>dish → ingredients → components → cited rules<br/>+ this person's own patterns"]
+    E --> S["Paper search (hybrid, local)"]
+    S --> X["AI explains, from the evidence only"]
+    X --> G{"Guard"}
+    G -- ok --> V["🟢 Likely OK · 🟡 Caution · 🔴 Likely trigger · ⚪ Not sure<br/>+ why + citation + alternative"]
+    G -- fails --> T["Stronger model, then a fixed template"] --> V
+```
+
+Every answer has a "How this answer was made" panel showing which steps used AI, which model, why it was chosen, and how many tokens it took.
+
+## AI in HappyGut, and how well it works
+
+| Part | What it does | Measured (details in [`evals/`](evals/)) |
+|---|---|---|
+| **Model router** | Each task has its own model, fallbacks when a model fails, and a stronger model only when an answer fails a check | Typed meals: Gemini Flash-Lite named the right dishes in 30/30 English and 29/30 Bangla meals; explanations: gpt-oss-20b passed the source check 12/12 vs Flash-Lite 1/12 ([ROUTER](evals/ROUTER.md)) |
+| **Contextual hybrid RAG** | 30 CC BY papers, 842 section-aware passages (120–320 words) with LLM-written context headers; BM25 + embeddings fused by RRF | Answering passage in top 5: embeddings + headers 89%, hybrid 82%, keywords 73%; faithfulness 94% ([RAG](evals/RAG.md)) |
+| **Ask HappyGut** | A tool-using assistant over the person's own diary and the papers: planner → 6 read-only tools → writer → answer check | Right tool 24/24; medicine and danger-sign questions handled with no model 4/4 ([ASSISTANT](evals/ASSISTANT.md)) |
+| **Guardrails** | Red-flag rules first, PII scrub, medicine rules, prompt-attack screen (Llama Prompt Guard 2), output guard, read-only tools | Red-flag suite 31/31 caught, 0/30 false alarms; red team: 30/32 attacks stopped on the first run, both misses fixed ([GUARDRAILS](evals/GUARDRAILS.md)) |
+| **Token use** | Rules before models, local dish matching, offline query embeddings, small models first | Typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; danger signs 0 tokens; deciding verdicts with a model would need 55,505 tokens of knowledge per request ([TOKENS](evals/TOKENS.md)) |
+| **Pattern Finder** | Bayesian N-of-1 over food components, sleep, stress and missed doses | With realistic diary mistakes, finds 39% of hidden food triggers after 120 days (older version 14%), on 200 simulated patients ([MISTAKES](evals/MISTAKES.md)) |
+| **Flare-risk model** | LightGBM with SHAP drivers | ROC AUC 0.658 vs 0.558 for rules, held-out simulated patients ([FLARE_MODEL](evals/FLARE_MODEL.md)) |
+| **MCP servers** | 4 read-only servers: food graph, guidelines, evaluations, a patient's own journal | 25 tests ([services/mcp](services/mcp)) |
+
+**CI evaluation gate.** Every push runs the AI checks that need no API key, with pass marks: red-flag recall, safety by rules, the guard, verdict determinism and citations, dish names, retrieval quality, and the Pattern Finder. A drop fails the build ([`eval_gate.py`](services/api/src/happygut_api/eval_gate.py)).
+
+## How we built it
+
+With a coding agent (Claude Code) inside an AI-DLC loop: specs (GitHub Spec-Kit) → one pull request per step → tests and evaluations → people review what merges and what we claim. Our rules for every agent are in [`AGENTS.md`](AGENTS.md). The process, and a log of what the AI got wrong and how we caught it, are in [`docs/aidlc.md`](docs/aidlc.md).
+
+## Repository
+
+| Folder | Contents |
+|---|---|
+| [`engine/`](engine) | Verdict engine, red-flag sentinel, Pattern Finder, simulator (pure Python, no network) |
+| [`services/api/`](services/api) | FastAPI: LangGraph meal check, Ask HappyGut, model router, guard, PII scrub, evaluations |
+| [`services/mcp/`](services/mcp) | The 4 MCP servers |
+| [`pipelines/`](pipelines) | Knowledge build: seeds, paper corpus, chunks, GPU jobs |
+| [`apps/web/`](apps/web) | React + Vite PWA, every string in Bangla and English |
+| [`data/seeds/`](data/seeds) | 109 dishes, 25 cited Rule Cards, the paper corpus |
+| [`evals/`](evals) | Evaluation reports, test sets and results |
+| [`prompts/`](prompts) | Runtime prompts (versioned) and the build prompts we gave the coding agent |
+| [`specs/`](specs) | Spec-Kit feature specs |
+| [`supabase/`](supabase) | Database migrations with row-level security, tested in CI (not live yet) |
+| [`n8n/`](n8n) | Health check, nightly refresh, weekly safety self-check, failure alert |
+
+## Docs
+
 | Doc | Contents |
 |---|---|
-| [Roadmap](docs/00-roadmap.md) | Steps, dates, role owners |
-| [Step 1: Strategy & scope](docs/01-strategy.md) | Concept stress test, positioning, hero flow, KPIs, rubric mapping |
-| [Step 2: Architecture](docs/02-architecture.md) | System, hero-flow sequence, verdict engine, decisions |
-| [Step 3: Data lifecycle](docs/03-data.md) | Sources, licences, storage, ML, governance |
-| [Submission scope](docs/portal/submission-scope.md) | What is real in the prototype vs designed |
-| [Setup](docs/setup.md) | Free accounts, Windows dev setup, optional GPU batch session |
-| [Constitution](.specify/memory/constitution.md) | Rules every change follows |
-| [Specs](specs/) | Spec-Kit feature specs |
-| [Prompt library](prompts/) | Versioned prompts used to design and build HappyGut |
+| [Criteria map](docs/criteria-map.md) | Each judging topic → code, command, number, limits |
+| [Architecture](docs/02-architecture.md) | As built (system, data flow, assistant, RAG), then the original design and the decision log |
+| [Data lifecycle](docs/03-data.md) | Sources, licences, storage, governance |
+| [AI-DLC and learning log](docs/aidlc.md) | How we build with AI; what went wrong and what changed |
+| [Feature guide](docs/feature-guide.md) | Every feature: what it does and how to use it |
+| [Business model](docs/business-model.md) | Bangladesh pricing, costs, adoption, validation plan |
+| [Claims](docs/portal/claims.md) | Every number we say in public, with its source and command |
+| [AI transparency page](https://happygut-web.vercel.app/about/ai) | Each AI part, what it sees and how accurate it is, in Bangla and English |
+| [Setup](docs/setup.md) | Free accounts, local run, GPU jobs |
+| [Roadmap and roles](docs/00-roadmap.md) | Steps, dates and who leads what |
 
-> HappyGut is a self-management support tool, not a medical device. It doesn't diagnose, treat, or replace a clinician.
+## Run it locally
+
+```bash
+cd services/api && uv run --extra pii uvicorn --factory happygut_api.main:app --port 8000   # .env at the repo root (docs/setup.md)
+cd apps/web && npm ci && npm run dev
+cd services/api && uv run python -m happygut_api.eval_gate                    # the CI evaluation gate, no keys needed
+```
+
+## Honest limits
+
+- No real patients yet: every patient and every Pattern Finder number is simulated.
+- Knowledge was reviewed by an LLM judge against published sources, not by clinicians.
+- Test sets were written by our coding agent, so they find failures; they don't prove there are none.
+- Free model tiers set the limits: when a model is out of quota the router moves on, and the app falls back to fixed templates.
