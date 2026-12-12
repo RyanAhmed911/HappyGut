@@ -17,6 +17,7 @@ results don't change) add what goes wrong in practice:
 - dose effects: a component bothers the person once the day's total dose passes a threshold, so
   medium-level foods (onion and garlic in most curries) can add up to a trigger;
 - forgotten foods: eaten but not logged;
+- wrong portions: a food is logged as a smaller or larger portion than was eaten;
 - wrong blame: a food is marked as the culprit on a bad day it didn't cause, and foods the
   person already believes are bad get marked whether or not they were;
 - selective logging: calm days are skipped more often than bad days;
@@ -105,6 +106,7 @@ class SimConfig:
     # Realism (all off by default; see the module docstring)
     portions: bool = False  # small 0.6 / normal 1.0 / large 1.5 portions
     forget_food_rate: float = 0.0  # chance an eaten food is left out of the log
+    portion_misreport_rate: float = 0.0  # chance a logged food's portion is recorded as another size
     false_blame_rate: float = 0.0  # on a bad day with no food effect, chance a logged food is marked anyway
     belief_foods: frozenset[str] = frozenset()  # dishes the person believes are bad for them
     belief_mark_rate: float = 0.0  # chance a believed-bad dish is marked when eaten and the day is a bit worse
@@ -181,6 +183,7 @@ def _items(load: float, rng: random.Random) -> DiaryItems:
 def simulate(config: SimConfig, menu: Sequence[MenuItem]) -> list[SimDay]:
     rng = random.Random(config.seed)
     rr = random.Random(config.seed * 7919 + 104_729 + config.realism_seed)  # realism only (see docstring)
+    rp = random.Random(config.seed * 6271 + 3_571 + config.realism_seed)  # wrong portions only: the days lived stay the same
     plain = [m for m in menu if not m.rich]
     bland = [m for m in plain if is_bland(m)]
     rich = [m for m in menu if m.rich]
@@ -302,6 +305,9 @@ def simulate(config: SimConfig, menu: Sequence[MenuItem]) -> list[SimDay]:
         foods = eaten
         if config.forget_food_rate:
             foods = tuple(f for f in foods if rr.random() >= config.forget_food_rate)
+        if config.portion_misreport_rate:
+            foods = tuple(replace(f, portion=rp.choice([p for p, _ in PORTIONS if p != f.portion]))
+                          if rp.random() < config.portion_misreport_rate else f for f in foods)
         if config.belief_foods and config.belief_mark_rate and load >= config.baseline_load + 1.0:
             foods = tuple(replace(f, reactions=f.reactions or ("stomach_ache",))
                           if f.name in config.belief_foods and rr.random() < config.belief_mark_rate else f

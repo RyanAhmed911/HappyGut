@@ -1,0 +1,138 @@
+{
+  "dish.beef_bhuna": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.black_coffee": {
+    "en": "cup",
+    "bn": "কাপ"
+  },
+  "dish.borhani": {
+    "en": "glass",
+    "bn": "গ্লাস"
+  },
+  "dish.chicken_rezala": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.chicken_roast": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.chicken_stew": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.chili_chicken": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.chingri_malaikari": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.cholar_dal": {
+    "en": "bati (bowl)",
+    "bn": "বাটি"
+  },
+  "dish.dim_bhuna": {
+    "en": "egg",
+    "bn": "ডিম"
+  },
+  "dish.dim_sheddho": {
+    "en": "egg",
+    "bn": "ডিম"
+  },
+  "dish.dudh_cha": {
+    "en": "cup",
+    "bn": "কাপ"
+  },
+  "dish.ilish_bhaja": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.kala_bhuna": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.lassi": {
+    "en": "glass",
+    "bn": "গ্লাস"
+  },
+  "dish.luchi": {
+    "en": "piece",
+    "bn": "পিস"
+  },
+  "dish.masoor_dal": {
+    "en": "bati (bowl)",
+    "bn": "বাটি"
+  },
+  "dish.milk_coffee": {
+    "en": "cup",
+    "bn": "কাপ"
+  },
+  "dish.milkshake": {
+    "en": "glass",
+    "bn": "গ্লাস"
+  },
+  "dish.murgir_jhol": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.murgir_patla_jhol": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.mutton_rezala": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.naan": {
+    "en": "piece",
+    "bn": "পিস"
+  },
+  "dish.omelette": {
+    "en": "egg",
+    "bn": "ডিম"
+  },
+  "dish.panta_bhat": {
+    "en": "plate",
+    "bn": "প্লেট"
+  },
+  "dish.paratha": {
+    "en": "piece",
+    "bn": "পিস"
+  },
+  "dish.patla_khichuri": {
+    "en": "bati (bowl)",
+    "bn": "বাটি"
+  },
+  "dish.plain_rice": {
+    "en": "plate",
+    "bn": "প্লেট"
+  },
+  "dish.rong_cha": {
+    "en": "cup",
+    "bn": "কাপ"
+  },
+  "dish.rui_macher_jhol": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.rui_macher_kalia": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.rui_macher_patla_jhol": {
+    "en": "piece",
+    "bn": "টুকরা"
+  },
+  "dish.ruti": {
+    "en": "piece",
+    "bn": "পিস"
+  },
+  "dish.shorshe_ilish": {
+    "en": "piece",
+    "bn": "টুকরা"
+  }
+}

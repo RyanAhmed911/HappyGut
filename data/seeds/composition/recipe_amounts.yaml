@@ -1,0 +1,430 @@
+# Typical ingredient amounts per serving for the dishes in Nusrat's demo diary (team plan stream B, item 2).
+#
+# Source: the Indian Nutrient Databank (INDB) standard recipes, "Development of an Indian Food Composition
+# Database", Curr Dev Nutr 2024;8(7):103790, DOI 10.1016/j.cdnut.2024.103790 (article CC BY 4.0; data at
+# github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-, which has no licence file: we copy individual
+# ingredient amounts as cited facts, not the files; see docs/03-data.md OD-10). The INDB recipes come from two
+# Indian cookbooks and open web recipes, so each dish is matched to the NEAREST Indian standard recipe:
+#   match: close        same dish, small differences
+#   match: approximate  related dish; the note says what differs
+# Amounts are per serving (recipe amount / servings in the recipe). Raw weights; water, salt and dry spices
+# measured in spoons are left out, except onion, garlic and ginger, kept in the source's own unit.
+# Generated on 2026-12-11 from INDB recipes.xlsx and recipes_servingsize.xlsx; not measured in Bangladesh.
+
+- dish: dish.dudh_cha
+  source: indb:ASC001
+  recipe: Hot tea (Garam Chai)
+  serving: 1 tea cup
+  servings_in_recipe: 2.0
+  match: close
+  note: Milk tea; Bangladeshi dudh cha is often stronger and sweeter
+  per_serving:
+  - ingredient: Milk
+    ml: 25.0
+- dish: dish.patla_khichuri
+  source: indb:BFP144
+  recipe: Plain khitchdi (Plain khichri/khichdi)
+  serving: 1 small bowl
+  servings_in_recipe: 1.0
+  match: approximate
+  note: Plain moong khichdi; Bangladeshi patla khichuri is thinner and usually has onion, garlic and more dal
+  per_serving:
+  - ingredient: Rice
+    g: 60.0
+  - ingredient: Dehusked green gram
+    g: 20.0
+  - ingredient: Ginger
+    g: 5.0
+  - ingredient: Ghee/Oil
+    g: 5.0
+- dish: dish.plain_rice
+  source: indb:ASC113
+  recipe: Boiled rice (Uble chawal)
+  serving: 1 plate
+  servings_in_recipe: 1.0
+  match: close
+  note: Raw rice per plate; parboiled rice in the source
+  per_serving:
+  - ingredient: Rice
+    g: 100.0
+- dish: dish.cholar_dal
+  source: indb:OSR142
+  recipe: Split bengal gram dal (Channa dal)
+  serving: 1 bowl
+  servings_in_recipe: 4.0
+  match: close
+  note: Split Bengal gram dal
+  per_serving:
+  - ingredient: Channa dal
+    g: 50.0
+  - ingredient: Tomato
+    g: 45.0
+  - ingredient: Garlic
+    amount: 0.5 tsp
+  - ingredient: Onion
+    g: 12.5
+  - ingredient: Ginger
+    g: 3.2
+- dish: dish.masoor_dal
+  source: indb:ASC157
+  recipe: Whole masoor (Masoor ki dal)
+  serving: 1 bowl
+  servings_in_recipe: 1.0
+  match: approximate
+  note: Whole masoor in the source; Bangladeshi masoor dal uses split red lentils
+  per_serving:
+  - ingredient: Masoor
+    g: 30.0
+  - ingredient: Tomato
+    g: 37.5
+  - ingredient: Ginger
+    g: 6.3
+  - ingredient: Onion
+    g: 17.5
+- dish: dish.chili_chicken
+  source: indb:ASC244
+  recipe: Chilli chicken
+  serving: 1 bowl
+  servings_in_recipe: 1.0
+  match: close
+  note: Indo-Chinese chilli chicken
+  per_serving:
+  - ingredient: Capsicum
+    g: 30.0
+  - ingredient: Cucumber
+    g: 40.0
+  - ingredient: Green chilli
+    g: 13.3
+  - ingredient: Garlic
+    g: 1.2
+  - ingredient: Ginger
+    g: 10.0
+  - ingredient: Mushrooms
+    g: 20.0
+  - ingredient: Egg white
+    g: 17.0
+  - ingredient: Chicken
+    g: 150.0
+  - ingredient: Spring onion
+    g: 10.0
+  - ingredient: Oil
+    g: 50.0
+- dish: dish.rui_macher_jhol
+  source: indb:BFP223
+  recipe: Bengal fish curry (Bengali machli curry)
+  serving: 1 bowl
+  servings_in_recipe: 1.0
+  match: approximate
+  note: Bengal fish curry made with pomfret; rui (rohu) in the dish
+  per_serving:
+  - ingredient: Tomatoes
+    g: 5.0
+  - ingredient: Garlic
+    g: 0.6
+  - ingredient: Onion
+    g: 100.0
+  - ingredient: Fish
+    g: 100.0
+  - ingredient: Curd
+    g: 15.0
+  - ingredient: Mustard oil
+    ml: 15.0
+- dish: dish.rui_macher_patla_jhol
+  source: indb:BFP223
+  recipe: Bengal fish curry (Bengali machli curry)
+  serving: 1 bowl
+  servings_in_recipe: 1.0
+  match: approximate
+  note: Bengal fish curry made with pomfret; the patla (thin) jhol has more water
+  per_serving:
+  - ingredient: Tomatoes
+    g: 5.0
+  - ingredient: Garlic
+    g: 0.6
+  - ingredient: Onion
+    g: 100.0
+  - ingredient: Fish
+    g: 100.0
+  - ingredient: Curd
+    g: 15.0
+  - ingredient: Mustard oil
+    ml: 15.0
+- dish: dish.chicken_stew
+  source: indb:BFP090
+  recipe: Chicken stew
+  serving: 1 bowl
+  servings_in_recipe: 1.0
+  match: close
+  note: Kerala-style chicken stew with coconut milk
+  per_serving:
+  - ingredient: Potato
+    g: 30.0
+  - ingredient: Green chilli
+    g: 6.7
+  - ingredient: Garlic
+    g: 1.9
+  - ingredient: Ginger
+    g: 5.0
+  - ingredient: Onion
+    g: 30.0
+  - ingredient: Whole red chilli
+    g: 3.3
+  - ingredient: Small onion/shallot
+    g: 35.0
+  - ingredient: Bay leaf
+    g: 0.4
+  - ingredient: Cinnamon
+    g: 1.2
+  - ingredient: Coconut milk
+    ml: 15.0
+  - ingredient: Oil
+    g: 10.0
+  - ingredient: Chicken
+    g: 150.0
+- dish: dish.murgir_jhol
+  source: indb:ASC240
+  recipe: Chicken curry
+  serving: 1 bowl
+  servings_in_recipe: 2.0
+  match: close
+  note: Chicken curry
+  per_serving:
+  - ingredient: Tomatoes
+    g: 50.0
+  - ingredient: Garlic
+    g: 1.1
+  - ingredient: Ginger
+    g: 5.0
+  - ingredient: Onion
+    g: 50.0
+  - ingredient: Chicken
+    g: 125.0
+  - ingredient: Bay leaf
+    g: 0.2
+  - ingredient: Cinnamon
+    g: 0.6
+- dish: dish.murgir_patla_jhol
+  source: indb:ASC240
+  recipe: Chicken curry
+  serving: 1 bowl
+  servings_in_recipe: 2.0
+  match: approximate
+  note: Chicken curry; the patla (thin) jhol has more water
+  per_serving:
+  - ingredient: Tomatoes
+    g: 50.0
+  - ingredient: Garlic
+    g: 1.1
+  - ingredient: Ginger
+    g: 5.0
+  - ingredient: Onion
+    g: 50.0
+  - ingredient: Chicken
+    g: 125.0
+  - ingredient: Bay leaf
+    g: 0.2
+  - ingredient: Cinnamon
+    g: 0.6
+- dish: dish.naan
+  source: indb:ASC142
+  recipe: Naan
+  serving: 3 naan
+  servings_in_recipe: 1.0
+  match: close
+  note: ''
+  per_serving:
+  - ingredient: Maida
+    g: 100.0
+  - ingredient: Milk
+    ml: 20.0
+  - ingredient: Curds
+    g: 25.0
+- dish: dish.ruti
+  source: indb:ASC096
+  recipe: Chapati/Roti
+  serving: 4 chapati
+  servings_in_recipe: 1.0
+  match: close
+  note: Chapati/roti from atta
+  per_serving:
+  - ingredient: Whole wheat flour
+    g: 80.0
+- dish: dish.omelette
+  source: indb:ASC061
+  recipe: Plain omelette/omlet
+  serving: 1 omelette
+  servings_in_recipe: 1.0
+  match: close
+  note: Plain omelette; Bangladeshi omelettes often add onion and green chilli
+  per_serving:
+  - ingredient: Egg
+    g: 100.0
+- dish: dish.milk_coffee
+  source: indb:ASC002
+  recipe: Instant coffee
+  serving: 1 tea cup
+  servings_in_recipe: 1.0
+  match: close
+  note: Instant coffee with milk
+  per_serving:
+  - ingredient: Hot milk
+    ml: 75.0
+- dish: dish.dim_bhuna
+  source: indb:BFP240
+  recipe: Egg curry (Anda curry)
+  serving: 1 bowl
+  servings_in_recipe: 1.0
+  match: close
+  note: Egg curry
+  per_serving:
+  - ingredient: Tomato
+    g: 50.0
+  - ingredient: Green chilli
+    g: 3.3
+  - ingredient: Garlic
+    g: 1.2
+  - ingredient: Ginger
+    g: 3.0
+  - ingredient: Onion
+    g: 30.0
+  - ingredient: Egg
+    g: 50.0
+  - ingredient: Bay leaf
+    g: 0.4
+- dish: dish.fried_rice
+  source: indb:ASC129
+  recipe: Chinese fried rice
+  serving: 1 plate
+  servings_in_recipe: 1.0
+  match: close
+  note: Chinese fried rice with egg and vegetables
+  per_serving:
+  - ingredient: Rice
+    g: 50.0
+  - ingredient: Cabbage
+    g: 50.0
+  - ingredient: Capsicum
+    g: 25.0
+  - ingredient: French beans
+    g: 50.0
+  - ingredient: Carrots
+    g: 50.0
+  - ingredient: Green chilli
+    g: 3.3
+  - ingredient: Egg (omellete)
+    g: 50.0
+  - ingredient: Spring onion
+    g: 50.0
+- dish: dish.borhani
+  source: indb:ASC022
+  recipe: Lassi (salted)
+  serving: 1 tall glass
+  servings_in_recipe: 1.0
+  match: approximate
+  note: Salted lassi; borhani adds mint, green chilli and spices
+  per_serving:
+  - ingredient: Curds
+    g: 100.0
+- dish: dish.pudding
+  source: indb:ASC300
+  recipe: Caramel custard (steamed)
+  serving: 1 bowl
+  servings_in_recipe: 1.0
+  match: close
+  note: Caramel custard, the Bangladeshi 'pudding'
+  per_serving:
+  - ingredient: Milk
+    g: 150.0
+  - ingredient: Egg
+    g: 50.0
+- dish: dish.dim_sheddho
+  source: indb:ASC056
+  recipe: Boiled egg (Ubla anda)
+  serving: 1 egg
+  servings_in_recipe: 1.0
+  match: close
+  note: Boiled egg
+  per_serving:
+  - ingredient: Egg
+    g: 50.0
+- dish: dish.roshogolla
+  source: indb:BFP392
+  recipe: Rasgulla
+  serving: 1 piece
+  servings_in_recipe: 2.0
+  match: close
+  note: Rasgulla. The milk is curdled into chhena and the whey drained, so most of its lactose leaves with the whey; the lactose estimate is an overestimate
+  per_serving:
+  - ingredient: Cow's milk
+    g: 125.0
+  - ingredient: Milk
+    ml: 7.5
+  - ingredient: Sugar
+    g: 75.0
+- dish: dish.sheer_khurma
+  source: indb:ASC285
+  recipe: Vermicelli kheer (Semiya/Seviyan ki kheer)
+  serving: 1 bowl
+  servings_in_recipe: 1.0
+  match: approximate
+  note: Vermicelli kheer; sheer khurma adds dates and more nuts
+  per_serving:
+  - ingredient: Vermicelli
+    g: 10.0
+  - ingredient: Raisins
+    g: 1.3
+  - ingredient: Almond
+    g: 1.1
+  - ingredient: Milk
+    g: 200.0
+- dish: dish.milkshake
+  source: indb:BFP019
+  recipe: Flavoured milkshake
+  serving: 1 tall glass
+  servings_in_recipe: 2.0
+  match: close
+  note: Flavoured milkshake
+  per_serving:
+  - ingredient: Milk
+    ml: 180.0
+  - ingredient: Sugar
+    g: 15.0
+- dish: dish.lassi
+  source: indb:ASC021
+  recipe: Sweet Lassi (Meethi lassi)
+  serving: 1 tall glass
+  servings_in_recipe: 1.0
+  match: close
+  note: Sweet lassi
+  per_serving:
+  - ingredient: Curds
+    g: 100.0
+  - ingredient: Sugar
+    g: 20.0
+- dish: dish.kacchi_biryani
+  source: indb:ASC122
+  recipe: Mutton biryani/biriyani
+  serving: 1 plate
+  servings_in_recipe: 2.0
+  match: approximate
+  note: Mutton biryani cooked the pakki way; kacchi layers raw marinated meat with rice
+  per_serving:
+  - ingredient: Rice
+    g: 50.0
+  - ingredient: Tomato
+    g: 25.0
+  - ingredient: Garlic
+    g: 1.1
+  - ingredient: Ginger
+    g: 3.2
+  - ingredient: Onion
+    g: 50.0
+  - ingredient: Boneless mutton
+    g: 50.0
+  - ingredient: Bay leaf
+    g: 0.3
+  - ingredient: Saffron
+    g: 0.2
+  - ingredient: Cinnamon
+    g: 0.6
+

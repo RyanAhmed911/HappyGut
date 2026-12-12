@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Hidden contributors found, by weeks of diary">
+<rect width="640" height="380" fill="#ffffff"/>
+<text x="16.0" y="28.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Hidden contributors found, by weeks of diary</text>
+<text x="16.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">200 simulated patients with realistic diary mistakes · Pattern Finder v0.2 · band = 95% interval</text>
+<line x1="52" y1="310.0" x2="490" y2="310.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44.0" y="314.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="52" y1="263.2" x2="490" y2="263.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44.0" y="267.2" font-size="11" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<line x1="52" y1="216.4" x2="490" y2="216.4" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44.0" y="220.4" font-size="11" fill="#666666" text-anchor="end" font-weight="400">40%</text>
+<line x1="52" y1="169.6" x2="490" y2="169.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44.0" y="173.6" font-size="11" fill="#666666" text-anchor="end" font-weight="400">60%</text>
+<line x1="52" y1="122.8" x2="490" y2="122.8" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44.0" y="126.8" font-size="11" fill="#666666" text-anchor="end" font-weight="400">80%</text>
+<line x1="52" y1="76.0" x2="490" y2="76.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44.0" y="80.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">100%</text>
+<text x="106.8" y="328.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<text x="161.5" y="328.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="271.0" y="328.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<text x="380.5" y="328.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">12</text>
+<text x="490.0" y="328.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">16</text>
+<text x="271.0" y="348.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Weeks of diary</text>
+<polygon points="106.8,282.6 161.5,238.4 271.0,209.1 380.5,188.8 490.0,179.9 490.0,200.7 380.5,211.5 271.0,232.1 161.5,258.8 106.8,296.9" fill="#257de0" fill-opacity="0.12"/>
+<polyline points="106.8,290.1 161.5,249.2 271.0,220.4 380.5,200.5 490.0,190.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="106.8" cy="290.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Food and habits, week 2: 34 of 400 found (8%; 95% interval 6%-12%)</title></circle>
+<circle cx="161.5" cy="249.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Food and habits, week 4: 104 of 400 found (26%; 95% interval 22%-31%)</title></circle>
+<circle cx="271.0" cy="220.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Food and habits, week 8: 153 of 400 found (38%; 95% interval 33%-43%)</title></circle>
+<circle cx="380.5" cy="200.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Food and habits, week 12: 187 of 400 found (47%; 95% interval 42%-52%)</title></circle>
+<circle cx="490.0" cy="190.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Food and habits, week 16: 204 of 400 found (51%; 95% interval 47%-56%)</title></circle>
+<text x="500.0" y="188.7" font-size="13" fill="#191919" text-anchor="start" font-weight="600">51%</text>
+<text x="500.0" y="203.7" font-size="11" fill="#666666" text-anchor="start" font-weight="400">Food and habits</text>
+<polygon points="106.8,310.0 161.5,305.8 271.0,259.7 380.5,222.5 490.0,216.4 490.0,248.7 380.5,253.6 271.0,284.3 161.5,310.0 106.8,310.0" fill="#f47230" fill-opacity="0.12"/>
+<polyline points="106.8,310.0 161.5,308.6 271.0,272.1 380.5,238.4 490.0,233.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="106.8" cy="310.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Food triggers, week 2: 0 of 173 found (0%; 95% interval 0%-0%)</title></circle>
+<circle cx="161.5" cy="308.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Food triggers, week 4: 1 of 173 found (1%; 95% interval 0%-2%)</title></circle>
+<circle cx="271.0" cy="272.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Food triggers, week 8: 28 of 173 found (16%; 95% interval 11%-22%)</title></circle>
+<circle cx="380.5" cy="238.4" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Food triggers, week 12: 53 of 173 found (31%; 95% interval 24%-37%)</title></circle>
+<circle cx="490.0" cy="233.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Food triggers, week 16: 57 of 173 found (33%; 95% interval 26%-40%)</title></circle>
+<text x="500.0" y="231.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">33%</text>
+<text x="500.0" y="246.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">Food triggers</text>
+<text x="16.0" y="368.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">Simulated data, not real patients. Found = called a likely contributor.</text>
+</svg>

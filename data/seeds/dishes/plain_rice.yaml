@@ -1,7 +1,7 @@
 id: dish.plain_rice
 name_en: "Plain rice"
 name_bn: "সাদা ভাত"
-aliases: ["bhat", "vat", "sada bhat", "সাদাভাত", "shada bhat"]
+aliases: ["bhat", "vat", "sada bhat", "সাদাভাত", "shada bhat", "rice", "white rice", "boiled rice", "ভাত"]
 cuisine: Bangladeshi
 category: staple
 preparation: ["boiled"]

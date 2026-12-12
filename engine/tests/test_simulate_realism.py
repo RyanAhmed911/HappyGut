@@ -97,3 +97,13 @@ def test_daily_habit_food_is_eaten_most_days_without_changing_anything_else():
     assert days > 0.8 * len(with_doi)
     base = simulate(BASE, MENU)
     assert [d.load for d in base] == [d.load for d in with_doi]  # no doi effect: the history is the same
+
+
+def test_wrong_portions_change_the_log_not_what_was_eaten():
+    clean = simulate(replace(BASE, portions=True), MENU)
+    sim = simulate(replace(BASE, portions=True, portion_misreport_rate=0.4), MENU)
+    assert [d.eaten for d in sim] == [d.eaten for d in clean]  # the same days were lived
+    pairs = [(e.portion, f.portion) for d in sim for e, f in zip(d.eaten, d.foods)]
+    wrong = sum(e != f for e, f in pairs)
+    assert 0.3 * len(pairs) < wrong < 0.5 * len(pairs)
+    assert {f for _, f in pairs} <= {0.6, 1.0, 1.5}

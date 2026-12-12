@@ -1,0 +1,111 @@
+# FODMAP content of the ingredients behind the demo dishes, per 100 g as eaten raw (fresh weight unless noted),
+# and the per-serving cut-offs used to read them. Every value was read in the source on 2026-12-11; the
+# "evidence" field quotes the sentence or table row it comes from. Licences are recorded in docs/03-data.md
+# (OD-4, OD-12 to OD-15). Monash University's app data is proprietary and is not used.
+#
+# Used by pipelines/src/happygut_pipelines/composition.py to estimate grams per serving from the recipe
+# amounts in recipe_amounts.yaml. Estimates only: cooking, soaking and variety change these numbers.
+
+sources:
+  slovenia_2024:
+    cite: "Fructan content in most commonly consumed Slovenian foods and estimation of daily fructan consumption. Front Nutr 2024"
+    doi: "10.3389/fnut.2024.1446771"
+    pmcid: PMC11327153
+    licence: "CC BY 4.0"
+    method: "Enzymatic fructan assay on foods bought in Slovenia; Table 'Fructan content in food', column % FRU (FW)"
+  muir_2007:
+    cite: "Muir JG, Shepherd SJ, Rosella O, Rose R, Barrett JS, Gibson PR. Fructan and free fructose content of common Australian vegetables and fruit. J Agric Food Chem 2007;55:6619-27"
+    doi: "10.1021/jf070623x"
+    pmid: "17625872"
+    licence: "Publisher copyright; values cited as facts from the abstract and from the CC BY review below"
+  wang_cheong_2023:
+    cite: "Wang M, Cheong KL. Preparation, Structural Characterisation, and Bioactivities of Fructans: A Review. Molecules 2023;28:1613"
+    doi: "10.3390/molecules28041613"
+    pmcid: PMC9967297
+    licence: "CC BY 4.0"
+  lentil_review_2024:
+    cite: "Low molecular weight carbohydrates and abiotic stress tolerance in lentil (Lens culinaris Medikus): a review. Front Plant Sci 2024"
+    doi: "10.3389/fpls.2024.1408252"
+    pmcid: PMC11484031
+    licence: "CC BY 4.0"
+  usda_fdc:
+    cite: "USDA FoodData Central, SR Legacy"
+    licence: "CC0 (public domain)"
+  cereal_fructans_2024:
+    cite: "Fructan Concentrations in Cooked Cereal Grains as a Nutritional Consideration for Low-FODMAP Diet. Molecules 2024;29:282"
+    doi: "10.3390/molecules29020282"
+    pmcid: PMC10820302
+    licence: "CC BY 4.0"
+  crackers_2022:
+    cite: "Development of High-Fibre and Low-FODMAP Crackers. Foods 2022;11:2577"
+    doi: "10.3390/foods11172577"
+    pmcid: PMC9455160
+    licence: "CC BY 4.0"
+  varney_2017:
+    cite: "Varney J, Barrett J, Scarlata K, Catsos P, Gibson PR, Muir JG. FODMAPs: food composition, defining cutoff values and international application. J Gastroenterol Hepatol 2017;32 Suppl 1:53-61"
+    doi: "10.1111/jgh.13698"
+    pmid: "28244665"
+    licence: "Publisher copyright; its cut-off is cited through the CC BY papers that quote it"
+
+foods:
+  onion:
+    fructans_g_per_100g: 1.97
+    source: slovenia_2024
+    evidence: "Table 'Fructan content in food': Onion | water 88% | 16.41 ± 0.40 (DW) | 1.97 ± 0.05 (FW) | 1.38 g per 70 g portion"
+    range_note: "Muir 2007 (abstract): garlic, artichoke, shallots, leek bulb and onions 'range, 1.2-17.4 g/100 g fw'"
+    matches: ["onion"]
+  shallot:
+    fructans_g_per_100g: 8.9
+    source: wang_cheong_2023
+    evidence: "Muir et al. [16] reported ... shallots, Jerusalem artichoke, and garlic are rich sources of fructans, with contents of approximately 8.9, 12.2, and 17.4 g/100 g, respectively."
+    matches: ["shallot"]
+  garlic:
+    fructans_g_per_100g: 17.4
+    source: wang_cheong_2023
+    evidence: "Muir et al. [16] reported ... shallots, Jerusalem artichoke, and garlic are rich sources of fructans, with contents of approximately 8.9, 12.2, and 17.4 g/100 g, respectively."
+    matches: ["garlic"]
+  wheat_flour:
+    fructans_g_per_100g: 0.75
+    source: slovenia_2024
+    evidence: "Table 'Fructan content in food': Wheat flour T500 | 0.75 ± 0.04 (DW) | 0.75 ± 0.04 (FW)"
+    range_note: "Wang & Cheong 2023: 'Although wheat contains lower levels of fructans (1–4 g/100 g), it is the main contributor of fructans in diet in the UK'"
+    matches: ["maida", "wheat flour", "atta", "vermicelli"]
+  white_bread:
+    fructans_g_per_100g: 0.14
+    source: slovenia_2024
+    evidence: "Table 'Fructan content in food': White bread | 0.22 ± 0.05 (DW) | 0.14 ± 0.03 (FW)"
+    matches: []
+  rice_cooked:
+    fructans_g_per_100g: 0.0
+    source: slovenia_2024
+    evidence: "Table 'Fructan content in food': Rice (cooked) | ND | ND (non-detectable)"
+    matches: ["rice"]
+  lentil:
+    gos_g_per_100g: [0.578, 3.771]
+    source: lentil_review_2024
+    basis: "dry seed, before soaking and cooking (which remove part of it)"
+    evidence: "Table 1, Concentration ranges (mg/100 g): Raffinose + Stachyose | Lentil 578 – 3771"
+    matches: ["masoor", "lentil"]
+  chickpea:
+    gos_g_per_100g: [1.530, 6.840]
+    source: lentil_review_2024
+    basis: "dry seed, before soaking and cooking (which remove part of it)"
+    evidence: "Table 1, Concentration ranges (mg/100 g): Raffinose + Stachyose | Chickpea 1530 – 6840"
+    matches: ["channa", "chana", "bengal gram", "chickpea"]
+  milk:
+    lactose_g_per_100g: 5.05
+    source: usda_fdc
+    evidence: "FDC 171265 'Milk, whole, 3.25% milkfat, with added vitamin D': Lactose 5.05 g per 100 g"
+    matches: ["milk"]
+  yogurt:
+    lactose_g_per_100g_upper: 4.66
+    source: usda_fdc
+    evidence: "FDC 171284 'Yogurt, plain, whole milk': Total Sugars 4.66 g per 100 g (lactose not reported separately; an upper bound)"
+    matches: ["curd", "yogurt", "doi"]
+
+cutoffs:
+  fructans_g_per_serving: 0.3
+  source: cereal_fructans_2024
+  evidence: "(2017) [15] for the content of fructans in a portion of the product were adopted at the level of 0.3 g in a portion of the cooked product."
+  cites: varney_2017
+  also: "crackers_2022: 'The limit for oligosaccharides (total fructans and GOS) is 0.3 g in a standard serving of whole grain products, nuts, legumes, and seeds [22].'"

@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-11",
+  "patients": 200,
+  "first_patient": 0,
+  "days": 120,
+  "simulated_cohort": true,
+  "versions": {
+    "v0.1": "patterns-v0.1",
+    "v0.2": "patterns-v0.2"
+  },
+  "food_triggers": 173,
+  "contributors": 400,
+  "conditions": [
+    {
+      "key": "clean",
+      "label": "No mistakes",
+      "label_bn": "কোনো ভুল নেই",
+      "v0.1": {
+        "food_found": 45,
+        "food_of": 173,
+        "food_recall": 0.26,
+        "food_recall_interval": [
+          0.193,
+          0.327
+        ],
+        "false_food_reports": 22,
+        "patients_with_false_food_report": 20,
+        "all_found": 144,
+        "all_of": 400
+      },
+      "v0.2": {
+        "food_found": 93,
+        "food_of": 173,
+        "food_recall": 0.538,
+        "food_recall_interval": [
+          0.459,
+          0.616
+        ],
+        "false_food_reports": 12,
+        "patients_with_false_food_report": 12,
+        "all_found": 250,
+        "all_of": 400
+      }
+    },
+    {
+      "key": "wrong_portions",
+      "label": "Portion size logged wrong (30% of foods)",
+      "label_bn": "পরিমাণ ভুল লেখা (৩০% খাবার)",
+      "v0.1": {
+        "food_found": 45,
+        "food_of": 173,
+        "food_recall": 0.26,
+        "food_recall_interval": [
+          0.193,
+          0.327
+        ],
+        "false_food_reports": 22,
+        "patients_with_false_food_report": 20,
+        "all_found": 144,
+        "all_of": 400
+      },
+      "v0.2": {
+        "food_found": 79,
+        "food_of": 173,
+        "food_recall": 0.457,
+        "food_recall_interval": [
+          0.379,
+          0.534
+        ],
+        "false_food_reports": 12,
+        "patients_with_false_food_report": 12,
+        "all_found": 236,
+        "all_of": 400
+      }
+    },
+    {
+      "key": "forgotten",
+      "label": "Forgotten dishes (12% of foods)",
+      "label_bn": "খাবার লিখতে ভুলে যাওয়া (১২%)",
+      "v0.1": {
+        "food_found": 36,
+        "food_of": 173,
+        "food_recall": 0.208,
+        "food_recall_interval": [
+          0.149,
+          0.269
+        ],
+        "false_food_reports": 26,
+        "patients_with_false_food_report": 22,
+        "all_found": 148,
+        "all_of": 400
+      },
+      "v0.2": {
+        "food_found": 76,
+        "food_of": 173,
+        "food_recall": 0.439,
+        "food_recall_interval": [
+          0.364,
+          0.514
+        ],
+        "false_food_reports": 11,
+        "patients_with_false_food_report": 11,
+        "all_found": 229,
+        "all_of": 400
+      }
+    },
+    {
+      "key": "wrong_blame",
+      "label": "Wrong food blamed (30% of bad days)",
+      "label_bn": "ভুল খাবারকে দোষ দেওয়া (৩০% খারাপ দিন)",
+      "v0.1": {
+        "food_found": 41,
+        "food_of": 173,
+        "food_recall": 0.237,
+        "food_recall_interval": [
+          0.176,
+          0.306
+        ],
+        "false_food_reports": 23,
+        "patients_with_false_food_report": 20,
+        "all_found": 168,
+        "all_of": 400
+      },
+      "v0.2": {
+        "food_found": 84,
+        "food_of": 173,
+        "food_recall": 0.486,
+        "food_recall_interval": [
+          0.41,
+          0.558
+        ],
+        "false_food_reports": 18,
+        "patients_with_false_food_report": 17,
+        "all_found": 239,
+        "all_of": 400
+      }
+    },
+    {
+      "key": "beliefs",
+      "label": "A dish believed to be bad (40% of people)",
+      "label_bn": "কোনো খাবার খারাপ বলে বিশ্বাস (৪০% মানুষ)",
+      "v0.1": {
+        "food_found": 39,
+        "food_of": 173,
+        "food_recall": 0.225,
+        "food_recall_interval": [
+          0.161,
+          0.292
+        ],
+        "false_food_reports": 23,
+        "patients_with_false_food_report": 21,
+        "all_found": 145,
+        "all_of": 400
+      },
+      "v0.2": {
+        "food_found": 98,
+        "food_of": 173,
+        "food_recall": 0.566,
+        "food_recall_interval": [
+          0.489,
+          0.646
+        ],
+        "false_food_reports": 15,
+        "patients_with_false_food_report": 13,
+        "all_found": 258,
+        "all_of": 400
+      }
+    },
+    {
+      "key": "skipped_calm",
+      "label": "Calm days skipped (10%)",
+      "label_bn": "ভালো দিন বাদ পড়া (১০%)",
+      "v0.1": {
+        "food_found": 35,
+        "food_of": 173,
+        "food_recall": 0.202,
+        "food_recall_interval": [
+          0.148,
+          0.264
+        ],
+        "false_food_reports": 28,
+        "patients_with_false_food_report": 25,
+        "all_found": 134,
+        "all_of": 400
+      },
+      "v0.2": {
+        "food_found": 81,
+        "food_of": 173,
+        "food_recall": 0.468,
+        "food_recall_interval": [
+          0.392,
+          0.548
+        ],
+        "false_food_reports": 13,
+        "patients_with_false_food_report": 13,
+        "all_found": 239,
+        "all_of": 400
+      }
+    },
+    {
+      "key": "bland_after_bad",
+      "label": "Plain food after a bad day (40% of meals)",
+      "label_bn": "খারাপ দিনের পর সাদামাটা খাবার (৪০%)",
+      "v0.1": {
+        "food_found": 32,
+        "food_of": 173,
+        "food_recall": 0.185,
+        "food_recall_interval": [
+          0.127,
+          0.243
+        ],
+        "false_food_reports": 30,
+        "patients_with_false_food_report": 28,
+        "all_found": 137,
+        "all_of": 400
+      },
+      "v0.2": {
+        "food_found": 76,
+        "food_of": 173,
+        "food_recall": 0.439,
+        "food_recall_interval": [
+          0.365,
+          0.515
+        ],
+        "false_food_reports": 11,
+        "patients_with_false_food_report": 11,
+        "all_found": 229,
+        "all_of": 400
+      }
+    },
+    {
+      "key": "all",
+      "label": "All of them (hard mode)",
+      "label_bn": "সবগুলো একসাথে (হার্ড মোড)",
+      "v0.1": {
+        "food_found": 24,
+        "food_of": 173,
+        "food_recall": 0.139,
+        "food_recall_interval": [
+          0.092,
+          0.19
+        ],
+        "false_food_reports": 17,
+        "patients_with_false_food_report": 15,
+        "all_found": 160,
+        "all_of": 400
+      },
+      "v0.2": {
+        "food_found": 67,
+        "food_of": 173,
+        "food_recall": 0.387,
+        "food_recall_interval": [
+          0.318,
+          0.458
+        ],
+        "false_food_reports": 15,
+        "patients_with_false_food_report": 15,
+        "all_found": 217,
+        "all_of": 400
+      }
+    }
+  ],
+  "curve": [
+    {
+      "weeks": 2,
+      "days": 14,
+      "food_found": 0,
+      "food_of": 173,
+      "food_recall": 0.0,
+      "food_recall_interval": [
+        0.0,
+        0.0
+      ],
+      "all_found": 34,
+      "all_of": 400,
+      "all_recall": 0.085,
+      "all_recall_interval": [
+        0.056,
+        0.117
+      ],
+      "patients_with_a_food_trigger": 135,
+      "patients_with_one_found": 0,
+      "false_food_reports": 0
+    },
+    {
+      "weeks": 4,
+      "days": 28,
+      "food_found": 1,
+      "food_of": 173,
+      "food_recall": 0.006,
+      "food_recall_interval": [
+        0.0,
+        0.018
+      ],
+      "all_found": 104,
+      "all_of": 400,
+      "all_recall": 0.26,
+      "all_recall_interval": [
+        0.219,
+        0.306
+      ],
+      "patients_with_a_food_trigger": 135,
+      "patients_with_one_found": 1,
+      "false_food_reports": 1
+    },
+    {
+      "weeks": 8,
+      "days": 56,
+      "food_found": 28,
+      "food_of": 173,
+      "food_recall": 0.162,
+      "food_recall_interval": [
+        0.11,
+        0.215
+      ],
+      "all_found": 153,
+      "all_of": 400,
+      "all_recall": 0.383,
+      "all_recall_interval": [
+        0.333,
+        0.431
+      ],
+      "patients_with_a_food_trigger": 135,
+      "patients_with_one_found": 28,
+      "false_food_reports": 5
+    },
+    {
+      "weeks": 12,
+      "days": 84,
+      "food_found": 53,
+      "food_of": 173,
+      "food_recall": 0.306,
+      "food_recall_interval": [
+        0.241,
+        0.374
+      ],
+      "all_found": 187,
+      "all_of": 400,
+      "all_recall": 0.468,
+      "all_recall_interval": [
+        0.421,
+        0.518
+      ],
+      "patients_with_a_food_trigger": 135,
+      "patients_with_one_found": 50,
+      "false_food_reports": 18
+    },
+    {
+      "weeks": 16,
+      "days": 112,
+      "food_found": 57,
+      "food_of": 173,
+      "food_recall": 0.329,
+      "food_recall_interval": [
+        0.262,
+        0.4
+      ],
+      "all_found": 204,
+      "all_of": 400,
+      "all_recall": 0.51,
+      "all_recall_interval": [
+        0.467,
+        0.556
+      ],
+      "patients_with_a_food_trigger": 135,
+      "patients_with_one_found": 53,
+      "false_food_reports": 18
+    }
+  ]
+}

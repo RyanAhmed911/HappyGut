@@ -1,7 +1,7 @@
 id: dish.patla_khichuri
 name_en: "Soft rice-lentil porridge"
 name_bn: "পাতলা খিচুড়ি"
-aliases: ["patla khichuri", "norom khichuri"]
+aliases: ["patla khichuri", "norom khichuri", "soft khichuri", "নরম খিচুড়ি"]
 cuisine: Bangladeshi
 category: staple
 preparation: ["simmered", "soft"]
