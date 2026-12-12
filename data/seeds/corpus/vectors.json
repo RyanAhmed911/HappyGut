@@ -2,7 +2,8 @@
 "model": "gemini-embedding-001",
 "dims": 768,
 "variants": [
-"plain"
+"plain",
+"headers"
 ],
 "ids": [
 "paper:PMC6153885#1",

@@ -10,15 +10,15 @@
  "papers": 30,
  "headers": 842,
  "embedding_model": "gemini-embedding-001",
- "header_vectors": false,
- "default": "hybrid",
+ "header_vectors": true,
+ "default": "hybrid + headers",
  "runs": {
   "keyword": {
    "sets": {
     "app": {
      "success": 0.732,
      "mrr": 0.496,
-     "ndcg": 0.69,
+     "ndcg": 0.643,
      "precision": 0.304
     },
     "free_en": {
@@ -41,7 +41,7 @@
     "app": {
      "success": 0.786,
      "mrr": 0.506,
-     "ndcg": 0.687,
+     "ndcg": 0.641,
      "precision": 0.325
     },
     "free_en": {
@@ -57,14 +57,14 @@
      "precision": 0.0
     }
    },
-   "median_ms": 1.9
+   "median_ms": 1.8
   },
   "embedding": {
    "sets": {
     "app": {
      "success": 0.75,
      "mrr": 0.662,
-     "ndcg": 0.825,
+     "ndcg": 0.765,
      "precision": 0.432
     },
     "free_en": {
@@ -76,8 +76,31 @@
     "free_bn": {
      "success": 0.667,
      "mrr": 0.583,
-     "ndcg": 0.949,
+     "ndcg": 0.683,
      "precision": 0.333
+    }
+   },
+   "median_ms": 0.3
+  },
+  "embedding + headers": {
+   "sets": {
+    "app": {
+     "success": 0.893,
+     "mrr": 0.689,
+     "ndcg": 0.801,
+     "precision": 0.482
+    },
+    "free_en": {
+     "success": 0.9,
+     "mrr": 0.9,
+     "ndcg": 0.921,
+     "precision": 0.74
+    },
+    "free_bn": {
+     "success": 0.833,
+     "mrr": 0.639,
+     "ndcg": 0.86,
+     "precision": 0.567
     }
    },
    "median_ms": 0.3
@@ -87,7 +110,7 @@
     "app": {
      "success": 0.821,
      "mrr": 0.605,
-     "ndcg": 0.798,
+     "ndcg": 0.744,
      "precision": 0.404
     },
     "free_en": {
@@ -99,34 +122,57 @@
     "free_bn": {
      "success": 0.667,
      "mrr": 0.583,
-     "ndcg": 0.949,
+     "ndcg": 0.683,
      "precision": 0.333
     }
    },
-   "median_ms": 1.6
+   "median_ms": 1.7
+  },
+  "hybrid + headers": {
+   "sets": {
+    "app": {
+     "success": 0.821,
+     "mrr": 0.624,
+     "ndcg": 0.749,
+     "precision": 0.421
+    },
+    "free_en": {
+     "success": 0.9,
+     "mrr": 0.838,
+     "ndcg": 0.873,
+     "precision": 0.67
+    },
+    "free_bn": {
+     "success": 0.833,
+     "mrr": 0.639,
+     "ndcg": 0.86,
+     "precision": 0.567
+    }
+   },
+   "median_ms": 1.8
   }
  },
  "quotes": {
   "shown": 56,
   "total": 56,
-  "grade2": 29,
-  "grade1": 27,
-  "grade0": 0,
+  "grade2": 30,
+  "grade1": 24,
+  "grade0": 2,
   "unjudged": 0,
   "rows": [
    {
     "id": "fat|CD|remission",
     "passage": "paper:PMC7650696#18",
     "passage_grade": 2,
-    "sentence": "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.",
-    "grade": 2
+    "sentence": "The study was not designed to explore the perceived effects of macronutrients; however, from the other responses received, 8% of participants specified foods with a high fat content, and 5% specified takeaways or deep-fried foods.",
+    "grade": 1
    },
    {
     "id": "fat|CD|flare",
     "passage": "paper:PMC7650696#18",
     "passage_grade": 1,
-    "sentence": "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.",
-    "grade": 2
+    "sentence": "The study was not designed to explore the perceived effects of macronutrients; however, from the other responses received, 8% of participants specified foods with a high fat content, and 5% specified takeaways or deep-fried foods.",
+    "grade": 1
    },
    {
     "id": "fat|UC|remission",
@@ -137,9 +183,9 @@
    },
    {
     "id": "fat|UC|flare",
-    "passage": "paper:PMC7650696#18",
+    "passage": "paper:PMC7823614#23",
     "passage_grade": 2,
-    "sentence": "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.",
+    "sentence": "A prospective study of 412 patients with UC in clinical remission found an association between high dietary intake of myristic acid, a saturated fatty acid found in coconut and palm oils and dairy products and flare of disease.",
     "grade": 2
    },
    {
@@ -151,24 +197,24 @@
    },
    {
     "id": "insoluble_fibre|CD|remission|stricturing",
-    "passage": "paper:PMC9696206#5",
-    "passage_grade": 1,
-    "sentence": "During remission, patients can include whole grains and a variety of fruits and vegetables in their daily eating plan; however, when there are symptoms, it is recommended to consume low-fiber foods.",
+    "passage": "paper:PMC11053563#9",
+    "passage_grade": 2,
+    "sentence": "However, while the restriction of insoluble fibers could be logical for patients with stricturing CD, there are no substantial data to substantiate this practice in asymptomatic patients.",
     "grade": 2
    },
    {
     "id": "insoluble_fibre|CD|flare",
-    "passage": "paper:PMC5372922#17",
+    "passage": "paper:PMC11053563#9",
     "passage_grade": 2,
-    "sentence": "This is not the same as a low-fiber diet which excludes only insoluble fiber.",
-    "grade": 1
+    "sentence": "However, while the restriction of insoluble fibers could be logical for patients with stricturing CD, there are no substantial data to substantiate this practice in asymptomatic patients.",
+    "grade": 0
    },
    {
     "id": "insoluble_fibre|CD|flare|stricturing",
-    "passage": "paper:PMC5372922#17",
+    "passage": "paper:PMC8684455#22",
     "passage_grade": 2,
-    "sentence": "This is not the same as a low-fiber diet which excludes only insoluble fiber.",
-    "grade": 1
+    "sentence": "Many patients perceive high fibre foods to worsen gut symptoms or induce a flare, and fibre restriction or a ‘low residue’ diet is frequently advised for symptom or stricture management during IBD flares.",
+    "grade": 2
    },
    {
     "id": "insoluble_fibre|UC|remission",
@@ -179,31 +225,31 @@
    },
    {
     "id": "insoluble_fibre|UC|flare",
-    "passage": "paper:PMC9696206#5",
+    "passage": "paper:PMC7996868#13",
     "passage_grade": 2,
-    "sentence": "During remission, patients can include whole grains and a variety of fruits and vegetables in their daily eating plan; however, when there are symptoms, it is recommended to consume low-fiber foods.",
+    "sentence": "However, vegetables, especially cruciferous ones, contain insoluble fibers that do not absorb water, are metabolically fermented in the colon, and can accelerate bowel movement, triggering symptoms.",
     "grade": 2
    },
    {
     "id": "lactose|CD|remission",
-    "passage": "paper:PMC10857040#10",
+    "passage": "paper:PMC8070715#16",
     "passage_grade": 2,
-    "sentence": "Many diets recommended for patients with IBD tend to exclude or significantly reduce the consumption of milk and dairy products.",
-    "grade": 1
+    "sentence": "Many patients believe that lactose-containing foods may lead to abdominal symptoms, and thereby, they restrict dairy products believing they cause their symptoms.",
+    "grade": 2
    },
    {
     "id": "lactose|CD|flare",
-    "passage": "paper:PMC10857040#10",
-    "passage_grade": 2,
-    "sentence": "Many diets recommended for patients with IBD tend to exclude or significantly reduce the consumption of milk and dairy products.",
-    "grade": 1
+    "passage": "paper:PMC11313810#21",
+    "passage_grade": 1,
+    "sentence": "Almost 50% of patients (45.8–48%) reported a relationship between the first IBD symptoms and milk and dairy consumption, whereas 34–87% reported a connection between those foods and IBD flare.",
+    "grade": 2
    },
    {
     "id": "lactose|UC|remission",
-    "passage": "paper:PMC10857040#10",
-    "passage_grade": 1,
-    "sentence": "Many diets recommended for patients with IBD tend to exclude or significantly reduce the consumption of milk and dairy products.",
-    "grade": 1
+    "passage": "paper:PMC8070715#16",
+    "passage_grade": 2,
+    "sentence": "Many patients believe that lactose-containing foods may lead to abdominal symptoms, and thereby, they restrict dairy products believing they cause their symptoms.",
+    "grade": 2
    },
    {
     "id": "lactose|UC|flare",
@@ -242,9 +288,9 @@
    },
    {
     "id": "gos|CD|remission",
-    "passage": "paper:PMC9696206#9",
-    "passage_grade": 2,
-    "sentence": "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.",
+    "passage": "paper:PMC5372922#20",
+    "passage_grade": 1,
+    "sentence": "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).",
     "grade": 1
    },
    {
@@ -256,45 +302,45 @@
    },
    {
     "id": "gos|UC|remission",
-    "passage": "paper:PMC9696206#9",
-    "passage_grade": 2,
-    "sentence": "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.",
+    "passage": "paper:PMC5372922#20",
+    "passage_grade": 1,
+    "sentence": "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).",
     "grade": 1
    },
    {
     "id": "gos|UC|flare",
-    "passage": "paper:PMC9696206#9",
-    "passage_grade": 2,
-    "sentence": "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.",
+    "passage": "paper:PMC5372922#20",
+    "passage_grade": 1,
+    "sentence": "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).",
     "grade": 1
    },
    {
     "id": "polyols|CD|remission",
-    "passage": "paper:PMC8955641#2",
-    "passage_grade": 2,
-    "sentence": "The mechanisms behind IBS in IBD are unknown, but intake of the poorly absorbable fermentable oligo-, di-, and monosaccharides and polyols (FODMAPs) such as fructose, lactose, sorbitol, and mannitol has been found to exacerbate gastrointestinal (GI) symptoms.",
-    "grade": 2
+    "passage": "paper:PMC5372922#20",
+    "passage_grade": 1,
+    "sentence": "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).",
+    "grade": 1
    },
    {
     "id": "polyols|CD|flare",
-    "passage": "paper:PMC9607252#18",
+    "passage": "paper:PMC8684455#24",
     "passage_grade": 2,
-    "sentence": "Studies have shown that easily fermentable, poorly absorbed and high osmotic pressure carbohydrates, which include fructose, lactose, fructans and polyhydroxy alcohols (sorbitol, mannitol, maltitol, xylitol), can exacerbate symptoms in healthy individuals and patients with irritable bowel syndrome.",
-    "grade": 1
-   },
-   {
-    "id": "polyols|UC|remission",
-    "passage": "paper:PMC8955641#2",
-    "passage_grade": 1,
-    "sentence": "The mechanisms behind IBS in IBD are unknown, but intake of the poorly absorbable fermentable oligo-, di-, and monosaccharides and polyols (FODMAPs) such as fructose, lactose, sorbitol, and mannitol has been found to exacerbate gastrointestinal (GI) symptoms.",
+    "sentence": "Polyols [sorbitol, mannitol] exert an osmotic effect in the GI tract and large doses of sorbitol have laxative effects in healthy volunteers, such that patients with IBD may elect to avoid high doses of polyols.",
     "grade": 2
    },
    {
-    "id": "polyols|UC|flare",
-    "passage": "paper:PMC9607252#18",
-    "passage_grade": 2,
-    "sentence": "Studies have shown that easily fermentable, poorly absorbed and high osmotic pressure carbohydrates, which include fructose, lactose, fructans and polyhydroxy alcohols (sorbitol, mannitol, maltitol, xylitol), can exacerbate symptoms in healthy individuals and patients with irritable bowel syndrome.",
+    "id": "polyols|UC|remission",
+    "passage": "paper:PMC5372922#20",
+    "passage_grade": 1,
+    "sentence": "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).",
     "grade": 1
+   },
+   {
+    "id": "polyols|UC|flare",
+    "passage": "paper:PMC8684455#24",
+    "passage_grade": 1,
+    "sentence": "Polyols [sorbitol, mannitol] exert an osmotic effect in the GI tract and large doses of sorbitol have laxative effects in healthy volunteers, such that patients with IBD may elect to avoid high doses of polyols.",
+    "grade": 2
    },
    {
     "id": "excess_fructose|CD|remission",
@@ -326,10 +372,10 @@
    },
    {
     "id": "capsaicin_spice|CD|remission",
-    "passage": "paper:PMC10219397#11",
-    "passage_grade": 1,
-    "sentence": "Those most often eliminated during IBD remission were spicy foods (n = 41, 56.9%), milk and dairy products (n = 39, 54.2%) and fatty foods (n = 38, 52.8%).",
-    "grade": 1
+    "passage": "paper:PMC7650696#19",
+    "passage_grade": 2,
+    "sentence": "Fruit juice was likely identified for the same reason as fruit and vegetables, and the capsaicin content could explain why chilli sauce, and perhaps spicy foods also, are frequently deemed problematic.",
+    "grade": 2
    },
    {
     "id": "capsaicin_spice|CD|flare",
@@ -340,30 +386,30 @@
    },
    {
     "id": "capsaicin_spice|UC|remission",
-    "passage": "paper:PMC10219397#11",
-    "passage_grade": 2,
-    "sentence": "Those most often eliminated during IBD remission were spicy foods (n = 41, 56.9%), milk and dairy products (n = 39, 54.2%) and fatty foods (n = 38, 52.8%).",
-    "grade": 1
+    "passage": "paper:PMC13511833#16",
+    "passage_grade": 1,
+    "sentence": "Capsaicin, the principal bioactive compound in chili peppers, has also been shown experimentally to influence intestinal permeability, visceral sensitivity, gut microbial composition, and neurogenic inflammatory pathways through activation of transient receptor potential vanilloid-1 (TRPV1) receptors.",
+    "grade": 2
    },
    {
     "id": "capsaicin_spice|UC|flare",
-    "passage": "paper:PMC10219397#17",
+    "passage": "paper:PMC7650696#19",
     "passage_grade": 1,
-    "sentence": "Similar findings were reported by Casanova et al. The food groups avoided to prevent flares and during flares were spicy foods, alcohol, carbonated beverages and fiber.",
+    "sentence": "Fruit juice was likely identified for the same reason as fruit and vegetables, and the capsaicin content could explain why chilli sauce, and perhaps spicy foods also, are frequently deemed problematic.",
     "grade": 2
    },
    {
     "id": "alcohol|CD|remission",
-    "passage": "paper:PMC10219397#17",
+    "passage": "paper:PMC7650696#19",
     "passage_grade": 1,
-    "sentence": "In a study by Marsh et al., participants most frequently reported avoiding spicy foods (46%), lactose-containing foods (41%), deep-fried/fatty foods (39%) and alcohol (38%) during active disease and spicy foods (39%) and lactose-containing foods (39%) during remission.",
+    "sentence": "Given that alcohol can cause GI symptoms in healthy individuals, it was unsurprising that wine and beer specifically, and alcohol in general, were frequently identified.",
     "grade": 1
    },
    {
     "id": "alcohol|CD|flare",
-    "passage": "paper:PMC7650696#19",
+    "passage": "paper:PMC6675761#51",
     "passage_grade": 2,
-    "sentence": "Given that alcohol can cause GI symptoms in healthy individuals, it was unsurprising that wine and beer specifically, and alcohol in general, were frequently identified.",
+    "sentence": "The study showed that 1 week of moderate consumption of red wine in inactive IBD was associated with a significant increase in intestinal permeability (p = 0.028), thus suggesting that patients with inactive IBD who drink red wine daily may be at an increased long-term risk for disease relapse.",
     "grade": 1
    },
    {
@@ -396,9 +442,9 @@
    },
    {
     "id": "caffeine|UC|remission",
-    "passage": "paper:PMC7996868#9",
-    "passage_grade": 1,
-    "sentence": "Processed meat was avoided in about 6.6% (only in 1.8% upon medical advice) and coffee in 12.6%.",
+    "passage": "paper:PMC7650696#19",
+    "passage_grade": 2,
+    "sentence": "However, taking into account de Vries et al.’s observation that tea is the second most symptom improving food among 294 patients with IBD, and the findings of the present study, coffee and tea should be considered separately when investigating their purported effects on IBD symptoms.",
     "grade": 1
    },
    {
@@ -452,17 +498,17 @@
    },
    {
     "id": "red_processed_meat|CD|remission",
-    "passage": "paper:PMC11278540#15",
+    "passage": "paper:PMC12157630#38",
     "passage_grade": 2,
-    "sentence": "The low-meat diet, referred to as FACES (Frequency of Animal Consumption, Exclusion of Certain Foods, and Symptom Monitoring), restricts the consumption of red and processed meats to one serving per month or less.",
-    "grade": 2
+    "sentence": "In an RCT, Albenberg et al. investigated whether reducing consumption of red and processed meats would decrease the risk of symptomatic relapse in patients with CD in remission.",
+    "grade": 1
    },
    {
     "id": "red_processed_meat|CD|flare",
-    "passage": "paper:PMC11278540#15",
+    "passage": "paper:PMC12157630#38",
     "passage_grade": 2,
-    "sentence": "The low-meat diet, referred to as FACES (Frequency of Animal Consumption, Exclusion of Certain Foods, and Symptom Monitoring), restricts the consumption of red and processed meats to one serving per month or less.",
-    "grade": 2
+    "sentence": "In an RCT, Albenberg et al. investigated whether reducing consumption of red and processed meats would decrease the risk of symptomatic relapse in patients with CD in remission.",
+    "grade": 0
    },
    {
     "id": "red_processed_meat|UC|remission",
@@ -473,51 +519,51 @@
    },
    {
     "id": "red_processed_meat|UC|flare",
-    "passage": "paper:PMC12463588#25",
-    "passage_grade": 1,
-    "sentence": "Current very-low-quality evidence suggests that red meat consumption may be associated with an increased risk of developing UC, following a linear dose–response pattern.",
+    "passage": "paper:PMC7400838#26",
+    "passage_grade": 2,
+    "sentence": "In a multi-center study, Barnes et al. associated the intake of specific fatty acids, processed meat and alcohol with relapse rates.",
     "grade": 2
    },
    {
     "id": "emulsifiers|CD|remission",
-    "passage": "paper:PMC7551245#21",
-    "passage_grade": 1,
-    "sentence": "Given that emulsifiers other than carboxymethylcellulose and polysorbate-80 approached significance for reducing colon length in this study, and their consumption frequency was high, an investigation of the effectiveness of restricting all emulsifier classes in Crohn’s disease is warranted.",
+    "passage": "paper:PMC11174395#8",
+    "passage_grade": 2,
+    "sentence": "In addition, carboxymethylcellulose and polysorbate 80 affect the bacterial taxa Proteus spp. and Veillonellaceae which have been associated with promoting the recurrence of CD.",
     "grade": 2
    },
    {
     "id": "emulsifiers|CD|flare",
-    "passage": "paper:PMC7551245#21",
-    "passage_grade": 1,
-    "sentence": "Given that emulsifiers other than carboxymethylcellulose and polysorbate-80 approached significance for reducing colon length in this study, and their consumption frequency was high, an investigation of the effectiveness of restricting all emulsifier classes in Crohn’s disease is warranted.",
+    "passage": "paper:PMC11174395#8",
+    "passage_grade": 2,
+    "sentence": "In addition, carboxymethylcellulose and polysorbate 80 affect the bacterial taxa Proteus spp. and Veillonellaceae which have been associated with promoting the recurrence of CD.",
     "grade": 2
    },
    {
     "id": "emulsifiers|UC|remission",
-    "passage": "paper:PMC9966256#6",
-    "passage_grade": 2,
-    "sentence": "Carrageenan is a high-molecular-weight polysaccharide used as a thickener, gelling agent, emulsifier and stabilizer in many processed foods, especially reduced-fat products, such as ice cream, soymilk and yogurt.",
+    "passage": "paper:PMC11174395#6",
+    "passage_grade": 1,
+    "sentence": "In addition, the intake of emulsifiers resulted in an increase in weight (carboxymethylcellulose and polysorbate 80) and an elevated fasting glucose level (all emulsifiers mentioned above).",
     "grade": 1
    },
    {
     "id": "emulsifiers|UC|flare",
-    "passage": "paper:PMC6675761#10",
+    "passage": "paper:PMC11174395#6",
     "passage_grade": 1,
-    "sentence": "Studies have shown a direct effect of commonly used emulsifiers like carboxymethyl cellulose and Polysorbate-80 (P80) on the gut microbiota, in a manner that subsequently drives inflammation in the intestine.",
-    "grade": 2
+    "sentence": "In addition, the intake of emulsifiers resulted in an increase in weight (carboxymethylcellulose and polysorbate 80) and an elevated fasting glucose level (all emulsifiers mentioned above).",
+    "grade": 1
    }
   ]
  },
  "agreement": {
-  "pairs": 105,
+  "pairs": 126,
   "questions": 10,
-  "exact": 0.686,
-  "kappa": 0.485,
-  "relevant_agree": 0.771
+  "exact": 0.698,
+  "kappa": 0.514,
+  "relevant_agree": 0.802
  },
  "label_counts": {
-  "0": 72,
-  "1": 425,
-  "2": 321
+  "0": 85,
+  "1": 511,
+  "2": 409
  }
 }

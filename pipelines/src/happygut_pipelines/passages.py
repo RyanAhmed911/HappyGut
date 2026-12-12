@@ -67,6 +67,9 @@ _NOT_A_FINDING = re.compile(
     r"\b(participants were|patients were asked|were asked|questionnaire|we aimed|we aim|we seek|this study aims?|the aim of|"
     r"aims? to|we searched|search strategy|were included|were excluded|inclusion criteria|was performed|were recruited|"
     r"data were|this review|in this review|in this article|we discuss|we review|is discussed|are discussed|table|figure)\b", re.I)
+# A sentence that opens by pointing back ("This was not observed…") means nothing on its own: never quote it.
+_POINTS_BACK = re.compile(r"^\s*(this|these|that|those|it|its|they|their|such|here|similarly|likewise|in contrast|"
+                          r"conversely|nevertheless|nonetheless|both|neither|either)\b", re.I)
 _OUTCOME = re.compile(
     r"\b(symptoms?|flares?|relapses?|remission|disease activity|risk|inflammation|bloating|pain|diarrh(o)?ea|worsen\w*|"
     r"improv\w*|tolerat\w*|trigger\w*|avoid\w*|associated|linked|reduc\w*|increas\w*)\b", re.I)
@@ -333,7 +336,8 @@ class Passages:
         toks = set(tokens(sentence))
         must = set(tokens(COMPONENT_TERMS[component][0]))
         words = len(sentence.split())
-        if not toks & must or words < 8 or len(sentence) > 420 or _NOT_QUOTED.search(sentence) or _NOT_A_FINDING.search(sentence):
+        if not toks & must or words < 8 or len(sentence) > 420 or _NOT_QUOTED.search(sentence) or \
+                _NOT_A_FINDING.search(sentence) or _POINTS_BACK.match(sentence):
             return 0.0
         idf = self.bm25().idf
         q = set(tokens(query))
@@ -377,6 +381,33 @@ class Passages:
         p = self.papers[hit.pmcid]
         return Quote(id=hit.id, sentence=sentence, pmcid=hit.pmcid, citation=p["citation"], doi=p["doi"],
                      pmid=p["pmid"], licence=p["licence"], url=p["url"], section=hit.section)
+
+
+    def quotes(self, query: str, k: int = 2, embed: Callable[[str], list[float]] | None = None) -> list[Quote]:
+        """Up to ``k`` quotes, one per paper, for a free-form topic (the assistant's research questions): the
+        sentence of each top passage that shares most rare words with the query and isn't about methods,
+        medicine or animals."""
+        q = set(tokens(query))
+        idf = self.bm25().idf
+        out: list[Quote] = []
+        for hit in self.search(query, k=8, embed=embed):
+            if any(x.pmcid == hit.pmcid for x in out) or _METHODS_SECTION.search(hit.section):
+                continue
+            best, best_score = None, 0.0
+            for sentence in split_sentences(hit.text):
+                if len(sentence.split()) < 8 or len(sentence) > 420 or _NOT_QUOTED.search(sentence) or \
+                        _NOT_A_FINDING.search(sentence) or _POINTS_BACK.match(sentence):
+                    continue
+                score = sum(idf.get(t, 0.0) for t in set(tokens(sentence)) & q) * (1.4 if _OUTCOME.search(sentence) else 1.0)
+                if score > best_score:
+                    best, best_score = sentence, score
+            if best:
+                paper = self.papers[hit.pmcid]
+                out.append(Quote(id=hit.id, sentence=best, pmcid=hit.pmcid, citation=paper["citation"], doi=paper["doi"],
+                                 pmid=paper["pmid"], licence=paper["licence"], url=paper["url"], section=hit.section))
+            if len(out) >= k:
+                break
+        return out
 
 
 @lru_cache(maxsize=1)
