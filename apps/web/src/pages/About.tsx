@@ -2,6 +2,7 @@ import {
   ArrowDown,
   BookOpen,
   Camera,
+  Cpu,
   CheckCircle2,
   Database,
   Eye,
@@ -99,6 +100,10 @@ export function About() {
   return (
     <div>
       <PageTitle title={t("about.title")} subtitle={t("about.subtitle")} />
+      <Link to="/about/ai" className="mb-4 flex items-center gap-2 rounded-xl border border-line bg-card px-4 py-3 text-sm font-semibold text-brand hover:border-brand/40">
+        <Cpu className="h-4 w-4" />
+        {t("aipage.link")}
+      </Link>
 
       {/* Input → AI → output */}
       <SectionTitle>{t("about.flow_title")}</SectionTitle>

@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router";
 import { AppShell } from "./components/shell";
 import { About, PublicFrame } from "./pages/About";
+import { AboutAi } from "./pages/AboutAi";
+import { Ask } from "./pages/Ask";
 import { auth } from "./lib/api";
 import { CarePage } from "./pages/Care";
 import { Check } from "./pages/Check";
@@ -51,6 +53,7 @@ export function App() {
       <Route path="/docs/admin" element={<DocsAdmin />} />
       <Route path="/about" element={auth.token ? <AppShell /> : <PublicFrame />}>
         <Route index element={<About />} />
+        <Route path="ai" element={<AboutAi />} />
       </Route>
       <Route element={<Protected />}>
         <Route index element={<Today />} />
@@ -59,6 +62,7 @@ export function App() {
         <Route path="diary/:date" element={<Diary />} />
         <Route path="care" element={<CarePage />} />
         <Route path="patterns" element={<Patterns />} />
+        <Route path="ask" element={<Ask />} />
         <Route path="patterns/story" element={<Story />} />
         <Route path="patterns/test" element={<FoodTest />} />
         <Route path="gut" element={<Gut />} />

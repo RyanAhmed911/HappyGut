@@ -36,7 +36,8 @@ from .knowledge import Knowledge, MemoryKnowledge
 from .model_catalog import choose, choose_routes
 from .pii import Scrubber, build_scrubber
 from .prompts import load_prompt
-from .router import Router
+from .assistant import Assistant, RoutedAsk, gemini_embedder
+from .router import ASK_PLAN, Router
 from .screen import PromptGuard
 from .settings import Settings, get_settings
 from .store import MemoryStore, NotSupported, Patient, PostgresStore, Store
@@ -95,6 +96,7 @@ class Services:
     router: Router | None = None
     docs_state: docs.DocsState | None = None
     docs_admin: docs.DocsAdmin | None = None
+    assistant: Assistant | None = None
 
     def __post_init__(self) -> None:
         self.insights = self.insights or Insights(self.store, self.knowledge, self.settings.timezone)
@@ -104,6 +106,18 @@ class Services:
         self.scrubber = self.scrubber or self.flow.scrubber
         if self.flow.personal is None:
             self.flow.personal = self.insights.personal_evidence
+        if self.assistant is None:
+            models = None
+            if self.router is not None and ASK_PLAN in self.router.routes:
+                models = RoutedAsk(self.router, load_prompt(cfg.prompts_dir, "ask-plan"), load_prompt(cfg.prompts_dir, "ask-answer"),
+                                   cfg.model_timeout_s)
+            self.assistant = Assistant(self.insights, self.flow, self.knowledge, models, self.flow.passages,
+                                       gemini_embedder(cfg.gemini_api_key))
+
+
+class AskIn(BaseModel):
+    question: str = Field(min_length=2, max_length=500)
+    lang: Literal["bn", "en"] | None = None
 
 
 def build_services(settings: Settings) -> Services:
@@ -296,6 +310,13 @@ def create_app(services: Services | None = None) -> FastAPI:
         restored = await seed_persona(persona, s.store, s.knowledge, s.insights, s.flow)
         restored = await s.store.update_patient(restored.id, patient.language, None) or restored
         return await profile(restored, s)
+
+    @app.post("/v1/ask")
+    async def ask(body: AskIn, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        """Ask HappyGut (R4): a question about her own records or the research, answered by HappyGut's own
+        functions and worded by a model (assistant.py). Red flags and medicine questions never reach a model."""
+        lang = body.lang or patient.language
+        return await s.assistant.ask(patient, body.question, lang)
 
     @app.get("/v1/me/export")
     async def export_data(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> JSONResponse:

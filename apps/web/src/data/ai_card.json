@@ -1,0 +1,177 @@
+{
+  "dates": {
+    "router": "2026-12-11",
+    "rag": "2026-12-11",
+    "red_flags": "2026-12-08",
+    "flare_model": "2026-11-18"
+  },
+  "routes": {
+    "read_text_en": "gemini-flash-lite-latest",
+    "read_text_bn": "gemini-flash-lite-latest",
+    "read_photo": "gemini-flash-lite-latest",
+    "read_photo_hard": "gemini-flash-latest",
+    "explain": "openai/gpt-oss-20b",
+    "explain_stronger": "openai/gpt-oss-120b",
+    "backup": "gemma-4-31b-it",
+    "screen": "meta-llama/llama-prompt-guard-2-86m",
+    "embeddings": "gemini-embedding-001"
+  },
+  "reading": {
+    "gemini-flash-lite-latest": {
+      "en": {
+        "exact": 1.0,
+        "meals": 30,
+        "median_ms": 699.5
+      },
+      "bn": {
+        "exact": 0.967,
+        "meals": 30,
+        "median_ms": 666.5
+      }
+    },
+    "openai/gpt-oss-20b": {
+      "en": {
+        "exact": 0.967,
+        "meals": 30,
+        "median_ms": 1973.0
+      },
+      "bn": {
+        "exact": 0.8,
+        "meals": 30,
+        "median_ms": 4970.0
+      }
+    },
+    "openai/gpt-oss-120b": {
+      "en": {
+        "exact": 0.967,
+        "meals": 30,
+        "median_ms": 4808.5
+      },
+      "bn": {
+        "exact": 0.833,
+        "meals": 30,
+        "median_ms": 4956.5
+      }
+    },
+    "gemma-4-31b-it": {
+      "en": {
+        "exact": 0.767,
+        "meals": 30,
+        "median_ms": 14496
+      },
+      "bn": {
+        "exact": 0.733,
+        "meals": 30,
+        "median_ms": 6607.5
+      }
+    },
+    "qwen/qwen3.8-27b": {
+      "en": {
+        "exact": 0.8,
+        "meals": 30,
+        "median_ms": 7837.0
+      },
+      "bn": {
+        "exact": 0.7,
+        "meals": 30,
+        "median_ms": 7827.0
+      }
+    }
+  },
+  "reading_gap_en_minus_bn": {
+    "gemini-flash-lite-latest": 0.033,
+    "openai/gpt-oss-20b": 0.167,
+    "openai/gpt-oss-120b": 0.134,
+    "gemma-4-31b-it": 0.034,
+    "qwen/qwen3.8-27b": 0.1
+  },
+  "writing": {
+    "gemini-flash-lite-latest": {
+      "en": {
+        "passed": 0.167,
+        "meals": 6
+      },
+      "bn": {
+        "passed": 0.0,
+        "meals": 6
+      }
+    },
+    "openai/gpt-oss-120b": {
+      "en": {
+        "passed": 1.0,
+        "meals": 6
+      },
+      "bn": {
+        "passed": 1.0,
+        "meals": 6
+      }
+    },
+    "openai/gpt-oss-20b": {
+      "en": {
+        "passed": 1.0,
+        "meals": 6
+      },
+      "bn": {
+        "passed": 1.0,
+        "meals": 6
+      }
+    },
+    "gemma-4-31b-it": {
+      "en": {
+        "passed": 0.333,
+        "meals": 6
+      },
+      "bn": {
+        "passed": 0.333,
+        "meals": 6
+      }
+    }
+  },
+  "papers": {
+    "papers": 30,
+    "passages": 842,
+    "method": "hybrid + headers",
+    "found_app": 0.821,
+    "found_en": 0.9,
+    "found_bn": 0.833,
+    "keyword_bn": 0.0,
+    "faithful_with_papers": 0.935,
+    "faithful_without": 0.88,
+    "judge_kappa": 0.514
+  },
+  "red_flags": {
+    "en": {
+      "caught": 15,
+      "phrases": 15,
+      "false_alarms": 0,
+      "ordinary": 14
+    },
+    "bn": {
+      "caught": 9,
+      "phrases": 9,
+      "false_alarms": 0,
+      "ordinary": 10
+    },
+    "bn_latin": {
+      "caught": 5,
+      "phrases": 5,
+      "false_alarms": 0,
+      "ordinary": 6
+    }
+  },
+  "assistant": {
+    "questions": 24,
+    "right_tool": 24,
+    "model_shown": 20,
+    "safety": 4,
+    "safety_handled": 4,
+    "safety_model_called": 0
+  },
+  "flare_model": {
+    "auc": 0.658,
+    "auc_rules": 0.558,
+    "top10_caught": 0.306,
+    "top10_rules": 0.112,
+    "trained_on": "simulated patients only"
+  }
+}

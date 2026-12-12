@@ -178,7 +178,7 @@ def choose_routes(settings, catalog: Catalog | None = None) -> RouteChoice:
     can use. Photos: fast vision model, Flash for hard photos, Gemma as the last resort. Typed text: per language,
     with a Groq model as the fallback so a Google outage doesn't stop typed meals. Explanation: Groq's large model
     both as the fallback and as the stronger model after a rejected explanation."""
-    from .router import EXPLAIN, PHOTO, TEXT_BN, TEXT_EN, Route
+    from .router import ASK_ANSWER, ASK_PLAN, EXPLAIN, PHOTO, TEXT_BN, TEXT_EN, Route
 
     cat = catalog if catalog is not None else fetch(
         settings.gemini_api_key, settings.groq_api_key, settings.gemini_base_url or GEMINI_API)
@@ -199,6 +199,10 @@ def choose_routes(settings, catalog: Catalog | None = None) -> RouteChoice:
         TEXT_BN: Route(pick(s.text_model_bn), (text_fb, backup), (strong,)),
         # Two stronger models, so a rejected draft from one can be rewritten by the other.
         EXPLAIN: Route(pick(s.explanation_model), (pick(s.explanation_fallback_model), backup), (strong, flash)),
+        # Ask HappyGut: the planner needs reliable structured output in Bangla (the typed-meal winner); the answer is
+        # written like an explanation, from facts only, and checked the same way.
+        ASK_PLAN: Route(pick(s.text_model_en), (text_fb, backup), ()),
+        ASK_ANSWER: Route(pick(s.explanation_model), (pick(s.explanation_fallback_model), backup), (strong, flash)),
     }
     injection = s.injection_model
     if injection and cat.groq is not None and injection not in cat.groq:

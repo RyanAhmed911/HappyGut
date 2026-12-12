@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, Download, Globe, LogOut, RotateCcw, ShieldCheck, Stethoscope, Trash2, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { LangToggle, useLang, useProfile } from "@/components/shell";
 import { Button, Card, inputClass, PageTitle, SectionTitle, Segmented, Toggle } from "@/components/ui";
 import { api, auth } from "@/lib/api";
@@ -165,6 +166,7 @@ export function SettingsPage() {
             </div>
           </dl>
         )}
+        <Link to="/about/ai" className="mt-3 block font-semibold text-brand hover:underline">{t("aipage.link")}</Link>
         <p className="mt-3 border-t border-line pt-3 text-xs">{t("notice.purpose")}</p>
       </Card>
 

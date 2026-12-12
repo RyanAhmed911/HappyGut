@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Activity, FileText, History, House, Info, LogOut, NotebookPen, Pill, Salad, ScanLine, Settings, Sparkles } from "lucide-react";
+import { Activity, FileText, History, House, Info, LogOut, MessageCircleQuestion, NotebookPen, Pill, Salad, ScanLine, Settings, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
@@ -76,6 +76,7 @@ const NAV_GROUPS: { key: string; items: NavItem[] }[] = [
     key: "insights",
     items: [
       { to: "/patterns", icon: Sparkles, key: "patterns" },
+      { to: "/ask", icon: MessageCircleQuestion, key: "ask" },
       { to: "/gut", icon: Activity, key: "gut" },
       { to: "/foods", icon: Salad, key: "foods" },
     ],

@@ -62,6 +62,7 @@ export const api = {
     auth.set(((await response.json()) as { token: string }).token);
   },
   restoreAccount: () => json(S.Profile, "/v1/account/restore", { method: "POST" }),
+  ask: (question: string, lang: "bn" | "en") => json(S.AskResponse, "/v1/ask", send("POST", { question, lang })),
   /** Everything stored about the signed-in person, as a file to save (transparency, R3). */
   exportData: async (): Promise<Blob> => (await raw("/v1/me/export")).blob(),
   deleteData: async (): Promise<void> => {

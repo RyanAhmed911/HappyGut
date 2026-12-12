@@ -666,3 +666,40 @@ export const MealPlan = z.object({
   start: z.string(),
 });
 export type MealPlan = z.infer<typeof MealPlan>;
+
+// Ask HappyGut (R4): an answer from HappyGut's own functions, worded by a model and checked.
+export const AskSource = z.looseObject({
+  id: z.string(),
+  type: z.string(),
+  label: z.string().optional(),
+  link: z.string().optional(),
+  quote: z.string().optional(),
+  citation: z.string().optional(),
+  url: z.string().optional(),
+  licence: z.string().optional(),
+});
+export type AskSource = z.infer<typeof AskSource>;
+
+export const AskStep = z.looseObject({
+  step: z.string(),
+  ai: z.boolean(),
+  method: z.string().optional(),
+  intent: z.string().optional(),
+  tool: z.string().optional(),
+  source: z.string().optional(),
+  removed: z.number().optional(),
+  route: RouteTrace.nullable().optional(),
+  routes: z.array(RouteTrace).optional(),
+  problems: z.array(z.string()).optional(),
+});
+
+export const AskResponse = z.object({
+  intent: z.string(),
+  answer: z.string(),
+  source: z.string(),
+  sources: z.array(AskSource),
+  verdict: z.object({ dish: z.string(), code: VerdictCode, label: z.string() }).nullable().optional(),
+  red_flag: RedFlag.nullable().optional(),
+  trace: z.object({ steps: z.array(AskStep) }),
+});
+export type AskResponse = z.infer<typeof AskResponse>;

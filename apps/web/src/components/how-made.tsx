@@ -16,6 +16,8 @@ export function modelName(id: string): string {
   if (m.startsWith("gemini") && m.includes("flash")) return "Gemini Flash";
   if (m.includes("gpt-oss-120b")) return "GPT-OSS 120B";
   if (m.includes("gpt-oss-20b")) return "GPT-OSS 20B";
+  if (m.includes("qwen")) return "Qwen 3";
+  if (m.includes("embedding")) return "Gemini Embedding";
   return id;
 }
 

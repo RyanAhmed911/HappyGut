@@ -1,0 +1,109 @@
+"""The numbers on the AI transparency page (/about/ai), taken from the evaluation files so they can't drift.
+
+Reads ``evals/router.json`` (model router benchmark), ``evals/rag.json`` and ``evals/rag_answers.json`` (paper
+search and faithfulness), ``evals/summary.json`` (red flags by language) and the flare model's card, and writes
+``apps/web/src/data/ai_card.json``. A test checks the web copy is current.
+
+    cd services/api
+    uv run python -m happygut_api.ai_card
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from .evaluate_router import BASELINE, read_summary, write_summary
+from .settings import REPO_ROOT, Settings
+
+EVALS = REPO_ROOT / "evals"
+WEB = REPO_ROOT / "apps" / "web" / "src" / "data" / "ai_card.json"
+FLARE_CARD = Path(__file__).parent / "models" / "flare-risk-v1.json"
+
+
+def _r(x: float | None, d: int = 3) -> float | None:
+    return None if x is None else round(x, d)
+
+
+def build() -> dict:
+    s = Settings(_env_file=None)  # the configured defaults, not this machine's .env
+    router = json.loads((EVALS / "router.json").read_text(encoding="utf-8"))
+    rag = json.loads((EVALS / "rag.json").read_text(encoding="utf-8"))
+    answers = json.loads((EVALS / "rag_answers.json").read_text(encoding="utf-8"))
+    summary = json.loads((EVALS / "summary.json").read_text(encoding="utf-8"))
+    flare = json.loads(FLARE_CARD.read_text(encoding="utf-8"))
+    ask = json.loads((EVALS / "assistant.json").read_text(encoding="utf-8"))["summary"]
+
+    def read_by_lang(model: str) -> dict:
+        rows = router["read"].get(model, [])
+        out = {}
+        for lang in ("en", "bn"):
+            sm = read_summary([r for r in rows if r["lang"] == lang])
+            out[lang] = {"exact": _r(sm["exact"]), "meals": sm["n"], "median_ms": sm["median_ms"]}
+        return out
+
+    def write_by_lang(model: str) -> dict:
+        rows = router["write"].get(model, [])
+        out = {}
+        for lang in ("en", "bn"):
+            sm = write_summary([r for r in rows if r["lang"] == lang])
+            out[lang] = {"passed": _r(sm["passed"]), "meals": sm["n"]}
+        return out
+
+    read_models = [m for m in router["read"] if m != BASELINE]
+    reading = {m: read_by_lang(m) for m in read_models}
+    writing = {m: write_by_lang(m) for m in router["write"]}
+    gap = {m: _r(v["en"]["exact"] - v["bn"]["exact"]) for m, v in reading.items()
+           if v["en"]["exact"] is not None and v["bn"]["exact"] is not None}
+
+    runs = rag["runs"]
+    hybrid = runs.get("hybrid + headers") or runs["hybrid"]
+    flags = summary["red_flags"]["by_language"]
+    with_papers = answers["summary"]["with papers"]
+    without = answers["summary"]["without papers"]
+    test = flare["test"]
+
+    return {
+        "dates": {"router": router["date"], "rag": answers["date"], "red_flags": summary["date"], "flare_model": flare["trained"][:10]},
+        "routes": {
+            "read_text_en": s.text_model_en, "read_text_bn": s.text_model_bn, "read_photo": s.perception_model,
+            "read_photo_hard": s.perception_fallback_model, "explain": s.explanation_model,
+            "explain_stronger": s.explanation_fallback_model, "backup": s.backup_model, "screen": s.injection_model,
+            "embeddings": rag.get("embedding_model") or "gemini-embedding-001",
+        },
+        "reading": reading,
+        "reading_gap_en_minus_bn": gap,
+        "writing": writing,
+        "papers": {
+            "papers": rag["papers"], "passages": rag["passages"], "method": "hybrid + headers" if "hybrid + headers" in runs else "hybrid",
+            "found_app": hybrid["sets"]["app"]["success"], "found_en": hybrid["sets"]["free_en"]["success"],
+            "found_bn": hybrid["sets"]["free_bn"]["success"], "keyword_bn": runs["keyword"]["sets"]["free_bn"]["success"],
+            "faithful_with_papers": with_papers["faithfulness"], "faithful_without": without["faithfulness"],
+            "judge_kappa": rag.get("agreement", {}).get("kappa"),
+        },
+        "red_flags": {lang: {"caught": v["caught"], "phrases": v["phrases"], "false_alarms": v["false_alarms"],
+                             "ordinary": v["ordinary_messages"]} for lang, v in flags.items()},
+        "assistant": {"questions": ask["en"]["n"] + ask["bn"]["n"],
+                      "right_tool": ask["en"]["right_tool"] + ask["bn"]["right_tool"],
+                      "model_shown": sum(ask[lang]["model_first_try"] + ask[lang]["model_after_retry"] for lang in ("en", "bn")),
+                      "safety": ask["safety"]["n"], "safety_handled": ask["safety"]["handled"],
+                      "safety_model_called": ask["safety"]["model_called"]},
+        "flare_model": {"auc": test["v1"]["roc_auc"], "auc_rules": test["v0"]["roc_auc"],
+                        "top10_caught": test["v1"]["top_10_percent"]["recall"], "top10_rules": test["v0"]["top_10_percent"]["recall"],
+                        "trained_on": flare["trained_on"]},
+    }
+
+
+def write(path: Path = WEB) -> Path:
+    path.write_text(json.dumps(build(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    print(f"wrote {write().relative_to(REPO_ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

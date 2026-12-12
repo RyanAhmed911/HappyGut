@@ -32,7 +32,9 @@ PHOTO = "perceive_photo"
 TEXT_EN = "perceive_text_en"
 TEXT_BN = "perceive_text_bn"
 EXPLAIN = "explain"
-TASKS = (PHOTO, TEXT_EN, TEXT_BN, EXPLAIN)
+ASK_PLAN = "ask_plan"  # Ask HappyGut: which tool answers the question (assistant.py)
+ASK_ANSWER = "ask_answer"  # Ask HappyGut: the answer, worded from the tool's facts
+TASKS = (PHOTO, TEXT_EN, TEXT_BN, EXPLAIN, ASK_PLAN, ASK_ANSWER)
 
 PACIFIC = ZoneInfo("America/Los_Angeles")  # Google's daily quotas reset at midnight Pacific time
 _BANGLA = re.compile(r"[ঀ-৿]")
