@@ -52,6 +52,26 @@ No teammate commits had reached the repo by the morning of 11 Dec, so Raiyan's c
 
 How to check each drafted part: [`test-guide-11-dec.md`](test-guide-11-dec.md).
 
+## Status on 13 Dec
+
+On `main` since 12 Dec: everything from 11 Dec (router, paper search, food data, evaluation, pitch drafts). On branch `feat/business-transparency-assistant` (pushed 13 Dec, not merged):
+
+| What | Where | Result |
+|---|---|---|
+| Business model, adoption plan, market validation and NRB partners | [`business-model.md`](business-model.md) | Plus at BDT 149/month by bKash, clinic plan from BDT 8,000/month, cost per user BDT ~15 (free) / ~38 (Plus); survey in Bangla and English ready to post |
+| AI transparency page (R3) | `/about/ai` | Every AI part, what it sees, its accuracy, Bangla vs English, WHO and PDPO 2025 mapping |
+| Ask HappyGut (R4) | `/ask`, AR21 | Right tool for 24 of 24 test questions; 4 of 4 safety questions with no model ([`../evals/ASSISTANT.md`](../evals/ASSISTANT.md)) |
+| Paper search with context headers | [`../evals/RAG.md`](../evals/RAG.md) | Embeddings + headers find an answer for 89% of the app's questions (75% without) |
+
+**Still people's work before the 14th:**
+
+| Owner | Task |
+|---|---|
+| Nusayba | Post the survey (`business-model.md` §7) in Bangladeshi health and gut groups and IBDesis; aim for 30 answers. Name one NRB collaborator with a role. Slides with the loop picture, the AI pipeline and a competitor comparison |
+| Zarin | Merge this branch after CI, redeploy, set `GROQ_API_KEY` on Render, open `/ask` and `/about/ai` on a phone |
+| Tajvi | Read the Bangla on `/ask` and `/about/ai`; check the 30 papers in `03-data.md` OD-17 |
+| Raiyan | Clinician call; rehearse the demo with Ask HappyGut |
+
 ## Proposed after the judging review (10 Dec)
 
 The judges give points for RAG and for picking a different model for each task. We have neither at runtime yet. The full review, with a scorecard and sources, is in [`research/judging-review.md`](research/judging-review.md). These are proposals: agree them in the morning meeting before anyone starts, and they come after merging and the live link.

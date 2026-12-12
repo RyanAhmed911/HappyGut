@@ -161,6 +161,8 @@ flowchart LR
 
 ## 6. Business model (first draft)
 
+> **Superseded 12 Dec 2026** by [`business-model.md`](business-model.md): prices in BDT, cost per user, adoption plan, market validation survey and NRB partners. The table below is the first draft.
+
 | Stream | Buyer | Why they pay |
 |---|---|---|
 | **B2C freemium** | Patients | Free scans with limits; premium unlocks unlimited scans, trigger insights and meal plans. Price calibrated for Bangladesh, higher in global markets |

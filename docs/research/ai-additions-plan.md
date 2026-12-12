@@ -89,6 +89,8 @@ Follows [`judging-review.md`](judging-review.md). These are the items worth poin
 
 ## 4. R3. AI transparency page (~half a day)
 
+> **Status 12 Dec: built.** `/about/ai` (public) and "Download / Delete my data" in Settings. Its numbers come from the evaluation files through `services/api/src/happygut_api/ai_card.py`, and a test fails if they drift. The consent screen is still a draft (`docs/portal/consent-draft.md`).
+
 - `/about/ai` in Bangla and English, built from the router table and the evaluation files so the numbers can't drift.
 - For each model: its task, what it sees (scrubbed text or a photo; never names or the diary history), its measured accuracy, and what happens when it fails.
 - Plain statements:
@@ -131,6 +133,8 @@ This is tight: about 4 days of work in 3½. If behind, cut in this order: RAG ev
 - **Team:** decide on voice (rule 7).
 
 ## 8. R4. "Ask HappyGut": an assistant that reads her own data (~1.5 days)
+
+> **Status 12 Dec: built** (AR21, [`../../evals/ASSISTANT.md`](../../evals/ASSISTANT.md)): six tools (day, patterns, food, papers, overview, food test), red flags and medicine handled by rules, a planner and a writer on their own router routes, and an answer check. Right tool for 24 of 24 test questions; 20 answers shown as written. Not built from this plan: `today_check` with portions and today's total (the food tool gives the engine's verdict for her current state), the 6 quick answers without any model beyond keyword planning, and `get_period` / `get_appointments` tools.
 
 A chat panel that answers questions about the person's own diary and patterns, by calling the app's existing functions. **The models choose which function to call and put the answer into words; every fact and every verdict comes from the functions.** This is where model routing is easiest to see: one question passes through several models, each picked for its step.
 

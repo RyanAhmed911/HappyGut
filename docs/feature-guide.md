@@ -199,6 +199,32 @@ All three hold simulated data. Restarting the backend resets them; **Settings �
 
 ---
 
+## Ask HappyGut (new)
+
+**Ask a question about your own records or the research**
+- **What it does:** answers questions in Bangla or English from your own diary and from 30 research papers. Six kinds of question:
+  - why a day was worse;
+  - what is linked to your bad days;
+  - whether you can have a dish now (HappyGut's verdict for your current state);
+  - what research says about a food;
+  - how you've been lately;
+  - how to test a food.
+- **How it works:**
+  1. Danger signs and medicine questions are answered by rules, never by AI.
+  2. A model (Gemini Flash-Lite) only picks where to look.
+  3. HappyGut's own functions look up the facts.
+  4. A second model (gpt-oss-20b) words the answer.
+  5. A check rejects any number not in the facts, wrong language, banned words, or claims a quote can't support. A rejected answer becomes a fixed one.
+- **How to use it:**
+  1. Menu → "Ask HappyGut", or go to `/ask`.
+  2. Tap a suggested question or type your own.
+  3. Under each answer, "Based on" links to the diary day, pattern, dish or paper quote it used. "How this answer was made" shows which steps used AI.
+- **Try:**
+  - as Nusrat: "Why was yesterday worse?", "গতকাল কেন খারাপ ছিল?", "Can I have kacchi biryani tonight?", "What does research say about onion and garlic?";
+  - "Can I stop my mesalazine?" gives a fixed "ask your doctor" reply;
+  - "there's a lot of blood in my stool" brings up the red-flag card;
+  - as Rafi: "How am I doing this week?" says he's in a flare.
+
 ## My Gut
 
 **Remission and flare periods**
@@ -290,6 +316,19 @@ All three hold simulated data. Restarting the backend resets them; **Settings �
 
 ## Pages outside the app
 
+**AI transparency page (`/about/ai`) (new)**
+- **What it does:** a public page listing every AI part: its job, what it sees and never sees, its measured accuracy, and what happens if it fails. It also has:
+  - a "Fair in Bangla and English" table and what we do about the gaps;
+  - what data goes to AI services;
+  - how we follow WHO's six principles and Bangladesh's 2025 data protection ordinance;
+  - what we can't claim yet.
+
+  Its numbers are generated from the evaluation files, so they can't drift.
+- **How to use it:**
+  - Open How it works and use the link at the top; or Settings → About → "How HappyGut uses AI"; or go to `/about/ai`.
+  - It works without signing in, so judges can open it directly.
+  - To refresh the numbers: `cd services/api`, then `uv run python -m happygut_api.ai_card`.
+
 **How it works (`/about`)**
 - **What it does:** explains the method, with the before/after chart for the Pattern Finder.
 - **How to use it:** use the menu → How it works.
@@ -323,7 +362,8 @@ All of these run in `services/api`, and each writes its report into `evals/`.
 | 3-day food test | `uv run python -m happygut_api.evaluate_food_test` | `FOOD_TEST.md` | Confirms 63% of real triggers, clears 70% of false ones |
 | Flare model | `uv run python -m happygut_api.flare_model train` | `FLARE_MODEL.md` | Catches 31% of flare starts in its riskiest 10% of days, vs 11% for rules |
 | Model router (new) | `uv run --extra tracing python -m happygut_api.evaluate_router` | `ROUTER.md` | Flash-Lite reads typed meals best; gpt-oss-20b writes the best explanations |
-| Paper search (new) | `uv run python -m happygut_api.evaluate_rag` | `RAG.md` | Combined search finds an answering passage for 82% of questions |
+| Paper search (new) | `uv run python -m happygut_api.evaluate_rag` | `RAG.md` | Combined search finds an answering passage for 82% of questions; embeddings with context headers 89% |
+| Ask HappyGut (new) | `uv run python -m happygut_api.evaluate_assistant` | `ASSISTANT.md` | Right tool for 24 of 24 questions; safety questions 4 of 4 with no model |
 | Explanation faithfulness (new) | `uv run python -m happygut_api.evaluate_answers` | `RAG.md` | 94% of sentences supported by their sources |
 
 **Run all tests:**
