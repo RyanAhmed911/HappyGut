@@ -5,7 +5,7 @@ export type VerdictCode = z.infer<typeof VerdictCode>;
 
 export const Citation = z.looseObject({
   id: z.string(),
-  type: z.enum(["composition", "guideline", "personal"]),
+  type: z.enum(["composition", "guideline", "personal", "paper"]),
   title: z.string().optional(),
   recommendation: z.string().optional(),
   strict_rule: z.boolean().optional(),
@@ -15,6 +15,13 @@ export const Citation = z.looseObject({
   exposures: z.number().optional(),
   probability: z.number().optional(),
   tolerated: z.boolean().optional(),
+  // paper: an exact sentence retrieved from an open-access paper (R2)
+  quote: z.string().optional(),
+  citation: z.string().optional(),
+  url: z.string().optional(),
+  doi: z.string().optional(),
+  licence: z.string().optional(),
+  section: z.string().optional(),
 });
 export type Citation = z.infer<typeof Citation>;
 
@@ -57,6 +64,40 @@ export const VerdictEvent = z.object({
 });
 export type VerdictEvent = z.infer<typeof VerdictEvent>;
 
+const RouteAttempt = z.object({
+  model: z.string(),
+  role: z.string(),
+  outcome: z.string(),
+  reason: z.string(),
+  ms: z.number(),
+});
+const RouteTrace = z.object({
+  task: z.string(),
+  model: z.string(),
+  weak: z.string().nullable(),
+  attempts: z.array(RouteAttempt),
+});
+export type RouteTrace = z.infer<typeof RouteTrace>;
+
+/** "How this answer was made": which model did each step and why, and which steps used no AI. */
+export const AnswerTrace = z.object({
+  input: z.enum(["photo", "text"]),
+  perception: z.object({ model: z.string(), method: z.enum(["model", "name_match"]), route: RouteTrace.nullable().optional() }),
+  screen: z.object({ model: z.string(), score: z.number(), flagged: z.boolean(), ms: z.number() }).nullable().optional(),
+  pii_removed: z.number(),
+  verdict: z.object({ method: z.literal("engine"), engine_version: z.string().nullable() }),
+  retrieval: z.object({ method: z.string(), found: z.number(), cited: z.number(), passages: z.array(z.string()) }).optional(),
+  explanation: z.object({
+    source: z.string(),
+    model: z.string(),
+    routes: z.array(RouteTrace),
+    guard_retries: z.number(),
+    guard_problems: z.array(z.string()).optional(),
+    citations: z.number(),
+  }),
+});
+export type AnswerTrace = z.infer<typeof AnswerTrace>;
+
 export const ExplanationEvent = z.object({
   dishes: z.array(
     z.object({ dish_id: z.string().nullable(), text: z.string(), cited_ids: z.array(z.string()), citations: z.array(Citation) }),
@@ -64,6 +105,7 @@ export const ExplanationEvent = z.object({
   summary: z.string(),
   source: z.string(),
   clarifying_question: z.string().nullable().optional(),
+  trace: AnswerTrace.optional(),
 });
 export type ExplanationEvent = z.infer<typeof ExplanationEvent>;
 

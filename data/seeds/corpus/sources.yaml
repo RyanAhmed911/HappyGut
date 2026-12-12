@@ -1,0 +1,45 @@
+# Papers for retrieval (R2, docs/research/ai-additions-plan.md §3). Open access, CC BY or CC0 only.
+# The licence is checked again in each paper's own XML when it is fetched (pipelines: happygut_pipelines.corpus);
+# a paper whose XML doesn't carry a CC BY / CC0 licence is dropped. Recorded in docs/03-data.md (OD-17).
+#
+# rule_card: the Rule Card source key, for papers our Rule Cards already cite.
+# Picked on 11 Dec 2026 from PMC searches ("cc by license"[filter]) on IBD and diet, one topic per Rule Card component.
+papers:
+  # Already cited by Rule Cards
+  - {pmcid: PMC6153885, rule_card: LIMDI2018, topic: beliefs}
+  - {pmcid: PMC7650696, rule_card: MORTON2020, topic: symptoms and diet}
+  - {pmcid: PMC9607252, rule_card: GODALA2022, topic: dietary interventions}
+  - {pmcid: PMC10219397, rule_card: GODALA2023, topic: beliefs}
+  - {pmcid: PMC5372922, rule_card: HASKEY2017, topic: dietary interventions}
+  - {pmcid: PMC6675761, rule_card: SOOD2019, topic: Indian subcontinent}
+  - {pmcid: PMC12157630, rule_card: BARBERIO2025, topic: dietary interventions}
+  # Dietary advice and remission
+  - {pmcid: PMC9966256, topic: dietary advice}
+  - {pmcid: PMC6723079, topic: dietary advice}
+  - {pmcid: PMC11063602, topic: umbrella review}
+  - {pmcid: PMC7400838, topic: remission}
+  - {pmcid: PMC11278540, topic: remission}
+  - {pmcid: PMC12073524, topic: dietary therapy in practice}
+  - {pmcid: PMC7823614, topic: pathogenesis and management}
+  # FODMAPs (fructans, GOS, lactose, fructose, polyols)
+  - {pmcid: PMC7760970, topic: fodmap}
+  - {pmcid: PMC8955641, topic: fodmap provocation}
+  - {pmcid: PMC8684455, topic: fodmap and fibre intake}
+  - {pmcid: PMC12326053, topic: fodmap}
+  # Fibre
+  - {pmcid: PMC11053563, topic: fibre}
+  - {pmcid: PMC10384554, topic: fibre}
+  - {pmcid: PMC9696206, topic: fibre}
+  # Dairy and lactose
+  - {pmcid: PMC11313810, topic: dairy}
+  - {pmcid: PMC8070715, topic: lactose}
+  # Fat, red meat, additives
+  - {pmcid: PMC12463588, topic: red meat}
+  - {pmcid: PMC7551245, topic: emulsifiers}
+  - {pmcid: PMC11174395, topic: carrageenan}
+  # Food reactions, beliefs, avoidance
+  - {pmcid: PMC10857040, topic: adverse food reactions}
+  - {pmcid: PMC7996868, topic: beliefs}
+  # Spice, alcohol, coffee
+  - {pmcid: PMC13511833, topic: spice and dietary components}
+  - {pmcid: PMC13447159, topic: lifestyle factors}

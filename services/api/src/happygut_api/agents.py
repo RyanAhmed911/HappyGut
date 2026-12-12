@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Generic, Literal, Protocol, TypeVar
 
@@ -18,8 +19,10 @@ from pydantic_ai import Agent, BinaryContent  # noqa: E402
 from pydantic_ai.models import Model  # noqa: E402
 from pydantic_ai.models.fallback import FallbackModel  # noqa: E402
 
+from . import router  # noqa: E402
 from .images import CleanImage  # noqa: E402
 from .prompts import Prompt  # noqa: E402
+from .router import Router  # noqa: E402
 
 T = TypeVar("T")
 
@@ -60,6 +63,7 @@ class AgentRun(Generic[T]):
     output: T
     model: str
     prompt: str  # "<id>@v<N>"
+    route: dict | None = None  # the router's trace: task, models tried, why (router.Routed.trace)
 
 
 class Perceiver(Protocol):
@@ -67,7 +71,9 @@ class Perceiver(Protocol):
 
 
 class Explainer(Protocol):
-    async def explain(self, *, packet: dict, lang: str, diagnosis: str) -> AgentRun[Explanation]: ...
+    # escalate=True: the previous explanation failed the guard, so start with the stronger model.
+    async def explain(self, *, packet: dict, lang: str, diagnosis: str, escalate: bool = False,
+                      avoid: tuple[str, ...] = ()) -> AgentRun[Explanation]: ...
 
 
 # ---------------------------------------------------------------- errors
@@ -107,25 +113,32 @@ def gemini_provider(api_key: str, base_url: str = ""):
     return GoogleProvider(client=Client(vertexai=False, api_key=api_key, http_options=options))
 
 
+def is_google(name: str) -> bool:
+    """Gemini and Gemma both run on the Google AI Studio key."""
+    return name.startswith(("gemini", "gemma"))
+
+
+def single_model(name: str, gemini_api_key: str, groq_api_key: str, gemini_base_url: str = "") -> Model | None:
+    """One model by name: Gemini and Gemma on Google AI Studio, everything else on Groq. None without its key."""
+    if not name:
+        return None
+    if is_google(name):
+        if not gemini_api_key:
+            return None
+        from pydantic_ai.models.google import GoogleModel
+
+        return GoogleModel(name, provider=gemini_provider(gemini_api_key, gemini_base_url))
+    if not groq_api_key:
+        return None
+    from pydantic_ai.models.groq import GroqModel
+    from pydantic_ai.providers.groq import GroqProvider
+
+    return GroqModel(name, provider=GroqProvider(api_key=groq_api_key))
+
+
 def build_model(names: list[str], gemini_api_key: str, groq_api_key: str, gemini_base_url: str = "") -> Model:
-    """Gemini names go to Google AI Studio, everything else to Groq. Names without a key are skipped."""
-    models: list[Model] = []
-    for name in names:
-        if not name:
-            continue
-        if name.startswith("gemini"):
-            if not gemini_api_key:
-                continue
-            from pydantic_ai.models.google import GoogleModel
-
-            models.append(GoogleModel(name, provider=gemini_provider(gemini_api_key, gemini_base_url)))
-        else:
-            if not groq_api_key:
-                continue
-            from pydantic_ai.models.groq import GroqModel
-            from pydantic_ai.providers.groq import GroqProvider
-
-            models.append(GroqModel(name, provider=GroqProvider(api_key=groq_api_key)))
+    """A fallback chain over ``names`` (used by the diagnose tool and when the router is off). Names without a key are skipped."""
+    models = [m for name in names if (m := single_model(name, gemini_api_key, groq_api_key, gemini_base_url))]
     if not models:
         raise RuntimeError(f"no usable model among {names}: set GEMINI_API_KEY and/or GROQ_API_KEY")
     # Fall back on any failure of a model (HTTP error, quota, timeout, unusable output), not only HTTP errors.
@@ -163,7 +176,8 @@ class PydanticExplainer:
         self.model, self.prompt, self.timeout_s = model, prompt, timeout_s
         self.agent = Agent(output_type=Explanation, retries=1)
 
-    async def explain(self, *, packet: dict, lang: str, diagnosis: str) -> AgentRun[Explanation]:
+    async def explain(self, *, packet: dict, lang: str, diagnosis: str, escalate: bool = False,
+                      avoid: tuple[str, ...] = ()) -> AgentRun[Explanation]:
         instructions = self.prompt.render(
             packet=json.dumps(packet, ensure_ascii=False, indent=1),
             language_name=LANGUAGE_NAMES[lang],
@@ -179,6 +193,71 @@ class PydanticExplainer:
         return AgentRun(result.output, result.response.model_name or "unknown", self.prompt.ref)
 
 
+# ---------------------------------------------------------------- routed agents
+
+PerceptionCheck = Callable[[Perception, bool], "str | None"]  # (output, is_photo) -> weak reason or None
+
+
+class RoutedPerceiver:
+    """Perception through the router: photos and typed text (by script) take different routes, and a weak
+    reading (no known dish recognised) goes to a stronger model."""
+
+    def __init__(self, router: Router, prompt: Prompt, timeout_s: float = 20.0, check: PerceptionCheck | None = None):
+        self.router, self.prompt, self.timeout_s, self.check = router, prompt, timeout_s, check
+        self.agent = Agent(output_type=Perception, retries=1)
+
+    async def perceive(self, *, text: str | None, image: CleanImage | None, lang: str) -> AgentRun[Perception]:
+        content: list = []
+        if text:
+            content.append(f"<user_text>\n{text}\n</user_text>")
+        if image is not None:
+            content.append(BinaryContent(data=image.data, media_type=image.media_type))
+        if not content:
+            raise ValueError("perception needs text or an image")
+        is_photo = image is not None
+        task = router.PHOTO if is_photo else router.text_task(text)
+
+        async def call(model: Model) -> Perception:
+            result = await self.agent.run(
+                content, model=model, instructions=self.prompt.render(language=LANGUAGE_NAMES[lang]),
+                model_settings={"temperature": self.prompt.temperature, "timeout": self.timeout_s},
+                timeout=self.timeout_s * 1.5,
+            )
+            return result.output
+
+        quality = (lambda p: self.check(p, is_photo)) if self.check else None
+        routed = await self.router.run(task, call, quality)
+        return AgentRun(routed.output, routed.model, self.prompt.ref, routed.trace())
+
+
+class RoutedExplainer:
+    """Explanation through the router. A second call with ``escalate=True`` (after the guard rejected the first
+    answer) starts with the stronger model."""
+
+    def __init__(self, router: Router, prompt: Prompt, timeout_s: float = 20.0):
+        self.router, self.prompt, self.timeout_s = router, prompt, timeout_s
+        self.agent = Agent(output_type=Explanation, retries=1)
+
+    async def explain(self, *, packet: dict, lang: str, diagnosis: str, escalate: bool = False,
+                      avoid: tuple[str, ...] = ()) -> AgentRun[Explanation]:
+        instructions = self.prompt.render(
+            packet=json.dumps(packet, ensure_ascii=False, indent=1),
+            language_name=LANGUAGE_NAMES[lang],
+            diagnosis_text=DIAGNOSIS_TEXT.get(diagnosis, "inflammatory bowel disease"),
+        )
+
+        async def call(model: Model) -> Explanation:
+            result = await self.agent.run(
+                "Write the explanation.", model=model, instructions=instructions,
+                model_settings={"temperature": self.prompt.temperature, "timeout": self.timeout_s},
+                timeout=self.timeout_s * 1.5,
+            )
+            return result.output
+
+        routed = await self.router.run(router.EXPLAIN, call, escalate=escalate, avoid=avoid)
+        return AgentRun(routed.output, routed.model, self.prompt.ref, routed.trace())
+
+
 class Unavailable:
     """Stands in when no model key is configured. Typed text still works (dish names are matched
     directly and the explanation comes from the cited template); photos report an error."""
@@ -186,5 +265,6 @@ class Unavailable:
     async def perceive(self, *, text: str | None, image: CleanImage | None, lang: str) -> AgentRun[Perception]:
         raise RuntimeError("no perception model configured")
 
-    async def explain(self, *, packet: dict, lang: str, diagnosis: str) -> AgentRun[Explanation]:
+    async def explain(self, *, packet: dict, lang: str, diagnosis: str, escalate: bool = False,
+                      avoid: tuple[str, ...] = ()) -> AgentRun[Explanation]:
         raise RuntimeError("no explanation model configured")

@@ -1,7 +1,8 @@
 """Evidence packet: the only information the explanation model may use (Constitution IV).
 
 Every item has an ID the explanation must cite: ``dish:<dish_id>`` for composition,
-Rule Card IDs for guideline evidence and ``personal:<component>`` for the patient's history.
+Rule Card IDs for guideline evidence, ``personal:<component>`` for the patient's history and
+``paper:<PMCID>#<n>`` for an exact sentence retrieved from an open-access paper (R2).
 The packet carries no verdict label (plan decision MC4); the app shows the engine's label.
 """
 
@@ -9,7 +10,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from happygut_engine import DishVerdict, Level, Verdict
+from happygut_engine import DishVerdict, Level, Profile, Verdict
+from happygut_engine.vocab import STRICTURING
 
 from . import i18n
 from .knowledge import Knowledge
@@ -92,6 +94,30 @@ def build_evidence(ctx: DishContext, knowledge: Knowledge, lang: str) -> list[di
                 ),
             })
     return items
+
+
+def paper_evidence(ctx: DishContext, profile: Profile, passages, shown: set[str]) -> dict | None:
+    """One retrieved sentence for the dish's main concern, or None.
+
+    Only for Caution and Likely-trigger dishes, and only for a component the verdict rests on (a Rule Card or
+    the person's own pattern). The search query is made from engine facts (component, diagnosis, disease
+    state, stricture), never from what the person typed. ``shown`` holds papers already quoted for this meal,
+    so two dishes don't repeat one quote."""
+    v = ctx.verdict
+    if passages is None or not ctx.resolved or v.verdict not in (Verdict.CAUTION, Verdict.LIKELY_TRIGGER):
+        return None
+    concerns = [a for a in v.components if a.level is not None and a.level >= Level.MEDIUM
+                and (a.rule_ids or (a.personal is not None and not a.tolerated and a.personal_score > 0))]
+    for a in sorted(concerns, key=lambda a: -a.risk)[:2]:
+        quote = passages.evidence(a.component.value, profile.diagnosis.value, profile.state.value,
+                                  STRICTURING in profile.phenotypes, exclude=shown)
+        if quote is None:
+            continue
+        shown.add(quote.pmcid)
+        return {"id": quote.id, "type": "paper", "component": a.component.value, "quote": quote.sentence,
+                "citation": quote.citation, "doi": quote.doi, "pmid": quote.pmid, "url": quote.url,
+                "licence": quote.licence, "section": quote.section, "language": "en"}
+    return None
 
 
 def packet(dishes: list[DishContext]) -> dict:

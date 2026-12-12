@@ -97,7 +97,8 @@ def test_choose_lists_both_providers(fake_api):
     assert "gemini-3-flash" in cat.gemini and "text-embedding-004" not in cat.gemini and cat.groq
     choice = mc.choose(Settings(gemini_api_key="g", groq_api_key="q"), cat)
     assert choice.perception == ["gemini-3-flash-lite", "gemini-3-flash"]  # the light model first, for speed
-    assert choice.explanation == ["gemini-3-flash-lite", "openai/gpt-oss-120b"]
+    # Explanations start on Groq gpt-oss-20b (evals/ROUTER.md §2). This listing has only 120b, so 20b is replaced by it.
+    assert choice.explanation == ["openai/gpt-oss-120b"]
     assert any(p.startswith("GET /v1beta/models") for p in seen)
 
 

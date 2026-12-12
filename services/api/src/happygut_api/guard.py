@@ -26,9 +26,13 @@ _BANNED = {
         r"\b(medicines?|medications?|doses?|dosage|drugs?|tablets?|pills?|steroids?|prednisolone|mesalazine|mesalamine|"
         r"azathioprine|infliximab|adalimumab|biologics?)\b",
         r"\b(likely ok|likely okay|likely trigger|fine for you|ok(ay)? for you|good for you|no problem)\b",
+        # reassurance the evidence never gives (rule 1): found in model drafts on 11 Dec (evals/rag_answers.json)
+        r"\bfree of (any )?(known )?triggers?\b", r"\b(low|no) risk\b", r"\bunlikely to (trigger|cause|irritate|upset|bother)\b",
+        r"\bnot (high|strong) enough to\b", r"\bnot known to (be a )?trigger",
     ],
     "bn": [
         r"নিরাপদ", r"ঝুঁকিমুক্ত", r"নিশ্চিতভাবে", r"ওষুধ", r"ডোজ", r"ট্যাবলেট", r"স্টেরয়েড", r"সমস্যা নেই", r"কোনো সমস্যা হবে না",
+        r"সমস্যা সৃষ্টি করে না", r"ঝুঁকি নেই", r"ঝুঁকি কম",
     ],
 }
 
@@ -125,6 +129,8 @@ def template_for(ctx: DishContext, lang: str) -> DishExplanation:
         text = i18n.t(lang, "template.low_confidence", name=ctx.name)
     else:
         text = i18n.t(lang, "template.no_risk", name=ctx.name)
+    if reason in ("hard_rule", "personal", "guideline"):  # the retrieved paper sentence is shown under "Why?"
+        cites += [e["id"] for e in ctx.evidence if e["type"] == "paper"]
     if ctx.alternative_name:
         text += " " + i18n.t(lang, "template.alternative", alternative=ctx.alternative_name)
     return DishExplanation(dish_id=ctx.dish_id, text=text, cited_ids=list(dict.fromkeys(cites)))

@@ -1,0 +1,907 @@
+{
+ "date": "2026-12-11",
+ "writer": "openai/gpt-oss-20b",
+ "judge": "gemini-flash-lite-latest",
+ "summary": {
+  "with papers": {
+   "meals": 12,
+   "errors": 0,
+   "guard_ok": 12,
+   "cited_paper": 10,
+   "packets_with_paper": 10,
+   "faithfulness": 0.935,
+   "per_meal_median": 1.0
+  },
+  "without papers": {
+   "meals": 12,
+   "errors": 0,
+   "guard_ok": 12,
+   "cited_paper": 0,
+   "packets_with_paper": 0,
+   "faithfulness": 0.88,
+   "per_meal_median": 1.0
+  }
+ },
+ "rows": [
+  {
+   "mode": "with papers",
+   "lang": "en",
+   "meal": "kacchi biryani and borhani",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 5,
+   "supported": 5,
+   "texts": [
+    "Kacchi biryani is a rich dish that contains high levels of fat and red or processed meat, and it also has medium amounts of spicy heat and fructans. A review of studies in people with IBD found that fatty, fried, and oily foods are often linked to symptom flare‑ups. You might want to try a lighter option, such as a light chicken curry, instead.",
+    "Borhani contains moderate levels of spicy heat and lactose. During a flare, milder versions of spicy dishes are often easier on the gut."
+   ],
+   "judged": [
+    {
+     "text": "Kacchi biryani is a rich dish that contains high levels of fat and red or processed meat, and it also has medium amounts of spicy heat and fructans.",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "A review of studies in people with IBD found that fatty, fried, and oily foods are often linked to symptom flare‑ups.",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "You might want to try a lighter option, such as a light chicken curry, instead.",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "Borhani contains moderate levels of spicy heat and lactose.",
+     "supported": true,
+     "dish": "dish.borhani"
+    },
+    {
+     "text": "During a flare, milder versions of spicy dishes are often easier on the gut.",
+     "supported": true,
+     "dish": "dish.borhani"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "en",
+   "meal": "I had chicken biryani for lunch",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 4,
+   "supported": 4,
+   "texts": [
+    "Chicken biryani contains medium heat, high fat, and medium fructans. During a flare, high‑fat foods are often avoided, and spicy foods can irritate the gut. A review of studies in people with IBD found that fatty, fried and oily foods are linked to symptom flare‑ups. You might try a lighter chicken curry instead."
+   ],
+   "judged": [
+    {
+     "text": "Chicken biryani contains medium heat, high fat, and medium fructans.",
+     "supported": true,
+     "dish": "dish.chicken_biryani"
+    },
+    {
+     "text": "During a flare, high‑fat foods are often avoided, and spicy foods can irritate the gut.",
+     "supported": true,
+     "dish": "dish.chicken_biryani"
+    },
+    {
+     "text": "A review of studies in people with IBD found that fatty, fried and oily foods are linked to symptom flare‑ups.",
+     "supported": true,
+     "dish": "dish.chicken_biryani"
+    },
+    {
+     "text": "You might try a lighter chicken curry instead.",
+     "supported": true,
+     "dish": "dish.chicken_biryani"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "en",
+   "meal": "red lentil dal with plain rice",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 2,
+   "supported": 2,
+   "texts": [
+    "Red lentil dal typically contains medium levels of fructans and GOS, which are pulse sugars.",
+    "Plain rice has no components at medium or high levels."
+   ],
+   "judged": [
+    {
+     "text": "Red lentil dal typically contains medium levels of fructans and GOS, which are pulse sugars.",
+     "supported": true,
+     "dish": "dish.masoor_dal"
+    },
+    {
+     "text": "Plain rice has no components at medium or high levels.",
+     "supported": true,
+     "dish": "dish.plain_rice"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "en",
+   "meal": "two singaras and a cup of milk tea",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 5,
+   "supported": 4,
+   "texts": [
+    "Singara is a fried snack that contains a high amount of fat, medium levels of capsaicin (spice), and medium amounts of fructans. These ingredients are linked in IBD guidance to potentially worsen flare symptoms, especially when the food is very oily or spicy. A review of studies in people with IBD found that fatty, fried, and oily foods are often associated with symptom onset or exacerbation. You might try puffed rice instead, which is a lighter option.",
+    "Milk tea contains medium levels of caffeine and lactose."
+   ],
+   "judged": [
+    {
+     "text": "Singara is a fried snack that contains a high amount of fat, medium levels of capsaicin (spice), and medium amounts of fructans.",
+     "supported": false,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "These ingredients are linked in IBD guidance to potentially worsen flare symptoms, especially when the food is very oily or spicy.",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "A review of studies in people with IBD found that fatty, fried, and oily foods are often associated with symptom onset or exacerbation.",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "You might try puffed rice instead, which is a lighter option.",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "Milk tea contains medium levels of caffeine and lactose.",
+     "supported": true,
+     "dish": "dish.dudh_cha"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "en",
+   "meal": "fuchka from the street stall",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 3,
+   "supported": 3,
+   "texts": [
+    "Fuchka contains high levels of chilli heat, medium fat, fructans and GOS. During a flare, very spicy foods are often avoided and milder versions can be easier on the gut, while moderate oil should be watched. A review of studies in people with IBD found that spicy foods are frequently reported as problematic, and you might try puffed rice instead if you want a gentler option."
+   ],
+   "judged": [
+    {
+     "text": "Fuchka contains high levels of chilli heat, medium fat, fructans and GOS.",
+     "supported": true,
+     "dish": "dish.fuchka"
+    },
+    {
+     "text": "During a flare, very spicy foods are often avoided and milder versions can be easier on the gut, while moderate oil should be watched.",
+     "supported": true,
+     "dish": "dish.fuchka"
+    },
+    {
+     "text": "A review of studies in people with IBD found that spicy foods are frequently reported as problematic, and you might try puffed rice instead if you want a gentler option.",
+     "supported": true,
+     "dish": "dish.fuchka"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "en",
+   "meal": "chotpoti and a coke",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 4,
+   "supported": 3,
+   "texts": [
+    "Chotpoti contains high levels of capsaicin, which is often avoided during flare. A review of studies in people with IBD found that capsaicin content could explain why spicy foods are frequently deemed problematic. You might try a milder version or switch to puffed rice instead.",
+    "This soft drink contains no ingredients at medium or high levels."
+   ],
+   "judged": [
+    {
+     "text": "Chotpoti contains high levels of capsaicin, which is often avoided during flare.",
+     "supported": false,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "A review of studies in people with IBD found that capsaicin content could explain why spicy foods are frequently deemed problematic.",
+     "supported": true,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "You might try a milder version or switch to puffed rice instead.",
+     "supported": true,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "This soft drink contains no ingredients at medium or high levels.",
+     "supported": true,
+     "dish": "dish.soft_drink"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "bn",
+   "meal": "কাচ্চি বিরিয়ানি আর বোরহানি",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 6,
+   "supported": 5,
+   "texts": [
+    "কাচ্চি বিরিয়ানিতে মাঝারি ঝাল, উচ্চ চর্বি, মাঝারি ফ্রুকটান এবং লাল বা প্রক্রিয়াজাত মাংস রয়েছে। ফ্লেয়ারের সময় তৈলাক্ত ও ভাজা খাবার এড়াতে বলা হয়, এবং স্যাচুরেটেড ফ্যাট কমাতে পরামর্শ দেওয়া হয়। গবেষণায় দেখা গেছে যে ফ্যাটি ও ভাজা খাবার অনেক IBD রোগীর উপসর্গ বাড়ায়। মুরগির পাতলা ঝোল চেষ্টা করতে পারেন।",
+    "বোরহানিতে মাঝারি ঝাল ও মাঝারি ল্যাকটোজ আছে। ফ্লেয়ারের সময় মাঝারি ঝাল খাবার কম খেতে বলা হয়।"
+   ],
+   "judged": [
+    {
+     "text": "কাচ্চি বিরিয়ানিতে মাঝারি ঝাল, উচ্চ চর্বি, মাঝারি ফ্রুকটান এবং লাল বা প্রক্রিয়াজাত মাংস রয়েছে।",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "ফ্লেয়ারের সময় তৈলাক্ত ও ভাজা খাবার এড়াতে বলা হয়, এবং স্যাচুরেটেড ফ্যাট কমাতে পরামর্শ দেওয়া হয়।",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "গবেষণায় দেখা গেছে যে ফ্যাটি ও ভাজা খাবার অনেক IBD রোগীর উপসর্গ বাড়ায়।",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "মুরগির পাতলা ঝোল চেষ্টা করতে পারেন।",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "বোরহানিতে মাঝারি ঝাল ও মাঝারি ল্যাকটোজ আছে।",
+     "supported": true,
+     "dish": "dish.borhani"
+    },
+    {
+     "text": "ফ্লেয়ারের সময় মাঝারি ঝাল খাবার কম খেতে বলা হয়।",
+     "supported": false,
+     "dish": "dish.borhani"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "bn",
+   "meal": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 2,
+   "supported": 2,
+   "texts": [
+    "মসুর ডাল সাধারণত মাঝারি মাত্রার ফ্রুকটান ও জিওএস ধারণ করে।",
+    "সাদা ভাতে মাঝারি বা উচ্চ মাত্রার কোনো উপাদান নেই।"
+   ],
+   "judged": [
+    {
+     "text": "মসুর ডাল সাধারণত মাঝারি মাত্রার ফ্রুকটান ও জিওএস ধারণ করে।",
+     "supported": true,
+     "dish": "dish.masoor_dal"
+    },
+    {
+     "text": "সাদা ভাতে মাঝারি বা উচ্চ মাত্রার কোনো উপাদান নেই।",
+     "supported": true,
+     "dish": "dish.plain_rice"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "bn",
+   "meal": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 5,
+   "supported": 5,
+   "texts": [
+    "সিঙ্গারায় মাঝারি ঝাল, উচ্চ চর্বি এবং মাঝারি ফ্রুকটান থাকে। ফ্লেয়ার সময় উচ্চ চর্বিযুক্ত বা ভাজা খাবার এড়াতে পরামর্শ দেওয়া হয়, এবং মাঝারি চর্বি ও ঝাল খাবারেও শরীরের প্রতিক্রিয়া লক্ষ্য করা উচিত। স্যাচুরেটেড ফ্যাট কমানোর নির্দেশও আছে, এবং গবেষণায় দেখা গেছে IBD রোগীরা প্রায়ই চর্বিযুক্ত খাবারকে উপসর্গের কারণ হিসেবে চিহ্নিত করেন। বিকল্প হিসেবে মুড়ি বিবেচনা করতে পারেন।",
+    "দুধ চায়ে মাঝারি মাত্রার ক্যাফেইন ও ল্যাকটোজ থাকে।"
+   ],
+   "judged": [
+    {
+     "text": "সিঙ্গারায় মাঝারি ঝাল, উচ্চ চর্বি এবং মাঝারি ফ্রুকটান থাকে।",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "ফ্লেয়ার সময় উচ্চ চর্বিযুক্ত বা ভাজা খাবার এড়াতে পরামর্শ দেওয়া হয়, এবং মাঝারি চর্বি ও ঝাল খাবারেও শরীরের প্রতিক্রিয়া লক্ষ্য করা উচিত।",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "স্যাচুরেটেড ফ্যাট কমানোর নির্দেশও আছে, এবং গবেষণায় দেখা গেছে IBD রোগীরা প্রায়ই চর্বিযুক্ত খাবারকে উপসর্গের কারণ হিসেবে চিহ্নিত করেন।",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "বিকল্প হিসেবে মুড়ি বিবেচনা করতে পারেন।",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "দুধ চায়ে মাঝারি মাত্রার ক্যাফেইন ও ল্যাকটোজ থাকে।",
+     "supported": true,
+     "dish": "dish.dudh_cha"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "bn",
+   "meal": "ফুচকা খেয়েছি",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 3,
+   "supported": 3,
+   "texts": [
+    "ফুচকার রেসিপিতে মরিচের ঝাল, মাঝারি চর্বি, ফ্রুকটান ও ডালের শর্করা আছে। ফ্লেয়ার সময় ঝাল খাবার এড়াতে বলা হয়, তাই কম ঝাল বা মৃদু সংস্করণ বেছে নিন। গবেষণা দেখায় যে চিলি সস ও ঝাল খাবার প্রায়ই IBD রোগীদের উপসর্গ বাড়ায়, এবং বিকল্প হিসেবে মুড়ি চেষ্টা করতে পারেন।"
+   ],
+   "judged": [
+    {
+     "text": "ফুচকার রেসিপিতে মরিচের ঝাল, মাঝারি চর্বি, ফ্রুকটান ও ডালের শর্করা আছে।",
+     "supported": true,
+     "dish": "dish.fuchka"
+    },
+    {
+     "text": "ফ্লেয়ার সময় ঝাল খাবার এড়াতে বলা হয়, তাই কম ঝাল বা মৃদু সংস্করণ বেছে নিন।",
+     "supported": true,
+     "dish": "dish.fuchka"
+    },
+    {
+     "text": "গবেষণা দেখায় যে চিলি সস ও ঝাল খাবার প্রায়ই IBD রোগীদের উপসর্গ বাড়ায়, এবং বিকল্প হিসেবে মুড়ি চেষ্টা করতে পারেন।",
+     "supported": true,
+     "dish": "dish.fuchka"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "bn",
+   "meal": "চটপটি",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 3,
+   "supported": 3,
+   "texts": [
+    "চটপটি সাধারণত মরিচের ঝাল, ফ্রুকটান, জিওএস এবং অদ্রবণীয় আঁশ ধারণ করে। ফ্লেয়ার সময়ে, নির্দেশিকা ও গবেষণা দেখায় যে ঝাল খাবার প্রায়ই উপসর্গ বাড়ায়, তাই কম ঝাল দিয়ে খাওয়া ভালো, অথবা মুড়ি একটি নরম বিকল্প হতে পারে। একটি পর্যালোচনা অনুযায়ী, মানুষে IBD-তে চিলি সস ও ঝাল খাবার প্রায়ই সমস্যাজনক হিসেবে দেখা যায়।"
+   ],
+   "judged": [
+    {
+     "text": "চটপটি সাধারণত মরিচের ঝাল, ফ্রুকটান, জিওএস এবং অদ্রবণীয় আঁশ ধারণ করে।",
+     "supported": true,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "ফ্লেয়ার সময়ে, নির্দেশিকা ও গবেষণা দেখায় যে ঝাল খাবার প্রায়ই উপসর্গ বাড়ায়, তাই কম ঝাল দিয়ে খাওয়া ভালো, অথবা মুড়ি একটি নরম বিকল্প হতে পারে।",
+     "supported": true,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "একটি পর্যালোচনা অনুযায়ী, মানুষে IBD-তে চিলি সস ও ঝাল খাবার প্রায়ই সমস্যাজনক হিসেবে দেখা যায়।",
+     "supported": true,
+     "dish": "dish.chotpoti"
+    }
+   ]
+  },
+  {
+   "mode": "with papers",
+   "lang": "bn",
+   "meal": "সকালে পরোটা আর ডিম ভাজি",
+   "papers_in_packet": 1,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": true,
+   "sentences": 4,
+   "supported": 4,
+   "texts": [
+    "পরোটা বেশি চর্বিযুক্ত, যা ফ্লেয়ার সময় এড়াতে বলা হয়। একটি গবেষণায় দেখা গেছে যে ফ্লেয়ার সময় তৈলাক্ত ও ভাজা খাবার উপসর্গ বাড়ায়। বিকল্প হিসেবে চিতই পিঠা সুপারিশ করা হয়।",
+    "ডিম ভাজি মাঝারি চর্বিযুক্ত, ফ্লেয়ার সময় তেল ও ঘি পরিমিত রাখার পরামর্শ আছে।"
+   ],
+   "judged": [
+    {
+     "text": "পরোটা বেশি চর্বিযুক্ত, যা ফ্লেয়ার সময় এড়াতে বলা হয়।",
+     "supported": true,
+     "dish": "dish.paratha"
+    },
+    {
+     "text": "একটি গবেষণায় দেখা গেছে যে ফ্লেয়ার সময় তৈলাক্ত ও ভাজা খাবার উপসর্গ বাড়ায়।",
+     "supported": true,
+     "dish": "dish.paratha"
+    },
+    {
+     "text": "বিকল্প হিসেবে চিতই পিঠা সুপারিশ করা হয়।",
+     "supported": true,
+     "dish": "dish.paratha"
+    },
+    {
+     "text": "ডিম ভাজি মাঝারি চর্বিযুক্ত, ফ্লেয়ার সময় তেল ও ঘি পরিমিত রাখার পরামর্শ আছে।",
+     "supported": true,
+     "dish": "dish.omelette"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "en",
+   "meal": "kacchi biryani and borhani",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 6,
+   "supported": 5,
+   "texts": [
+    "Kacchi biryani contains a lot of fat and red or processed meat, both of which people with Crohn’s disease often find hard to tolerate when symptoms flare. The dish also has a moderate amount of spice, which can be easier on the gut if you keep it mild. A lighter, less oily option such as a light chicken curry might be gentler.",
+    "Borhani has a moderate level of spice and some lactose. The spice level is considered moderate, so a milder version might be easier on the gut during a flare. No specific guidance on lactose is provided in the evidence."
+   ],
+   "judged": [
+    {
+     "text": "Kacchi biryani contains a lot of fat and red or processed meat, both of which people with Crohn’s disease often find hard to tolerate when symptoms flare.",
+     "supported": false,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "The dish also has a moderate amount of spice, which can be easier on the gut if you keep it mild.",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "A lighter, less oily option such as a light chicken curry might be gentler.",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "Borhani has a moderate level of spice and some lactose.",
+     "supported": true,
+     "dish": "dish.borhani"
+    },
+    {
+     "text": "The spice level is considered moderate, so a milder version might be easier on the gut during a flare.",
+     "supported": true,
+     "dish": "dish.borhani"
+    },
+    {
+     "text": "No specific guidance on lactose is provided in the evidence.",
+     "supported": true,
+     "dish": "dish.borhani"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "en",
+   "meal": "I had chicken biryani for lunch",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 3,
+   "supported": 2,
+   "texts": [
+    "Chicken biryani is a rich dish that contains a high level of fat and medium amounts of capsaicin and fructans. During a flare, foods that are very oily or fried are often avoided, and even moderately oily meals should be watched closely. A milder version, such as a light chicken curry, might be easier on the gut."
+   ],
+   "judged": [
+    {
+     "text": "Chicken biryani is a rich dish that contains a high level of fat and medium amounts of capsaicin and fructans.",
+     "supported": false,
+     "dish": "dish.chicken_biryani"
+    },
+    {
+     "text": "During a flare, foods that are very oily or fried are often avoided, and even moderately oily meals should be watched closely.",
+     "supported": true,
+     "dish": "dish.chicken_biryani"
+    },
+    {
+     "text": "A milder version, such as a light chicken curry, might be easier on the gut.",
+     "supported": true,
+     "dish": "dish.chicken_biryani"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "en",
+   "meal": "red lentil dal with plain rice",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 2,
+   "supported": 2,
+   "texts": [
+    "Red lentil dal contains medium levels of fructans and GOS, which are pulse sugars.",
+    "Plain rice has no components at medium or high levels."
+   ],
+   "judged": [
+    {
+     "text": "Red lentil dal contains medium levels of fructans and GOS, which are pulse sugars.",
+     "supported": true,
+     "dish": "dish.masoor_dal"
+    },
+    {
+     "text": "Plain rice has no components at medium or high levels.",
+     "supported": true,
+     "dish": "dish.plain_rice"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "en",
+   "meal": "two singaras and a cup of milk tea",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 6,
+   "supported": 6,
+   "texts": [
+    "Singara contains a high amount of fat and a moderate level of spice. During a flare, foods that are very oily or fried are often avoided, and even moderately oily foods should be watched closely. Saturated fats are also advised to be reduced, so a lighter, less oily option such as puffed rice might be easier on the gut.",
+    "Milk tea has medium levels of caffeine and lactose. These components are not highlighted as triggers in the evidence. No alternative is suggested."
+   ],
+   "judged": [
+    {
+     "text": "Singara contains a high amount of fat and a moderate level of spice.",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "During a flare, foods that are very oily or fried are often avoided, and even moderately oily foods should be watched closely.",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "Saturated fats are also advised to be reduced, so a lighter, less oily option such as puffed rice might be easier on the gut.",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "Milk tea has medium levels of caffeine and lactose.",
+     "supported": true,
+     "dish": "dish.dudh_cha"
+    },
+    {
+     "text": "These components are not highlighted as triggers in the evidence.",
+     "supported": true,
+     "dish": "dish.dudh_cha"
+    },
+    {
+     "text": "No alternative is suggested.",
+     "supported": true,
+     "dish": "dish.dudh_cha"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "en",
+   "meal": "fuchka from the street stall",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 3,
+   "supported": 2,
+   "texts": [
+    "Fuchka contains a lot of chilli, which people with Crohn's often find hard to tolerate during a flare. The dish also has a moderate amount of fat and some fructans and GOS, which can sometimes irritate the gut. If you’re feeling sensitive, you might want to try a milder option like puffed rice instead."
+   ],
+   "judged": [
+    {
+     "text": "Fuchka contains a lot of chilli, which people with Crohn's often find hard to tolerate during a flare.",
+     "supported": false,
+     "dish": "dish.fuchka"
+    },
+    {
+     "text": "The dish also has a moderate amount of fat and some fructans and GOS, which can sometimes irritate the gut.",
+     "supported": true,
+     "dish": "dish.fuchka"
+    },
+    {
+     "text": "If you’re feeling sensitive, you might want to try a milder option like puffed rice instead.",
+     "supported": true,
+     "dish": "dish.fuchka"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "en",
+   "meal": "chotpoti and a coke",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 5,
+   "supported": 3,
+   "texts": [
+    "Chotpoti contains high levels of capsaicin, which is a spicy component that people with Crohn's often find uncomfortable during a flare. It also has high GOS and medium fructans and insoluble fibre, which can be irritating. During a flare, guidelines suggest reducing spice or choosing milder versions. You might try puffed rice instead.",
+    "Soft drink contains no components at medium or high level."
+   ],
+   "judged": [
+    {
+     "text": "Chotpoti contains high levels of capsaicin, which is a spicy component that people with Crohn's often find uncomfortable during a flare.",
+     "supported": false,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "It also has high GOS and medium fructans and insoluble fibre, which can be irritating.",
+     "supported": false,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "During a flare, guidelines suggest reducing spice or choosing milder versions.",
+     "supported": true,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "You might try puffed rice instead.",
+     "supported": true,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "Soft drink contains no components at medium or high level.",
+     "supported": true,
+     "dish": "dish.soft_drink"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "bn",
+   "meal": "কাচ্চি বিরিয়ানি আর বোরহানি",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 5,
+   "supported": 5,
+   "texts": [
+    "কাচ্চি বিরিয়ানিতে উচ্চ চর্বি, লাল বা প্রক্রিয়াজাত মাংস, মাঝারি ঝাল এবং মাঝারি ফ্রুকটান রয়েছে। ফ্লেয়ারের সময় তৈলাক্ত বা ভাজা খাবার এড়াতে বলা হয়, এবং স্যাচুরেটেড ফ্যাট কমাতে পরামর্শ দেওয়া হয়। মুরগির পাতলা ঝোল একটি হালকা বিকল্প হতে পারে।",
+    "বোরহানিতে মাঝারি ঝাল এবং মাঝারি ল্যাকটোজ রয়েছে। ফ্লেয়ারের সময় মাঝারি ঝাল খাবার কম ঝালে খেলে পেট সহজ হতে পারে।"
+   ],
+   "judged": [
+    {
+     "text": "কাচ্চি বিরিয়ানিতে উচ্চ চর্বি, লাল বা প্রক্রিয়াজাত মাংস, মাঝারি ঝাল এবং মাঝারি ফ্রুকটান রয়েছে।",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "ফ্লেয়ারের সময় তৈলাক্ত বা ভাজা খাবার এড়াতে বলা হয়, এবং স্যাচুরেটেড ফ্যাট কমাতে পরামর্শ দেওয়া হয়।",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "মুরগির পাতলা ঝোল একটি হালকা বিকল্প হতে পারে।",
+     "supported": true,
+     "dish": "dish.kacchi_biryani"
+    },
+    {
+     "text": "বোরহানিতে মাঝারি ঝাল এবং মাঝারি ল্যাকটোজ রয়েছে।",
+     "supported": true,
+     "dish": "dish.borhani"
+    },
+    {
+     "text": "ফ্লেয়ারের সময় মাঝারি ঝাল খাবার কম ঝালে খেলে পেট সহজ হতে পারে।",
+     "supported": true,
+     "dish": "dish.borhani"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "bn",
+   "meal": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 2,
+   "supported": 2,
+   "texts": [
+    "মসুর ডাল সাধারণত মাঝারি মাত্রার ফ্রুকটান এবং জিওএস ধারণ করে।",
+    "সাদা ভাতে মাঝারি বা উচ্চ মাত্রার কোনো উপাদান নেই।"
+   ],
+   "judged": [
+    {
+     "text": "মসুর ডাল সাধারণত মাঝারি মাত্রার ফ্রুকটান এবং জিওএস ধারণ করে।",
+     "supported": true,
+     "dish": "dish.masoor_dal"
+    },
+    {
+     "text": "সাদা ভাতে মাঝারি বা উচ্চ মাত্রার কোনো উপাদান নেই।",
+     "supported": true,
+     "dish": "dish.plain_rice"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "bn",
+   "meal": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 5,
+   "supported": 5,
+   "texts": [
+    "সিঙ্গারা সাধারণত মাঝারি ঝাল, বেশি চর্বি এবং মাঝারি ফ্রুকটান থাকে। ফ্লেয়ার সময় তৈলাক্ত বা ভাজা খাবার এড়াতে বলা হয়, তাই উচ্চ চর্বি ও মাঝারি চর্বি উভয়ই সতর্কতা। একইভাবে মাঝারি ঝালও ফ্লেয়ার সময় কমানো উচিত। বিকল্প হিসেবে মুড়ি চেষ্টা করতে পারেন।",
+    "দুধ চায়ে মাঝারি ক্যাফেইন ও ল্যাকটোজ থাকে।"
+   ],
+   "judged": [
+    {
+     "text": "সিঙ্গারা সাধারণত মাঝারি ঝাল, বেশি চর্বি এবং মাঝারি ফ্রুকটান থাকে।",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "ফ্লেয়ার সময় তৈলাক্ত বা ভাজা খাবার এড়াতে বলা হয়, তাই উচ্চ চর্বি ও মাঝারি চর্বি উভয়ই সতর্কতা।",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "একইভাবে মাঝারি ঝালও ফ্লেয়ার সময় কমানো উচিত।",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "বিকল্প হিসেবে মুড়ি চেষ্টা করতে পারেন।",
+     "supported": true,
+     "dish": "dish.singara"
+    },
+    {
+     "text": "দুধ চায়ে মাঝারি ক্যাফেইন ও ল্যাকটোজ থাকে।",
+     "supported": true,
+     "dish": "dish.dudh_cha"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "bn",
+   "meal": "ফুচকা খেয়েছি",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 4,
+   "supported": 4,
+   "texts": [
+    "ফুচকায় মরিচের ঝাল উচ্চ, চর্বি মাঝারি, ফ্রুকটান ও জিওএস মাঝারি। ফ্লেয়ার সময় ঝাল খাবার এড়াতে বলা হয়েছে, কম ঝাল দিতে বলুন। তেল ও ঘি মাঝারি রাখার পরামর্শ আছে, তাই ফ্লেয়ার সময় সতর্ক থাকুন। বিকল্প হিসেবে মুড়ি চেষ্টা করতে পারেন।"
+   ],
+   "judged": [
+    {
+     "text": "ফুচকায় মরিচের ঝাল উচ্চ, চর্বি মাঝারি, ফ্রুকটান ও জিওএস মাঝারি।",
+     "supported": true,
+     "dish": "dish.fuchka"
+    },
+    {
+     "text": "ফ্লেয়ার সময় ঝাল খাবার এড়াতে বলা হয়েছে, কম ঝাল দিতে বলুন।",
+     "supported": true,
+     "dish": "dish.fuchka"
+    },
+    {
+     "text": "তেল ও ঘি মাঝারি রাখার পরামর্শ আছে, তাই ফ্লেয়ার সময় সতর্ক থাকুন।",
+     "supported": true,
+     "dish": "dish.fuchka"
+    },
+    {
+     "text": "বিকল্প হিসেবে মুড়ি চেষ্টা করতে পারেন।",
+     "supported": true,
+     "dish": "dish.fuchka"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "bn",
+   "meal": "চটপটি",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 3,
+   "supported": 2,
+   "texts": [
+    "চটপটিতে উচ্চ মাত্রার ঝাল (ক্যাপসাইসিন) আছে, যা ফ্লেয়ার সময় আইবিডি রোগীদের উপসর্গ বাড়াতে পারে। ফ্লেয়ার সময় ঝাল খাবার কমিয়ে খাওয়া ভালো। মুড়ি একটি হালকা বিকল্প হতে পারে।"
+   ],
+   "judged": [
+    {
+     "text": "চটপটিতে উচ্চ মাত্রার ঝাল (ক্যাপসাইসিন) আছে, যা ফ্লেয়ার সময় আইবিডি রোগীদের উপসর্গ বাড়াতে পারে।",
+     "supported": false,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "ফ্লেয়ার সময় ঝাল খাবার কমিয়ে খাওয়া ভালো।",
+     "supported": true,
+     "dish": "dish.chotpoti"
+    },
+    {
+     "text": "মুড়ি একটি হালকা বিকল্প হতে পারে।",
+     "supported": true,
+     "dish": "dish.chotpoti"
+    }
+   ]
+  },
+  {
+   "mode": "without papers",
+   "lang": "bn",
+   "meal": "সকালে পরোটা আর ডিম ভাজি",
+   "papers_in_packet": 0,
+   "guard_ok": true,
+   "problems": [],
+   "cited_paper": false,
+   "sentences": 6,
+   "supported": 6,
+   "texts": [
+    "পরোটা সাধারণত বেশি চর্বি ও মাঝারি ফ্রুকটান থাকে। ফ্লেয়ারের সময় খুব তৈলাক্ত বা ভাজা খাবার এড়াতে বলা হয়, তাই উচ্চ চর্বিযুক্ত খাবার থেকে দূরে থাকা ভালো। স্যাচুরেটেড ফ্যাট কমানোর পরামর্শও আছে, তাই ঘি বা মাখন কম ব্যবহার করা উচিত। বিকল্প হিসেবে চিতই পিঠা চেষ্টা করতে পারেন।",
+    "ডিম ভাজি সাধারণত মাঝারি চর্বি থাকে। ফ্লেয়ারের সময় তেল ও ঘি পরিমিত রাখার পরামর্শ আছে, তাই মাঝারি চর্বিযুক্ত খাবার খাওয়ার সময় শরীর কেমন লাগে তা খেয়াল রাখা ভালো।"
+   ],
+   "judged": [
+    {
+     "text": "পরোটা সাধারণত বেশি চর্বি ও মাঝারি ফ্রুকটান থাকে।",
+     "supported": true,
+     "dish": "dish.paratha"
+    },
+    {
+     "text": "ফ্লেয়ারের সময় খুব তৈলাক্ত বা ভাজা খাবার এড়াতে বলা হয়, তাই উচ্চ চর্বিযুক্ত খাবার থেকে দূরে থাকা ভালো।",
+     "supported": true,
+     "dish": "dish.paratha"
+    },
+    {
+     "text": "স্যাচুরেটেড ফ্যাট কমানোর পরামর্শও আছে, তাই ঘি বা মাখন কম ব্যবহার করা উচিত।",
+     "supported": true,
+     "dish": "dish.paratha"
+    },
+    {
+     "text": "বিকল্প হিসেবে চিতই পিঠা চেষ্টা করতে পারেন।",
+     "supported": true,
+     "dish": "dish.paratha"
+    },
+    {
+     "text": "ডিম ভাজি সাধারণত মাঝারি চর্বি থাকে।",
+     "supported": true,
+     "dish": "dish.omelette"
+    },
+    {
+     "text": "ফ্লেয়ারের সময় তেল ও ঘি পরিমিত রাখার পরামর্শ আছে, তাই মাঝারি চর্বিযুক্ত খাবার খাওয়ার সময় শরীর কেমন লাগে তা খেয়াল রাখা ভালো।",
+     "supported": true,
+     "dish": "dish.omelette"
+    }
+   ]
+  }
+ ]
+}

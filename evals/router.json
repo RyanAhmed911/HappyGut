@@ -1,0 +1,5773 @@
+{
+ "date": "2026-12-11",
+ "read": {
+  "none (name matching)": [
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "expected": [
+     "dish.chicken_biryani"
+    ],
+    "found": [
+     "dish.chicken_biryani"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "expected": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "found": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "breakfast was paratha with an omelette",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "rui fish curry, rice and fried eggplant",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "beef bhuna with naan",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "haleem at iftar with some dates",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "piyaju, beguni and jilapi",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "a beef burger with french fries",
+    "expected": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "found": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "soft khichuri because my stomach was upset",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.patla_khichuri"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "morog polao and chicken roast at a wedding",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "mutton rezala with luchi",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "shorshe ilish and rice",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "a plate of fried rice and chili chicken",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "momo and thai soup",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "sweet yogurt and roshogolla after dinner",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "egg curry, rice and mashed potato bhorta",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "a mughlai porota",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.mughlai_paratha"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "pizza and a milkshake with friends",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "chicken shawarma",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "black tea and some biscuits",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "panta bhat with fried hilsa",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "bottle gourd curry and ruti",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "nehari with naan for breakfast",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "jhalmuri and chanachur in the evening",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "kala bhuna",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "en",
+    "text": "a banana and a glass of mango juice",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "চটপটি",
+    "expected": [
+     "dish.chotpoti"
+    ],
+    "found": [
+     "dish.chotpoti"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "রুই মাছের ঝোল, ভাত আর বেগুন ভাজা",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "গরুর মাংস ভুনা দিয়ে নান রুটি",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "ইফতারে হালিম আর খেজুর",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "পেঁয়াজু, বেগুনি আর জিলাপি",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "পেট খারাপ ছিল তাই পাতলা খিচুড়ি খেয়েছি",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.patla_khichuri"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "বিয়েতে মোরগ পোলাও আর রোস্ট",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "খাসির রেজালা আর লুচি",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "সর্ষে ইলিশ দিয়ে ভাত",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "ফ্রাইড রাইস আর চিলি চিকেন",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "মোমো আর থাই স্যুপ",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "রাতের খাবারের পর মিষ্টি দই আর রসগোল্লা",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "ডিম ভুনা, ভাত আর আলু ভর্তা",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "একটা মোগলাই পরোটা",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.mughlai_paratha"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "বন্ধুদের সাথে পিৎজা আর মিল্কশেক",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "চিকেন শর্মা",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "লাল চা আর বিস্কুট",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "পান্তা ভাত আর ইলিশ ভাজা",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "লাউ ঘন্ট আর আটার রুটি",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "নাস্তায় নেহারি আর নান",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "বিকেলে ঝালমুড়ি আর চানাচুর",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "কালা ভুনা",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "একটা পাকা কলা আর এক গ্লাস আমের জুস",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "শুঁটকি ভর্তা দিয়ে গরম ভাত",
+    "expected": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "ms": 0,
+    "error": null
+   },
+   {
+    "model": "none (name matching)",
+    "lang": "bn",
+    "text": "চিংড়ির মালাইকারি আর ভাত",
+    "expected": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "ms": 0,
+    "error": null
+   }
+  ],
+  "gemini-flash-lite-latest": [
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 1073,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "expected": [
+     "dish.chicken_biryani"
+    ],
+    "found": [
+     "dish.chicken_biryani"
+    ],
+    "ms": 682,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 784,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "ms": 679,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 553,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "expected": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "found": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "ms": 1123,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "breakfast was paratha with an omelette",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 536,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "rui fish curry, rice and fried eggplant",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 812,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "beef bhuna with naan",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 559,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "haleem at iftar with some dates",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 581,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "piyaju, beguni and jilapi",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "ms": 651,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "a beef burger with french fries",
+    "expected": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "found": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "ms": 788,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "soft khichuri because my stomach was upset",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.patla_khichuri"
+    ],
+    "ms": 949,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "morog polao and chicken roast at a wedding",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 653,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "mutton rezala with luchi",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "ms": 596,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "shorshe ilish and rice",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "ms": 959,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "a plate of fried rice and chili chicken",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 851,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "momo and thai soup",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 590,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "sweet yogurt and roshogolla after dinner",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 61201,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "egg curry, rice and mashed potato bhorta",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "ms": 683,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "a mughlai porota",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.mughlai_paratha"
+    ],
+    "ms": 984,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "pizza and a milkshake with friends",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 642,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "chicken shawarma",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 615,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "black tea and some biscuits",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "ms": 934,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "panta bhat with fried hilsa",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 914,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "bottle gourd curry and ruti",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 716,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "nehari with naan for breakfast",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 677,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "jhalmuri and chanachur in the evening",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 732,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "kala bhuna",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 650,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "a banana and a glass of mango juice",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 887,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 534,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 566,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "ms": 742,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 582,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "চটপটি",
+    "expected": [
+     "dish.chotpoti"
+    ],
+    "found": [
+     "dish.chotpoti"
+    ],
+    "ms": 63333,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 906,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "রুই মাছের ঝোল, ভাত আর বেগুন ভাজা",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 682,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "গরুর মাংস ভুনা দিয়ে নান রুটি",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.naan",
+     "dish.beef_bhuna"
+    ],
+    "ms": 870,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "ইফতারে হালিম আর খেজুর",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 907,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "পেঁয়াজু, বেগুনি আর জিলাপি",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "ms": 547,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "পেট খারাপ ছিল তাই পাতলা খিচুড়ি খেয়েছি",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.patla_khichuri"
+    ],
+    "ms": 497,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "বিয়েতে মোরগ পোলাও আর রোস্ট",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 610,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "খাসির রেজালা আর লুচি",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "ms": 817,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "সর্ষে ইলিশ দিয়ে ভাত",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.plain_rice",
+     "dish.shorshe_ilish"
+    ],
+    "ms": 774,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "ফ্রাইড রাইস আর চিলি চিকেন",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 697,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "মোমো আর থাই স্যুপ",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 546,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "রাতের খাবারের পর মিষ্টি দই আর রসগোল্লা",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 651,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "ডিম ভুনা, ভাত আর আলু ভর্তা",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "ms": 922,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "একটা মোগলাই পরোটা",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.paratha"
+    ],
+    "ms": 640,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "বন্ধুদের সাথে পিৎজা আর মিল্কশেক",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 575,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "চিকেন শর্মা",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 619,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "লাল চা আর বিস্কুট",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "ms": 21193,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "পান্তা ভাত আর ইলিশ ভাজা",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 646,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "লাউ ঘন্ট আর আটার রুটি",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 699,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "নাস্তায় নেহারি আর নান",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 749,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "বিকেলে ঝালমুড়ি আর চানাচুর",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 812,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "কালা ভুনা",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 624,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "একটা পাকা কলা আর এক গ্লাস আমের জুস",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 741,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "শুঁটকি ভর্তা দিয়ে গরম ভাত",
+    "expected": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.plain_rice",
+     "dish.shutki_bhorta"
+    ],
+    "ms": 565,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "চিংড়ির মালাইকারি আর ভাত",
+    "expected": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "ms": 572,
+    "error": null
+   }
+  ],
+  "openai/gpt-oss-20b": [
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 812,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "expected": [
+     "dish.chicken_biryani"
+    ],
+    "found": [
+     "dish.chicken_biryani"
+    ],
+    "ms": 882,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 937,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "ms": 1123,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 625,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "expected": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "found": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "ms": 616,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "breakfast was paratha with an omelette",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 742,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "rui fish curry, rice and fried eggplant",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 830,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "beef bhuna with naan",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 906,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "haleem at iftar with some dates",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 773,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "piyaju, beguni and jilapi",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "ms": 993,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "a beef burger with french fries",
+    "expected": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "found": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "ms": 517,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "soft khichuri because my stomach was upset",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.bhuna_khichuri"
+    ],
+    "ms": 808,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "morog polao and chicken roast at a wedding",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 5687,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "mutton rezala with luchi",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "ms": 424,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "shorshe ilish and rice",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "ms": 1921,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "a plate of fried rice and chili chicken",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 5936,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "momo and thai soup",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 6250,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "sweet yogurt and roshogolla after dinner",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 2282,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "egg curry, rice and mashed potato bhorta",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "ms": 6066,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "a mughlai porota",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.mughlai_paratha"
+    ],
+    "ms": 4982,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "pizza and a milkshake with friends",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 5872,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "chicken shawarma",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 6153,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "black tea and some biscuits",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "ms": 3662,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "panta bhat with fried hilsa",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 2201,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "bottle gourd curry and ruti",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 2025,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "nehari with naan for breakfast",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 6933,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "jhalmuri and chanachur in the evening",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 3172,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "kala bhuna",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 2905,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "a banana and a glass of mango juice",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 6070,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 4870,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 6020,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "ms": 3064,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 6046,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "চটপটি",
+    "expected": [
+     "dish.chotpoti"
+    ],
+    "found": [
+     "dish.chotpoti"
+    ],
+    "ms": 619,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 5070,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "রুই মাছের ঝোল, ভাত আর বেগুন ভাজা",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 7245,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "গরুর মাংস ভুনা দিয়ে নান রুটি",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 5786,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "ইফতারে হালিম আর খেজুর",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 5136,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "পেঁয়াজু, বেগুনি আর জিলাপি",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.jilapi"
+    ],
+    "ms": 3727,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "পেট খারাপ ছিল তাই পাতলা খিচুড়ি খেয়েছি",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.bhuna_khichuri"
+    ],
+    "ms": 6788,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "বিয়েতে মোরগ পোলাও আর রোস্ট",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 6954,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "খাসির রেজালা আর লুচি",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.chicken_rezala",
+     "dish.luchi"
+    ],
+    "ms": 5984,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "সর্ষে ইলিশ দিয়ে ভাত",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.plain_rice"
+    ],
+    "ms": 847,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "ফ্রাইড রাইস আর চিলি চিকেন",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 6165,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "মোমো আর থাই স্যুপ",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 7103,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "রাতের খাবারের পর মিষ্টি দই আর রসগোল্লা",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 475,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "ডিম ভুনা, ভাত আর আলু ভর্তা",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [
+     "dish.omelette",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "ms": 6813,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "একটা মোগলাই পরোটা",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.paratha"
+    ],
+    "ms": 3317,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "বন্ধুদের সাথে পিৎজা আর মিল্কশেক",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 853,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "চিকেন শর্মা",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 811,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "লাল চা আর বিস্কুট",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "ms": 956,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "পান্তা ভাত আর ইলিশ ভাজা",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 8180,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "লাউ ঘন্ট আর আটার রুটি",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 3136,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "নাস্তায় নেহারি আর নান",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 4011,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "বিকেলে ঝালমুড়ি আর চানাচুর",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 1002,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "কালা ভুনা",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 5091,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "একটা পাকা কলা আর এক গ্লাস আমের জুস",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 1834,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "শুঁটকি ভর্তা দিয়ে গরম ভাত",
+    "expected": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "ms": 2823,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "চিংড়ির মালাইকারি আর ভাত",
+    "expected": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "ms": 7744,
+    "error": null
+   }
+  ],
+  "openai/gpt-oss-120b": [
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 886,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "expected": [
+     "dish.chicken_biryani"
+    ],
+    "found": [
+     "dish.chicken_biryani"
+    ],
+    "ms": 877,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 792,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "ms": 965,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 593,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "expected": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "found": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "ms": 927,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "breakfast was paratha with an omelette",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 926,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "rui fish curry, rice and fried eggplant",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 1628,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "beef bhuna with naan",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 720,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "haleem at iftar with some dates",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 1006,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "piyaju, beguni and jilapi",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "ms": 1210,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "a beef burger with french fries",
+    "expected": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "found": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "ms": 2125,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "soft khichuri because my stomach was upset",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.bhuna_khichuri"
+    ],
+    "ms": 7149,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "morog polao and chicken roast at a wedding",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 1537,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "mutton rezala with luchi",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "ms": 6099,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "shorshe ilish and rice",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "ms": 5006,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "a plate of fried rice and chili chicken",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 7267,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "momo and thai soup",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 4849,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "sweet yogurt and roshogolla after dinner",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 7027,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "egg curry, rice and mashed potato bhorta",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "ms": 6153,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "a mughlai porota",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.mughlai_paratha"
+    ],
+    "ms": 5948,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "pizza and a milkshake with friends",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 3844,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "chicken shawarma",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 5770,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "black tea and some biscuits",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "ms": 6981,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "panta bhat with fried hilsa",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 5252,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "bottle gourd curry and ruti",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 4937,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "nehari with naan for breakfast",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 6432,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "jhalmuri and chanachur in the evening",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 6996,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "kala bhuna",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 5158,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "a banana and a glass of mango juice",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 4768,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 5273,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 7031,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.samosa",
+     "dish.dudh_cha"
+    ],
+    "ms": 5106,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 4722,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "চটপটি",
+    "expected": [
+     "dish.chotpoti"
+    ],
+    "found": [],
+    "ms": 3559,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 2905,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "রুই মাছের ঝোল, ভাত আর বেগুন ভাজা",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 4570,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "গরুর মাংস ভুনা দিয়ে নান রুটি",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 8052,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "ইফতারে হালিম আর খেজুর",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 3156,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "পেঁয়াজু, বেগুনি আর জিলাপি",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.jilapi",
+     "dish.beguni"
+    ],
+    "ms": 7459,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "পেট খারাপ ছিল তাই পাতলা খিচুড়ি খেয়েছি",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.bhuna_khichuri"
+    ],
+    "ms": 3801,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "বিয়েতে মোরগ পোলাও আর রোস্ট",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 930,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "খাসির রেজালা আর লুচি",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.chicken_rezala",
+     "dish.luchi"
+    ],
+    "ms": 5011,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "সর্ষে ইলিশ দিয়ে ভাত",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "ms": 7321,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "ফ্রাইড রাইস আর চিলি চিকেন",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 4506,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "মোমো আর থাই স্যুপ",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 4946,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "রাতের খাবারের পর মিষ্টি দই আর রসগোল্লা",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 7048,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "ডিম ভুনা, ভাত আর আলু ভর্তা",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "ms": 3441,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "একটা মোগলাই পরোটা",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.paratha"
+    ],
+    "ms": 6432,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "বন্ধুদের সাথে পিৎজা আর মিল্কশেক",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 5966,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "চিকেন শর্মা",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 3770,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "লাল চা আর বিস্কুট",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "ms": 4810,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "পান্তা ভাত আর ইলিশ ভাজা",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 6193,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "লাউ ঘন্ট আর আটার রুটি",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 2159,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "নাস্তায় নেহারি আর নান",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 6452,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "বিকেলে ঝালমুড়ি আর চানাচুর",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 5925,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "কালা ভুনা",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 1826,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "একটা পাকা কলা আর এক গ্লাস আমের জুস",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 4967,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "শুঁটকি ভর্তা দিয়ে গরম ভাত",
+    "expected": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "ms": 2108,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "চিংড়ির মালাইকারি আর ভাত",
+    "expected": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "ms": 6286,
+    "error": null
+   }
+  ],
+  "gemma-4-31b-it": [
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani"
+    ],
+    "ms": 19011,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "expected": [
+     "dish.chicken_biryani"
+    ],
+    "found": [
+     "dish.chicken_biryani"
+    ],
+    "ms": 11203,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 12579,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara"
+    ],
+    "ms": 9148,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 9655,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "expected": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "found": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "ms": 13633,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "breakfast was paratha with an omelette",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 11783,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "rui fish curry, rice and fried eggplant",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 54091,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "beef bhuna with naan",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 13711,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "haleem at iftar with some dates",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 12231,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "piyaju, beguni and jilapi",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "ms": 20961,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "a beef burger with french fries",
+    "expected": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "found": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "ms": 4299,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "soft khichuri because my stomach was upset",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.patla_khichuri"
+    ],
+    "ms": 9582,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "morog polao and chicken roast at a wedding",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao"
+    ],
+    "ms": 6928,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "mutton rezala with luchi",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "ms": 5598,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "shorshe ilish and rice",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish"
+    ],
+    "ms": 6078,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "a plate of fried rice and chili chicken",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 19907,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "momo and thai soup",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 53523,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "sweet yogurt and roshogolla after dinner",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 5631,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "egg curry, rice and mashed potato bhorta",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [],
+    "ms": 140605,
+    "error": "overloaded: ModelServerError [gemma-4-31b-it] HTTP 504: Deadline expired before operation could complete."
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "a mughlai porota",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.mughlai_paratha"
+    ],
+    "ms": 32507,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "pizza and a milkshake with friends",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 16476,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "chicken shawarma",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 30481,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "black tea and some biscuits",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha"
+    ],
+    "ms": 32658,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "panta bhat with fried hilsa",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.ilish_bhaja"
+    ],
+    "ms": 14496,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "bottle gourd curry and ruti",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 47300,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "nehari with naan for breakfast",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 44721,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "jhalmuri and chanachur in the evening",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 15069,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "kala bhuna",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 15308,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "a banana and a glass of mango juice",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 15029,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani"
+    ],
+    "ms": 15369,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "ms": 37992,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "ms": 32877,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 10670,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "চটপটি",
+    "expected": [
+     "dish.chotpoti"
+    ],
+    "found": [
+     "dish.chotpoti"
+    ],
+    "ms": 16234,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 19630,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "রুই মাছের ঝোল, ভাত আর বেগুন ভাজা",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 5978,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "গরুর মাংস ভুনা দিয়ে নান রুটি",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.white_bread"
+    ],
+    "ms": 8572,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "ইফতারে হালিম আর খেজুর",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 9543,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "পেঁয়াজু, বেগুনি আর জিলাপি",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "ms": 8216,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "পেট খারাপ ছিল তাই পাতলা খিচুড়ি খেয়েছি",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.bhuna_khichuri"
+    ],
+    "ms": 7237,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "বিয়েতে মোরগ পোলাও আর রোস্ট",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [],
+    "ms": 111112,
+    "error": "overloaded: ModelUnavailableError [gemma-4-31b-it] HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late"
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "খাসির রেজালা আর লুচি",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "ms": 5003,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "সর্ষে ইলিশ দিয়ে ভাত",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "ms": 7884,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "ফ্রাইড রাইস আর চিলি চিকেন",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 4397,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "মোমো আর থাই স্যুপ",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 3380,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "রাতের খাবারের পর মিষ্টি দই আর রসগোল্লা",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 5249,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "ডিম ভুনা, ভাত আর আলু ভর্তা",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [],
+    "ms": 110780,
+    "error": "overloaded: ModelUnavailableError [gemma-4-31b-it] HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late"
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "একটা মোগলাই পরোটা",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.paratha"
+    ],
+    "ms": 3428,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "বন্ধুদের সাথে পিৎজা আর মিল্কশেক",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza"
+    ],
+    "ms": 2942,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "চিকেন শর্মা",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 3249,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "লাল চা আর বিস্কুট",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha"
+    ],
+    "ms": 2444,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "পান্তা ভাত আর ইলিশ ভাজা",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 10165,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "লাউ ঘন্ট আর আটার রুটি",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 3394,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "নাস্তায় নেহারি আর নান",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 3198,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "বিকেলে ঝালমুড়ি আর চানাচুর",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 3602,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "কালা ভুনা",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 8646,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "একটা পাকা কলা আর এক গ্লাস আমের জুস",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 4378,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "শুঁটকি ভর্তা দিয়ে গরম ভাত",
+    "expected": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "ms": 3970,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "চিংড়ির মালাইকারি আর ভাত",
+    "expected": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "ms": 11223,
+    "error": null
+   }
+  ],
+  "qwen/qwen3.8-27b": [
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 1020,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "expected": [
+     "dish.chicken_biryani"
+    ],
+    "found": [
+     "dish.chicken_biryani"
+    ],
+    "ms": 503,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [],
+    "ms": 7364,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [],
+    "ms": 16073,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [],
+    "ms": 653,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "expected": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "found": [
+     "dish.chotpoti",
+     "dish.soft_drink"
+    ],
+    "ms": 12767,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "breakfast was paratha with an omelette",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 7917,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "rui fish curry, rice and fried eggplant",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 691,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "beef bhuna with naan",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 3699,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "haleem at iftar with some dates",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "ms": 23852,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "piyaju, beguni and jilapi",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "ms": 1411,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "a beef burger with french fries",
+    "expected": [
+     "dish.beef_burger",
+     "dish.french_fries"
+    ],
+    "found": [],
+    "ms": 37793,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "soft khichuri because my stomach was upset",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [
+     "dish.bhuna_khichuri"
+    ],
+    "ms": 505,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "morog polao and chicken roast at a wedding",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 621,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "mutton rezala with luchi",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "ms": 4745,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "shorshe ilish and rice",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "ms": 31676,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "a plate of fried rice and chili chicken",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 590,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "momo and thai soup",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 11260,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "sweet yogurt and roshogolla after dinner",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [],
+    "ms": 25129,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "egg curry, rice and mashed potato bhorta",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "ms": 4126,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "a mughlai porota",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.mughlai_paratha"
+    ],
+    "ms": 7757,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "pizza and a milkshake with friends",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 16808,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "chicken shawarma",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 715,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "black tea and some biscuits",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "ms": 15331,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "panta bhat with fried hilsa",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 9141,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "bottle gourd curry and ruti",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "ms": 7980,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "nehari with naan for breakfast",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 8013,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "jhalmuri and chanachur in the evening",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 18771,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "kala bhuna",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 8807,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "en",
+    "text": "a banana and a glass of mango juice",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 8005,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "expected": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "found": [
+     "dish.kacchi_biryani",
+     "dish.borhani"
+    ],
+    "ms": 8058,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "expected": [
+     "dish.masoor_dal",
+     "dish.plain_rice"
+    ],
+    "found": [],
+    "ms": 23474,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "expected": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "found": [
+     "dish.singara",
+     "dish.dudh_cha"
+    ],
+    "ms": 3812,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "expected": [
+     "dish.fuchka"
+    ],
+    "found": [
+     "dish.fuchka"
+    ],
+    "ms": 8722,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "চটপটি",
+    "expected": [
+     "dish.chotpoti"
+    ],
+    "found": [],
+    "ms": 8835,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "expected": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "found": [
+     "dish.paratha",
+     "dish.omelette"
+    ],
+    "ms": 43163,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "রুই মাছের ঝোল, ভাত আর বেগুন ভাজা",
+    "expected": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "found": [
+     "dish.rui_macher_jhol",
+     "dish.plain_rice",
+     "dish.begun_bhaja"
+    ],
+    "ms": 1159,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "গরুর মাংস ভুনা দিয়ে নান রুটি",
+    "expected": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.beef_bhuna",
+     "dish.naan"
+    ],
+    "ms": 579,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "ইফতারে হালিম আর খেজুর",
+    "expected": [
+     "dish.haleem",
+     "dish.khejur"
+    ],
+    "found": [],
+    "ms": 9186,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "পেঁয়াজু, বেগুনি আর জিলাপি",
+    "expected": [
+     "dish.piyaju",
+     "dish.beguni",
+     "dish.jilapi"
+    ],
+    "found": [],
+    "ms": 34564,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "পেট খারাপ ছিল তাই পাতলা খিচুড়ি খেয়েছি",
+    "expected": [
+     "dish.patla_khichuri"
+    ],
+    "found": [],
+    "ms": 4088,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "বিয়েতে মোরগ পোলাও আর রোস্ট",
+    "expected": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "found": [
+     "dish.morog_polao",
+     "dish.chicken_roast"
+    ],
+    "ms": 41010,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "খাসির রেজালা আর লুচি",
+    "expected": [
+     "dish.mutton_rezala",
+     "dish.luchi"
+    ],
+    "found": [
+     "dish.chicken_rezala",
+     "dish.luchi"
+    ],
+    "ms": 17267,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "সর্ষে ইলিশ দিয়ে ভাত",
+    "expected": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shorshe_ilish",
+     "dish.plain_rice"
+    ],
+    "ms": 1228,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "ফ্রাইড রাইস আর চিলি চিকেন",
+    "expected": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "found": [
+     "dish.fried_rice",
+     "dish.chili_chicken"
+    ],
+    "ms": 5826,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "মোমো আর থাই স্যুপ",
+    "expected": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "found": [
+     "dish.momo",
+     "dish.thai_soup"
+    ],
+    "ms": 7833,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "রাতের খাবারের পর মিষ্টি দই আর রসগোল্লা",
+    "expected": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "found": [
+     "dish.mishti_doi",
+     "dish.roshogolla"
+    ],
+    "ms": 7821,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "ডিম ভুনা, ভাত আর আলু ভর্তা",
+    "expected": [
+     "dish.dim_bhuna",
+     "dish.plain_rice",
+     "dish.alu_bhorta"
+    ],
+    "found": [],
+    "ms": 36941,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "একটা মোগলাই পরোটা",
+    "expected": [
+     "dish.mughlai_paratha"
+    ],
+    "found": [
+     "dish.mughlai_paratha"
+    ],
+    "ms": 537,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "বন্ধুদের সাথে পিৎজা আর মিল্কশেক",
+    "expected": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "found": [
+     "dish.pizza",
+     "dish.milkshake"
+    ],
+    "ms": 24875,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "চিকেন শর্মা",
+    "expected": [
+     "dish.shawarma"
+    ],
+    "found": [
+     "dish.shawarma"
+    ],
+    "ms": 8134,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "লাল চা আর বিস্কুট",
+    "expected": [
+     "dish.rong_cha",
+     "dish.biscuits"
+    ],
+    "found": [],
+    "ms": 20501,
+    "error": "output: UnexpectedModelBehavior: Exceeded maximum output retries (1)"
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "পান্তা ভাত আর ইলিশ ভাজা",
+    "expected": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "found": [
+     "dish.panta_bhat",
+     "dish.ilish_bhaja"
+    ],
+    "ms": 31292,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "লাউ ঘন্ট আর আটার রুটি",
+    "expected": [
+     "dish.lau_ghonto",
+     "dish.ruti"
+    ],
+    "found": [
+     "dish.ruti"
+    ],
+    "ms": 6385,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "নাস্তায় নেহারি আর নান",
+    "expected": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "found": [
+     "dish.nehari",
+     "dish.naan"
+    ],
+    "ms": 26787,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "বিকেলে ঝালমুড়ি আর চানাচুর",
+    "expected": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "found": [
+     "dish.jhalmuri",
+     "dish.chanachur"
+    ],
+    "ms": 1511,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "কালা ভুনা",
+    "expected": [
+     "dish.kala_bhuna"
+    ],
+    "found": [
+     "dish.kala_bhuna"
+    ],
+    "ms": 834,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "একটা পাকা কলা আর এক গ্লাস আমের জুস",
+    "expected": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "found": [
+     "dish.banana",
+     "dish.mango_juice"
+    ],
+    "ms": 3795,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "শুঁটকি ভর্তা দিয়ে গরম ভাত",
+    "expected": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.shutki_bhorta",
+     "dish.plain_rice"
+    ],
+    "ms": 26261,
+    "error": null
+   },
+   {
+    "model": "qwen/qwen3.8-27b",
+    "lang": "bn",
+    "text": "চিংড়ির মালাইকারি আর ভাত",
+    "expected": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "found": [
+     "dish.chingri_malaikari",
+     "dish.plain_rice"
+    ],
+    "ms": 942,
+    "error": null
+   }
+  ]
+ },
+ "write": {
+  "gemini-flash-lite-latest": [
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "passed": false,
+    "problems": [
+     "no_citation",
+     "verdict_label"
+    ],
+    "ms": 1233,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 1019,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 742,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 895,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "passed": true,
+    "problems": [],
+    "ms": 861,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 910,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 1116,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 598,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 1183,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 1043,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "চটপটি",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 1019,
+    "error": null
+   },
+   {
+    "model": "gemini-flash-lite-latest",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "passed": false,
+    "problems": [
+     "no_citation"
+    ],
+    "ms": 989,
+    "error": null
+   }
+  ],
+  "openai/gpt-oss-120b": [
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "passed": true,
+    "problems": [],
+    "ms": 1987,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "passed": true,
+    "problems": [],
+    "ms": 1721,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "passed": true,
+    "problems": [],
+    "ms": 975,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "passed": true,
+    "problems": [],
+    "ms": 2145,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "passed": true,
+    "problems": [],
+    "ms": 3520,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "passed": true,
+    "problems": [],
+    "ms": 14681,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "passed": true,
+    "problems": [],
+    "ms": 19041,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "passed": true,
+    "problems": [],
+    "ms": 15107,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "passed": true,
+    "problems": [],
+    "ms": 15466,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "passed": true,
+    "problems": [],
+    "ms": 15919,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "চটপটি",
+    "passed": true,
+    "problems": [],
+    "ms": 11551,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "passed": true,
+    "problems": [],
+    "ms": 15716,
+    "error": null
+   }
+  ],
+  "openai/gpt-oss-20b": [
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "passed": true,
+    "problems": [],
+    "ms": 1427,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "passed": true,
+    "problems": [],
+    "ms": 881,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "passed": true,
+    "problems": [],
+    "ms": 1023,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "passed": true,
+    "problems": [],
+    "ms": 1188,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "passed": true,
+    "problems": [],
+    "ms": 4222,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "passed": true,
+    "problems": [],
+    "ms": 11393,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "passed": true,
+    "problems": [],
+    "ms": 17686,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "passed": true,
+    "problems": [],
+    "ms": 10368,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "passed": true,
+    "problems": [],
+    "ms": 16395,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "passed": true,
+    "problems": [],
+    "ms": 13295,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "চটপটি",
+    "passed": true,
+    "problems": [],
+    "ms": 11316,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "passed": true,
+    "problems": [],
+    "ms": 15644,
+    "error": null
+   }
+  ],
+  "gemma-4-31b-it": [
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "kacchi biryani and borhani",
+    "passed": false,
+    "problems": [
+     "missing",
+     "no_citation"
+    ],
+    "ms": 13493,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "I had chicken biryani for lunch",
+    "passed": true,
+    "problems": [],
+    "ms": 6571,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "red lentil dal with plain rice",
+    "passed": false,
+    "problems": [
+     "missing",
+     "no_citation"
+    ],
+    "ms": 19051,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "two singaras and a cup of milk tea",
+    "passed": false,
+    "problems": [
+     "missing"
+    ],
+    "ms": 4291,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "fuchka from the street stall",
+    "passed": true,
+    "problems": [],
+    "ms": 5139,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "en",
+    "text": "chotpoti and a coke",
+    "passed": false,
+    "problems": [
+     "missing",
+     "no_citation"
+    ],
+    "ms": 4686,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+    "passed": false,
+    "problems": [
+     "missing",
+     "no_citation"
+    ],
+    "ms": 4042,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+    "passed": false,
+    "problems": [
+     "missing",
+     "no_citation"
+    ],
+    "ms": 2878,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+    "passed": false,
+    "problems": [
+     "missing",
+     "no_citation"
+    ],
+    "ms": 3993,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "ফুচকা খেয়েছি",
+    "passed": true,
+    "problems": [],
+    "ms": 4351,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "চটপটি",
+    "passed": true,
+    "problems": [],
+    "ms": 15500,
+    "error": null
+   },
+   {
+    "model": "gemma-4-31b-it",
+    "lang": "bn",
+    "text": "সকালে পরোটা আর ডিম ভাজি",
+    "passed": false,
+    "problems": [
+     "missing",
+     "no_citation"
+    ],
+    "ms": 4023,
+    "error": null
+   }
+  ]
+ }
+}

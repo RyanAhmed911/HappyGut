@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { addDays, clock, longDate, nowClock, num, shortDate, slotOf } from "@/lib/format";
 import { PERSONAL_KEYS, useToday } from "@/lib/hooks";
 import { WhyDayPrompt, WhyIfWorse } from "@/components/why";
+import portionUnits from "@/data/portion_units.json";
 import { PORTIONS, REACTIONS, TIMES_OF_DAY, type DiaryBody, type DiaryDay, type DiaryFood, type DiarySaved, type FoodMatch, type UsualFood } from "@/lib/schemas";
 
 const STEPS = ["food", "stool", "feel", "sleep", "review"] as const;
@@ -195,6 +196,8 @@ function FoodRow({ food, onChange, onEdit, onRemove }: { food: DiaryFood; onChan
   const { t } = useTranslation();
   const lang = useLang();
   const name = lang === "bn" && food.name_bn ? food.name_bn : food.name;
+  // What "Normal" means for this dish in local units (data/seeds/composition/portions.yaml).
+  const unit = food.dish_id ? (portionUnits as Record<string, { en: string; bn: string }>)[food.dish_id] : undefined;
   const toggle = (r: (typeof REACTIONS)[number]): void =>
     onChange({ ...food, reactions: food.reactions.includes(r) ? food.reactions.filter((x) => x !== r) : [...food.reactions, r] });
   return (
@@ -241,6 +244,7 @@ function FoodRow({ food, onChange, onEdit, onRemove }: { food: DiaryFood; onChan
             {t(`portion.${p}`)}
           </Chip>
         ))}
+        {unit && <span className="text-xs text-ink-faint">{t("portion.normal_is", { unit: unit[lang] })}</span>}
       </div>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {REACTIONS.map((r) => (

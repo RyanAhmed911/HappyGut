@@ -101,6 +101,15 @@ def best_gemini(available: list[str], lite: bool) -> str | None:
     return None
 
 
+_GEMMA = re.compile(r"^gemma-(\d+(?:\.\d+)?)-(\d+)b(?:-a\d+b)?-it$")
+
+
+def best_gemma(available: list[str]) -> str | None:
+    """The newest Gemma, largest size first."""
+    found = [(float(m.group(1)), int(m.group(2)), n) for n in available if (m := _GEMMA.match(n))]
+    return max(found)[2] if found else None
+
+
 def best_groq(available: list[str]) -> str | None:
     for name in GROQ_PREFERENCE:
         if name in available:
@@ -117,6 +126,10 @@ def resolve(name: str, cat: Catalog, lite: bool = False) -> tuple[str, str | Non
         if cat.gemini is None or name in cat.gemini:
             return name, None
         pick = best_gemini(cat.gemini, lite)
+    elif name.startswith("gemma"):
+        if cat.gemini is None or name in cat.gemini:
+            return name, None
+        pick = best_gemma(cat.gemini)
     else:
         if cat.groq is None or name in cat.groq:
             return name, None
@@ -151,3 +164,46 @@ def choose(settings, catalog: Catalog | None = None) -> ModelChoice:
     for note in notes:
         log.warning("models: %s", note)
     return ModelChoice(perception, explanation, notes)
+
+
+@dataclass
+class RouteChoice:
+    routes: dict  # task -> router.Route
+    injection_model: str  # "" when the key can't use it (no replacement: only that classifier will do)
+    notes: list[str]
+
+
+def choose_routes(settings, catalog: Catalog | None = None) -> RouteChoice:
+    """The router's table (docs/research/ai-additions-plan.md §2), with every name checked against what the keys
+    can use. Photos: fast vision model, Flash for hard photos, Gemma as the last resort. Typed text: per language,
+    with a Groq model as the fallback so a Google outage doesn't stop typed meals. Explanation: Groq's large model
+    both as the fallback and as the stronger model after a rejected explanation."""
+    from .router import EXPLAIN, PHOTO, TEXT_BN, TEXT_EN, Route
+
+    cat = catalog if catalog is not None else fetch(
+        settings.gemini_api_key, settings.groq_api_key, settings.gemini_base_url or GEMINI_API)
+    notes = list(cat.errors)
+
+    def pick(name: str) -> str:
+        chosen, note = resolve(name, cat, lite="lite" in name)
+        if note:
+            notes.append(note)
+        return chosen
+
+    s = settings
+    lite, flash, backup = pick(s.perception_model), pick(s.perception_fallback_model), pick(s.backup_model)
+    text_fb, strong = pick(s.text_fallback_model), pick(s.strong_text_model)
+    routes = {
+        PHOTO: Route(lite, (flash, backup), (flash,)),
+        TEXT_EN: Route(pick(s.text_model_en), (text_fb, backup), (strong,)),
+        TEXT_BN: Route(pick(s.text_model_bn), (text_fb, backup), (strong,)),
+        # Two stronger models, so a rejected draft from one can be rewritten by the other.
+        EXPLAIN: Route(pick(s.explanation_model), (pick(s.explanation_fallback_model), backup), (strong, flash)),
+    }
+    injection = s.injection_model
+    if injection and cat.groq is not None and injection not in cat.groq:
+        notes.append(f"{injection} is not available for this key; no injection screen")
+        injection = ""
+    for note in notes:
+        log.warning("models: %s", note)
+    return RouteChoice(routes, injection, notes)

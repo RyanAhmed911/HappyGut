@@ -1,0 +1,1347 @@
+{
+ "judge": "gemini-flash-lite-latest",
+ "grades": {
+  "fat|CD|remission": {
+   "paper:PMC7823614#21": 1,
+   "paper:PMC7650696#18": 2,
+   "paper:PMC10857040#2": 2,
+   "paper:PMC7823614#23": 2,
+   "paper:PMC7551245#24": 1,
+   "paper:PMC7650696#11": 2,
+   "paper:PMC7650696#1": 1,
+   "paper:PMC11313810#19": 2,
+   "paper:PMC10219397#1": 2,
+   "paper:PMC11278540#4": 1,
+   "paper:PMC7551245#19": 0,
+   "paper:PMC9607252#33": 2
+  },
+  "fat|CD|flare": {
+   "paper:PMC7823614#21": 1,
+   "paper:PMC7650696#18": 1,
+   "paper:PMC10857040#2": 2,
+   "paper:PMC7823614#23": 1,
+   "paper:PMC7551245#24": 1,
+   "paper:PMC7650696#11": 1,
+   "paper:PMC11313810#19": 1,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC6153885#2": 1,
+   "paper:PMC9607252#33": 1,
+   "paper:PMC10219397#17": 1
+  },
+  "fat|UC|remission": {
+   "paper:PMC7823614#21": 1,
+   "paper:PMC7650696#18": 1,
+   "paper:PMC10857040#2": 1,
+   "paper:PMC11278540#14": 2,
+   "paper:PMC7823614#23": 2,
+   "paper:PMC7650696#11": 1,
+   "paper:PMC7650696#1": 1,
+   "paper:PMC11278540#18": 1,
+   "paper:PMC7823614#27": 2,
+   "paper:PMC6153885#6": 1,
+   "paper:PMC12073524#9": 2
+  },
+  "fat|UC|flare": {
+   "paper:PMC7823614#21": 1,
+   "paper:PMC10857040#2": 2,
+   "paper:PMC7650696#18": 2,
+   "paper:PMC7823614#23": 2,
+   "paper:PMC12073524#9": 2,
+   "paper:PMC7650696#11": 2,
+   "paper:PMC11278540#14": 2,
+   "paper:PMC7400838#26": 2
+  },
+  "insoluble_fibre|CD|remission": {
+   "paper:PMC11053563#9": 2,
+   "paper:PMC9696206#5": 2,
+   "paper:PMC11053563#11": 2,
+   "paper:PMC5372922#17": 2,
+   "paper:PMC11053563#10": 2,
+   "paper:PMC6675761#49": 2,
+   "paper:PMC7996868#13": 2,
+   "paper:PMC10384554#23": 2,
+   "paper:PMC7650696#22": 1
+  },
+  "insoluble_fibre|CD|remission|stricturing": {
+   "paper:PMC8684455#22": 1,
+   "paper:PMC11053563#9": 2,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC11053563#11": 1,
+   "paper:PMC5372922#17": 1,
+   "paper:PMC12157630#46": 2,
+   "paper:PMC9696206#8": 1,
+   "paper:PMC6675761#49": 1,
+   "paper:PMC11053563#10": 1
+  },
+  "insoluble_fibre|CD|flare": {
+   "paper:PMC5372922#17": 2,
+   "paper:PMC11053563#9": 2,
+   "paper:PMC11053563#10": 1,
+   "paper:PMC8684455#22": 2,
+   "paper:PMC9696206#8": 2,
+   "paper:PMC6675761#49": 2,
+   "paper:PMC6675761#50": 2,
+   "paper:PMC7996868#13": 2,
+   "paper:PMC7823614#12": 1,
+   "paper:PMC9696206#5": 2
+  },
+  "insoluble_fibre|CD|flare|stricturing": {
+   "paper:PMC8684455#22": 2,
+   "paper:PMC5372922#17": 2,
+   "paper:PMC11053563#9": 2,
+   "paper:PMC11053563#10": 1,
+   "paper:PMC9696206#8": 2,
+   "paper:PMC12157630#46": 2,
+   "paper:PMC6675761#49": 1,
+   "paper:PMC9696206#5": 1
+  },
+  "insoluble_fibre|UC|remission": {
+   "paper:PMC11053563#9": 2,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC11053563#11": 1,
+   "paper:PMC5372922#17": 1,
+   "paper:PMC11053563#10": 1,
+   "paper:PMC9696206#15": 2,
+   "paper:PMC11053563#12": 2,
+   "paper:PMC5372922#30": 2,
+   "paper:PMC5372922#27": 2,
+   "paper:PMC6675761#49": 1
+  },
+  "insoluble_fibre|UC|flare": {
+   "paper:PMC5372922#17": 2,
+   "paper:PMC11053563#9": 2,
+   "paper:PMC11053563#10": 1,
+   "paper:PMC8684455#22": 2,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC11053563#12": 1,
+   "paper:PMC7823614#12": 2,
+   "paper:PMC9696206#5": 2,
+   "paper:PMC5372922#27": 1,
+   "paper:PMC6675761#49": 2,
+   "paper:PMC7996868#13": 2,
+   "paper:PMC11053563#11": 1
+  },
+  "lactose|CD|remission": {
+   "paper:PMC8070715#17": 2,
+   "paper:PMC10219397#18": 1,
+   "paper:PMC8070715#16": 2,
+   "paper:PMC9607252#11": 1,
+   "paper:PMC10857040#10": 2,
+   "paper:PMC7650696#16": 1,
+   "paper:PMC6153885#16": 2,
+   "paper:PMC11313810#23": 2,
+   "paper:PMC9607252#14": 2,
+   "paper:PMC8070715#18": 2,
+   "paper:PMC9607252#13": 2,
+   "paper:PMC11313810#5": 1
+  },
+  "lactose|CD|flare": {
+   "paper:PMC11313810#18": 1,
+   "paper:PMC10219397#18": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC11313810#21": 1,
+   "paper:PMC10857040#10": 2,
+   "paper:PMC9607252#11": 1,
+   "paper:PMC11313810#23": 2,
+   "paper:PMC6153885#16": 2,
+   "paper:PMC11313810#15": 1
+  },
+  "lactose|UC|remission": {
+   "paper:PMC8070715#17": 2,
+   "paper:PMC10219397#18": 1,
+   "paper:PMC8070715#16": 2,
+   "paper:PMC10857040#10": 1,
+   "paper:PMC11313810#18": 1,
+   "paper:PMC9607252#11": 1,
+   "paper:PMC7650696#16": 1,
+   "paper:PMC8070715#2": 2,
+   "paper:PMC7823614#20": 1,
+   "paper:PMC7400838#21": 2,
+   "paper:PMC9607252#13": 1,
+   "paper:PMC9607252#14": 2,
+   "paper:PMC11313810#21": 1
+  },
+  "lactose|UC|flare": {
+   "paper:PMC11313810#18": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC10219397#18": 1,
+   "paper:PMC11313810#21": 1,
+   "paper:PMC10857040#10": 1,
+   "paper:PMC9607252#11": 1,
+   "paper:PMC7400838#21": 2,
+   "paper:PMC7823614#20": 2,
+   "paper:PMC11313810#20": 1,
+   "paper:PMC11313810#23": 1,
+   "paper:PMC11313810#5": 1,
+   "paper:PMC8070715#16": 2
+  },
+  "fructans|CD|remission": {
+   "paper:PMC5372922#20": 2,
+   "paper:PMC8684455#24": 2,
+   "paper:PMC9696206#11": 2,
+   "paper:PMC7650696#14": 1,
+   "paper:PMC12326053#29": 2,
+   "paper:PMC8684455#28": 1,
+   "paper:PMC8684455#3": 2,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC7760970#2": 1,
+   "paper:PMC6153885#18": 2,
+   "paper:PMC8684455#1": 2,
+   "paper:PMC9696206#9": 2
+  },
+  "fructans|CD|flare": {
+   "paper:PMC8684455#24": 2,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9696206#11": 2,
+   "paper:PMC8684455#22": 1,
+   "paper:PMC11313810#18": 0,
+   "paper:PMC8684455#3": 2,
+   "paper:PMC6153885#13": 1,
+   "paper:PMC8684455#1": 2,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC12326053#2": 1
+  },
+  "fructans|UC|remission": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC9696206#11": 1,
+   "paper:PMC11278540#17": 2,
+   "paper:PMC7650696#14": 1,
+   "paper:PMC12326053#29": 2,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC8684455#1": 2,
+   "paper:PMC9696206#15": 0,
+   "paper:PMC7760970#2": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC9696206#9": 2
+  },
+  "fructans|UC|flare": {
+   "paper:PMC8684455#24": 2,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9696206#11": 2,
+   "paper:PMC8684455#22": 1,
+   "paper:PMC11313810#18": 0,
+   "paper:PMC8684455#3": 2,
+   "paper:PMC8684455#1": 1,
+   "paper:PMC9607252#18": 1,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC11278540#17": 1
+  },
+  "gos|CD|remission": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9696206#9": 2,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC9607252#20": 1,
+   "paper:PMC8684455#10": 1,
+   "paper:PMC8684455#25": 1,
+   "paper:PMC7760970#2": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC12157630#18": 2
+  },
+  "gos|CD|flare": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9696206#9": 2,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC9607252#20": 1,
+   "paper:PMC8684455#10": 1,
+   "paper:PMC8684455#25": 1,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC8684455#1": 1,
+   "paper:PMC12157630#18": 1,
+   "paper:PMC11313810#23": 2
+  },
+  "gos|UC|remission": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9696206#9": 2,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC9607252#20": 1,
+   "paper:PMC8684455#10": 0,
+   "paper:PMC8684455#25": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC7760970#2": 1,
+   "paper:PMC12157630#18": 1
+  },
+  "gos|UC|flare": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9696206#9": 2,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC9607252#20": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC8684455#10": 0,
+   "paper:PMC8684455#25": 1,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC9607252#18": 2,
+   "paper:PMC11313810#23": 1
+  },
+  "polyols|CD|remission": {
+   "paper:PMC8684455#24": 1,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9607252#18": 2,
+   "paper:PMC8955641#2": 2,
+   "paper:PMC8684455#17": 1,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC6153885#18": 2,
+   "paper:PMC9696206#9": 2
+  },
+  "polyols|CD|flare": {
+   "paper:PMC8684455#24": 2,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9607252#18": 2,
+   "paper:PMC8684455#17": 1,
+   "paper:PMC8684455#22": 1,
+   "paper:PMC8684455#3": 2,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC12157630#18": 2
+  },
+  "polyols|UC|remission": {
+   "paper:PMC8684455#24": 1,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9607252#18": 2,
+   "paper:PMC8955641#2": 1,
+   "paper:PMC8955641#6": 0,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC6153885#18": 2,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC9696206#5": 0,
+   "paper:PMC9696206#9": 2
+  },
+  "polyols|UC|flare": {
+   "paper:PMC8684455#24": 1,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9607252#18": 2,
+   "paper:PMC8684455#17": 1,
+   "paper:PMC8955641#2": 1,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC12157630#18": 1,
+   "paper:PMC8684455#22": 0
+  },
+  "excess_fructose|CD|remission": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC8684455#10": 1,
+   "paper:PMC6153885#15": 1,
+   "paper:PMC8684455#26": 1,
+   "paper:PMC8684455#22": 1,
+   "paper:PMC6153885#8": 1,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC9607252#18": 2
+  },
+  "excess_fructose|CD|flare": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC8684455#10": 1,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC11313810#18": 0,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC6153885#8": 1,
+   "paper:PMC9607252#18": 1,
+   "paper:PMC12326053#2": 1
+  },
+  "excess_fructose|UC|remission": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC8684455#10": 1,
+   "paper:PMC6153885#15": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC8684455#26": 1,
+   "paper:PMC6153885#8": 1,
+   "paper:PMC7650696#12": 1,
+   "paper:PMC6153885#18": 2,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC9607252#18": 2,
+   "paper:PMC8684455#22": 0
+  },
+  "excess_fructose|UC|flare": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC8684455#10": 1,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC11313810#18": 0,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC9607252#18": 1,
+   "paper:PMC6153885#8": 1,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC12326053#2": 1
+  },
+  "capsaicin_spice|CD|remission": {
+   "paper:PMC7650696#19": 2,
+   "paper:PMC10219397#11": 1,
+   "paper:PMC7650696#15": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC7996868#9": 1,
+   "paper:PMC7996868#3": 1,
+   "paper:PMC11278540#4": 0,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC13511833#16": 1
+  },
+  "capsaicin_spice|CD|flare": {
+   "paper:PMC7650696#19": 2,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC11313810#18": 0,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC10219397#11": 1,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC7996868#3": 1,
+   "paper:PMC6153885#13": 1,
+   "paper:PMC7996868#1": 1,
+   "paper:PMC10857040#2": 2
+  },
+  "capsaicin_spice|UC|remission": {
+   "paper:PMC7650696#19": 1,
+   "paper:PMC10219397#17": 2,
+   "paper:PMC10219397#11": 2,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC13511833#15": 1,
+   "paper:PMC7996868#3": 1,
+   "paper:PMC13511833#1": 1,
+   "paper:PMC7823614#27": 0,
+   "paper:PMC13511833#11": 1,
+   "paper:PMC13511833#16": 1,
+   "paper:PMC7996868#9": 1
+  },
+  "capsaicin_spice|UC|flare": {
+   "paper:PMC7650696#19": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC11313810#18": 0,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC10219397#11": 1,
+   "paper:PMC7996868#3": 1,
+   "paper:PMC13511833#11": 1,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC13511833#1": 1,
+   "paper:PMC10857040#2": 1
+  },
+  "alcohol|CD|remission": {
+   "paper:PMC10219397#17": 1,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC7551245#19": 0,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC11313810#18": 0,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC6675761#51": 2,
+   "paper:PMC7996868#3": 1,
+   "paper:PMC6675761#34": 2,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC11278540#17": 1
+  },
+  "alcohol|CD|flare": {
+   "paper:PMC10219397#17": 1,
+   "paper:PMC11313810#18": 0,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC6675761#51": 2,
+   "paper:PMC11313810#21": 0,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC9696206#5": 2,
+   "paper:PMC7650696#19": 2,
+   "paper:PMC11313810#23": 0
+  },
+  "alcohol|UC|remission": {
+   "paper:PMC10219397#17": 1,
+   "paper:PMC13447159#29": 1,
+   "paper:PMC11278540#17": 1,
+   "paper:PMC13447159#28": 1,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC6675761#51": 2,
+   "paper:PMC7400838#26": 1,
+   "paper:PMC7996868#3": 1,
+   "paper:PMC8684455#22": 0
+  },
+  "alcohol|UC|flare": {
+   "paper:PMC10219397#17": 1,
+   "paper:PMC11313810#18": 0,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC6675761#51": 2,
+   "paper:PMC11313810#21": 0,
+   "paper:PMC9696206#5": 2,
+   "paper:PMC7400838#26": 2,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC7996868#3": 1,
+   "paper:PMC10857040#2": 1
+  },
+  "caffeine|CD|remission": {
+   "paper:PMC7996868#9": 1,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC10857040#6": 1,
+   "paper:PMC7650696#19": 1,
+   "paper:PMC11278540#4": 0,
+   "paper:PMC10219397#1": 0,
+   "paper:PMC8070715#18": 0,
+   "paper:PMC10857040#2": 1
+  },
+  "caffeine|CD|flare": {
+   "paper:PMC11313810#18": 1,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC10857040#2": 1,
+   "paper:PMC7650696#19": 1,
+   "paper:PMC7823614#5": 0,
+   "paper:PMC10219397#1": 0,
+   "paper:PMC6153885#13": 0,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC11313810#21": 0,
+   "paper:PMC10219397#17": 0
+  },
+  "caffeine|UC|remission": {
+   "paper:PMC13511833#6": 1,
+   "paper:PMC7996868#9": 1,
+   "paper:PMC13447159#25": 1,
+   "paper:PMC10857040#2": 1,
+   "paper:PMC13511833#11": 1,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC11278540#4": 0,
+   "paper:PMC7650696#19": 2,
+   "paper:PMC7996868#3": 1,
+   "paper:PMC10857040#6": 1
+  },
+  "caffeine|UC|flare": {
+   "paper:PMC11313810#18": 1,
+   "paper:PMC8684455#22": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC10857040#2": 1,
+   "paper:PMC7400838#1": 1,
+   "paper:PMC7823614#5": 1,
+   "paper:PMC7650696#19": 1,
+   "paper:PMC13511833#11": 1,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC12157630#40": 0,
+   "paper:PMC10219397#1": 1
+  },
+  "skins_seeds_nuts|CD|remission": {
+   "paper:PMC12157630#46": 2,
+   "paper:PMC8684455#22": 1,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC7650696#5": 1,
+   "paper:PMC5372922#35": 1,
+   "paper:PMC5372922#17": 1,
+   "paper:PMC9696206#8": 1,
+   "paper:PMC6675761#49": 1,
+   "paper:PMC6153885#13": 2
+  },
+  "skins_seeds_nuts|CD|remission|stricturing": {
+   "paper:PMC8684455#22": 1,
+   "paper:PMC12157630#46": 2,
+   "paper:PMC12157630#48": 1,
+   "paper:PMC12157630#47": 0,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC5372922#17": 1,
+   "paper:PMC9696206#8": 1,
+   "paper:PMC6675761#49": 1
+  },
+  "skins_seeds_nuts|CD|flare": {
+   "paper:PMC8684455#22": 2,
+   "paper:PMC7823614#5": 1,
+   "paper:PMC12157630#46": 2,
+   "paper:PMC6675761#49": 2,
+   "paper:PMC11313810#18": 1,
+   "paper:PMC5372922#17": 2,
+   "paper:PMC9696206#8": 2,
+   "paper:PMC6153885#13": 2,
+   "paper:PMC12157630#30": 2
+  },
+  "skins_seeds_nuts|CD|flare|stricturing": {
+   "paper:PMC8684455#22": 2,
+   "paper:PMC7823614#5": 1,
+   "paper:PMC12157630#46": 2,
+   "paper:PMC12157630#48": 2,
+   "paper:PMC6675761#49": 2,
+   "paper:PMC5372922#17": 2,
+   "paper:PMC9696206#8": 2,
+   "paper:PMC6153885#13": 2
+  },
+  "skins_seeds_nuts|UC|remission": {
+   "paper:PMC12157630#46": 1,
+   "paper:PMC8684455#22": 1,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC7650696#5": 1,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC5372922#35": 1,
+   "paper:PMC5372922#17": 1,
+   "paper:PMC9696206#15": 1,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC6675761#49": 1,
+   "paper:PMC6153885#13": 1,
+   "paper:PMC11278540#17": 0
+  },
+  "skins_seeds_nuts|UC|flare": {
+   "paper:PMC8684455#22": 2,
+   "paper:PMC7823614#5": 1,
+   "paper:PMC12157630#46": 2,
+   "paper:PMC6675761#49": 2,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC5372922#17": 2,
+   "paper:PMC9696206#5": 2,
+   "paper:PMC9696206#8": 2,
+   "paper:PMC6153885#13": 2,
+   "paper:PMC11313810#18": 0
+  },
+  "red_processed_meat|CD|remission": {
+   "paper:PMC11278540#15": 2,
+   "paper:PMC12157630#38": 2,
+   "paper:PMC12463588#3": 1,
+   "paper:PMC7400838#26": 1,
+   "paper:PMC12463588#25": 1,
+   "paper:PMC6153885#7": 1,
+   "paper:PMC7400838#19": 2,
+   "paper:PMC7823614#16": 2,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC11278540#18": 2
+  },
+  "red_processed_meat|CD|flare": {
+   "paper:PMC11278540#15": 2,
+   "paper:PMC12157630#38": 2,
+   "paper:PMC7400838#26": 2,
+   "paper:PMC12463588#3": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC7400838#19": 2,
+   "paper:PMC7823614#16": 2,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC12463588#25": 1
+  },
+  "red_processed_meat|UC|remission": {
+   "paper:PMC12463588#3": 2,
+   "paper:PMC12463588#25": 2,
+   "paper:PMC12463588#1": 2,
+   "paper:PMC12463588#14": 2,
+   "paper:PMC12463588#12": 1,
+   "paper:PMC11278540#15": 0,
+   "paper:PMC12157630#38": 0,
+   "paper:PMC12463588#24": 2,
+   "paper:PMC7400838#26": 2,
+   "paper:PMC12463588#7": 0
+  },
+  "red_processed_meat|UC|flare": {
+   "paper:PMC12463588#25": 1,
+   "paper:PMC12463588#24": 1,
+   "paper:PMC12463588#3": 2,
+   "paper:PMC10219397#17": 2,
+   "paper:PMC12463588#14": 2,
+   "paper:PMC7400838#26": 2,
+   "paper:PMC7823614#16": 2,
+   "paper:PMC11278540#15": 1
+  },
+  "emulsifiers|CD|remission": {
+   "paper:PMC7551245#3": 1,
+   "paper:PMC7551245#21": 1,
+   "paper:PMC7551245#15": 1,
+   "paper:PMC11174395#6": 1,
+   "paper:PMC7551245#1": 2,
+   "paper:PMC7551245#2": 1,
+   "paper:PMC11174395#18": 2,
+   "paper:PMC12073524#26": 1,
+   "paper:PMC11174395#17": 2,
+   "paper:PMC7551245#17": 1,
+   "paper:PMC11174395#8": 2
+  },
+  "emulsifiers|CD|flare": {
+   "paper:PMC7551245#3": 1,
+   "paper:PMC7551245#21": 1,
+   "paper:PMC7551245#15": 1,
+   "paper:PMC11174395#6": 1,
+   "paper:PMC7551245#1": 2,
+   "paper:PMC7551245#2": 1,
+   "paper:PMC11174395#17": 2,
+   "paper:PMC7551245#17": 1,
+   "paper:PMC11174395#8": 2
+  },
+  "emulsifiers|UC|remission": {
+   "paper:PMC7551245#3": 1,
+   "paper:PMC11174395#6": 1,
+   "paper:PMC7551245#21": 1,
+   "paper:PMC7551245#15": 1,
+   "paper:PMC11174395#8": 1,
+   "paper:PMC9966256#6": 2,
+   "paper:PMC12157630#40": 2,
+   "paper:PMC12073524#26": 1,
+   "paper:PMC11174395#18": 1,
+   "paper:PMC7551245#1": 1,
+   "paper:PMC7551245#2": 1
+  },
+  "emulsifiers|UC|flare": {
+   "paper:PMC7551245#3": 1,
+   "paper:PMC11174395#6": 1,
+   "paper:PMC7551245#21": 1,
+   "paper:PMC7551245#15": 1,
+   "paper:PMC11174395#8": 1,
+   "paper:PMC12157630#40": 2,
+   "paper:PMC9966256#6": 2,
+   "paper:PMC7551245#1": 1,
+   "paper:PMC7551245#2": 1,
+   "paper:PMC6675761#10": 1
+  },
+  "en01": {
+   "paper:PMC13447159#25": 2,
+   "paper:PMC13511833#11": 1,
+   "paper:PMC13511833#10": 1,
+   "paper:PMC7650696#19": 2,
+   "paper:PMC13447159#33": 2,
+   "paper:PMC13447159#1": 2,
+   "paper:PMC13511833#6": 1
+  },
+  "en02": {
+   "paper:PMC7551245#29": 0,
+   "paper:PMC12157630#48": 1,
+   "paper:PMC7551245#25": 0,
+   "paper:PMC7551245#28": 0,
+   "paper:PMC12157630#46": 2,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC5372922#17": 1,
+   "paper:PMC9696206#8": 2,
+   "paper:PMC12157630#47": 0,
+   "paper:PMC6153885#13": 1,
+   "paper:PMC12157630#30": 2,
+   "paper:PMC12157630#34": 0,
+   "paper:PMC11063602#16": 1
+  },
+  "en03": {
+   "paper:PMC9966256#16": 2,
+   "paper:PMC7823614#13": 2,
+   "paper:PMC9966256#15": 2,
+   "paper:PMC5372922#21": 1,
+   "paper:PMC5372922#22": 1,
+   "paper:PMC12157630#18": 2,
+   "paper:PMC6675761#37": 2,
+   "paper:PMC12157630#19": 2,
+   "paper:PMC12326053#29": 2
+  },
+  "en04": {
+   "paper:PMC10219397#2": 0,
+   "paper:PMC9607252#33": 2,
+   "paper:PMC11313810#26": 2,
+   "paper:PMC8684455#2": 1,
+   "paper:PMC12326053#31": 1,
+   "paper:PMC8070715#16": 2,
+   "paper:PMC10857040#10": 2,
+   "paper:PMC9607252#13": 2,
+   "paper:PMC11313810#1": 2,
+   "paper:PMC7823614#20": 2,
+   "paper:PMC11313810#25": 2,
+   "paper:PMC11313810#21": 2,
+   "paper:PMC11313810#2": 1
+  },
+  "en05": {
+   "paper:PMC10219397#17": 2,
+   "paper:PMC7996868#3": 2,
+   "paper:PMC10219397#18": 2,
+   "paper:PMC10219397#11": 2,
+   "paper:PMC7996868#1": 2,
+   "paper:PMC10857040#2": 2,
+   "paper:PMC7996868#13": 2
+  },
+  "en06": {
+   "paper:PMC12463588#14": 2,
+   "paper:PMC12463588#12": 1,
+   "paper:PMC12463588#16": 1,
+   "paper:PMC12463588#5": 0,
+   "paper:PMC12463588#25": 2,
+   "paper:PMC7400838#26": 2,
+   "paper:PMC7823614#16": 2,
+   "paper:PMC12463588#3": 2,
+   "paper:PMC12463588#24": 2,
+   "paper:PMC12463588#19": 1,
+   "paper:PMC12463588#4": 0
+  },
+  "en07": {
+   "paper:PMC7551245#1": 2,
+   "paper:PMC11174395#6": 1,
+   "paper:PMC7551245#29": 2,
+   "paper:PMC7551245#28": 1,
+   "paper:PMC7551245#4": 2,
+   "paper:PMC7551245#2": 2,
+   "paper:PMC7551245#27": 2,
+   "paper:PMC7551245#17": 1,
+   "paper:PMC7551245#10": 1
+  },
+  "en08": {
+   "paper:PMC11313810#15": 2,
+   "paper:PMC10857040#2": 2,
+   "paper:PMC7996868#9": 1,
+   "paper:PMC10219397#8": 2,
+   "paper:PMC7650696#21": 2,
+   "paper:PMC7650696#11": 2,
+   "paper:PMC7650696#19": 2,
+   "paper:PMC10219397#11": 2,
+   "paper:PMC7650696#3": 2,
+   "paper:PMC10219397#1": 2,
+   "paper:PMC13511833#1": 2,
+   "paper:PMC7996868#10": 2
+  },
+  "en09": {
+   "paper:PMC10384554#16": 2,
+   "paper:PMC7551245#18": 0,
+   "paper:PMC10384554#23": 2,
+   "paper:PMC12157630#2": 1,
+   "paper:PMC10384554#24": 2,
+   "paper:PMC9696206#18": 2,
+   "paper:PMC7823614#12": 2,
+   "paper:PMC10384554#1": 2,
+   "paper:PMC9696206#8": 2,
+   "paper:PMC12157630#33": 2,
+   "paper:PMC6675761#50": 2,
+   "paper:PMC10384554#15": 2,
+   "paper:PMC9607252#15": 0
+  },
+  "en10": {
+   "paper:PMC6675761#51": 2,
+   "paper:PMC6675761#52": 2,
+   "paper:PMC10857040#2": 2,
+   "paper:PMC13447159#28": 1,
+   "paper:PMC11313810#14": 0,
+   "paper:PMC7650696#19": 2,
+   "paper:PMC6675761#34": 2,
+   "paper:PMC9696206#5": 2,
+   "paper:PMC7400838#26": 2
+  },
+  "en11": {
+   "paper:PMC9966256#19": 2,
+   "paper:PMC5372922#23": 2,
+   "paper:PMC10384554#20": 2,
+   "paper:PMC9966256#10": 1,
+   "paper:PMC11278540#15": 2,
+   "paper:PMC11278540#18": 2,
+   "paper:PMC11278540#4": 2,
+   "paper:PMC7400838#18": 2,
+   "paper:PMC11278540#1": 2,
+   "paper:PMC6675761#34": 2,
+   "paper:PMC9966256#18": 2,
+   "paper:PMC9966256#17": 2,
+   "paper:PMC11053563#20": 1
+  },
+  "en12": {
+   "paper:PMC6153885#16": 2,
+   "paper:PMC8070715#2": 1,
+   "paper:PMC11313810#5": 2,
+   "paper:PMC10857040#10": 1,
+   "paper:PMC9607252#11": 1,
+   "paper:PMC9607252#12": 2,
+   "paper:PMC10857040#7": 2,
+   "paper:PMC8070715#14": 2,
+   "paper:PMC10857040#9": 2,
+   "paper:PMC7996868#8": 1
+  },
+  "en13": {
+   "paper:PMC7650696#14": 1,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC9696206#11": 1,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC7551245#22": 0,
+   "paper:PMC10857040#2": 1,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC8955641#1": 1,
+   "paper:PMC8955641#2": 1,
+   "paper:PMC7650696#15": 1,
+   "paper:PMC5372922#21": 1
+  },
+  "en14": {
+   "paper:PMC9966256#10": 2,
+   "paper:PMC9966256#20": 2,
+   "paper:PMC9966256#5": 2,
+   "paper:PMC9966256#12": 2,
+   "paper:PMC9966256#16": 1,
+   "paper:PMC7823614#28": 2,
+   "paper:PMC12157630#34": 2,
+   "paper:PMC9966256#18": 2,
+   "paper:PMC12073524#3": 2,
+   "paper:PMC11278540#12": 2,
+   "paper:PMC6675761#50": 2,
+   "paper:PMC7996868#11": 2,
+   "paper:PMC9966256#2": 1
+  },
+  "en15": {
+   "paper:PMC10219397#18": 1,
+   "paper:PMC8070715#16": 1,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC10219397#3": 2,
+   "paper:PMC7996868#12": 1,
+   "paper:PMC7996868#3": 2,
+   "paper:PMC10219397#21": 2,
+   "paper:PMC11313810#27": 1,
+   "paper:PMC10219397#16": 2,
+   "paper:PMC10219397#17": 2,
+   "paper:PMC9607252#18": 1,
+   "paper:PMC12157630#18": 1
+  },
+  "en16": {
+   "paper:PMC7650696#18": 2,
+   "paper:PMC13511833#15": 2,
+   "paper:PMC10857040#2": 2,
+   "paper:PMC7650696#15": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC10219397#11": 1,
+   "paper:PMC9966256#20": 2,
+   "paper:PMC7823614#23": 2,
+   "paper:PMC9966256#4": 2,
+   "paper:PMC7650696#20": 1
+  },
+  "en17": {
+   "paper:PMC7996868#11": 2,
+   "paper:PMC12073524#4": 2,
+   "paper:PMC9607252#29": 2,
+   "paper:PMC5372922#32": 2,
+   "paper:PMC9607252#28": 1,
+   "paper:PMC12157630#15": 2,
+   "paper:PMC12157630#14": 2,
+   "paper:PMC9607252#35": 2,
+   "paper:PMC9607252#30": 2
+  },
+  "en18": {
+   "paper:PMC6675761#7": 1,
+   "paper:PMC6675761#23": 1,
+   "paper:PMC6675761#1": 1,
+   "paper:PMC6675761#2": 1,
+   "paper:PMC6675761#19": 1,
+   "paper:PMC6675761#3": 0,
+   "paper:PMC9966256#20": 0,
+   "paper:PMC9966256#5": 0,
+   "paper:PMC6675761#34": 1,
+   "paper:PMC6675761#33": 1,
+   "paper:PMC6675761#54": 0
+  },
+  "en19": {
+   "paper:PMC10219397#1": 1,
+   "paper:PMC10219397#3": 1,
+   "paper:PMC10219397#18": 1,
+   "paper:PMC11313810#15": 1,
+   "paper:PMC10219397#10": 0,
+   "paper:PMC8955641#21": 2,
+   "paper:PMC7996868#1": 1,
+   "paper:PMC7400838#9": 1,
+   "paper:PMC8955641#16": 2,
+   "paper:PMC8955641#1": 2,
+   "paper:PMC10857040#2": 1
+  },
+  "en20": {
+   "paper:PMC11174395#1": 2,
+   "paper:PMC7551245#3": 2,
+   "paper:PMC11174395#8": 1,
+   "paper:PMC11174395#5": 1,
+   "paper:PMC11174395#21": 0,
+   "paper:PMC11174395#19": 2,
+   "paper:PMC11174395#25": 2,
+   "paper:PMC11174395#16": 2,
+   "paper:PMC11174395#20": 2,
+   "paper:PMC11174395#15": 2,
+   "paper:PMC11174395#3": 1
+  },
+  "bn01": {
+   "paper:PMC13447159#25": 1,
+   "paper:PMC13511833#11": 1,
+   "paper:PMC13447159#33": 1,
+   "paper:PMC13447159#1": 1,
+   "paper:PMC13511833#10": 1
+  },
+  "bn02": {
+   "paper:PMC12157630#46": 2,
+   "paper:PMC5372922#17": 1,
+   "paper:PMC11278540#12": 0,
+   "paper:PMC9696206#8": 1,
+   "paper:PMC7996868#11": 0
+  },
+  "bn03": {
+   "paper:PMC10857040#2": 1,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC5372922#21": 0,
+   "paper:PMC8684455#3": 1
+  },
+  "bn04": {
+   "paper:PMC10857040#2": 2,
+   "paper:PMC10857040#3": 0,
+   "paper:PMC7650696#3": 2,
+   "paper:PMC8955641#2": 1,
+   "paper:PMC7823614#13": 1
+  },
+  "bn05": {
+   "paper:PMC10857040#10": 2,
+   "paper:PMC9607252#13": 2,
+   "paper:PMC7823614#20": 2,
+   "paper:PMC11313810#16": 2,
+   "paper:PMC9607252#14": 2
+  },
+  "bn06": {
+   "paper:PMC7400838#27": 1,
+   "paper:PMC11278540#18": 2,
+   "paper:PMC11278540#4": 1,
+   "paper:PMC6675761#33": 2,
+   "paper:PMC7400838#17": 1
+  }
+ },
+ "second": {
+  "fat|CD|remission": {
+   "paper:PMC7823614#21": 1,
+   "paper:PMC7650696#18": 2,
+   "paper:PMC10857040#2": 2,
+   "paper:PMC7823614#23": 1,
+   "paper:PMC7551245#24": 0,
+   "paper:PMC7650696#11": 2,
+   "paper:PMC7650696#1": 2,
+   "paper:PMC11313810#19": 2,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC11278540#4": 0,
+   "paper:PMC7551245#19": 0,
+   "paper:PMC9607252#33": 0
+  },
+  "insoluble_fibre|UC|remission": {
+   "paper:PMC11053563#9": 1,
+   "paper:PMC9696206#5": 1,
+   "paper:PMC11053563#11": 1,
+   "paper:PMC5372922#17": 0,
+   "paper:PMC11053563#10": 1,
+   "paper:PMC9696206#15": 2,
+   "paper:PMC11053563#12": 2,
+   "paper:PMC5372922#30": 2,
+   "paper:PMC5372922#27": 2,
+   "paper:PMC6675761#49": 1
+  },
+  "fructans|UC|remission": {
+   "paper:PMC5372922#20": 1,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC9696206#11": 1,
+   "paper:PMC11278540#17": 1,
+   "paper:PMC7650696#14": 1,
+   "paper:PMC12326053#29": 1,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC8684455#1": 1,
+   "paper:PMC9696206#15": 0,
+   "paper:PMC7760970#2": 0,
+   "paper:PMC12326053#2": 0,
+   "paper:PMC9696206#9": 2
+  },
+  "polyols|UC|remission": {
+   "paper:PMC8684455#24": 1,
+   "paper:PMC5372922#20": 0,
+   "paper:PMC9607252#18": 1,
+   "paper:PMC8955641#2": 1,
+   "paper:PMC8955641#6": 0,
+   "paper:PMC8684455#3": 1,
+   "paper:PMC6153885#18": 1,
+   "paper:PMC12326053#2": 1,
+   "paper:PMC9696206#5": 0,
+   "paper:PMC9696206#9": 2
+  },
+  "capsaicin_spice|UC|remission": {
+   "paper:PMC7650696#19": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC10219397#11": 1,
+   "paper:PMC10219397#1": 1,
+   "paper:PMC13511833#15": 2,
+   "paper:PMC7996868#3": 1,
+   "paper:PMC13511833#1": 2,
+   "paper:PMC7823614#27": 0,
+   "paper:PMC13511833#11": 2,
+   "paper:PMC13511833#16": 2,
+   "paper:PMC7996868#9": 1
+  },
+  "caffeine|UC|remission": {
+   "paper:PMC13511833#6": 1,
+   "paper:PMC7996868#9": 1,
+   "paper:PMC13447159#25": 1,
+   "paper:PMC10857040#2": 1,
+   "paper:PMC13511833#11": 1,
+   "paper:PMC8684455#22": 0,
+   "paper:PMC9696206#5": 2,
+   "paper:PMC11278540#4": 0,
+   "paper:PMC7650696#19": 2,
+   "paper:PMC7996868#3": 0,
+   "paper:PMC10857040#6": 1
+  },
+  "red_processed_meat|CD|remission": {
+   "paper:PMC11278540#15": 2,
+   "paper:PMC12157630#38": 2,
+   "paper:PMC12463588#3": 1,
+   "paper:PMC7400838#26": 2,
+   "paper:PMC12463588#25": 1,
+   "paper:PMC6153885#7": 1,
+   "paper:PMC7400838#19": 2,
+   "paper:PMC7823614#16": 2,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC11278540#18": 1
+  },
+  "en01": {
+   "paper:PMC13447159#25": 1,
+   "paper:PMC13511833#11": 1,
+   "paper:PMC13511833#10": 1,
+   "paper:PMC7650696#19": 2,
+   "paper:PMC13447159#33": 1,
+   "paper:PMC13447159#1": 1,
+   "paper:PMC13511833#6": 0
+  },
+  "en09": {
+   "paper:PMC10384554#16": 2,
+   "paper:PMC7551245#18": 0,
+   "paper:PMC10384554#23": 2,
+   "paper:PMC12157630#2": 1,
+   "paper:PMC10384554#24": 2,
+   "paper:PMC9696206#18": 2,
+   "paper:PMC7823614#12": 2,
+   "paper:PMC10384554#1": 2,
+   "paper:PMC9696206#8": 2,
+   "paper:PMC12157630#33": 2,
+   "paper:PMC6675761#50": 2,
+   "paper:PMC10384554#15": 2,
+   "paper:PMC9607252#15": 0
+  },
+  "en17": {
+   "paper:PMC7996868#11": 2,
+   "paper:PMC12073524#4": 2,
+   "paper:PMC9607252#29": 2,
+   "paper:PMC5372922#32": 2,
+   "paper:PMC9607252#28": 0,
+   "paper:PMC12157630#15": 2,
+   "paper:PMC12157630#14": 2,
+   "paper:PMC9607252#35": 1,
+   "paper:PMC9607252#30": 1
+  }
+ },
+ "quotes": {
+  "fat|CD|remission": {
+   "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.": 2
+  },
+  "fat|CD|flare": {
+   "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.": 2
+  },
+  "fat|UC|remission": {
+   "A prospective study of 412 patients with UC in clinical remission found an association between high dietary intake of myristic acid, a saturated fatty acid found in coconut and palm oils and dairy products and flare of disease.": 2,
+   "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.": 2
+  },
+  "fat|UC|flare": {
+   "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.": 2,
+   "A prospective study of 412 patients with UC in clinical remission found an association between high dietary intake of myristic acid, a saturated fatty acid found in coconut and palm oils and dairy products and flare of disease.": 2,
+   "High-fat diets have also been shown to reduce the level of secretory Immunoglobulin A (IgA) coating the gut microbiota.": 2
+  },
+  "insoluble_fibre|CD|remission": {
+   "During remission, patients can include whole grains and a variety of fruits and vegetables in their daily eating plan; however, when there are symptoms, it is recommended to consume low-fiber foods.": 2,
+   "However, vegetables, especially cruciferous ones, contain insoluble fibers that do not absorb water, are metabolically fermented in the colon, and can accelerate bowel movement, triggering symptoms.": 2
+  },
+  "insoluble_fibre|CD|remission|stricturing": {
+   "During remission, patients can include whole grains and a variety of fruits and vegetables in their daily eating plan; however, when there are symptoms, it is recommended to consume low-fiber foods.": 2,
+   "This is not the same as a low-fiber diet which excludes only insoluble fiber.": 1,
+   "Many patients perceive high fibre foods to worsen gut symptoms or induce a flare, and fibre restriction or a ‘low residue’ diet is frequently advised for symptom or stricture management during IBD flares.": 2
+  },
+  "insoluble_fibre|CD|flare": {
+   "This is not the same as a low-fiber diet which excludes only insoluble fiber.": 1,
+   "The review found no evidence that fiber should be restricted in IBD patients except during flares.": 2
+  },
+  "insoluble_fibre|CD|flare|stricturing": {
+   "This is not the same as a low-fiber diet which excludes only insoluble fiber.": 1,
+   "Many patients perceive high fibre foods to worsen gut symptoms or induce a flare, and fibre restriction or a ‘low residue’ diet is frequently advised for symptom or stricture management during IBD flares.": 2
+  },
+  "insoluble_fibre|UC|remission": {
+   "During remission, patients can include whole grains and a variety of fruits and vegetables in their daily eating plan; however, when there are symptoms, it is recommended to consume low-fiber foods.": 2,
+   "Subsequently, Fernandez-Bañares et al. in 1999 administered Plantago ovata seeds (that contain both insoluble and soluble fiber) to 105 patients in UC remission (102 in final analysis).": 1
+  },
+  "insoluble_fibre|UC|flare": {
+   "During remission, patients can include whole grains and a variety of fruits and vegetables in their daily eating plan; however, when there are symptoms, it is recommended to consume low-fiber foods.": 2,
+   "This is not the same as a low-fiber diet which excludes only insoluble fiber.": 1
+  },
+  "lactose|CD|remission": {
+   "Many diets recommended for patients with IBD tend to exclude or significantly reduce the consumption of milk and dairy products.": 1,
+   "Many patients believe that lactose-containing foods may lead to abdominal symptoms, and thereby, they restrict dairy products believing they cause their symptoms.": 2
+  },
+  "lactose|CD|flare": {
+   "Many diets recommended for patients with IBD tend to exclude or significantly reduce the consumption of milk and dairy products.": 1,
+   "Walton et al. reported that 13% of UC patients excluded milk and dairy products, whereas 25% avoided them.": 1
+  },
+  "lactose|UC|remission": {
+   "Many diets recommended for patients with IBD tend to exclude or significantly reduce the consumption of milk and dairy products.": 1,
+   "As standalone dietary interventions, cow’s milk protein elimination diet and a low-calcium diet in UC and CD respectively have not been shown to be of benefit in inducing or maintaining remission.": 1,
+   "Many patients believe that lactose-containing foods may lead to abdominal symptoms, and thereby, they restrict dairy products believing they cause their symptoms.": 2
+  },
+  "lactose|UC|flare": {
+   "Almost 50% of patients (45.8–48%) reported a relationship between the first IBD symptoms and milk and dairy consumption, whereas 34–87% reported a connection between those foods and IBD flare.": 2,
+   "Walton et al. reported that 13% of UC patients excluded milk and dairy products, whereas 25% avoided them.": 1
+  },
+  "fructans|CD|remission": {
+   "Some patients with IBD are known to restrict grains and cereals, vegetables, and spicy foods [which can contain large quantities of onion and garlic, and therefore fructan], all major sources of FODMAPs, during an IBD flare or in an attempt to prevent a flare.": 2,
+   "In IBS, fermentable carbohydrates increase gut symptoms through luminal distension and potentially other mechanisms relating to changes in gut microbiota composition and output [e.g. alterations to short-chain fatty acid generation], and in some patients with IBD experiencing non-inflammatory gut symptoms that are adequately controlled with a low FODMAP diet, a fructan challenge can re-trigger symptoms.": 2
+  },
+  "fructans|CD|flare": {
+   "Some patients with IBD are known to restrict grains and cereals, vegetables, and spicy foods [which can contain large quantities of onion and garlic, and therefore fructan], all major sources of FODMAPs, during an IBD flare or in an attempt to prevent a flare.": 2
+  },
+  "fructans|UC|remission": {
+   "Some patients with IBD are known to restrict grains and cereals, vegetables, and spicy foods [which can contain large quantities of onion and garlic, and therefore fructan], all major sources of FODMAPs, during an IBD flare or in an attempt to prevent a flare.": 2,
+   "In IBS, fermentable carbohydrates increase gut symptoms through luminal distension and potentially other mechanisms relating to changes in gut microbiota composition and output [e.g. alterations to short-chain fatty acid generation], and in some patients with IBD experiencing non-inflammatory gut symptoms that are adequately controlled with a low FODMAP diet, a fructan challenge can re-trigger symptoms.": 2
+  },
+  "fructans|UC|flare": {
+   "Some patients with IBD are known to restrict grains and cereals, vegetables, and spicy foods [which can contain large quantities of onion and garlic, and therefore fructan], all major sources of FODMAPs, during an IBD flare or in an attempt to prevent a flare.": 2
+  },
+  "gos|CD|remission": {
+   "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.": 1,
+   "Despite some studies identifying beans and pulses as a self-reported gut symptom trigger in IBD, GOS intakes were not different across the groups.": 1,
+   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1
+  },
+  "gos|CD|flare": {
+   "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.": 1,
+   "Despite some studies identifying beans and pulses as a self-reported gut symptom trigger in IBD, GOS intakes were not different across the groups.": 1,
+   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1
+  },
+  "gos|UC|remission": {
+   "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.": 1,
+   "Despite some studies identifying beans and pulses as a self-reported gut symptom trigger in IBD, GOS intakes were not different across the groups.": 1,
+   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1
+  },
+  "gos|UC|flare": {
+   "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.": 1,
+   "Despite some studies identifying beans and pulses as a self-reported gut symptom trigger in IBD, GOS intakes were not different across the groups.": 1,
+   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1
+  },
+  "polyols|CD|remission": {
+   "The mechanisms behind IBS in IBD are unknown, but intake of the poorly absorbable fermentable oligo-, di-, and monosaccharides and polyols (FODMAPs) such as fructose, lactose, sorbitol, and mannitol has been found to exacerbate gastrointestinal (GI) symptoms.": 2,
+   "Studies have shown that easily fermentable, poorly absorbed and high osmotic pressure carbohydrates, which include fructose, lactose, fructans and polyhydroxy alcohols (sorbitol, mannitol, maltitol, xylitol), can exacerbate symptoms in healthy individuals and patients with irritable bowel syndrome.": 1,
+   "Polyols [sorbitol, mannitol] exert an osmotic effect in the GI tract and large doses of sorbitol have laxative effects in healthy volunteers, such that patients with IBD may elect to avoid high doses of polyols.": 2
+  },
+  "polyols|CD|flare": {
+   "Studies have shown that easily fermentable, poorly absorbed and high osmotic pressure carbohydrates, which include fructose, lactose, fructans and polyhydroxy alcohols (sorbitol, mannitol, maltitol, xylitol), can exacerbate symptoms in healthy individuals and patients with irritable bowel syndrome.": 1,
+   "Polyols [sorbitol, mannitol] exert an osmotic effect in the GI tract and large doses of sorbitol have laxative effects in healthy volunteers, such that patients with IBD may elect to avoid high doses of polyols.": 2
+  },
+  "polyols|UC|remission": {
+   "The mechanisms behind IBS in IBD are unknown, but intake of the poorly absorbable fermentable oligo-, di-, and monosaccharides and polyols (FODMAPs) such as fructose, lactose, sorbitol, and mannitol has been found to exacerbate gastrointestinal (GI) symptoms.": 2,
+   "Studies have shown that easily fermentable, poorly absorbed and high osmotic pressure carbohydrates, which include fructose, lactose, fructans and polyhydroxy alcohols (sorbitol, mannitol, maltitol, xylitol), can exacerbate symptoms in healthy individuals and patients with irritable bowel syndrome.": 1,
+   "Polyols [sorbitol, mannitol] exert an osmotic effect in the GI tract and large doses of sorbitol have laxative effects in healthy volunteers, such that patients with IBD may elect to avoid high doses of polyols.": 2
+  },
+  "polyols|UC|flare": {
+   "Studies have shown that easily fermentable, poorly absorbed and high osmotic pressure carbohydrates, which include fructose, lactose, fructans and polyhydroxy alcohols (sorbitol, mannitol, maltitol, xylitol), can exacerbate symptoms in healthy individuals and patients with irritable bowel syndrome.": 1,
+   "Polyols [sorbitol, mannitol] exert an osmotic effect in the GI tract and large doses of sorbitol have laxative effects in healthy volunteers, such that patients with IBD may elect to avoid high doses of polyols.": 2
+  },
+  "excess_fructose|CD|remission": {
+   "Common food sources of foods containing FODMAPS are as follows: (1) fructans: onion, garlic and wheat; (2) fructose: fruits and fruit products, honey, and foods with added high-fructose sweeteners; (3) lactose: mainly dairy products; (4) oligosaccharides: legumes, nuts, seeds, some grains; and (5) polyols: fruits and vegetables, and sugar-free products.": 1,
+   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1
+  },
+  "excess_fructose|CD|flare": {
+   "Common food sources of foods containing FODMAPS are as follows: (1) fructans: onion, garlic and wheat; (2) fructose: fruits and fruit products, honey, and foods with added high-fructose sweeteners; (3) lactose: mainly dairy products; (4) oligosaccharides: legumes, nuts, seeds, some grains; and (5) polyols: fruits and vegetables, and sugar-free products.": 1,
+   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1
+  },
+  "excess_fructose|UC|remission": {
+   "Common food sources of foods containing FODMAPS are as follows: (1) fructans: onion, garlic and wheat; (2) fructose: fruits and fruit products, honey, and foods with added high-fructose sweeteners; (3) lactose: mainly dairy products; (4) oligosaccharides: legumes, nuts, seeds, some grains; and (5) polyols: fruits and vegetables, and sugar-free products.": 1,
+   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1
+  },
+  "excess_fructose|UC|flare": {
+   "Common food sources of foods containing FODMAPS are as follows: (1) fructans: onion, garlic and wheat; (2) fructose: fruits and fruit products, honey, and foods with added high-fructose sweeteners; (3) lactose: mainly dairy products; (4) oligosaccharides: legumes, nuts, seeds, some grains; and (5) polyols: fruits and vegetables, and sugar-free products.": 1,
+   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1
+  },
+  "capsaicin_spice|CD|remission": {
+   "Those most often eliminated during IBD remission were spicy foods (n = 41, 56.9%), milk and dairy products (n = 39, 54.2%) and fatty foods (n = 38, 52.8%).": 1,
+   "Fruit juice was likely identified for the same reason as fruit and vegetables, and the capsaicin content could explain why chilli sauce, and perhaps spicy foods also, are frequently deemed problematic.": 2
+  },
+  "capsaicin_spice|CD|flare": {
+   "Fruit juice was likely identified for the same reason as fruit and vegetables, and the capsaicin content could explain why chilli sauce, and perhaps spicy foods also, are frequently deemed problematic.": 2,
+   "Spiced and seasoned foods, dairy products, vegetables, and fruit were often avoided.": 1,
+   "The most often-pointed-out products were spicy and fatty foods, raw fruits and vegetables, alcohol, leguminous foods, cruciferous vegetables, dairy products and milk.": 1,
+   "Similar findings were reported by Casanova et al. The food groups avoided to prevent flares and during flares were spicy foods, alcohol, carbonated beverages and fiber.": 2
+  },
+  "capsaicin_spice|UC|remission": {
+   "Those most often eliminated during IBD remission were spicy foods (n = 41, 56.9%), milk and dairy products (n = 39, 54.2%) and fatty foods (n = 38, 52.8%).": 1,
+   "Among the foods most frequently avoided are spicy foods, milk and dairy products, heavily seasoned foods, carbonated drinks, energy drinks, fried foods, and alcoholic beverages.": 1,
+   "Fruit juice was likely identified for the same reason as fruit and vegetables, and the capsaicin content could explain why chilli sauce, and perhaps spicy foods also, are frequently deemed problematic.": 2
+  },
+  "capsaicin_spice|UC|flare": {
+   "Similar findings were reported by Casanova et al. The food groups avoided to prevent flares and during flares were spicy foods, alcohol, carbonated beverages and fiber.": 2,
+   "Among the foods most frequently avoided are spicy foods, milk and dairy products, heavily seasoned foods, carbonated drinks, energy drinks, fried foods, and alcoholic beverages.": 1,
+   "Fruit juice was likely identified for the same reason as fruit and vegetables, and the capsaicin content could explain why chilli sauce, and perhaps spicy foods also, are frequently deemed problematic.": 2
+  },
+  "alcohol|CD|remission": {
+   "The effect of alcohol in IBD is still controversial: some studies document positive effects of alcohol consumption in the development of UC but this effect seems to be nullified if alcohol consumption is associated with cigarette smoking.": 2,
+   "The study showed that 1 week of moderate consumption of red wine in inactive IBD was associated with a significant increase in intestinal permeability (p = 0.028), thus suggesting that patients with inactive IBD who drink red wine daily may be at an increased long-term risk for disease relapse.": 2,
+   "In a study by Marsh et al., participants most frequently reported avoiding spicy foods (46%), lactose-containing foods (41%), deep-fried/fatty foods (39%) and alcohol (38%) during active disease and spicy foods (39%) and lactose-containing foods (39%) during remission.": 1
+  },
+  "alcohol|CD|flare": {
+   "Given that alcohol can cause GI symptoms in healthy individuals, it was unsurprising that wine and beer specifically, and alcohol in general, were frequently identified.": 1,
+   "The study showed that 1 week of moderate consumption of red wine in inactive IBD was associated with a significant increase in intestinal permeability (p = 0.028), thus suggesting that patients with inactive IBD who drink red wine daily may be at an increased long-term risk for disease relapse.": 1,
+   "Similar findings were reported by Casanova et al. The food groups avoided to prevent flares and during flares were spicy foods, alcohol, carbonated beverages and fiber.": 2
+  },
+  "alcohol|UC|remission": {
+   "The effect of alcohol in IBD is still controversial: some studies document positive effects of alcohol consumption in the development of UC but this effect seems to be nullified if alcohol consumption is associated with cigarette smoking.": 2,
+   "The study showed that 1 week of moderate consumption of red wine in inactive IBD was associated with a significant increase in intestinal permeability (p = 0.028), thus suggesting that patients with inactive IBD who drink red wine daily may be at an increased long-term risk for disease relapse.": 2,
+   "In a study by Marsh et al., participants most frequently reported avoiding spicy foods (46%), lactose-containing foods (41%), deep-fried/fatty foods (39%) and alcohol (38%) during active disease and spicy foods (39%) and lactose-containing foods (39%) during remission.": 1
+  },
+  "alcohol|UC|flare": {
+   "The study showed that 1 week of moderate consumption of red wine in inactive IBD was associated with a significant increase in intestinal permeability (p = 0.028), thus suggesting that patients with inactive IBD who drink red wine daily may be at an increased long-term risk for disease relapse.": 2,
+   "Similar findings were reported by Casanova et al. The food groups avoided to prevent flares and during flares were spicy foods, alcohol, carbonated beverages and fiber.": 1
+  },
+  "caffeine|CD|remission": {
+   "However, taking into account de Vries et al.’s observation that tea is the second most symptom improving food among 294 patients with IBD, and the findings of the present study, coffee and tea should be considered separately when investigating their purported effects on IBD symptoms.": 1,
+   "Processed meat was avoided in about 6.6% (only in 1.8% upon medical advice) and coffee in 12.6%.": 1
+  },
+  "caffeine|CD|flare": {
+   "However, taking into account de Vries et al.’s observation that tea is the second most symptom improving food among 294 patients with IBD, and the findings of the present study, coffee and tea should be considered separately when investigating their purported effects on IBD symptoms.": 1
+  },
+  "caffeine|UC|remission": {
+   "Processed meat was avoided in about 6.6% (only in 1.8% upon medical advice) and coffee in 12.6%.": 1,
+   "However, taking into account de Vries et al.’s observation that tea is the second most symptom improving food among 294 patients with IBD, and the findings of the present study, coffee and tea should be considered separately when investigating their purported effects on IBD symptoms.": 1
+  },
+  "caffeine|UC|flare": {
+   "However, taking into account de Vries et al.’s observation that tea is the second most symptom improving food among 294 patients with IBD, and the findings of the present study, coffee and tea should be considered separately when investigating their purported effects on IBD symptoms.": 2,
+   "In the study by Crooks et al., the most commonly eliminated foods were spicy and fatty products, carbonated drinks, milk products, alcohol, coffee and red meat.": 1
+  },
+  "skins_seeds_nuts|CD|remission": {
+   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 1
+  },
+  "skins_seeds_nuts|CD|remission|stricturing": {
+   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 2
+  },
+  "skins_seeds_nuts|CD|flare": {
+   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 1
+  },
+  "skins_seeds_nuts|CD|flare|stricturing": {
+   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 2
+  },
+  "skins_seeds_nuts|UC|remission": {
+   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 1
+  },
+  "skins_seeds_nuts|UC|flare": {
+   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 1
+  },
+  "red_processed_meat|CD|remission": {
+   "The low-meat diet, referred to as FACES (Frequency of Animal Consumption, Exclusion of Certain Foods, and Symptom Monitoring), restricts the consumption of red and processed meats to one serving per month or less.": 2,
+   "In an RCT, Albenberg et al. investigated whether reducing consumption of red and processed meats would decrease the risk of symptomatic relapse in patients with CD in remission.": 1
+  },
+  "red_processed_meat|CD|flare": {
+   "The low-meat diet, referred to as FACES (Frequency of Animal Consumption, Exclusion of Certain Foods, and Symptom Monitoring), restricts the consumption of red and processed meats to one serving per month or less.": 2,
+   "In an RCT, Albenberg et al. investigated whether reducing consumption of red and processed meats would decrease the risk of symptomatic relapse in patients with CD in remission.": 0
+  },
+  "red_processed_meat|UC|remission": {
+   "Approximately 23% of countries, primarily in Europe, provide qualitative or quantitative guidance recommending reduced consumption of red and processed meat.": 2
+  },
+  "red_processed_meat|UC|flare": {
+   "Current very-low-quality evidence suggests that red meat consumption may be associated with an increased risk of developing UC, following a linear dose–response pattern.": 2,
+   "The International Organization for the Study of Inflammatory Bowel Disease recommends reducing red and processed meat consumption for UC patients, based on very low certainty evidence.": 0
+  },
+  "emulsifiers|CD|remission": {
+   "Given that emulsifiers other than carboxymethylcellulose and polysorbate-80 approached significance for reducing colon length in this study, and their consumption frequency was high, an investigation of the effectiveness of restricting all emulsifier classes in Crohn’s disease is warranted.": 2,
+   "There is inconsistent evidence that macronutrients such as sugar and fat impact intestinal inflammation; however, food-additive emulsifiers, a ubiquitous component of the ”Westernised” diet, have been implicated in intestinal inflammation and Crohn’s disease via their impact on intestinal microbiota, barrier function and immunity.": 2,
+   "Keywords: food additives, emulsifiers, ultra-processed foods, feasibility study, inflammatory bowel disease, Crohn’s disease": 1
+  },
+  "emulsifiers|CD|flare": {
+   "Given that emulsifiers other than carboxymethylcellulose and polysorbate-80 approached significance for reducing colon length in this study, and their consumption frequency was high, an investigation of the effectiveness of restricting all emulsifier classes in Crohn’s disease is warranted.": 2,
+   "There is inconsistent evidence that macronutrients such as sugar and fat impact intestinal inflammation; however, food-additive emulsifiers, a ubiquitous component of the ”Westernised” diet, have been implicated in intestinal inflammation and Crohn’s disease via their impact on intestinal microbiota, barrier function and immunity.": 2
+  },
+  "emulsifiers|UC|remission": {
+   "Carrageenan is a high-molecular-weight polysaccharide used as a thickener, gelling agent, emulsifier and stabilizer in many processed foods, especially reduced-fat products, such as ice cream, soymilk and yogurt.": 1,
+   "Given that emulsifiers other than carboxymethylcellulose and polysorbate-80 approached significance for reducing colon length in this study, and their consumption frequency was high, an investigation of the effectiveness of restricting all emulsifier classes in Crohn’s disease is warranted.": 0
+  },
+  "emulsifiers|UC|flare": {
+   "Studies have shown a direct effect of commonly used emulsifiers like carboxymethyl cellulose and Polysorbate-80 (P80) on the gut microbiota, in a manner that subsequently drives inflammation in the intestine.": 2,
+   "A randomized, double-blind, placebo-controlled trial conducted by Bhattacharyya et al. investigated whether carrageenan, a common food additive with known inflammatory properties in experimental models, contributes to disease relapse in patients with UC in remission.": 0,
+   "Carrageenan is a high-molecular-weight polysaccharide used as a thickener, gelling agent, emulsifier and stabilizer in many processed foods, especially reduced-fat products, such as ice cream, soymilk and yogurt.": 1,
+   "Given that emulsifiers other than carboxymethylcellulose and polysorbate-80 approached significance for reducing colon length in this study, and their consumption frequency was high, an investigation of the effectiveness of restricting all emulsifier classes in Crohn’s disease is warranted.": 0
+  }
+ }
+}

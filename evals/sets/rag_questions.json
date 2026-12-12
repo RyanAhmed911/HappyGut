@@ -1,0 +1,31 @@
+{
+  "about": "Questions for the retrieval evaluation (evals/RAG.md). The app's own queries (component x diagnosis x state, built by happygut_pipelines.passages.app_queries) are added by the evaluation; these are free-form questions of the kind a person or the assistant (R4) would ask, written by the coding agent on 11 Dec 2026, 20 in English and 6 in Bangla. Relevance labels are made by an LLM judge over the pooled top 5 of every method (evaluate_rag.py) and are not reviewed by clinicians.",
+  "questions": [
+    {"id": "en01", "lang": "en", "query": "Does coffee make ulcerative colitis symptoms worse?"},
+    {"id": "en02", "lang": "en", "query": "Should people with a Crohn's stricture avoid nuts and seeds?"},
+    {"id": "en03", "lang": "en", "query": "Does a low FODMAP diet help gut symptoms in IBD remission?"},
+    {"id": "en04", "lang": "en", "query": "Is milk a problem for people with inflammatory bowel disease?"},
+    {"id": "en05", "lang": "en", "query": "Which foods do IBD patients most often avoid?"},
+    {"id": "en06", "lang": "en", "query": "Can eating red meat lead to a relapse of ulcerative colitis?"},
+    {"id": "en07", "lang": "en", "query": "Are food emulsifiers harmful in Crohn's disease?"},
+    {"id": "en08", "lang": "en", "query": "Does spicy food trigger IBD symptoms?"},
+    {"id": "en09", "lang": "en", "query": "Is a high fibre diet good or bad in Crohn's disease?"},
+    {"id": "en10", "lang": "en", "query": "Does alcohol worsen inflammatory bowel disease?"},
+    {"id": "en11", "lang": "en", "query": "What diet helps keep IBD in remission?"},
+    {"id": "en12", "lang": "en", "query": "Is lactose intolerance more common in Crohn's disease?"},
+    {"id": "en13", "lang": "en", "query": "Do onion and garlic cause bloating in people with IBD?"},
+    {"id": "en14", "lang": "en", "query": "What should I eat during a flare of Crohn's disease?"},
+    {"id": "en15", "lang": "en", "query": "Does restricting food on their own harm the nutrition of IBD patients?"},
+    {"id": "en16", "lang": "en", "query": "Do fried and fatty foods worsen IBD symptoms?"},
+    {"id": "en17", "lang": "en", "query": "Is the Mediterranean diet recommended for inflammatory bowel disease?"},
+    {"id": "en18", "lang": "en", "query": "What does the Asian Working Group advise about diet in IBD?"},
+    {"id": "en19", "lang": "en", "query": "Are blinded food challenges better than patients' own beliefs about trigger foods?"},
+    {"id": "en20", "lang": "en", "query": "Does carrageenan cause inflammation in the gut?"},
+    {"id": "bn01", "lang": "bn", "query": "কফি কি আলসারেটিভ কোলাইটিসের উপসর্গ বাড়ায়?"},
+    {"id": "bn02", "lang": "bn", "query": "ক্রোনস রোগে অন্ত্র সরু হলে বাদাম ও বীজ এড়ানো উচিত কি?"},
+    {"id": "bn03", "lang": "bn", "query": "পেঁয়াজ ও রসুন কি আইবিডি রোগীদের পেট ফাঁপায়?"},
+    {"id": "bn04", "lang": "bn", "query": "ঝাল খাবার কি আইবিডির উপসর্গ বাড়ায়?"},
+    {"id": "bn05", "lang": "bn", "query": "দুধ খেলে কি আইবিডি রোগীদের সমস্যা হয়?"},
+    {"id": "bn06", "lang": "bn", "query": "রেমিশনে থাকার জন্য কোন খাদ্যাভ্যাস সাহায্য করে?"}
+  ]
+}

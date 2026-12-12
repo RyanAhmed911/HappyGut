@@ -62,6 +62,11 @@ export const api = {
     auth.set(((await response.json()) as { token: string }).token);
   },
   restoreAccount: () => json(S.Profile, "/v1/account/restore", { method: "POST" }),
+  /** Everything stored about the signed-in person, as a file to save (transparency, R3). */
+  exportData: async (): Promise<Blob> => (await raw("/v1/me/export")).blob(),
+  deleteData: async (): Promise<void> => {
+    await raw("/v1/me/data", { method: "DELETE" });
+  },
   me: () => json(S.Profile, "/v1/me"),
   updateMe: (body: { language?: "bn" | "en"; reminder_time?: string; diagnosis?: "CD" | "UC"; phenotypes?: S.Phenotype[] }) =>
     json(S.Profile, "/v1/me", send("PATCH", body)),

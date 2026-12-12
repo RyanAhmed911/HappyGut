@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Globe, LogOut, RotateCcw, ShieldCheck, Stethoscope, TriangleAlert } from "lucide-react";
+import { Bell, Download, Globe, LogOut, RotateCcw, ShieldCheck, Stethoscope, Trash2, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LangToggle, useLang, useProfile } from "@/components/shell";
@@ -32,6 +32,23 @@ export function SettingsPage() {
       queryClient.setQueryData(["me"], data);
       void queryClient.invalidateQueries();
     },
+  });
+  const [confirmDelete, setConfirmDelete] = useState(false); // deleting can't be undone (except Restore for sample accounts)
+  const download = useMutation({
+    mutationFn: api.exportData,
+    onSuccess: (blob) => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `happygut-data-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    },
+  });
+  const erase = useMutation({
+    mutationFn: api.deleteData,
+    onSuccess: () => void queryClient.invalidateQueries(),
+    onSettled: () => setConfirmDelete(false),
   });
   const p = profile.data;
 
@@ -149,6 +166,39 @@ export function SettingsPage() {
           </dl>
         )}
         <p className="mt-3 border-t border-line pt-3 text-xs">{t("notice.purpose")}</p>
+      </Card>
+
+      <SectionTitle>{t("settings.your_data")}</SectionTitle>
+      <Card>
+        <p className="text-sm text-ink-soft">{t("settings.your_data_note")}</p>
+        <Button variant="secondary" className="mt-3 w-full" disabled={download.isPending} onClick={() => download.mutate()}>
+          <Download className="h-4 w-4" />
+          {t("settings.download_data")}
+        </Button>
+        {confirmDelete ? (
+          <div role="alertdialog" aria-labelledby="delete-warn" className="animate-rise mt-3 rounded-xl border border-trigger/30 bg-trigger-soft p-3.5">
+            <p id="delete-warn" className="flex gap-2 text-sm font-semibold text-ink">
+              <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-trigger" />
+              {t(p?.is_synthetic ? "settings.delete_warn_sample" : "settings.delete_warn")}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button variant="danger" size="sm" className="grow whitespace-nowrap" disabled={erase.isPending} onClick={() => erase.mutate()}>
+                <Trash2 className="h-4 w-4" />
+                {t("settings.delete_yes")}
+              </Button>
+              <Button variant="outline" size="sm" className="grow whitespace-nowrap" autoFocus onClick={() => setConfirmDelete(false)}>
+                {t("app.cancel")}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <Button variant="outline" className="mt-2 w-full" onClick={() => { erase.reset(); setConfirmDelete(true); }}>
+            <Trash2 className="h-4 w-4" />
+            {t("settings.delete_data")}
+          </Button>
+        )}
+        {erase.isSuccess && <p className="mt-2 text-sm text-ok">{t("settings.deleted")}</p>}
+        {erase.isError && <p className="mt-2 text-sm text-trigger">{t("settings.delete_failed")}</p>}
       </Card>
 
       {p?.is_synthetic && (

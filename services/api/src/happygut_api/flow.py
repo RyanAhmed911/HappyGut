@@ -10,6 +10,7 @@ staged events the client renders: dishes → verdict → explanation → done.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from dataclasses import dataclass
 import re
@@ -22,10 +23,12 @@ from happygut_engine import DEFAULT_CONFIG, DishEvidence, MealVerdict, Verdict, 
 
 from . import guard, i18n, tracing
 from .agents import Explainer, Explanation, PerceivedItem, Perceiver, Perception, describe_error
-from .evidence import DishContext, build_evidence, packet
+from .evidence import DishContext, build_evidence, packet, paper_evidence
 from .images import CleanImage
 from .knowledge import Knowledge
 from .pii import Scrubber
+from .router import RouteFailed
+from .screen import Screener
 from .store import MealCheckRecord, Patient, Store
 
 log = logging.getLogger("happygut.flow")
@@ -43,6 +46,8 @@ class State(TypedDict, total=False):
     perception_model: str
     perception_prompt: str
     perception_error: str | None
+    perception_route: dict | None  # the router's trace (models tried and why)
+    screen: dict | None  # prompt-injection screen of typed text (logged, never blocking)
     pending: list  # list[_Pending], after resolve
     contexts: list[DishContext]  # after decide
     meal: MealVerdict
@@ -51,12 +56,13 @@ class State(TypedDict, total=False):
     explanation_source: str  # model | template
     explanation_model: str
     explanation_prompt: str
+    explanation_routes: list[dict]  # one router trace per attempt (the second one escalates)
     guard_problems: list[str]
     meal_check_id: str
 
 
 # Separators between dishes in typed text, in English and Bangla.
-_SPLIT = re.compile(r"[,;+&\n।]|\band\b|\bwith\b|(?<=\s)(?:ও|আর|এবং|সাথে|সঙ্গে)(?=\s)", re.I)
+_SPLIT = re.compile(r"[,;+&\n।]|\band\b|\bwith\b|(?<=\s)(?:ও|আর|এবং|সাথে|সঙ্গে|দি(?:য়|য়)ে)(?=\s)", re.I)
 
 
 @dataclass(frozen=True)
@@ -67,9 +73,12 @@ class Event:
 
 class MealCheckFlow:
     def __init__(self, knowledge: Knowledge, perceiver: Perceiver, explainer: Explainer, scrubber: Scrubber, store: Store,
-                 personal: Callable[[Patient], Awaitable[dict]] | None = None):
+                 personal: Callable[[Patient], Awaitable[dict]] | None = None, screener: Screener | None = None,
+                 passages=None):
         self.knowledge, self.perceiver, self.explainer, self.scrubber, self.store = (
             knowledge, perceiver, explainer, scrubber, store)
+        self.passages = passages  # paper passages for exact quotes (happygut_pipelines.passages); None = Rule Cards only
+        self.screener = screener  # optional prompt-injection classifier for typed text
         self.personal = personal  # the patient's learned food evidence (spec 003); default: the store's
         self.graph = self._build()
 
@@ -122,20 +131,30 @@ class MealCheckFlow:
         return {"scrubbed": result.text, "pii_found": result.found}
 
     async def perceive(self, s: State) -> State:
+        text = s.get("scrubbed")
+        screening = asyncio.create_task(self.screener.screen(text)) if self.screener and text else None
         try:
-            run = await self.perceiver.perceive(text=s.get("scrubbed"), image=s.get("image"), lang=s["lang"])
-        except Exception as exc:  # every model in the fallback chain failed
+            run = await self.perceiver.perceive(text=text, image=s.get("image"), lang=s["lang"])
+        except Exception as exc:  # every model on the route failed
             log.warning("perception failed: %s", describe_error(exc))
-            if s.get("image") is None and s.get("scrubbed"):
-                # Text still works without a model: split the sentence and resolve each part against the dish names.
-                parts = [p.strip() for p in _SPLIT.split(s["scrubbed"]) if p.strip()][:12] or [s["scrubbed"]]
-                items = [PerceivedItem.model_construct(name_en=p, name_bn=None, confidence=0.8, preparation=None,
-                                                       portion=None) for p in parts]
-                return {"perception": Perception(is_food=True, items=items), "perception_model": "none",
-                        "perception_prompt": "none"}
-            return {"perception": None, "perception_error": "perception_unavailable",
-                    "perception_model": "none", "perception_prompt": "none"}
-        return {"perception": run.output, "perception_model": run.model, "perception_prompt": run.prompt}
+            update = await self._without_model(s, exc)
+            update["screen"] = await _screen_result(screening)
+            return update
+        return {"perception": run.output, "perception_model": run.model, "perception_prompt": run.prompt,
+                "perception_route": run.route, "screen": await _screen_result(screening)}
+
+    async def _without_model(self, s: State, exc: Exception) -> State:
+        route = {"task": exc.task, "model": "none", "weak": None, "attempts": [a.as_dict() for a in exc.attempts]} \
+            if isinstance(exc, RouteFailed) else None
+        if s.get("image") is None and s.get("scrubbed"):
+            # Text still works without a model: split the sentence and resolve each part against the dish names.
+            parts = [p.strip() for p in _SPLIT.split(s["scrubbed"]) if p.strip()][:12] or [s["scrubbed"]]
+            items = [PerceivedItem.model_construct(name_en=p, name_bn=None, confidence=0.8, preparation=None,
+                                                   portion=None) for p in parts]
+            return {"perception": Perception(is_food=True, items=items), "perception_model": "none",
+                    "perception_prompt": "none", "perception_route": route}
+        return {"perception": None, "perception_error": "perception_unavailable",
+                "perception_model": "none", "perception_prompt": "none", "perception_route": route}
 
     async def resolve(self, s: State) -> State:
         lang = s["lang"]
@@ -162,6 +181,7 @@ class MealCheckFlow:
             self.knowledge.alternatives_pool(), DEFAULT_CONFIG,
         )
         contexts = []
+        shown: set[str] = set()  # papers already quoted for this meal
         for p, dv in zip(pending, meal.dishes):
             alt_name = None
             if dv.alternative_id:
@@ -170,6 +190,9 @@ class MealCheckFlow:
             ctx = DishContext(perceived_name=p.perceived_name, verdict=dv, resolved=p.resolved, name=p.name,
                               alternative_name=alt_name, portion=p.portion)
             ctx.evidence = build_evidence(ctx, self.knowledge, lang)
+            paper = paper_evidence(ctx, patient.profile, self.passages, shown)
+            if paper:
+                ctx.evidence.append(paper)
             contexts.append(ctx)
 
         question = s["perception"].clarifying_question if s.get("perception") else None
@@ -184,23 +207,33 @@ class MealCheckFlow:
         explained = [c for c in contexts if c.explainable]
         if not explained:
             return {"explanation": guard.template(contexts, lang), "explanation_source": "template",
-                    "explanation_model": "none", "explanation_prompt": "none", "guard_problems": []}
+                    "explanation_model": "none", "explanation_prompt": "none", "guard_problems": [], "explanation_routes": []}
         problems: list[str] = []
+        routes: list[dict] = []
         data = packet(contexts)
-        for _attempt in range(2):  # one regeneration, then the template (plan decision MC5)
+        rejected: tuple[str, ...] = ()  # the model whose draft the guard rejected
+        for attempt in range(2):  # one regeneration on a different, stronger model, then the template (plan decision MC5)
             try:
-                run = await self.explainer.explain(packet=data, lang=lang, diagnosis=s["patient"].diagnosis.value)
+                kwargs = {"escalate": True, "avoid": rejected} if attempt > 0 else {}
+                run = await self.explainer.explain(packet=data, lang=lang, diagnosis=s["patient"].diagnosis.value, **kwargs)
             except Exception as exc:
                 log.warning("explanation failed: %s", describe_error(exc))
                 problems.append(f"model_error:{type(exc).__name__}")
+                if isinstance(exc, RouteFailed):
+                    routes.append({"task": exc.task, "model": "none", "weak": None, "attempts": [a.as_dict() for a in exc.attempts]})
                 break
+            if run.route:
+                routes.append(run.route)
             result = guard.check(run.output, contexts, lang)
             if result.ok:
                 return {"explanation": guard.complete(run.output, contexts, lang), "explanation_source": "model",
-                        "explanation_model": run.model, "explanation_prompt": run.prompt, "guard_problems": problems}
+                        "explanation_model": run.model, "explanation_prompt": run.prompt, "guard_problems": problems,
+                        "explanation_routes": routes}
             problems += list(result.problems)
+            rejected = ((run.route or {}).get("model") or run.model,)
         return {"explanation": guard.template(contexts, lang), "explanation_source": "template",
-                "explanation_model": "none", "explanation_prompt": "none", "guard_problems": problems}
+                "explanation_model": "none", "explanation_prompt": "none", "guard_problems": problems,
+                "explanation_routes": routes}
 
     async def save(self, s: State) -> State:
         meal: MealVerdict = s["meal"]
@@ -338,4 +371,44 @@ def explanation_payload(s: dict) -> dict:
         citations = [ev for ev in (ctx.evidence if ctx else []) if ev["id"] in e.cited_ids]
         dishes.append({"dish_id": e.dish_id if ctx is None or ctx.resolved else None, "text": e.text,
                        "cited_ids": e.cited_ids, "citations": citations})
-    return {"dishes": dishes, "summary": exp.summary, "source": s.get("explanation_source", "template")}
+    return {"dishes": dishes, "summary": exp.summary, "source": s.get("explanation_source", "template"),
+            "trace": answer_trace(s)}
+
+
+def _retrieval_trace(s: dict) -> dict:
+    """Which paper passages were found for this meal. The search runs locally, with no model at answer time."""
+    papers = [e for c in s.get("contexts") or [] for e in c.evidence if e["type"] == "paper"]
+    cited = {i for d in (s["explanation"].dishes if s.get("explanation") else []) for i in d.cited_ids}
+    return {"method": "hybrid", "found": len(papers), "cited": sum(1 for e in papers if e["id"] in cited),
+            "passages": [e["id"] for e in papers]}
+
+
+def answer_trace(s: dict) -> dict:
+    """"How this answer was made": which model did each step and why, and which steps used no AI."""
+    meal = s.get("meal")
+    perception_model = s.get("perception_model", "none")
+    citations = sum(len(d.cited_ids) for d in s["explanation"].dishes) if s.get("explanation") else 0
+    return {
+        "input": "photo" if s.get("image") is not None else "text",
+        "perception": {"model": perception_model, "route": s.get("perception_route"),
+                       "method": "model" if perception_model != "none" else "name_match"},
+        "screen": s.get("screen"),
+        "pii_removed": sum((s.get("pii_found") or {}).values()),
+        "verdict": {"method": "engine", "engine_version": meal.config_version if meal else None},
+        "retrieval": _retrieval_trace(s),
+        "explanation": {"source": s.get("explanation_source", "template"), "model": s.get("explanation_model", "none"),
+                        "routes": s.get("explanation_routes") or [],
+                        "guard_retries": max(0, len(s.get("explanation_routes") or []) - 1),
+                        "guard_problems": sorted({p.split(":")[0] for p in s.get("guard_problems") or []}),
+                        "citations": citations},
+    }
+
+
+async def _screen_result(task: "asyncio.Task | None") -> dict | None:
+    if task is None:
+        return None
+    try:
+        result = await task
+    except Exception:  # the screen never affects the meal check
+        return None
+    return result.as_dict() if result else None

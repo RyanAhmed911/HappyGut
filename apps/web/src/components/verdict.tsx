@@ -1,9 +1,10 @@
-import { BookOpen, ChevronDown, CircleCheck, CircleHelp, FlaskConical, Phone, ShieldAlert, Sparkles, TriangleAlert, User } from "lucide-react";
+import { BookOpen, ChevronDown, CircleCheck, CircleHelp, FileText, FlaskConical, Phone, ShieldAlert, Sparkles, TriangleAlert, User } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cn";
 import { num } from "@/lib/format";
 import type { Citation, DishVerdict, ExplanationEvent, RedFlag, VerdictCode, VerdictEvent } from "@/lib/schemas";
+import { HowMade } from "./how-made";
 import { useLang } from "./shell";
 import { Badge, Button, type Tone } from "./ui";
 
@@ -120,6 +121,23 @@ function CitationRow({ c }: { c: Citation }) {
       </li>
     );
   }
+  if (c.type === "paper") {
+    return (
+      <li className="rounded-xl bg-paper-deep p-3">
+        <p className="flex items-center gap-1.5 text-xs font-bold text-ink-soft">
+          <FileText className="h-3.5 w-3.5" />
+          {t("check.cite_paper")}
+        </p>
+        <blockquote lang="en" className="mt-1 border-l-2 border-line pl-2 text-sm italic">“{c.quote}”</blockquote>
+        {lang === "bn" && <p className="mt-1 text-xs text-ink-faint">{t("check.paper_in_english")}</p>}
+        <p className="mt-1.5 text-xs text-ink-faint">
+          {c.url ? <a href={c.url} target="_blank" rel="noreferrer" className="underline">{c.citation}</a> : c.citation}
+          {c.licence && <> · {c.licence}</>}
+        </p>
+        <p className="mt-1 font-mono text-[10px] text-ink-faint">{c.id}</p>
+      </li>
+    );
+  }
   if (c.type === "personal") {
     const key = c.tolerated ? "check.personal_tolerated" : (c.probability ?? 0) > 0.8 ? "check.personal_linked" : "check.personal_unclear";
     return (
@@ -220,6 +238,7 @@ export function MealResult({ verdict, explanation }: { verdict: VerdictEvent; ex
       {verdict.dishes.map((dish, i) => (
         <DishCard key={`${dish.name}-${i}`} dish={dish} explanation={explanation?.dishes[i]} />
       ))}
+      {explanation?.trace && <HowMade trace={explanation.trace} />}
       <p className="px-2 text-center text-xs text-ink-faint">{t("check.engine_note", { version: verdict.engine_version })}</p>
     </div>
   );

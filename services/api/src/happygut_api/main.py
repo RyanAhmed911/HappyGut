@@ -7,10 +7,11 @@ import logging
 import uuid
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import AsyncIterator, Literal
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Request, UploadFile
+from fastapi.encoders import jsonable_encoder
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
@@ -18,7 +19,8 @@ from pydantic import BaseModel, Field
 from happygut_engine import DEFAULT_CONFIG, DEFAULT_WEIGHT_CONFIG, Diagnosis, ManualFlare, index_for, usual_bedtime
 
 from . import __version__, docs, foods, i18n, jobs, tracing
-from .agents import PydanticExplainer, PydanticPerceiver, Unavailable, build_model
+from .agents import (Perception, PydanticExplainer, PydanticPerceiver, RoutedExplainer, RoutedPerceiver, Unavailable,
+                     build_model, single_model)
 from .auth import AuthError, SupabaseVerifier, Verifier
 from .care import (MAX_APPOINTMENTS, MAX_MEDICATIONS, AppointmentIn, AppointmentOut, DoseIn, MedicationIn, MedicationOut,
                    doses_for)
@@ -31,9 +33,11 @@ from .flow import Event, MealCheckFlow
 from .images import ImageRejected, sanitise
 from .insights import SCOPES, Insights
 from .knowledge import Knowledge, MemoryKnowledge
-from .model_catalog import choose
+from .model_catalog import choose, choose_routes
 from .pii import Scrubber, build_scrubber
 from .prompts import load_prompt
+from .router import Router
+from .screen import PromptGuard
 from .settings import Settings, get_settings
 from .store import MemoryStore, NotSupported, Patient, PostgresStore, Store
 
@@ -88,6 +92,7 @@ class Services:
     accounts: TestAccounts | None = None
     models: dict[str, bool] | None = None
     model_names: dict[str, list[str]] | None = None
+    router: Router | None = None
     docs_state: docs.DocsState | None = None
     docs_admin: docs.DocsAdmin | None = None
 
@@ -106,6 +111,8 @@ def build_services(settings: Settings) -> Services:
     demo = DemoVerifier(settings.session_secret) if settings.demo_mode else None
     accounts = TestAccounts({p.key: getattr(settings, f"test_password_{p.key}", "") for p in PERSONAS}) if settings.demo_mode else None
     store: Store = MemoryStore() if settings.demo_mode or not settings.supabase_db_url else PostgresStore(settings.supabase_db_url)
+    if settings.router and (settings.gemini_api_key or settings.groq_api_key):
+        return _routed_services(settings, knowledge, store, demo, accounts)
     models = {"perception": True, "explanation": True}
     if settings.resolve_models and (settings.gemini_api_key or settings.groq_api_key):
         choice = choose(settings)
@@ -129,11 +136,72 @@ def build_services(settings: Settings) -> Services:
         log.warning("no explanation model key: explanations use the cited template")
         explainer, models["explanation"] = Unavailable(), False
     scrubber = build_scrubber(settings.pii_presidio, settings.pii_bengali_ner_model, knowledge.all_names())
-    flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store)
+    flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, passages=load_passages(settings))
     verifier: Verifier = demo if demo else SupabaseVerifier(settings.supabase_url, settings.jwt_audience)
     names = {"perception": perception_names if models["perception"] else [],
              "explanation": explanation_names if models["explanation"] else []}
     return Services(settings, knowledge, store, verifier, flow, demo=demo, accounts=accounts, models=models, model_names=names)
+
+
+def load_passages(settings: Settings):
+    """The paper passage index (R2), or None when switched off or not built."""
+    corpus = settings.seeds_dir / "corpus"
+    if not settings.rag or not (corpus / "chunks.jsonl").exists():
+        return None
+    from happygut_pipelines.passages import Passages  # noqa: PLC0415
+
+    p = Passages(corpus)
+    log.info("paper passages: %d from %d papers, %s search", len(p.chunks), len(p.papers),
+             "hybrid" if p.vectors and p.query_vectors else "keyword")
+    return p
+
+
+def perception_check(knowledge: Knowledge):
+    """A reading is weak (worth a stronger model) when it names food but none of it is a dish we know,
+    or a photo reading is unsure of everything. "Not food" is a valid answer, not a weak one."""
+    def check(p: Perception, is_photo: bool) -> str | None:
+        if not p.is_food:
+            return None
+        if not p.items:
+            return "no_items"
+        if not any(knowledge.resolve(i.name_en, i.name_bn or "") for i in p.items):
+            return "unknown_dish"
+        if is_photo and max(i.confidence for i in p.items) < 0.5:
+            return "low_confidence"
+        return None
+    return check
+
+
+def _routed_services(settings: Settings, knowledge: MemoryKnowledge, store: Store, demo, accounts) -> Services:
+    """Each AI task on its own route (router.py), with the names checked against what the keys can use."""
+    if settings.resolve_models:
+        choice = choose_routes(settings)
+        routes, injection = choice.routes, choice.injection_model
+    else:
+        from .model_catalog import Catalog
+        choice = choose_routes(settings, Catalog())  # no listing: configured names as they are
+        routes, injection = choice.routes, settings.injection_model
+    names = {m for r in routes.values() for m in r.models()}
+    built = {n: m for n in names if (m := single_model(n, settings.gemini_api_key, settings.groq_api_key, settings.gemini_base_url))}
+    router = Router(routes, built)
+    photo_ok = any(m in built and m.startswith(("gemini", "gemma")) for m in routes["perceive_photo"].models())
+    explain_ok = any(m in built for m in routes["explain"].models())
+    perceiver = RoutedPerceiver(router, load_prompt(settings.prompts_dir, "meal-perception"), settings.model_timeout_s,
+                                perception_check(knowledge))
+    explainer = RoutedExplainer(router, load_prompt(settings.prompts_dir, "meal-explanation"), settings.model_timeout_s)
+    screener = PromptGuard(settings.groq_api_key, injection, settings.injection_threshold) \
+        if injection and settings.groq_api_key else None
+    log.info("model routes: %s; injection screen: %s", router.describe(), injection or "off")
+    scrubber = build_scrubber(settings.pii_presidio, settings.pii_bengali_ner_model, knowledge.all_names())
+    flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, screener=screener,
+                         passages=load_passages(settings))
+    verifier: Verifier = demo if demo else SupabaseVerifier(settings.supabase_url, settings.jwt_audience)
+    table = router.describe()
+    model_names = {"perception": list(dict.fromkeys([table["perceive_photo"]["first"], *table["perceive_photo"]["fallbacks"]])),
+                   "explanation": list(dict.fromkeys([table["explain"]["first"], *table["explain"]["fallbacks"]]))}
+    model_names = {k: [m for m in v if m] for k, v in model_names.items()}
+    return Services(settings, knowledge, store, verifier, flow, demo=demo, accounts=accounts,
+                    models={"perception": photo_ok, "explanation": explain_ok}, model_names=model_names, router=router)
 
 
 def create_app(services: Services | None = None) -> FastAPI:
@@ -204,6 +272,8 @@ def create_app(services: Services | None = None) -> FastAPI:
             "storage": type(s.store).__name__, "demo_mode": s.demo is not None, "sign_in": s.accounts is not None, "tracing": tracing.enabled(),
             "models": s.models or {"perception": True, "explanation": True},
             "model_names": s.model_names or {},
+            "routes": s.router.describe() if s.router else None,
+            "route_health": s.router.health.status() if s.router else None,
         }
 
     @app.post("/v1/auth/login")
@@ -226,6 +296,44 @@ def create_app(services: Services | None = None) -> FastAPI:
         restored = await seed_persona(persona, s.store, s.knowledge, s.insights, s.flow)
         restored = await s.store.update_patient(restored.id, patient.language, None) or restored
         return await profile(restored, s)
+
+    @app.get("/v1/me/export")
+    async def export_data(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> JSONResponse:
+        """Everything HappyGut stores about this person, as one JSON file (transparency page, R3)."""
+        from dataclasses import asdict, is_dataclass  # noqa: PLC0415
+
+        def plain(x):
+            if hasattr(x, "model_dump"):
+                return x.model_dump(mode="json")
+            if is_dataclass(x):
+                return jsonable_encoder(asdict(x))
+            return jsonable_encoder(x)
+
+        data = {
+            "exported_at": datetime.now(UTC).isoformat(),
+            "is_synthetic": patient.is_synthetic,
+            "note": "Sample (simulated) data." if patient.is_synthetic else "Your HappyGut records.",
+            "profile": plain(patient),
+            "meal_checks": [plain(r) for r in await s.store.list_meal_checks(patient.id, limit=10_000)],
+            "diary": [plain(d) for d in await s.store.list_diary(patient.id)],
+            "stress_periods": [plain(x) for x in await s.store.list_stress_periods(patient.id)],
+            "medications": [plain(x) for x in await s.store.list_medications(patient.id)],
+            "appointments": [plain(x) for x in await s.store.list_appointments(patient.id)],
+            "weights": [{"day": d.isoformat(), "kg": kg} for d, kg in await s.store.list_weights(patient.id)],
+        }
+        name = f"happygut-export-{date.today().isoformat()}.json"
+        return JSONResponse(data, headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+    @app.delete("/v1/me/data", status_code=204)
+    async def delete_data(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> None:
+        """Delete this person's records: diary, meal checks, medicines, appointments, weights, periods.
+        The account stays so they can sign in again. Only the demo store supports it so far."""
+        if not isinstance(s.store, MemoryStore):
+            raise HTTPException(501, "not_supported_yet")
+        users = [u for u, p in s.store.patients.items() if p.id == patient.id]
+        s.store.clear_patient(patient.id)
+        for u in users:
+            s.store.patients[u] = patient
 
     @app.get("/v1/me")
     async def me(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:

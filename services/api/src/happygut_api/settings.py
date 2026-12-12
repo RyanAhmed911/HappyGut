@@ -27,8 +27,18 @@ class Settings(BaseSettings):
     # out (504) on the free tier in testing (2026-11-15). The meal-check target is a verdict in under 5 s.
     perception_model: str = "gemini-flash-lite-latest"
     perception_fallback_model: str = "gemini-flash-latest"
-    explanation_model: str = "gemini-flash-lite-latest"
+    explanation_model: str = "openai/gpt-oss-20b"  # Groq: passed 12 of 12 drafts as written; Flash-Lite 1 of 12 (evals/ROUTER.md §2)
     explanation_fallback_model: str = "openai/gpt-oss-120b"  # Groq
+    # Model router (router.py): each task has its own first model, fallbacks for failures and a stronger model
+    # for weak answers. False = the two fallback chains above, as before.
+    router: bool = True
+    text_model_en: str = "gemini-flash-lite-latest"  # typed meals in English (evals/ROUTER.md picks these two)
+    text_model_bn: str = "gemini-flash-lite-latest"  # typed meals in Bangla script
+    text_fallback_model: str = "openai/gpt-oss-20b"  # Groq: another provider, so a Google outage doesn't stop typed meals
+    strong_text_model: str = "openai/gpt-oss-120b"  # Groq: for a typed meal no fast model could read
+    backup_model: str = "gemma-4-31b-it"  # Google AI Studio, separate and larger free quota; reads photos too
+    injection_model: str = "meta-llama/llama-prompt-guard-2-86m"  # Groq classifier; empty = no injection screen
+    injection_threshold: float = 0.9
     # Configured names are checked against what the keys can use at start-up; unavailable ones are replaced.
     resolve_models: bool = True
     gemini_base_url: str = ""  # tests / proxies only
@@ -39,6 +49,8 @@ class Settings(BaseSettings):
     prompts_dir: Path = REPO_ROOT / "prompts" / "runtime"
     # Development only: load draft seeds too. Verdicts are then labelled as based on unreviewed knowledge.
     include_draft_seeds: bool = False
+    # Exact sentences from open-access papers in the explanation (R2, data/seeds/corpus). False = Rule Cards only.
+    rag: bool = True
 
     # PII
     pii_presidio: bool = False

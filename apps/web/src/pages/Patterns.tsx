@@ -92,6 +92,12 @@ export function Patterns() {
           </div>
         ) : (
           <>
+            {/* The two things to do with these links, where they can't be missed */}
+            <div className="mb-4 grid gap-2.5 sm:grid-cols-2 lg:col-span-12">
+              <ActionTile to="/patterns/story" icon={History} title={t("patterns.story_tile")} sub={t("patterns.story_tile_sub")} />
+              <ActionTile to="/patterns/test" icon={FlaskConical} title={t("patterns.test_tile")} sub={t("patterns.test_tile_sub")} />
+            </div>
+
             {/* Overview: what the diary says, her hunches against it, and the graph */}
             <Card className="mb-2 p-4 lg:col-span-12 lg:grid lg:grid-cols-12 lg:gap-6 lg:p-6">
               <div className="lg:col-span-5">
@@ -273,18 +279,26 @@ function Summary({ data, onSelect }: { data: PatternsData; onSelect: (factor: st
         </div>
       )}
 
-      <Link
-        to="/patterns/story"
-        className="mt-4 flex items-center gap-3 rounded-xl border border-brand/25 bg-brand-tint px-3.5 py-3 text-sm transition hover:border-brand/50"
-      >
-        <History className="h-5 w-5 shrink-0 text-brand" />
-        <span className="flex-1">
-          <span className="block font-semibold text-ink">{t("patterns.story_cta")}</span>
-          <span className="text-[13px] text-ink-soft">{t("patterns.story_cta_sub")}</span>
-        </span>
-        <span className="font-semibold text-brand">→</span>
-      </Link>
     </div>
+  );
+}
+
+/** A large link to one of the two follow-ups of this page: story mode and the 3-day food test. */
+function ActionTile({ to, icon: Icon, title, sub }: { to: string; icon: typeof History; title: string; sub: string }) {
+  return (
+    <Link
+      to={to}
+      className="flex items-center gap-3 rounded-xl border border-brand/25 bg-brand-tint px-4 py-3.5 transition hover:border-brand/50"
+    >
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-card text-brand">
+        <Icon className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold text-ink">{title}</span>
+        <span className="block text-[13px] leading-snug text-ink-soft">{sub}</span>
+      </span>
+      <span aria-hidden className="font-semibold text-brand">→</span>
+    </Link>
   );
 }
 

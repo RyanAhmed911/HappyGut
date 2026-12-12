@@ -36,11 +36,11 @@ def assert_read_only(tools, names):
 # ---------------------------------------------------------------- guidelines
 
 RULES = guidelines.load_rules()
-GUIDE = guidelines.build_server(RULES)
+GUIDE = guidelines.build_server(RULES, guidelines.load_passages())  # no embedder: keyword search for unseen queries
 
 
 def test_guidelines_tools_and_every_approved_card_is_served():
-    assert_read_only(tools_of(GUIDE), {"search_rules", "get_rule", "list_sources"})
+    assert_read_only(tools_of(GUIDE), {"search_rules", "get_rule", "list_sources", "search_passages"})
     assert len(RULES) == 25 and all(r.sources for r in RULES)
 
 
@@ -62,6 +62,14 @@ def test_list_sources_counts_rules_per_paper():
     sources = call(GUIDE, "list_sources").structured_content["sources"]
     assert sources and all(s["rules"] for s in sources)
     assert sum(1 for s in sources if s["has_quote"]) >= 5
+
+
+def test_search_passages_returns_exact_cited_paper_text():
+    r = call(GUIDE, "search_passages", {"query": "onion garlic fructans bloating", "limit": 3}).structured_content
+    assert r["method"] == "keyword" and len(r["passages"]) == 3
+    top = r["passages"][0]
+    assert top["id"].startswith("paper:PMC") and top["licence"].startswith("CC BY") and top["url"].startswith("https://")
+    assert any(w in " ".join(p["text"].lower() for p in r["passages"]) for w in ("fructan", "onion", "garlic"))
 
 
 # ---------------------------------------------------------------- evals

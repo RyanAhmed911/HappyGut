@@ -46,7 +46,7 @@ class FakeExplainer:
         self.error = error
         self.packets: list[dict] = []
 
-    async def explain(self, *, packet, lang, diagnosis):
+    async def explain(self, *, packet, lang, diagnosis, escalate=False, avoid=()):
         self.packets.append(packet)
         if self.error:
             raise self.error

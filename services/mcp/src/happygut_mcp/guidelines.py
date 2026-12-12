@@ -9,8 +9,10 @@ Tools
 - search_rules:  keyword search, filtered by component, diagnosis, state or condition
 - get_rule:      one Rule Card with its sources and exact quotes
 - list_sources:  every cited paper and how many rules rely on it
+- search_passages: passages from 30 open-access (CC BY) papers on IBD and diet, keyword + embedding search (R2)
 
-Search is keyword-based over the approved cards; it never paraphrases a source. No patient data.
+Rule search is keyword-based over the approved cards; passage search returns exact paper text with its citation and
+licence. Neither paraphrases a source. No patient data.
 
 Run
     happygut-guidelines                       # stdio
@@ -69,6 +71,24 @@ class RuleSearch(BaseModel):
     note: str = "Rules are inputs to the HappyGut verdict engine. They never label a food 'safe' and are not personal medical advice."
 
 
+class Passage(BaseModel):
+    id: str = Field(description="paper:<PMCID>#<n>")
+    rank: int
+    citation: str
+    doi: str = ""
+    licence: str
+    url: str
+    section: str
+    text: str = Field(description="Exact passage text (reference markers removed)")
+
+
+class PassageSearch(BaseModel):
+    query: str
+    method: str = Field(description="hybrid (keyword + embeddings) when the query could be embedded, else keyword")
+    passages: list[Passage]
+    note: str = "Exact text from open-access papers (CC BY). Research findings describe groups of people, not one person."
+
+
 class SourceSummary(BaseModel):
     key: str
     citation: str
@@ -110,7 +130,24 @@ def _matches(rule: Rule, words: list[str]) -> int:
     return sum(1 for w in words if w in text)
 
 
-def build_server(rules: list[Rule]) -> MCPServer:
+def _embedder():
+    """Embeds a free-form query with gemini-embedding-001 when GEMINI_API_KEY is set; None = keyword search only."""
+    key = os.environ.get("GEMINI_API_KEY", "")
+    if not key:
+        return None
+    import httpx  # noqa: PLC0415
+
+    def embed(text: str) -> list[float]:
+        r = httpx.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent",
+                       params={"key": key}, timeout=20,
+                       json={"content": {"parts": [{"text": text}]}, "taskType": "RETRIEVAL_QUERY", "outputDimensionality": 768})
+        r.raise_for_status()
+        return r.json()["embedding"]["values"]
+
+    return embed
+
+
+def build_server(rules: list[Rule], passages=None, embed=None) -> MCPServer:
     by_id = {r.id: r for r in rules}
     server = MCPServer(
         name="happygut-guidelines",
@@ -169,11 +206,41 @@ def build_server(rules: list[Rule]) -> MCPServer:
                 entry.has_quote = entry.has_quote or bool(s.quote.strip())
         return SourceList(sources=sorted(found.values(), key=lambda x: (-len(x.rules), x.key)))
 
+    @server.tool(annotations=READ_ONLY)
+    def search_passages(
+        query: str = Field(min_length=2, max_length=300, description="A question or topic, e.g. 'does coffee worsen ulcerative colitis'"),
+        limit: int = Field(default=5, ge=1, le=10),
+    ) -> PassageSearch:
+        """Search passages of open-access papers on IBD and diet. Quote them exactly, with the citation."""
+        if passages is None:
+            raise ToolError("the paper corpus is not built (happygut_pipelines.corpus)")
+        method = "hybrid"
+        try:
+            hits = passages.search(query, k=limit, method="hybrid", embed=embed)
+        except Exception:  # noqa: BLE001 — the embedding service failed: keyword search still answers
+            hits, method = passages.search(query, k=limit, method="keyword"), "keyword"
+        if embed is None and query not in passages.query_vectors:
+            method = "keyword"
+        out = []
+        for h in hits:
+            paper = passages.papers[h.pmcid]
+            out.append(Passage(id=h.id, rank=h.rank, citation=paper["citation"], doi=paper["doi"], licence=paper["licence"],
+                               url=paper["url"], section=h.section, text=h.text))
+        return PassageSearch(query=query, method=method, passages=out)
+
     return server
 
 
+def load_passages(seeds: Path = DEFAULT_SEEDS):
+    from happygut_pipelines.passages import Passages  # noqa: PLC0415
+
+    corpus = seeds / "corpus"
+    return Passages(corpus) if (corpus / "chunks.jsonl").exists() else None
+
+
 def main() -> None:
-    run(lambda: build_server(load_rules(include_drafts=os.environ.get("HAPPYGUT_INCLUDE_DRAFTS") == "1")), __doc__, 8101)
+    run(lambda: build_server(load_rules(include_drafts=os.environ.get("HAPPYGUT_INCLUDE_DRAFTS") == "1"), load_passages(),
+                             _embedder()), __doc__, 8101)
 
 
 if __name__ == "__main__":
