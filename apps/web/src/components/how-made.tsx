@@ -25,7 +25,12 @@ function provider(id: string): string {
   return id.startsWith("gemini") || id.startsWith("gemma") ? "Google AI Studio" : "Groq";
 }
 
-type Step = { icon: typeof Cog; title: string; detail: string; ai: boolean; extra?: string[] };
+type Step = { icon: typeof Cog; title: string; detail: string; ai: boolean; extra?: string[]; tokens?: number };
+
+/** Input + output tokens the providers reported over these routes (every model tried, including rewrites). */
+function tokens(routes: (RouteTrace | null | undefined)[]): number {
+  return routes.reduce((sum, r) => sum + (r?.tokens_in ?? 0) + (r?.tokens_out ?? 0), 0);
+}
 
 /** One line per model that was tried before the one that answered: "Gemini Flash-Lite: out of free quota". */
 function tried(route: RouteTrace | null | undefined, t: TFunction): string[] {
@@ -53,7 +58,7 @@ export function HowMade({ trace }: { trace: AnswerTrace }) {
   steps.push(p.method === "model"
     ? { icon: ScanSearch, title: t(`how.read_${trace.input}`), ai: true,
         detail: t(`how.role.${roleOf(p.route)}.${p.route?.task ?? "perceive_text_en"}`, { model: modelName(p.route?.model ?? p.model), provider: provider(p.route?.model ?? p.model) }),
-        extra: tried(p.route, t) }
+        extra: tried(p.route, t), tokens: tokens([p.route]) }
     : { icon: ScanSearch, title: t(`how.read_${trace.input}`), ai: false, detail: t("how.name_match"), extra: tried(p.route, t) });
   if (trace.screen) {
     steps.push({ icon: ShieldCheck, title: t("how.screen"), ai: true,
@@ -72,11 +77,12 @@ export function HowMade({ trace }: { trace: AnswerTrace }) {
   steps.push(e.source === "model"
     ? { icon: PenLine, title: t("how.explanation"), ai: true,
         detail: t(e.guard_retries > 0 ? "how.explain_escalated" : "how.explain_model", { model: modelName(last?.model ?? e.model), n: num(e.citations, lang) }),
-        extra: [...e.routes.flatMap((r) => tried(r, t)), ...rejected] }
+        extra: [...e.routes.flatMap((r) => tried(r, t)), ...rejected], tokens: tokens(e.routes) }
     : { icon: PenLine, title: t("how.explanation"), ai: false, detail: t("how.explain_template"),
         extra: [...e.routes.flatMap((r) => tried(r, t)), ...rejected] });
 
   const aiSteps = steps.filter((s) => s.ai).length;
+  const totalTokens = steps.reduce((sum, s) => sum + (s.tokens ?? 0), 0);
   return (
     <div className="rounded-2xl border border-line bg-card px-4 py-3">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
@@ -103,9 +109,11 @@ export function HowMade({ trace }: { trace: AnswerTrace }) {
                 </p>
                 <p className="text-ink-soft">{s.detail}</p>
                 {s.extra?.map((x, j) => <p key={j} className="text-xs text-ink-faint">{x}</p>)}
+                {s.tokens ? <p className="text-xs text-ink-faint">{t("how.tokens", { n: num(s.tokens, lang) })}</p> : null}
               </div>
             </li>
           ))}
+          {totalTokens > 0 && <li className="text-xs text-ink-faint">{t("how.tokens_total", { n: num(totalTokens, lang) })}</li>}
         </ol>
       )}
     </div>

@@ -1,4 +1,4 @@
-import { Ban, BookOpen, Cpu, Download, Eye, FileText, Globe, Languages, Lock, MessageCircleQuestion, PenLine, ScanSearch, ShieldCheck, TrendingUp } from "lucide-react";
+import { Ban, BookOpen, Coins, Cpu, Download, Eye, FileText, Globe, Languages, Lock, MessageCircleQuestion, PenLine, ScanSearch, ShieldAlert, ShieldCheck, TrendingUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -82,6 +82,30 @@ export function AboutAi() {
         ))}
       </div>
       <p className="mt-2 text-xs text-ink-faint">{t("aipage.measured_note", { date: card.dates.router })}</p>
+
+      {(card.red_team || card.tokens) && (
+        <>
+          <SectionTitle>{t("aipage.tested_title")}</SectionTitle>
+          <Card>
+            <ul className="space-y-2 text-sm text-ink-soft">
+              {card.red_team && (
+                <li className="flex gap-2"><ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                  {t("aipage.tested_redteam", { n: n(card.red_team.attacks), first: n(card.red_team.first), latest: n(card.red_team.latest) })}</li>
+              )}
+              {card.tokens && (
+                <li className="flex gap-2"><Coins className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                  {t("aipage.tested_tokens", { meal: n(card.tokens.meal_median), free: n(card.tokens.meal_no_model), meals: n(card.tokens.meals),
+                    ask: n(card.tokens.ask_median ?? 0) })}</li>
+              )}
+              {card.tokens?.knowledge_base ? (
+                <li className="flex gap-2"><Cpu className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                  {t("aipage.tested_kb", { kb: n(card.tokens.knowledge_base) })}</li>
+              ) : null}
+              <li className="flex gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{t("aipage.tested_gate")}</li>
+            </ul>
+          </Card>
+        </>
+      )}
 
       <SectionTitle>{t("aipage.fair_title")}</SectionTitle>
       <Card>

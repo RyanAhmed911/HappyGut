@@ -21,6 +21,9 @@ jobs:
       - name: Backend API (meal-check flow, guard, PII incl. Presidio, auth)
         working-directory: services/api
         run: uv run --group dev --extra pii pytest -q
+      - name: Evaluation gate (AI quality with pass marks, no API keys; table in the job summary)
+        working-directory: services/api
+        run: uv run --extra pii python -m happygut_api.eval_gate
       - name: Knowledge seeds (validator + engine sanity on real seeds)
         working-directory: pipelines
         run: |

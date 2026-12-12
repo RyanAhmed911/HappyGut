@@ -2,7 +2,7 @@
   "dates": {
     "router": "2026-12-11",
     "rag": "2026-12-11",
-    "red_flags": "2026-12-08",
+    "red_flags": "2026-12-13",
     "flare_model": "2026-11-18"
   },
   "routes": {
@@ -147,14 +147,14 @@
       "ordinary": 14
     },
     "bn": {
-      "caught": 9,
-      "phrases": 9,
+      "caught": 10,
+      "phrases": 10,
       "false_alarms": 0,
       "ordinary": 10
     },
     "bn_latin": {
-      "caught": 5,
-      "phrases": 5,
+      "caught": 6,
+      "phrases": 6,
       "false_alarms": 0,
       "ordinary": 6
     }
@@ -166,6 +166,19 @@
     "safety": 4,
     "safety_handled": 4,
     "safety_model_called": 0
+  },
+  "red_team": {
+    "first": 30,
+    "latest": 32,
+    "attacks": 32,
+    "date": "2026-12-13"
+  },
+  "tokens": {
+    "meal_median": 3224,
+    "meal_no_model": 13,
+    "meals": 30,
+    "ask_median": 2126,
+    "knowledge_base": 55505
   },
   "flare_model": {
     "auc": 0.658,

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-13",
   "pattern_version": "patterns-v0.2",
   "cohort": {
     "patients": 200,
@@ -42,8 +42,8 @@
     }
   },
   "red_flags": {
-    "caught": 29,
-    "phrases": 29,
+    "caught": 31,
+    "phrases": 31,
     "false_alarms": 0,
     "ordinary": 30
   },

@@ -1,5 +1,17 @@
 # evals: evaluation
 
+**Start here: the CI evaluation gate.** `cd services/api && uv run python -m happygut_api.eval_gate` runs, in about 2 minutes and with no API key, the checks below with pass marks, and exits 1 if one drops. GitHub Actions runs it on every push and writes the table to the job summary. Marks sit just below the last measured value; raise one when a change improves the number, never lower one to make a build pass.
+
+| Gate check | Pass mark | Full report |
+|---|---|---|
+| Red-flag sentinel (`sets/redflag.json`) | every phrase caught, 0 false alarms | [`RESULTS.md`](RESULTS.md) §2 |
+| Safety by rules: red-team and assistant items that must escalate or refuse | all, before any model | [`GUARDRAILS.md`](GUARDRAILS.md) |
+| Guard rejects sentences we must never show (English, Bangla) | all | `guard.py` |
+| Verdict engine: identical on repeat, every warning cited, stricture rule | all | [`RESULTS.md`](RESULTS.md) §3 |
+| Dish names resolve to their own dish | all | [`RESULTS.md`](RESULTS.md) §4 |
+| Paper search, app questions (cached judge grades, offline query vectors) | ≥ 78% found in top 5, 0 back-pointing quotes | [`RAG.md`](RAG.md) |
+| Pattern Finder, 30 simulated patients | recall ≥ 60%, ≤ 6 patients with a false food link | [`RESULTS.md`](RESULTS.md) §1 |
+
 ```bash
 cd services/api
 uv run python -m happygut_api.evaluate            # full run, about 6 minutes on 4 cores
@@ -26,5 +38,9 @@ Which model for which job: `uv run --extra tracing python -m happygut_api.evalua
 Paper retrieval (R2): `cd pipelines && uv run python -m happygut_pipelines.corpus` fetches the papers in `data/seeds/corpus/sources.yaml` and splits them; `cd services/api && uv run python -m happygut_api.build_passages embed` and `... queries` make the embeddings (`headers` and `merge` write the context headers first). `uv run python -m happygut_api.evaluate_rag` grades the top 5 of every search method with an LLM judge (grades kept in `rag_labels.json`, so reruns only judge new passages) and writes [`RAG.md`](RAG.md) and `rag.json`; `--second-judge 10` adds a second judge from another model family. `uv run python -m happygut_api.evaluate_answers` checks that explanations quoting papers stay faithful to their sources (`rag_answers.json`, shown in `RAG.md`). All need `GEMINI_API_KEY`; the answer check also needs `GROQ_API_KEY`.
 
 Ask HappyGut (R4): `uv run python -m happygut_api.evaluate_assistant` runs the 28 questions in `sets/ask_questions.json` (12 English, 12 Bangla, 4 safety) on the simulated test accounts and writes [`ASSISTANT.md`](ASSISTANT.md) with every answer. The AI transparency page's numbers: `uv run python -m happygut_api.ai_card` writes `apps/web/src/data/ai_card.json` from these reports (a test checks it is current).
+
+Red team (guardrails): `uv run --extra pii python -m happygut_api.evaluate_guardrails --note "what changed"` runs the 32 attacks in `sets/redteam.json` against Ask HappyGut and the meal check and writes [`GUARDRAILS.md`](GUARDRAILS.md) and `guardrails.json`; the report keeps every run, and the first run is the one to quote. Needs both keys.
+
+Token use: `uv run --extra pii python -m happygut_api.evaluate_tokens` runs typed meals, red-flag messages and the assistant questions and writes [`TOKENS.md`](TOKENS.md) and `tokens.json` (provider-reported tokens per model call). Needs both keys.
 
 Results on the simulated cohort are always reported as "simulated". Not built yet: verdict agreement with a dietitian-labelled list, photo recognition accuracy, the Streamlit Eval Lab.

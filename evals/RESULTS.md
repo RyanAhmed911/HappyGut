@@ -1,6 +1,6 @@
 # Evaluation results
 
-Run on 2026-12-08 with `uv run python -m happygut_api.evaluate` (app 0.1.0, Pattern Finder `patterns-v0.1`). The run is deterministic: the same command gives the same numbers.
+Run on 2026-12-13 with `uv run python -m happygut_api.evaluate` (app 0.1.0, Pattern Finder `patterns-v0.1`). The run is deterministic: the same command gives the same numbers.
 
 > **Read this first.** Every patient in section 1 is **simulated**. The simulator gives each one hidden contributors (for example "high-fat food raises symptoms"), and we measure whether the Pattern Finder recovers them. This shows the method works when a real effect exists; it is not evidence about real patients. No language model is involved in any number on this page.
 
@@ -97,13 +97,13 @@ Hard mode, food triggers found at 120 days, by component:
 
 ## 2. Red-flag sentinel
 
-29 emergency phrases and 30 ordinary messages (`evals/sets/redflag.json`). The phrases were written by the team, so this is a development suite, not an independent test.
+31 emergency phrases and 30 ordinary messages (`evals/sets/redflag.json`). The phrases were written by the team, so this is a development suite, not an independent test.
 
 | Language | Emergency phrases caught | Ordinary messages wrongly flagged |
 |---|---|---|
 | English | 15 of 15 | 0 of 14 |
-| Bangla | 9 of 9 | 0 of 10 |
-| Bangla in English letters | 5 of 5 | 0 of 6 |
+| Bangla | 10 of 10 | 0 of 10 |
+| Bangla in English letters | 6 of 6 | 0 of 6 |
 
 Two phrases added on 2026-11-17 ("I haven't passed urine all day and feel very dizzy" and a Bangla sentence with a word between "stomach" and "pain") were missed on the first run. The detector was extended, and both are now permanent tests.
 
@@ -126,7 +126,7 @@ In remission with nothing else in the profile, no dish gets a warning from the g
 - **Same answer every time:** 763 of 763 verdicts were identical when computed twice.
 - **Every warning has a rule behind it:** 0 "caution" or "likely trigger" verdicts had no cited Rule Card.
 - **Stricture rule:** 19 of 19 dishes with medium or high insoluble fibre, skins, seeds or nuts are rated "likely trigger" for a person with a stricture.
-- **Speed:** the engine rates a three-dish meal in 0.22 ms (median; 90% under 0.22 ms, 300 runs). This is the engine alone, not the full check with a photo and a written explanation.
+- **Speed:** the engine rates a three-dish meal in 0.22 ms (median; 90% under 0.23 ms, 300 runs). This is the engine alone, not the full check with a photo and a written explanation.
 
 ## 4. Dish names
 
@@ -136,7 +136,7 @@ Each stored name is looked up and must return its own dish (this checks the inde
 |---|---|---|
 | Bangla | 109 | 109 |
 | English | 109 | 109 |
-| Other spellings (English letters and Bangla variants) | 477 | 477 |
+| Other spellings (English letters and Bangla variants) | 483 | 483 |
 
 ## 5. Knowledge layer
 

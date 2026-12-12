@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Protocol
 
 from happygut_engine import DishEvidence, RuleCard
-from happygut_pipelines.graph import MemoryGraph, RuleRef
+from happygut_pipelines.graph import MemoryGraph, RuleRef, normalise_name
 
 MIN_RESOLUTION_SCORE = 0.45
 
@@ -44,6 +44,14 @@ class MemoryKnowledge:
         self.reviewed_only = reviewed_only
         self._refs = {r.ref.id: r.ref for r in graph.rules}
         self._pool = {d.id: d.to_evidence() for d in graph.dishes.values()}
+        # Every name and alias, normalised, for the exact-name path that lets a typed meal skip the model.
+        # A name shared by two dishes is ambiguous and is left to the model.
+        owners: dict[str, set[str]] = {}
+        for d in graph.dishes.values():
+            for n in (d.name_en, d.name_bn, *d.aliases):
+                if n and n.strip():
+                    owners.setdefault(normalise_name(n.strip(" .!?")), set()).add(d.id)
+        self._exact = {n: next(iter(ids)) for n, ids in owners.items() if len(ids) == 1}
 
     @classmethod
     def from_seeds(cls, seeds_dir: Path, include_drafts: bool = False) -> "MemoryKnowledge":
@@ -63,6 +71,14 @@ class MemoryKnowledge:
         if best is None or best.score < MIN_RESOLUTION_SCORE:
             return None
         return Resolution(best.dish_id, best.name_en, best.name_bn, best.matched_name, best.score)
+
+    def exact(self, name: str) -> Resolution | None:
+        """The dish whose name or alias is exactly ``name`` (case, spacing and end punctuation ignored), else None."""
+        dish_id = self._exact.get(normalise_name(name.strip(" .!?")))
+        if dish_id is None:
+            return None
+        d = self.graph.dishes[dish_id]
+        return Resolution(d.id, d.name_en, d.name_bn, name, 1.0)
 
     def evidence(self, dish_id: str, perception_confidence: float, resolution_confidence: float) -> DishEvidence:
         return self.graph.dishes[dish_id].to_evidence(perception_confidence, resolution_confidence)

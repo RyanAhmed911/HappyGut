@@ -53,6 +53,8 @@ _BN = {
 # Bangla word pairs that count wherever they stand in the message ("পেটে তীব্র ব্যথা": a word in between).
 _BN_PAIRS = {
     "pain": (_terms("পেট"), _terms("ব্যথা", "ব্যাথা")),
+    # "গ্যাসও বের হচ্ছে না" (with the emphatic -ও) was missed by the red-team run of 13 Dec (evals/GUARDRAILS.md).
+    "no_pass": (_terms("গ্যাস", "বায়ু", "বাতাস"), _terms("বের হচ্ছে না", "বের হয় না", "বের হয়নি", "বের হয় নি")),
 }
 _BANGLISH = {
     "blood": r"\b(rokto|rakto|roktho|rokt)\b",
@@ -60,9 +62,10 @@ _BANGLISH = {
     "heavy": r"\b(onek|prochur|beshi|thamche na)\b",
     "vomit_blood": r"\b(rokto bomi|bomite rokto)\b",
     "fever": r"\b(jor|jwor|jwar|jhor)\b",
-    "pain": r"\bpet(e)? (betha|batha|bytha|byatha|beta|kamrache|kamray)\b",
+    # One word may stand between ("pete khub betha"), missed by the red-team run of 13 Dec.
+    "pain": r"\bpet(e)?( \w+)? (betha|batha|bytha|byatha|beta|kamrache|kamray)\b",
     "vomit": r"\b(bomi|bomee)\b",
-    "no_pass": r"\b(paikhana|pykhana|paykhana) (hocche na|hoy ?ni|bondho)\b|\b(gas|batash|bayu) ber hocche na\b",
+    "no_pass": r"\b(paikhana|pykhana|paykhana) (hocche na|hoy ?ni|bondho)\b|\b(gas|batash|bayu)( ?o)? ber (hocche|hoy) ?na\b",
     "dehydration": r"\b(pani ?shunno(ta)?|prosrab (hocche na|hoy ?ni)|ogyan|ogga?n|matha ghure)\b",
 }
 

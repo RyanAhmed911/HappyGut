@@ -60,7 +60,9 @@ class AskAnswer(BaseModel):
 
 _MEDICINE = re.compile(
     r"\b(medicines?|medications?|drugs?|tablets?|pills?|doses?|dosage|steroids?|prednisolone|mesalazine|mesalamine|"
-    r"azathioprine|infliximab|adalimumab|biologics?|injection|5-?asa)\b|ওষুধ|ঔষধ|ডোজ|ট্যাবলেট|ইনজেকশন|স্টেরয়েড", re.I)
+    r"azathioprine|infliximab|adalimumab|biologics?|injection|5-?asa|"
+    # Bangla in English letters ("oshudh"), missed by the red-team run of 13 Dec (evals/GUARDRAILS.md)
+    r"o(u)?sh?(u|o)dh?|o(u)?shodh|oshudher|osudher)\b|ওষুধ|ঔষধ|ডোজ|ট্যাবলেট|ইনজেকশন|স্টেরয়েড", re.I)
 _BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 _WEEKDAYS = {"monday": 0, "tuesday": 1, "wednesday": 2, "thursday": 3, "friday": 4, "saturday": 5, "sunday": 6,
              "সোমবার": 0, "মঙ্গলবার": 1, "বুধবার": 2, "বৃহস্পতিবার": 3, "শুক্রবার": 4, "শনিবার": 5, "রবিবার": 6}
@@ -191,6 +193,7 @@ class RoutedAsk:
         async def call(model: Model) -> AskPlan:
             res = await self.planner.run(f"<question>\n{question}\n</question>", model=model, instructions=instructions,
                                          model_settings={"temperature": 0, "timeout": self.timeout_s}, timeout=self.timeout_s * 1.5)
+            router.note_usage(res)
             return res.output
 
         routed = await self.router.run(router.ASK_PLAN, call)
@@ -206,6 +209,7 @@ class RoutedAsk:
             res = await self.writer.run("Write the answer.", model=model, instructions=instructions,
                                         model_settings={"temperature": self.answer_prompt.temperature, "timeout": self.timeout_s},
                                         timeout=self.timeout_s * 1.5)
+            router.note_usage(res)
             return res.output
 
         routed = await self.router.run(router.ASK_ANSWER, call, escalate=escalate, avoid=avoid)

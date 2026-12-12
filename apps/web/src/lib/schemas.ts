@@ -70,11 +70,15 @@ const RouteAttempt = z.object({
   outcome: z.string(),
   reason: z.string(),
   ms: z.number(),
+  tokens_in: z.number().optional(),
+  tokens_out: z.number().optional(),
 });
 const RouteTrace = z.object({
   task: z.string(),
   model: z.string(),
   weak: z.string().nullable(),
+  tokens_in: z.number().optional(),
+  tokens_out: z.number().optional(),
   attempts: z.array(RouteAttempt),
 });
 export type RouteTrace = z.infer<typeof RouteTrace>;

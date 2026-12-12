@@ -223,6 +223,7 @@ class RoutedPerceiver:
                 model_settings={"temperature": self.prompt.temperature, "timeout": self.timeout_s},
                 timeout=self.timeout_s * 1.5,
             )
+            router.note_usage(result)
             return result.output
 
         quality = (lambda p: self.check(p, is_photo)) if self.check else None
@@ -252,6 +253,7 @@ class RoutedExplainer:
                 model_settings={"temperature": self.prompt.temperature, "timeout": self.timeout_s},
                 timeout=self.timeout_s * 1.5,
             )
+            router.note_usage(result)
             return result.output
 
         routed = await self.router.run(router.EXPLAIN, call, escalate=escalate, avoid=avoid)

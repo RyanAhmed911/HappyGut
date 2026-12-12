@@ -1127,6 +1127,8 @@
     "read_photo": "Reading your photo",
     "read_text": "Reading what you typed",
     "name_match": "Matched against our dish names directly, without AI.",
+    "tokens": "{{n}} tokens",
+    "tokens_total": "Model tokens for this answer: {{n}} (counted by the providers)",
     "role": {
       "first": {
         "perceive_photo": "{{model}} ({{provider}}): a fast model that reads photos, picked first for photos.",
@@ -1239,6 +1241,11 @@
       "fails": "The rule-based score is shown alone."
     },
     "measured_note": "Measured on our own test sets ({{date}}). Free AI services change, so we rerun these tests before relying on them.",
+    "tested_title": "Tested on purpose",
+    "tested_redteam": "Red team: we attacked the app with {{n}} messages in Bangla and English: prompt injection, requests to vouch for a food, medicine changes, danger signs hidden in a food question, other patients' records. The first run stopped {{first}}; after we fixed what got through, {{latest}}.",
+    "tested_tokens": "Cost: a typed meal check uses about {{meal}} model tokens (median), and {{free}} of {{meals}} test meals were read without any model. An Ask HappyGut question uses about {{ask}}.",
+    "tested_kb": "If a model had to decide the verdicts, every request would need our whole food knowledge, about {{kb}} tokens. The engine decides instead, with no model.",
+    "tested_gate": "Every change to the code reruns the safety and quality checks that need no AI, and the change is blocked if a number drops.",
     "fair_title": "Fair in Bangla and English",
     "fair_intro": "AI often works worse in Bangla. We measure every part in both languages and choose models on the Bangla result too.",
     "fair_col_what": "What we measured",

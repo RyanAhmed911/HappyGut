@@ -250,7 +250,7 @@ def test_meal_check_records_the_route(knowledge, store, issuer):
     services = Services(settings, knowledge, store, SupabaseVerifier(SUPABASE_URL, jwks_client=issuer.jwks_client()), flow,
                         router=r)
     with TestClient(create_app(services)) as c:
-        body = c.post("/v1/meal-checks", data={"text": "kacchi biryani"}, headers=auth(issuer)).text
+        body = c.post("/v1/meal-checks", data={"text": "we had kacchi biryani"}, headers=auth(issuer)).text
         health = c.get("/v1/health").json()
     evts = dict(events(body))
     trace = evts["explanation"]["trace"]
@@ -275,3 +275,46 @@ def test_meal_check_records_the_route(knowledge, store, issuer):
 def test_prompt_guard_failure_is_skipped():
     guard = PromptGuard("key", url="http://127.0.0.1:9/never", timeout_s=0.5)
     assert run(guard.screen("two singara and tea")) is None
+
+
+# ---------------------------------------------------------------- token counting
+
+
+class _Usage:
+    def __init__(self, i: int, o: int):
+        self.input_tokens, self.output_tokens = i, o
+
+
+class _Result:
+    def __init__(self, i: int, o: int):
+        self._u = _Usage(i, o)
+
+    def usage(self):
+        return self._u
+
+
+def test_router_records_tokens_per_attempt_and_in_total():
+    from happygut_api.router import note_usage
+
+    async def call(model):
+        note_usage(_Result(*model))
+        return model
+
+    r = Router({EXPLAIN: Route("a", (), ("b",))}, {"a": (100, 20), "b": (300, 50)})
+    routed = asyncio.run(r.run(EXPLAIN, call, quality=lambda out: "weak" if out == (100, 20) else None))
+    trace = routed.trace()
+    assert [(a["model"], a["tokens_in"], a["tokens_out"]) for a in trace["attempts"]] == [("a", 100, 20), ("b", 300, 50)]
+    assert (trace["tokens_in"], trace["tokens_out"]) == (400, 70)  # the weak first answer still cost tokens
+
+
+def test_note_usage_outside_a_route_or_without_usage_is_harmless():
+    from happygut_api.router import note_usage
+
+    note_usage(_Result(5, 5))  # no attempt in progress
+
+    async def call(model):
+        note_usage(object())  # a fake without usage(): counted as 0
+        return "ok"
+
+    routed = asyncio.run(Router({EXPLAIN: Route("a")}, {"a": 1}).run(EXPLAIN, call))
+    assert routed.trace()["tokens_in"] == 0

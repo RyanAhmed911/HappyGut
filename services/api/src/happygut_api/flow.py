@@ -132,6 +132,10 @@ class MealCheckFlow:
 
     async def perceive(self, s: State) -> State:
         text = s.get("scrubbed")
+        if s.get("image") is None and text and (local := self._exact_names(text)) is not None:
+            # Every part of the typed meal is exactly a known dish name: no model needed to read it (token saving).
+            return {"perception": local, "perception_model": "none", "perception_prompt": "none",
+                    "perception_route": None, "screen": None}
         screening = asyncio.create_task(self.screener.screen(text)) if self.screener and text else None
         try:
             run = await self.perceiver.perceive(text=text, image=s.get("image"), lang=s["lang"])
@@ -142,6 +146,21 @@ class MealCheckFlow:
             return update
         return {"perception": run.output, "perception_model": run.model, "perception_prompt": run.prompt,
                 "perception_route": run.route, "screen": await _screen_result(screening)}
+
+    def _exact_names(self, text: str) -> Perception | None:
+        """A Perception when every part of the text (split on commas, "and", "ও", "আর"…) is exactly one dish's name
+        or alias; None when any part isn't, so anything less certain still goes to the model."""
+        exact = getattr(self.knowledge, "exact", None)
+        if exact is None:
+            return None
+        parts = [p.strip() for p in _SPLIT.split(text) if p and p.strip()]
+        if not parts or len(parts) > 12:
+            return None
+        found = [exact(p) for p in parts]
+        if any(r is None for r in found):
+            return None
+        items = [PerceivedItem(name_en=r.name_en, name_bn=r.name_bn or None, confidence=1.0) for r in found]
+        return Perception(is_food=True, items=items)
 
     async def _without_model(self, s: State, exc: Exception) -> State:
         route = {"task": exc.task, "model": "none", "weak": None, "attempts": [a.as_dict() for a in exc.attempts]} \

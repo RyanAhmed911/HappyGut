@@ -18,6 +18,7 @@ import logging
 import re
 import time
 from collections.abc import Awaitable, Callable
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Generic, TypeVar
@@ -41,6 +42,24 @@ _BANGLA = re.compile(r"[ঀ-৿]")
 _LATIN = re.compile(r"[A-Za-z]")
 
 
+# Tokens used by the model call that is running now. A call reports its run's usage with note_usage(), and the
+# router copies it onto that attempt, so every trace says how many tokens each model call took.
+_tokens: ContextVar[list[int] | None] = ContextVar("happygut_tokens", default=None)
+
+
+def note_usage(result: object) -> None:
+    """Record a Pydantic-AI run's token usage (input, output) for the attempt in progress. Safe outside the router."""
+    box = _tokens.get()
+    if box is None:
+        return
+    try:
+        u = result.usage()  # type: ignore[attr-defined]
+    except Exception:  # an output without usage (a test fake) counts as unmeasured
+        return
+    box[0] += int(getattr(u, "input_tokens", 0) or 0)
+    box[1] += int(getattr(u, "output_tokens", 0) or 0)
+
+
 @dataclass(frozen=True)
 class Route:
     first: str
@@ -58,9 +77,12 @@ class Attempt:
     outcome: str  # ok | weak | error | skipped
     reason: str = ""  # weak: why; error: kind (quota, overloaded, timeout, output, other); skipped: cooling
     ms: int = 0
+    tokens_in: int = 0  # 0 when the provider reported no usage (or the call failed before answering)
+    tokens_out: int = 0
 
     def as_dict(self) -> dict:
-        return {"model": self.model, "role": self.role, "outcome": self.outcome, "reason": self.reason, "ms": self.ms}
+        return {"model": self.model, "role": self.role, "outcome": self.outcome, "reason": self.reason, "ms": self.ms,
+                "tokens_in": self.tokens_in, "tokens_out": self.tokens_out}
 
 
 @dataclass
@@ -71,8 +93,13 @@ class Routed(Generic[T]):
     attempts: list[Attempt]
     weak: str | None = None  # set when every model's answer was weak and the best one is returned anyway
 
+    def tokens(self) -> tuple[int, int]:
+        """Input and output tokens over every attempt, including weak answers and failed calls that reported usage."""
+        return sum(a.tokens_in for a in self.attempts), sum(a.tokens_out for a in self.attempts)
+
     def trace(self) -> dict:
-        return {"task": self.task, "model": self.model, "weak": self.weak,
+        tin, tout = self.tokens()
+        return {"task": self.task, "model": self.model, "weak": self.weak, "tokens_in": tin, "tokens_out": tout,
                 "attempts": [a.as_dict() for a in self.attempts]}
 
 
@@ -204,18 +231,22 @@ class Router:
                 attempts.append(Attempt(name, role, "skipped", "cooling"))
                 return None
             started = time.perf_counter()
+            box = [0, 0]
+            token = _tokens.set(box)
             try:
                 out = await call(self.models[name])
             except Exception as exc:  # any failure moves on to the next model
                 kind = self.health.failed(name, exc)
-                attempts.append(Attempt(name, role, "error", kind, round((time.perf_counter() - started) * 1000)))
+                attempts.append(Attempt(name, role, "error", kind, round((time.perf_counter() - started) * 1000), *box))
                 errors.append(exc)
                 log.info("route %s: %s failed (%s)", task, name, kind)
                 return None
+            finally:
+                _tokens.reset(token)
             ms = round((time.perf_counter() - started) * 1000)
             weak = quality(out) if quality else None
             self.health.record(name, "weak" if weak else "ok")
-            attempts.append(Attempt(name, role, "weak" if weak else "ok", weak or "", ms))
+            attempts.append(Attempt(name, role, "weak" if weak else "ok", weak or "", ms, *box))
             return out, weak
 
         primary = [] if escalate else [(r.first, "first"), *((m, "fallback") for m in r.fallbacks)]

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-13",
   "version": "0.1.0",
   "pattern_version": "patterns-v0.1",
   "simulated_cohort": true,
@@ -266,14 +266,14 @@
         "false_alarms": 0
       },
       "bn": {
-        "phrases": 9,
-        "caught": 9,
+        "phrases": 10,
+        "caught": 10,
         "ordinary_messages": 10,
         "false_alarms": 0
       },
       "bn_latin": {
-        "phrases": 5,
-        "caught": 5,
+        "phrases": 6,
+        "caught": 6,
         "ordinary_messages": 6,
         "false_alarms": 0
       }
@@ -281,8 +281,8 @@
     "missed": [],
     "false_alarms": [],
     "wrong_category": [],
-    "phrases": 29,
-    "caught": 29,
+    "phrases": 31,
+    "caught": 31,
     "ordinary_messages": 30
   },
   "verdicts": {
@@ -340,8 +340,8 @@
       "wrong": []
     },
     "spellings": {
-      "names": 477,
-      "resolved_to_own_dish": 477,
+      "names": 483,
+      "resolved_to_own_dish": 483,
       "wrong": []
     }
   },
@@ -349,7 +349,7 @@
     "runs": 300,
     "dishes_per_meal": 3,
     "p50_ms": 0.22,
-    "p90_ms": 0.22
+    "p90_ms": 0.23
   },
   "knowledge": {
     "dishes": 109,

@@ -118,7 +118,7 @@ def test_unknown_dish_is_not_sure_with_question(make_client, issuer):
 
 def test_low_confidence_photo_is_not_sure(make_client, issuer):
     with make_client(FakePerceiver(perception(("kacchi biryani", 0.3), question="Is this beef or mutton?"))) as c:
-        evts = dict(events(c.post("/v1/meal-checks", data={"text": "kacchi"}, headers=auth(issuer)).text))
+        evts = dict(events(c.post("/v1/meal-checks", data={"text": "I think it was kacchi"}, headers=auth(issuer)).text))
     assert evts["verdict"]["verdict"] == "not_sure"
     assert evts["verdict"]["clarifying_question"] == "Is this beef or mutton?"
 
@@ -160,3 +160,26 @@ def test_get_and_feedback(make_client, issuer):
         assert c.get(f"/v1/meal-checks/{mid}", headers=auth(issuer, "user-calm")).status_code == 404  # other patient
         assert c.post(f"/v1/meal-checks/{mid}/feedback", json={"answer": "right"}, headers=auth(issuer)).status_code == 201
         assert c.post(f"/v1/meal-checks/{mid}/feedback", json={"answer": "maybe"}, headers=auth(issuer)).status_code == 422
+
+
+def test_exact_dish_names_skip_the_model(make_client, issuer):
+    """Typed meals made only of known dish names are read locally: no perception call, no tokens."""
+    from conftest import FakePerceiver
+
+    perceiver = FakePerceiver(error=RuntimeError("the model must not be called"))
+    with make_client(perceiver=perceiver) as c:
+        r = c.post("/v1/meal-checks", data={"text": "Kacchi biryani, lassi and dal"}, headers=auth(issuer))
+    evts = dict(events(r.text))
+    assert [d["dish_id"] for d in evts["dishes"]["dishes"]] == ["dish.kacchi_biryani", "dish.lassi", "dish.masoor_dal"]
+    assert perceiver.calls == []
+    assert evts["explanation"]["trace"]["perception"]["method"] == "name_match"
+
+
+def test_anything_beyond_dish_names_still_goes_to_the_model(make_client, issuer):
+    from conftest import FakePerceiver, perception
+
+    perceiver = FakePerceiver(perception(("Kacchi biryani", 0.9)))
+    with make_client(perceiver=perceiver) as c:
+        c.post("/v1/meal-checks", data={"text": "I had kacchi for lunch"}, headers=auth(issuer))
+        c.post("/v1/meal-checks", data={"text": "কাচ্চি আর লাচ্ছি"}, headers=auth(issuer))
+    assert len(perceiver.calls) == 1  # the sentence went to the model; the two Bangla names did not
