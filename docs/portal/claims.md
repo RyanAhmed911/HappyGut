@@ -1,0 +1,75 @@
+# Claims list for the finals (15 Dec)
+
+Every number we say on stage or put on a slide, with the file it comes from and the command that reproduces it. **Nothing goes on a slide without a row here.** If a number changes, change it here first.
+
+Owner: Nusayba (stream D). Drafted 11 Dec from the repo; re-check each row after the final merge on 12 Dec.
+
+**Reading rule.** "Simulated" numbers come from patients we generated with a known hidden truth. They show the method recovers a real effect on data with known answers. They are **not** evidence about real patients, and the slide must say "simulated".
+
+## The app's method (simulated cohort)
+
+| # | Claim (as said on stage) | Number | Source file | Reproduce |
+|---|---|---|---|---|
+| C1 | We tested the Pattern Finder on 200 simulated patients, 120 days each, built from our 109 real dishes | 200 × 120 days | `evals/RESULTS.md` §1 | `cd services/api; uv run python -m happygut_api.evaluate` |
+| C2 | With realistic diary mistakes, the app's version (v0.2) finds 39% of hidden food triggers after 120 days; the older version found 14% | 67 of 173 vs 24 of 173 | `evals/RESULTS.md` §1c; `evals/MISTAKES.md` §1, last row | same; and `uv run python -m happygut_api.evaluate_mistakes` |
+| C3 | …with 15 false food links across 15 of 200 patients | 15 (15) | `evals/RESULTS.md` §1c | same |
+| C4 | On a clean diary it finds 54% (93 of 173) | 54%, 95% interval 46–62% | `evals/MISTAKES.md` §1 | `evaluate_mistakes` |
+| C5 | The diary mistakes that cost most: forgotten dishes and plainer food after a bad day (93 → 76 each), then portions logged wrong (→ 79) | 76, 76, 79 of 173 | `evals/MISTAKES.md` §1; chart `evals/charts/mistakes.png` | `evaluate_mistakes` |
+| C6 | Blaming the wrong food barely fools v0.2 (84 of 173), because "bothered me" ticks don't count as proof; scores decide | 84 vs 93 | `evals/MISTAKES.md` §1 | `evaluate_mistakes` |
+| C7 | Patterns appear over time: food triggers found after 2, 4, 8, 12, 16 weeks: 0%, 1%, 16%, 31%, 33% | see row | `evals/MISTAKES.md` §2; chart `evals/charts/learning_curve.png` | `evaluate_mistakes` |
+| C8 | Habits are found sooner: food and habits together 8%, 26%, 38%, 47%, 51% at the same weeks | see row | `evals/MISTAKES.md` §2 | `evaluate_mistakes` |
+| C9 | The 3-day food test confirmed 63% of real triggers and cleared 70% of false links; 5% of false links were wrongly confirmed | 71/112; 165/237; 13/237 | `evals/FOOD_TEST.md` (patients 200–399, not the ones it was tuned on) | `uv run python -m happygut_api.evaluate_food_test` |
+| C10 | The flare-risk model beats the rules: ROC AUC 0.658 vs 0.558; flagging the top 10% of days catches 31% of flare starts vs 11% | AUC 0.658 / 0.558 | `evals/FLARE_MODEL.md` | `uv run python -m happygut_api.flare_model train` |
+
+## Nusrat's story (one simulated patient)
+
+| # | Claim | Number | Source | Check |
+|---|---|---|---|---|
+| N1 | Nusrat is simulated: Crohn's disease in remission, 4 months of diary, 110 of 120 days logged | 110 / 120 | `docs/demo-nusrat.md` | Sign in as nusrat@happygut.test |
+| N2 | Onion and garlic add up: after high-total days a worse day followed 25 of 38 times; after low days 9 of 41 | 25/38 vs 9/41 | `docs/demo-nusrat.md`; My patterns → onion/garlic card | On screen |
+| N3 | She ticked milk tea 31 times, and the app found no link (milk does nothing to her by design) | 31 | `docs/demo-nusrat.md` | On screen |
+| N4 | She forgot to log 38 dishes over 4 months | 38 | `docs/demo-nusrat.md` | — |
+
+Numbers on Nusrat's screens change if `demo.py` or the simulator changes. Re-read them on the live link on 14 Dec.
+
+## Safety, rules and knowledge
+
+| # | Claim | Number | Source | Reproduce |
+|---|---|---|---|---|
+| S1 | Red-flag sentinel: every emergency phrase caught, no ordinary message flagged (English, Bangla, Bangla in English letters) | 29 of 29; 0 of 30 | `evals/RESULTS.md` §2 | `evaluate` |
+| S2 | It's a development suite written by the team, not an independent test | — | `evals/RESULTS.md` §2 | — |
+| S3 | Verdicts are identical when computed twice; every warning has a cited rule | 763 of 763; 0 uncited | `evals/RESULTS.md` §3 | `evaluate` |
+| S4 | Stricture rule: every dish with medium/high fibre, skins, seeds or nuts is "likely trigger" with a stricture | 19 of 19 | `evals/RESULTS.md` §3 | `evaluate` |
+| S5 | The engine rates a 3-dish meal in 0.22 ms (engine only, not the full check) | 0.22 ms | `evals/RESULTS.md` §3 | `evaluate` |
+| S6 | 109 dishes and 25 Rule Cards, reviewed by an LLM judge against published sources (**not** by clinicians); every Rule Card quotes a sentence from a paper confirmed by DOI or PMID | 109; 25 of 25 | `evals/RESULTS.md` §5 | `evaluate` |
+| S7 | Ingredient amounts for 25 of Nusrat's dishes from the Indian Nutrient Databank, the nearest Indian standard recipe (not measured in Bangladesh) | 25 | `data/seeds/composition/recipe_amounts.yaml` | `cd pipelines; uv run python -m happygut_pipelines.composition` |
+| S8 | FODMAP figures come from open papers: onion 1.97 g fructans per 100 g; garlic about 17.4 g; the low-FODMAP cut-off is 0.3 g of fructans per serving | 1.97; 17.4; 0.3 | `data/seeds/composition/fodmap_reference.yaml` | — |
+| S9 | Local portions from the National Dietary Guidelines for Bangladesh 2025: a piece of fish or meat is 40 g, a cup of milk 150 ml, a serving of thin dal 100 ml | 40 g; 150 ml; 100 ml | `data/seeds/composition/portions.yaml` | — |
+
+## AI models
+
+| # | Claim | Number | Source | Reproduce |
+|---|---|---|---|---|
+| A1 | Each task uses its own model: photo, typed meal (English, Bangla), explanation; a stronger model only when an answer fails our checks | — | `docs/02-architecture.md` AR19; `/v1/health` → `routes` | `uv run --extra tracing python -m happygut_api.evaluate_router` |
+| A2 | Reading typed meals: Gemini Flash-Lite named exactly the right dishes in 30 of 30 English and 29 of 30 Bangla meals, in about 0.7 s; the open models we tried did worse in Bangla (gpt-oss 80–83%, Gemma 73%, Qwen 70%) | 100% / 97% | `evals/ROUTER.md` §1 (run 11 Dec; meals written by the coding agent, not users) | same |
+| A2b | Explanations: gpt-oss-20b passed our source check on 12 of 12 drafts as written, Flash-Lite on 1 of 12, so the app now writes explanations with gpt-oss-20b first | 12/12 vs 1/12 | `evals/ROUTER.md` §2 | same |
+| A2c | Don't quote the name-matching row (100%): the missing names were added after seeing this set's misses | — | `evals/ROUTER.md` Limits | — |
+| A4 | Explanations can quote an exact sentence from 30 open-access (CC BY) papers on IBD and diet, with citation, link and licence; the search uses the diagnosis and the food's components, never the person's words | 30 papers, 842 passages | `docs/02-architecture.md` AR20; `docs/03-data.md` OD-17 | `uv run python -m happygut_pipelines.corpus` (in `pipelines`) |
+| A5 | Hybrid search (keywords + embeddings) finds a passage that answers the app's question in the top 5 for 82% of its 56 questions, against 73% for keywords alone and 75% for embeddings alone. Grades are an LLM judge's, not a clinician's | 82% vs 73% / 75% | `evals/RAG.md` | `uv run python -m happygut_api.evaluate_rag` |
+| A5b | Keyword search finds nothing for questions asked in Bangla; embeddings find an answer for 4 of 6. Six questions only: show it, don't rank on it | 0 vs 4 of 6 | `evals/RAG.md` | same |
+| A5c | Don't quote "embedding + headers": header embeddings wait for the free embedding quota to reset (12 Dec). Keyword + headers: 79% vs 73% | — | `evals/RAG.md` | — |
+| A5d | The retrieval grades are rough: a second judge from another model family (gpt-oss-120b) gave the same grade 69% of the time (Cohen's κ 0.48, moderate) | κ 0.48 | `evals/RAG.md` | `evaluate_rag --second-judge 10` |
+| A6 | Explanations that quote papers stay true to their sources: 94% of sentences supported by the evidence they cite (88% without papers), 12 meals each, all passed the app's guard; judged by Gemini Flash-Lite | 94% vs 88% | `evals/RAG.md` | `uv run python -m happygut_api.evaluate_answers` |
+| A3 | No AI decides a verdict: the rule engine does | — | `services/api/src/happygut_api/flow.py`; AGENTS.md rule 2 | — |
+
+## Evidence about the problem (published, real people)
+
+| # | Claim | Number | Source (opened and read) |
+|---|---|---|---|
+| E1 | Among 255 British South Asians with IBD, 63% felt diet had triggered a relapse, 89% avoided foods to prevent one, and almost 60% avoided eating the same menu as their family or eating out, at least sometimes | 63%; 89%; ~60% | Crooks B, Misra R, Arebi N et al. *Intest Res* 2022, DOI 10.5217/ir.2020.00079, PMC8831772 (abstract) |
+| E2 | People's own food blame is often wrong: of 23 patients who attributed symptoms to food allergy, hypersensitivity was confirmed in 4 | 4 of 23 | Pearson DJ, Rix KJ, Bentley SJ. *Lancet* 1983. DOI 10.1016/s0140-6736(83)92707-1, PMID 6134048 (abstract). **Not "3 of 42 in 1993"**: that figure in the team plan doesn't match the paper |
+| E3 | That study was in an allergy clinic, not IBD; say "people who blame a food", not "IBD patients" | — | same |
+
+## Words we never use on stage
+
+"Safe" for a food; "caused" or "causes" for a personal pattern; "clinically validated"; "diagnoses"; "AI decides". Use "linked to", "likely contributor", "simulated", "reviewed by an LLM judge".

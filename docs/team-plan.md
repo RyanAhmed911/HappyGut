@@ -39,6 +39,19 @@ What's in git (the only status we can check from the repo; work kept elsewhere i
 | Zarin | — | Mistakes chart, learning curve, live link (due 11 Dec) |
 | Nusayba | — | Claims list, clinician call, usability test, consent draft, slides, script, backup video, Q&A |
 
+## Status on 11 Dec
+
+No teammate commits had reached the repo by the morning of 11 Dec, so Raiyan's coding agent drafted the code and document parts of streams B, C and D. **Each owner still has to verify their part** (rule 3 below: run it, open every source, read it in Bangla), present it, and do the people work nobody else can. Uncommitted on Raiyan's machine (branch `feat/ai-router`) until the team agrees.
+
+| Owner | Drafted on 11 Dec (verify) | Still yours, and only yours |
+|---|---|---|
+| Tajvi | Licences checked and recorded (`03-data.md` OD-1, OD-4, OD-10 to OD-16, RecipeDB); ingredient amounts for 25 of Nusrat's dishes from the Indian Nutrient Databank (`data/seeds/composition/recipe_amounts.yaml`); FODMAP values with DOIs and quoted sentences (`fodmap_reference.yaml`); a check of our dish levels against them (`data/review/composition_check.md`: 6 disagreements to review); local portion units from the 2025 national dietary guidelines, shown in the diary ("Normal ≈ 1 bati"); dish names "rice", "ভাত", "soft khichuri"; first Bangla pass of the new screens. Note: [`research/food-knowledge.md`](research/food-knowledge.md) | Review the 6 flagged dish levels with the LLM judge (after the 15th; changing them changes Nusrat's story); ask the INDB authors about reuse; finish the Bangla pass on 13 Dec |
+| Zarin | "Which mistake hurts most" chart and the learning curve on 200 simulated patients (`evals/MISTAKES.md`, charts in `evals/charts/`, `evaluate_mistakes.py`); live link checked: web and API up, but running the 8 Dec `main`. Note: [`research/evaluation.md`](research/evaluation.md) | Deploy the merged `main` on 12 Dec and sign in with every judges' account on a phone; rerun `evaluate_mistakes` after the final merge |
+| Nusayba | Claims list ([`portal/claims.md`](portal/claims.md)); 15 hard questions ([`portal/hard-questions.md`](portal/hard-questions.md)); 3-minute demo script ([`portal/demo-script-finals.md`](portal/demo-script-finals.md)); consent draft in English and Bangla ([`portal/consent-draft.md`](portal/consent-draft.md)); usability-test and clinician-call kit ([`research/people-tests.md`](research/people-tests.md)); evidence note ([`research/pitch-evidence.md`](research/pitch-evidence.md)) | Book and run the clinician call and the 5-person usability test; slides; backup video; prices, clinics and collaborator. **Correction:** the Pearson study is 4 of 23 patients (*Lancet* 1983), not "3 of 42 (1993)" |
+| Raiyan | Model router (R1) with the "How this answer was made" panel; tiles for story mode and the food test at the top of My patterns | Merge everything into `main` by the evening of 12 Dec. Router benchmark done 11 Dec ([`../evals/ROUTER.md`](../evals/ROUTER.md)); explanations now go to gpt-oss-20b first, which needs `GROQ_API_KEY` on Render. R2 paper retrieval built the same day ([`../evals/RAG.md`](../evals/RAG.md)); **Tajvi:** check the 30 papers in `03-data.md` OD-17; **Zarin:** spot-check 30 grades in `evals/rag_labels.json` |
+
+How to check each drafted part: [`test-guide-11-dec.md`](test-guide-11-dec.md).
+
 ## Proposed after the judging review (10 Dec)
 
 The judges give points for RAG and for picking a different model for each task. We have neither at runtime yet. The full review, with a scorecard and sources, is in [`research/judging-review.md`](research/judging-review.md). These are proposals: agree them in the morning meeting before anyone starts, and they come after merging and the live link.
