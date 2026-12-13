@@ -232,7 +232,7 @@ def gemini_embedder(api_key: str) -> Callable[[str], list[float]] | None:
 
     def embed(text: str) -> list[float]:
         r = httpx.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent",
-                       params={"key": api_key}, timeout=10,
+                       headers={"x-goog-api-key": api_key}, timeout=10,
                        json={"content": {"parts": [{"text": text}]}, "taskType": "RETRIEVAL_QUERY", "outputDimensionality": 768})
         r.raise_for_status()
         return r.json()["embedding"]["values"]

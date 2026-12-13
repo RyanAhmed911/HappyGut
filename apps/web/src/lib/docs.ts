@@ -32,6 +32,14 @@ export const DocsLive = z.object({
     .nullable(),
   features: z.array(z.object({ id: z.string(), status: z.enum(["live", "off", "template", "built", "planned"]) })),
   endpoints: z.array(z.object({ method: z.string(), path: z.string(), access: z.enum(["public", "patient", "job_token", "docs_admin"]), summary: z.string() })),
+  routes: z
+    .record(z.string(), z.object({ first: z.string().nullable(), fallbacks: z.array(z.string()), escalation: z.array(z.string()) }))
+    .nullable()
+    .default(null),
+  passage_index: z
+    .object({ passages: z.number(), papers: z.number(), variant: z.string(), embedding_model: z.string(), dims: z.number() })
+    .nullable()
+    .default(null),
 });
 export type DocsLive = z.infer<typeof DocsLive>;
 

@@ -55,7 +55,11 @@ def test_public_payload_is_live(client):
     assert paths[("POST", "/v1/docs/admin/login")] == "public"
     status = {f["id"]: f["status"] for f in live["features"]}
     assert status["meal_check_photo"] == "off" and status["ai_explanation"] == "live"  # follows the running models
-    assert status["neo4j_pgvector"] == "planned"
+    assert status["neo4j_pgvector"] == "planned" and status["graph_guided_rag"] == "built"
+    # No router, paper index, assistant models or prompt screen in this test app: the matrix says so, it doesn't assume.
+    assert (status["model_router"], status["paper_rag"], status["ask_assistant"], status["prompt_guard"]) == ("off", "off", "template", "off")
+    assert status["eval_gate"] == status["prompt_gate"] == "built" and status["human_review"] == "planned" and status["export_delete"] == "live"
+    assert live["routes"] is None and live["passage_index"] is None
     assert live["usage"]["accounts"] == 0 and live["flare_model"]["v1"]["roc_auc"] > live["flare_model"]["v0"]["roc_auc"]
     members = body["team"]["members"]
     assert [m["name"] for m in members][0] == "Ryan Ahmed" and body["team"]["name"] == "Cinnamon Syrups"
@@ -128,6 +132,24 @@ def test_admin_is_off_without_a_long_password():
             assert c.post("/v1/docs/admin/login", json={"password": password or "x"}).status_code == 404
             assert c.get("/v1/docs/status").json()["admin"] is False
             assert c.get("/v1/docs").status_code == 200  # the page itself stays public
+
+
+def test_features_follow_the_running_system():
+    on = {f["id"]: f["status"] for f in docs.features({"perception": True, "explanation": True}, True, True, True,
+                                                         routed=True, passages=True, assistant_models=True, screen=True)}
+    assert all(on[k] == "live" for k in ("model_router", "token_tracking", "paper_rag", "ask_assistant", "prompt_guard", "tracing"))
+    assert len(on) == len(set(on))
+
+
+def test_passage_index_summary():
+    class Index:
+        chunks = [{"id": "a"}, {"id": "b"}]
+        papers = {"PMC1": {}}
+        variant, embedding_model, dims = "headers", "gemini-embedding-001", 768
+
+    assert docs.passage_index(Index()) == {"passages": 2, "papers": 1, "variant": "headers",
+                                           "embedding_model": "gemini-embedding-001", "dims": 768}
+    assert docs.passage_index(None) is None
 
 
 def test_window_defaults_come_from_settings():

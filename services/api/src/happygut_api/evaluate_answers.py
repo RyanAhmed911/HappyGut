@@ -74,7 +74,7 @@ def judge(client: httpx.Client, key: str, evidence: str, text: str) -> list[dict
     prompt = FAITH_PROMPT.format(evidence=evidence, text=text)
     for attempt in range(6):
         r = client.post(f"https://generativelanguage.googleapis.com/v1beta/models/{JUDGE}:generateContent",
-                        params={"key": key}, timeout=120,
+                        headers={"x-goog-api-key": key}, timeout=120,
                         json={"contents": [{"parts": [{"text": prompt}]}],
                               "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}})
         if r.status_code == 200:

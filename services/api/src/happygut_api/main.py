@@ -778,6 +778,9 @@ def create_app(services: Services | None = None) -> FastAPI:
         now = docs.now_utc()
         card = docs.flare_model_card()
         models = s.models or {"perception": True, "explanation": True}
+        index = docs.passage_index(s.flow.passages)
+        routes = s.router.describe() if s.router else None
+        assistant_models = bool(s.assistant and getattr(s.assistant, "models", None))
         return {
             "served_at": now.isoformat(), "started_at": started_at.isoformat(),
             "uptime_s": int((now - started_at).total_seconds()),
@@ -787,8 +790,11 @@ def create_app(services: Services | None = None) -> FastAPI:
             "storage": type(s.store).__name__, "demo_mode": s.demo is not None,
             "accounts": [{"email": p.email, "role": p.role} for p in PERSONAS] if s.accounts else [],
             "usage": docs.usage(s.store), "flare_model": card,
-            "features": docs.features(models, tracing.enabled(), bool(s.settings.jobs_token), card is not None),
+            "features": docs.features(models, tracing.enabled(), bool(s.settings.jobs_token), card is not None,
+                                      routed=bool(routes), passages=index is not None, assistant_models=assistant_models,
+                                      screen=s.flow.screener is not None),
             "endpoints": docs.endpoints(app.routes),
+            "routes": routes, "passage_index": index,
         }
 
     @app.get("/v1/docs/status")
