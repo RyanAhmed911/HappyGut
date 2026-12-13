@@ -1,0 +1,15 @@
+Nusrat has Crohn's disease. There's no cure, and what triggers a flare is different for every patient. In a survey of 255 British South Asians with IBD, 89% avoided foods to prevent a flare, but people's own food blame is often wrong. In Bangladesh, most patients have no dietitian and no app in their language.
+
+HappyGut is an AI-native companion in Bangla and English. Its core idea: AI perceives and explains, a tested engine decides. A chatbot guesses; HappyGut reads the plate, computes the verdict with cited rules, and learns her triggers from her own diary. That's what's new: personal, measured, and unable to call a food 'safe'.
+
+She types her lunch. Both names are known dishes, so no model is needed to read them: zero tokens. The verdict comes from the engine. A second model, chosen by our model router, explains it and quotes one sentence from a research paper.
+
+That quote comes from contextual hybrid retrieval: 30 open-licence papers, split by section, each passage with an AI-written context header, searched by keywords and embeddings together.
+
+She asks in Bangla why yesterday was bad. The assistant picks a tool, reads her own diary, and answers with her numbers, not from its memory.
+
+And when she types a danger sign, all food advice stops. Rules catch it before any AI runs.
+
+We measure every AI part before we claim it. A red team of 32 attacks: the first run stopped 30, and we fixed the other two. Every push runs our AI evaluation gate, and CI breaks our safety layers on purpose to prove the gate notices. No prompt ships without a passing score. We tested graph RAG too; hybrid search scored higher, so we kept hybrid. Tokens are counted on every answer, explanations are cached, and Langfuse traces each check. Built with an AI-DLC: specs, Claude Code, reviewed pull requests, and a learning log of what the AI got wrong.
+
+Everything is open on our live docs and AI transparency pages, in Bangla and English, and her data is hers to download or delete, under Bangladesh's 2025 data ordinance. HappyGut Plus costs 149 taka a month; safety stays free. Next: a Dhaka clinic pilot. Every patient you saw is simulated. We're HappyGut.

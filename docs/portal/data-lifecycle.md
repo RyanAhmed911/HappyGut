@@ -78,7 +78,7 @@ Each prompt file declares the output schema its answer must match
 
 ## 4. Storage (tick)
 - ✅ Relational (Postgres): reworded below
-- ❌ Vector DB, data warehouse, lakehouse, graph DB, object storage, cache / KV
+- ❌ Vector DB, data warehouse, lakehouse, graph DB, object storage, cache / KV store (the explanation cache is in the server's memory, not a separate store)
 
 Storage text box:
 ```
@@ -250,8 +250,10 @@ Langfuse traces each meal check (steps, timings, model calls), with names and ph
 Cost & performance:
 ```
 Running cost $0: free tiers with no card (Gemini via Google AI Studio, Groq, Render, Vercel, Langfuse Hobby, GitHub); the team GPU only for offline jobs
-At most 2 model calls per meal check; typed dish names need none; the verdict engine itself takes 0.16 ms per three-dish meal
-Small model first (Gemini flash-lite), larger model and a second provider (Groq) only as fallback; a template explanation if every quota runs out
+The verdict, red flags and stricture rules use no model; the engine rates a three-dish meal in 0.22 ms
+Typed dish names we know are read locally with no model (13 of 30 test meals); a typed meal check uses about 3,200 tokens (evals/TOKENS.md)
+Model router: each task's first model chosen by our own benchmark (Gemini Flash-Lite reads meals, gpt-oss-20b on Groq writes explanations), fallbacks on failure, a stronger model only when an answer fails a check; a template explanation if every quota runs out
+Explanation cache: the same evidence reuses a guard-approved explanation with no model call; 12–21% reused on simulated patients (evals/CACHE.md); live counters on /docs
 Backend peaks at about 260 MB in memory, within the 512 MB free server; the LightGBM model runs inside it with no extra service
 ```
 

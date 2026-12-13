@@ -576,12 +576,12 @@ export const SECTIONS: DocSection[] = [
     { en: "Product roadmap", bn: "পরবর্তী পরিকল্পনা" },
     { en: "What comes next, in order.", bn: "এরপর কী আসবে, ক্রম অনুযায়ী।" },
     [
-      "Short term (before the finals, 26 December): live Langfuse traces; clinicians grading the blind review sheet (evals/HUMAN_REVIEW.md). Done on 13 December: graph-guided retrieval (measured, kept off), the answer cache and the prompt-version gate.",
+      "Done on 13 December: graph-guided retrieval measured (no gain, so off), the explanation and answer caches with prompts ordered for the provider's cache, live Langfuse traces and a CI gate for prompt versions. Short term: people grading a sample of answers against the AI judge (the sheet is ready), then clinicians.",
       "Mid term: a Dhaka clinic pilot run like forward-deployed engineering (onboarding, consent, field notes, changes shipped); real sign-up with Supabase Auth and Postgres; a dietitian-labelled verdict set; retrain the flare model on consented real data.",
       "Long term: more cuisines and languages; research outputs as anonymised aggregates only; Bangla voice input once audio can stay private.",
     ],
     [
-      "স্বল্পমেয়াদি (ফাইনালের আগে, ২৬ ডিসেম্বর): লাইভ Langfuse ট্রেস; অন্ধ যাচাইয়ের শিটে চিকিৎসকদের নম্বর (evals/HUMAN_REVIEW.md)। ১৩ ডিসেম্বরে শেষ: গ্রাফ-নির্দেশিত খোঁজ (মাপা হয়েছে, চালু নয়), উত্তরের ক্যাশ আর প্রম্পট-সংস্করণের গেট।",
+      "১৩ ডিসেম্বরে সম্পন্ন: গ্রাফ-নির্দেশিত খোঁজ মাপা হয়েছে (উন্নতি নেই, তাই বন্ধ), ব্যাখ্যা ও উত্তরের ক্যাশ আর প্রদানকারীর ক্যাশের জন্য সাজানো প্রম্পট, লাইভ Langfuse ট্রেস এবং প্রম্পট সংস্করণের জন্য CI গেট। স্বল্পমেয়াদি: কিছু উত্তর মানুষ দিয়ে যাচাই করে AI বিচারকের সঙ্গে মেলানো (শিট তৈরি), তারপর চিকিৎসকদের দিয়ে।",
       "মধ্যমেয়াদি: ফরওয়ার্ড-ডেপ্লয়েড ইঞ্জিনিয়ারিংয়ের ধাঁচে ঢাকার ক্লিনিকে পাইলট (শুরু করানো, সম্মতি, মাঠের নোট, তার ভিত্তিতে পরিবর্তন); Supabase Auth ও Postgres দিয়ে আসল সাইন-আপ; পুষ্টিবিদের চিহ্নিত মতামতের সেট; সম্মতিসহ আসল তথ্যে ফ্লেয়ার মডেল নতুন করে শেখানো।",
       "দীর্ঘমেয়াদি: আরও রান্না ও ভাষা; গবেষণার জন্য শুধু নাম-পরিচয়হীন সামষ্টিক ফলাফল; অডিও গোপন রাখা গেলে বাংলায় ভয়েস ইনপুট।",
     ],

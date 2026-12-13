@@ -62,7 +62,7 @@ Notes from the mentor:
 - AI eval was the least-used item in the projects seen so far, and it matters most.
 - Naive RAG is good. Graph RAG with variable chunking and contextual retrieval is "very very good".
 - Use the maximum number of tools that really help the project.
-- We can update the video and the self-judgement until **14 Dec**. We can change the repo and the app until **26 Dec**.
+- We can update the video and the self-judgement until **14 Dec, 11:59 BST**. The mentors said the repo and the app could change until **26 Dec**, but on 13 Dec the organisers said only that the portal locks on 14 Dec; repo changes after that aren't confirmed.
 
 ---
 

@@ -1,4 +1,4 @@
-# Claims list for the finals (15 Dec)
+# Claims list for the finals (26 Dec)
 
 Every number we say on stage or put on a slide, with the file it comes from and the command that reproduces it. **Nothing goes on a slide without a row here.** If a number changes, change it here first.
 
