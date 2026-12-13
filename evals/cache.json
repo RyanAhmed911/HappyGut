@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-13",
+ "patients": 24,
+ "days": 120,
+ "prompt": "meal-explanation@v2",
+ "meal_checks": 8340,
+ "explained": 8340,
+ "tokens_per_call": 2643,
+ "scenarios": {
+  "every meal": {
+   "requests": 8340,
+   "shared": {
+    "hit_rate": 0.214,
+    "hits": 1781,
+    "calls": 6559,
+    "tokens_saved": 4707183
+   },
+   "own_only": {
+    "hit_rate": 0.086,
+    "hits": 714,
+    "calls": 7626,
+    "tokens_saved": 1887102
+   },
+   "share_with_personal_evidence": 0.879,
+   "hit_rate_with_personal": 0.182,
+   "hit_rate_without_personal": 0.445
+  },
+  "one a day": {
+   "requests": 2780,
+   "shared": {
+    "hit_rate": 0.125,
+    "hits": 347,
+    "calls": 2433,
+    "tokens_saved": 917121
+   },
+   "own_only": {
+    "hit_rate": 0.032,
+    "hits": 90,
+    "calls": 2690,
+    "tokens_saved": 237870
+   },
+   "share_with_personal_evidence": 0.879,
+   "hit_rate_with_personal": 0.106,
+   "hit_rate_without_personal": 0.262
+  }
+ }
+}

@@ -70,9 +70,10 @@ Last checked against `main`: 13 Dec 2026.
 | Small model first; a stronger model only when an answer fails a check | `router.py`, `model_catalog.py` | 1 of 30 explanations needed a stronger model; 0 fell back to the template |
 | Paper search is local; the app's query embeddings are computed offline | `pipelines/src/happygut_pipelines/passages.py`, `data/seeds/corpus/queries.json` | 0 embedding calls per meal check |
 | Structured output (Pydantic schemas): no free-text parsing, fewer retries | `agents.py`, `assistant.py` | — |
+| **Explanation cache**: exact match on the evidence the model would get (prompt version, language, diagnosis, dishes, rules, quote, the person's pattern counts); only guard-accepted answers kept, re-checked on reuse; in memory, 7 days | `explain_cache.py`, `flow.py`, `evals/CACHE.md` | Replay of 24 simulated patients × 120 days (8,340 meal checks, no model called): 21% of explanations reused if every meal is checked, 12% at one check a day; 44% before a person has patterns, 18% after. Shared cache vs one per person: 21% vs 9% | `uv run python -m happygut_api.evaluate_cache` |
 | Median cost per use | `evals/TOKENS.md` | Typed meal check ≈ 3,200 tokens (median in + out); Ask HappyGut question ≈ 2,100; danger signs and medicine questions 0 |
 
-**Not used:** provider context caching, prompt compression, batching.
+**Not used:** provider context caching, prompt compression, batching. The cache's hit rate in real use isn't measured yet (the live counters are on `/docs`).
 
 ## Use of LLMs
 

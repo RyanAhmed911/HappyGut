@@ -24,6 +24,7 @@ from happygut_engine import DEFAULT_CONFIG, DishEvidence, MealVerdict, Verdict, 
 from . import guard, i18n, tracing
 from .agents import Explainer, Explanation, PerceivedItem, Perceiver, Perception, describe_error
 from .evidence import DishContext, build_evidence, packet, paper_evidence
+from .explain_cache import ExplanationCache, cache_key
 from .images import CleanImage
 from .knowledge import Knowledge
 from .pii import Scrubber
@@ -57,6 +58,7 @@ class State(TypedDict, total=False):
     explanation_model: str
     explanation_prompt: str
     explanation_routes: list[dict]  # one router trace per attempt (the second one escalates)
+    explanation_cached: bool  # reused from the explanation cache, no model call
     guard_problems: list[str]
     meal_check_id: str
 
@@ -74,9 +76,10 @@ class Event:
 class MealCheckFlow:
     def __init__(self, knowledge: Knowledge, perceiver: Perceiver, explainer: Explainer, scrubber: Scrubber, store: Store,
                  personal: Callable[[Patient], Awaitable[dict]] | None = None, screener: Screener | None = None,
-                 passages=None):
+                 passages=None, cache: ExplanationCache | None = None):
         self.knowledge, self.perceiver, self.explainer, self.scrubber, self.store = (
             knowledge, perceiver, explainer, scrubber, store)
+        self.cache = cache  # exact-match explanation cache (explain_cache); None = always ask the model
         self.passages = passages  # paper passages for exact quotes (happygut_pipelines.passages); None = Rule Cards only
         self.screener = screener  # optional prompt-injection classifier for typed text
         self.personal = personal  # the patient's learned food evidence (spec 003); default: the store's
@@ -230,11 +233,22 @@ class MealCheckFlow:
         problems: list[str] = []
         routes: list[dict] = []
         data = packet(contexts)
+        diagnosis = s["patient"].diagnosis.value
+        key = None
+        if self.cache is not None:
+            key = cache_key(getattr(getattr(self.explainer, "prompt", None), "ref", "none"), lang, diagnosis, data)
+            hit = self.cache.get(key)
+            if hit is not None and guard.check(hit.explanation, contexts, lang).ok:  # checked again before it is shown
+                return {"explanation": guard.complete(hit.explanation, contexts, lang), "explanation_source": "model",
+                        "explanation_model": hit.model, "explanation_prompt": hit.prompt, "guard_problems": [],
+                        "explanation_cached": True,
+                        "explanation_routes": [{"task": "explain", "model": hit.model, "weak": None, "cached": True,
+                                                "tokens_in": 0, "tokens_out": 0, "attempts": []}]}
         rejected: tuple[str, ...] = ()  # the model whose draft the guard rejected
         for attempt in range(2):  # one regeneration on a different, stronger model, then the template (plan decision MC5)
             try:
                 kwargs = {"escalate": True, "avoid": rejected} if attempt > 0 else {}
-                run = await self.explainer.explain(packet=data, lang=lang, diagnosis=s["patient"].diagnosis.value, **kwargs)
+                run = await self.explainer.explain(packet=data, lang=lang, diagnosis=diagnosis, **kwargs)
             except Exception as exc:
                 log.warning("explanation failed: %s", describe_error(exc))
                 problems.append(f"model_error:{type(exc).__name__}")
@@ -245,6 +259,9 @@ class MealCheckFlow:
                 routes.append(run.route)
             result = guard.check(run.output, contexts, lang)
             if result.ok:
+                if key is not None:  # only answers the guard accepted are kept
+                    used = sum(int(r.get("tokens_in", 0)) + int(r.get("tokens_out", 0)) for r in routes)
+                    self.cache.put(key, run.output, run.model, run.prompt, used)
                 return {"explanation": guard.complete(run.output, contexts, lang), "explanation_source": "model",
                         "explanation_model": run.model, "explanation_prompt": run.prompt, "guard_problems": problems,
                         "explanation_routes": routes}
@@ -296,6 +313,8 @@ class MealCheckFlow:
                             span.set_attribute("happygut.dishes", len(event.data["dishes"]))
                         elif event.name == "explanation":
                             span.set_attribute("happygut.explanation_source", event.data.get("source", ""))
+                            span.set_attribute("happygut.explanation_cached",
+                                               bool(((event.data.get("trace") or {}).get("explanation") or {}).get("cached")))
                         elif event.name == "red_flag":
                             span.set_attribute("happygut.red_flag", True)
                         elif event.name == "done":
@@ -416,6 +435,7 @@ def answer_trace(s: dict) -> dict:
         "verdict": {"method": "engine", "engine_version": meal.config_version if meal else None},
         "retrieval": _retrieval_trace(s),
         "explanation": {"source": s.get("explanation_source", "template"), "model": s.get("explanation_model", "none"),
+                        "cached": bool(s.get("explanation_cached")),
                         "routes": s.get("explanation_routes") or [],
                         "guard_retries": max(0, len(s.get("explanation_routes") or []) - 1),
                         "guard_problems": sorted({p.split(":")[0] for p in s.get("guard_problems") or []}),
