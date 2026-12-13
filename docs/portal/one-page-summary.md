@@ -51,8 +51,8 @@ Nov–Dec 2026: deployment, real diaries from consenting users, photo-recognitio
 | UI/UX / Frontend Developer | Ryan Ahmed, Raiyan Rahman |
 | Backend / Data Engineer | Ryan Ahmed, Raiyan Rahman |
 | Presentation / Communication Lead | Nusayba Mahfuza Zaman |
-| NRB / international advisor (if any) | none |
+| NRB member · Full-Stack Developer, Product / UX Designer | Sakib Zubair |
 
-All five members also built frontend and backend features; the table names who owns each role.
+The five core members also built frontend and backend features; Sakib Zubair is the team's NRB (non-resident Bangladeshi) member. The table names who owns each role.
 
 AI tools used to build it are documented in `docs/portal/ai-usage.md`.
