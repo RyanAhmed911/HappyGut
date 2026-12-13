@@ -30,6 +30,7 @@ from .diary import (
     usual_foods,
 )
 from .flow import Event, MealCheckFlow
+from .explain_cache import ExplanationCache
 from .images import ImageRejected, sanitise
 from .insights import SCOPES, Insights
 from .knowledge import Knowledge, MemoryKnowledge
@@ -207,8 +208,9 @@ def _routed_services(settings: Settings, knowledge: MemoryKnowledge, store: Stor
         if injection and settings.groq_api_key else None
     log.info("model routes: %s; injection screen: %s", router.describe(), injection or "off")
     scrubber = build_scrubber(settings.pii_presidio, settings.pii_bengali_ner_model, knowledge.all_names())
+    cache = ExplanationCache(settings.explanation_cache_size) if settings.explanation_cache_size > 0 else None
     flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, screener=screener,
-                         passages=load_passages(settings))
+                         passages=load_passages(settings), cache=cache)
     verifier: Verifier = demo if demo else SupabaseVerifier(settings.supabase_url, settings.jwt_audience)
     table = router.describe()
     model_names = {"perception": list(dict.fromkeys([table["perceive_photo"]["first"], *table["perceive_photo"]["fallbacks"]])),
@@ -785,9 +787,10 @@ def create_app(services: Services | None = None) -> FastAPI:
             "usage": docs.usage(s.store), "flare_model": card,
             "features": docs.features(models, tracing.enabled(), bool(s.settings.jobs_token), card is not None,
                                       routed=bool(routes), passages=index is not None, assistant_models=assistant_models,
-                                      screen=s.flow.screener is not None),
+                                      screen=s.flow.screener is not None, cache=s.flow.cache is not None),
             "endpoints": docs.endpoints(app.routes),
             "routes": routes, "passage_index": index,
+            "explanation_cache": s.flow.cache.stats() if s.flow.cache else None,
         }
 
     @app.get("/v1/docs/status")

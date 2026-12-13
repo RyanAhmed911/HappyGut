@@ -1177,6 +1177,7 @@
     "explanation": "The explanation",
     "explain_model": "Written by {{model}} from {{n}} sources, then checked: every source it cites must be one we gave it.",
     "explain_escalated": "The first draft failed our source check, so {{model}}, a stronger model, rewrote it from {{n}} sources.",
+    "explain_cached": "Reused: {{model}} wrote this earlier from exactly the same {{n}} sources, and it was checked again just now. No new AI call.",
     "explain_template": "Written from a fixed template with the sources, without AI.",
     "rejected": "Our check rejected a draft: {{reasons}}.",
     "problem": {

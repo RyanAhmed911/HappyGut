@@ -96,6 +96,7 @@ export const AnswerTrace = z.object({
     model: z.string(),
     routes: z.array(RouteTrace),
     guard_retries: z.number(),
+    cached: z.boolean().optional(),
     guard_problems: z.array(z.string()).optional(),
     citations: z.number(),
   }),
