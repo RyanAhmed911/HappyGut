@@ -174,11 +174,13 @@
     "date": "2026-12-13"
   },
   "tokens": {
-    "meal_median": 3224,
+    "meal_median": 3247,
     "meal_no_model": 13,
     "meals": 30,
-    "ask_median": 2126,
-    "knowledge_base": 55505
+    "ask_median": 2146,
+    "knowledge_base": 55505,
+    "repeat_first": 71505,
+    "repeat_again": 16518
   },
   "flare_model": {
     "auc": 0.658,

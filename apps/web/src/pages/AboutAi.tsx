@@ -101,6 +101,10 @@ export function AboutAi() {
                 <li className="flex gap-2"><Cpu className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                   {t("aipage.tested_kb", { kb: n(card.tokens.knowledge_base) })}</li>
               ) : null}
+              {card.tokens?.repeat_first ? (
+                <li className="flex gap-2"><Coins className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                  {t("aipage.tested_cache", { meals: n(card.tokens.meals), first: n(card.tokens.repeat_first), again: n(card.tokens.repeat_again ?? 0) })}</li>
+              ) : null}
               <li className="flex gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{t("aipage.tested_gate")}</li>
             </ul>
           </Card>

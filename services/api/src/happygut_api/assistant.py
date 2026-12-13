@@ -34,6 +34,7 @@ from pydantic_ai.models import Model
 from happygut_engine import check_red_flags
 
 from . import guard, i18n, router
+from .answer_cache import AnswerCache, cache_key, cached_route
 from .agents import DIAGNOSIS_TEXT, LANGUAGE_NAMES, PerceivedItem, Perception, describe_error
 from .prompts import Prompt
 from .router import Router
@@ -176,6 +177,11 @@ def check_answer(answer: AskAnswer, facts: dict, question: str, lang: str) -> li
     return problems
 
 
+def _ref(models: object, name: str) -> str:
+    """The prompt version a cache key must include, so a new prompt never reuses an old answer."""
+    return getattr(getattr(models, name, None), "ref", "")
+
+
 # ---------------------------------------------------------------- models through the router
 
 class RoutedAsk:
@@ -187,11 +193,13 @@ class RoutedAsk:
         self.writer = Agent(output_type=AskAnswer, retries=1)
 
     async def plan(self, question: str, lang: str, diagnosis: str, today: date) -> tuple[AskPlan, dict]:
-        instructions = self.plan_prompt.render(diagnosis_text=DIAGNOSIS_TEXT.get(diagnosis, "inflammatory bowel disease"),
-                                               today=today.isoformat(), weekday=today.strftime("%A"))
+        # v2+: the fixed rules are the instructions (provider prompt cache), the date and question are the message
+        instructions, message = self.plan_prompt.parts(diagnosis_text=DIAGNOSIS_TEXT.get(diagnosis, "inflammatory bowel disease"),
+                                                       today=today.isoformat(), weekday=today.strftime("%A"), question=question)
+        message = message or f"<question>\n{question}\n</question>"
 
         async def call(model: Model) -> AskPlan:
-            res = await self.planner.run(f"<question>\n{question}\n</question>", model=model, instructions=instructions,
+            res = await self.planner.run(message, model=model, instructions=instructions,
                                          model_settings={"temperature": 0, "timeout": self.timeout_s}, timeout=self.timeout_s * 1.5)
             router.note_usage(res)
             return res.output
@@ -201,12 +209,13 @@ class RoutedAsk:
 
     async def answer(self, question: str, facts: dict, lang: str, diagnosis: str, escalate: bool = False,
                      avoid: tuple[str, ...] = ()) -> tuple[AskAnswer, dict]:
-        instructions = self.answer_prompt.render(
+        instructions, message = self.answer_prompt.parts(
             diagnosis_text=DIAGNOSIS_TEXT.get(diagnosis, "inflammatory bowel disease"), language_name=LANGUAGE_NAMES[lang],
             facts=json.dumps(facts, ensure_ascii=False, indent=1), question=question)
+        message = message or "Write the answer."
 
         async def call(model: Model) -> AskAnswer:
-            res = await self.writer.run("Write the answer.", model=model, instructions=instructions,
+            res = await self.writer.run(message, model=model, instructions=instructions,
                                         model_settings={"temperature": self.answer_prompt.temperature, "timeout": self.timeout_s},
                                         timeout=self.timeout_s * 1.5)
             router.note_usage(res)
@@ -241,6 +250,7 @@ class Assistant:
     models: RoutedAsk | None = None
     passages: object | None = None
     embed: Callable[[str], list[float]] | None = None
+    answers: AnswerCache | None = None  # model plans and answers that passed their checks (answer_cache.py)
     _cache: dict = field(default_factory=dict)
 
     async def ask(self, patient: Patient, question: str, lang: str) -> dict:
@@ -268,10 +278,17 @@ class Assistant:
         if _MEDICINE.search(scrubbed):
             plan = AskPlan(intent="medicine")
         elif self.models is not None:
-            try:
-                plan, plan_trace = await self.models.plan(scrubbed, lang, patient.diagnosis.value, today)
-            except Exception as exc:  # noqa: BLE001 — rules take over
-                log.info("ask plan failed: %s", describe_error(exc))
+            key = cache_key("ask_plan", _ref(self.models, "plan_prompt"), patient.diagnosis.value, today.isoformat(), scrubbed)
+            hit = self.answers.get("ask_plan", key) if self.answers is not None else None
+            if hit is not None:
+                plan, plan_trace = hit[0].model_copy(), cached_route(router.ASK_PLAN, hit[1])
+            else:
+                try:
+                    plan, plan_trace = await self.models.plan(scrubbed, lang, patient.diagnosis.value, today)
+                    if self.answers is not None:
+                        self.answers.put(key, (plan.model_copy(), plan_trace.get("model", "")))
+                except Exception as exc:  # noqa: BLE001 — rules take over
+                    log.info("ask plan failed: %s", describe_error(exc))
         method = "model" if plan_trace else "rules"
         plan = plan or rule_plan(scrubbed, today)
         trace["steps"].append({"step": "plan", "ai": method == "model", "method": method, "intent": plan.intent,
@@ -282,6 +299,17 @@ class Assistant:
 
         answer, source, problems, routes = None, "template", [], []
         if self.models is not None and plan.intent not in ("medicine", "other") and facts.get("found", True):
+            # Scoped to this person: the facts are from their own diary.
+            key = cache_key("ask_answer", _ref(self.models, "answer_prompt"), patient.id, lang, patient.diagnosis.value,
+                            scrubbed, facts)
+            hit = self.answers.get("ask_answer", key) if self.answers is not None else None
+            if hit is not None and not check_answer(hit[0], facts, scrubbed, lang):  # checked again before it is shown
+                answer, source = hit[0].model_copy(), "model"
+                routes.append(cached_route(router.ASK_ANSWER, hit[1]))
+            elif hit is not None:
+                self.answers.forget(key)
+        if answer is None and self.models is not None and plan.intent not in ("medicine", "other") \
+                and facts.get("found", True):
             avoid: tuple[str, ...] = ()
             for attempt in range(2):
                 try:
@@ -295,6 +323,8 @@ class Assistant:
                 bad = check_answer(out, facts, scrubbed, lang)
                 if not bad:
                     answer, source = out, "model"
+                    if self.answers is not None:
+                        self.answers.put(key, (out.model_copy(), route.get("model", "")))
                     break
                 problems += bad
                 avoid = (route.get("model", ""),)

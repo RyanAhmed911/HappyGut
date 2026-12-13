@@ -15,7 +15,8 @@ Written 13 Dec from the organizers' video summary, a check of the repo on branch
 | H1-7 Token report | ✅ per-call token counting, shown in "How this answer was made"; `evals/TOKENS.md`. Also built the local-first reading of typed dish names, which the old self-judgement claimed but the code didn't do |
 | H1-8 Self-judgement v2 | ✅ `docs/portal/ai-usage.md` v2. **People:** paste and tick in the portal |
 | H1-9 Video v4 | ✅ script `docs/portal/video-script-v4.md`. **People:** record, caption, upload by 14 Dec |
-| H2-* | Open (15–26 Dec) |
+| H2-2 Response cache | ✅ Done early, 13 Dec, with token caching: the answer cache plus prompts ordered for the provider's cache (AR23, `evals/TOKENS.md`). The same 30 meals sent again: 16,518 tokens instead of 71,505. The provider cache gave only 2–5%. What each change closes: [`docs/judging-gaps.md`](../judging-gaps.md) |
+| Other H2-* | Open (15–26 Dec) |
 
 ## Bottom line
 

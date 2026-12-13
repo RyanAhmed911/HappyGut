@@ -1129,6 +1129,8 @@
     "name_match": "Matched against our dish names directly, without AI.",
     "tokens": "{{n}} tokens",
     "tokens_total": "Model tokens for this answer: {{n}} (counted by the providers)",
+    "tokens_cached": "{{n}} of these input tokens were read from the provider's prompt cache, at a lower price",
+    "cached": "Same request as an earlier one: {{model}}'s checked answer was reused, with no new model call (0 tokens).",
     "role": {
       "first": {
         "perceive_photo": "{{model}} ({{provider}}): a fast model that reads photos, picked first for photos.",
@@ -1245,6 +1247,7 @@
     "tested_redteam": "Red team: we attacked the app with {{n}} messages in Bangla and English: prompt injection, requests to vouch for a food, medicine changes, danger signs hidden in a food question, other patients' records. The first run stopped {{first}}; after we fixed what got through, {{latest}}.",
     "tested_tokens": "Cost: a typed meal check uses about {{meal}} model tokens (median), and {{free}} of {{meals}} test meals were read without any model. An Ask HappyGut question uses about {{ask}}.",
     "tested_kb": "If a model had to decide the verdicts, every request would need our whole food knowledge, about {{kb}} tokens. The engine decides instead, with no model.",
+    "tested_cache": "Caching: the same {{meals}} test meals sent a second time used {{again}} tokens instead of {{first}}. A checked answer is reused for exactly the same request; the verdict is still worked out by the engine every time.",
     "tested_gate": "Every change to the code reruns the safety and quality checks that need no AI, and the change is blocked if a number drops.",
     "fair_title": "Fair in Bangla and English",
     "fair_intro": "AI often works worse in Bangla. We measure every part in both languages and choose models on the Bangla result too.",

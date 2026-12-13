@@ -22,12 +22,13 @@ from langgraph.graph import END, START, StateGraph
 from happygut_engine import DEFAULT_CONFIG, DishEvidence, MealVerdict, Verdict, assess_meal, check_red_flags
 
 from . import guard, i18n, tracing
+from .answer_cache import AnswerCache, cache_key, cached_route
 from .agents import Explainer, Explanation, PerceivedItem, Perceiver, Perception, describe_error
 from .evidence import DishContext, build_evidence, packet, paper_evidence
 from .images import CleanImage
 from .knowledge import Knowledge
 from .pii import Scrubber
-from .router import RouteFailed
+from .router import EXPLAIN, RouteFailed
 from .screen import Screener
 from .store import MealCheckRecord, Patient, Store
 
@@ -74,12 +75,13 @@ class Event:
 class MealCheckFlow:
     def __init__(self, knowledge: Knowledge, perceiver: Perceiver, explainer: Explainer, scrubber: Scrubber, store: Store,
                  personal: Callable[[Patient], Awaitable[dict]] | None = None, screener: Screener | None = None,
-                 passages=None):
+                 passages=None, cache: AnswerCache | None = None):
         self.knowledge, self.perceiver, self.explainer, self.scrubber, self.store = (
             knowledge, perceiver, explainer, scrubber, store)
         self.passages = passages  # paper passages for exact quotes (happygut_pipelines.passages); None = Rule Cards only
         self.screener = screener  # optional prompt-injection classifier for typed text
         self.personal = personal  # the patient's learned food evidence (spec 003); default: the store's
+        self.cache = cache  # answers that passed their checks, reused for the same request (answer_cache.py); None = off
         self.graph = self._build()
 
     # ------------------------------------------------------------ graph
@@ -136,16 +138,31 @@ class MealCheckFlow:
             # Every part of the typed meal is exactly a known dish name: no model needed to read it (token saving).
             return {"perception": local, "perception_model": "none", "perception_prompt": "none",
                     "perception_route": None, "screen": None}
+        image = s.get("image")
+        key = None
+        if self.cache is not None:
+            # Same words (after the privacy scrub) or the same photo, same language and prompt: reuse the reading.
+            ref = getattr(getattr(self.perceiver, "prompt", None), "ref", "")
+            key = cache_key("perceive", ref, s["lang"], text or "", image.data if image is not None else b"")
+            hit = self.cache.get("perceive", key)
+            if hit is not None:
+                update, task = hit
+                return {**update, "perception": update["perception"].model_copy(deep=True),
+                        "perception_route": cached_route(task, update["perception_model"])}
         screening = asyncio.create_task(self.screener.screen(text)) if self.screener and text else None
         try:
-            run = await self.perceiver.perceive(text=text, image=s.get("image"), lang=s["lang"])
+            run = await self.perceiver.perceive(text=text, image=image, lang=s["lang"])
         except Exception as exc:  # every model on the route failed
             log.warning("perception failed: %s", describe_error(exc))
             update = await self._without_model(s, exc)
             update["screen"] = await _screen_result(screening)
             return update
-        return {"perception": run.output, "perception_model": run.model, "perception_prompt": run.prompt,
-                "perception_route": run.route, "screen": await _screen_result(screening)}
+        update = {"perception": run.output, "perception_model": run.model, "perception_prompt": run.prompt,
+                  "screen": await _screen_result(screening)}
+        if key is not None and not (run.route or {}).get("weak"):  # a weak reading is never reused
+            task = (run.route or {}).get("task") or ("perceive_photo" if image is not None else "perceive_text_en")
+            self.cache.put(key, ({**update, "perception": run.output.model_copy(deep=True)}, task))
+        return {**update, "perception_route": run.route}
 
     def _exact_names(self, text: str) -> Perception | None:
         """A Perception when every part of the text (split on commas, "and", "ও", "আর"…) is exactly one dish's name
@@ -230,11 +247,26 @@ class MealCheckFlow:
         problems: list[str] = []
         routes: list[dict] = []
         data = packet(contexts)
+        diagnosis = s["patient"].diagnosis.value
+        key = None
+        if self.cache is not None:
+            # The packet is everything the model sees (dishes, verdict reasons, Rule Cards, quotes, this person's diary
+            # links), so the same packet, language, diagnosis and prompt version gives an answer we can reuse.
+            ref = getattr(getattr(self.explainer, "prompt", None), "ref", "")
+            key = cache_key("explain", ref, lang, diagnosis, data)
+            hit = self.cache.get("explain", key)
+            if hit is not None:
+                output, model, prompt_ref = hit
+                if guard.check(output, contexts, lang).ok:  # checked again before it is shown
+                    return {"explanation": guard.complete(output.model_copy(deep=True), contexts, lang),
+                            "explanation_source": "model", "explanation_model": model, "explanation_prompt": prompt_ref,
+                            "guard_problems": [], "explanation_routes": [cached_route(EXPLAIN, model)]}
+                self.cache.forget(key)
         rejected: tuple[str, ...] = ()  # the model whose draft the guard rejected
         for attempt in range(2):  # one regeneration on a different, stronger model, then the template (plan decision MC5)
             try:
                 kwargs = {"escalate": True, "avoid": rejected} if attempt > 0 else {}
-                run = await self.explainer.explain(packet=data, lang=lang, diagnosis=s["patient"].diagnosis.value, **kwargs)
+                run = await self.explainer.explain(packet=data, lang=lang, diagnosis=diagnosis, **kwargs)
             except Exception as exc:
                 log.warning("explanation failed: %s", describe_error(exc))
                 problems.append(f"model_error:{type(exc).__name__}")
@@ -245,6 +277,8 @@ class MealCheckFlow:
                 routes.append(run.route)
             result = guard.check(run.output, contexts, lang)
             if result.ok:
+                if key is not None:
+                    self.cache.put(key, (run.output.model_copy(deep=True), run.model, run.prompt))
                 return {"explanation": guard.complete(run.output, contexts, lang), "explanation_source": "model",
                         "explanation_model": run.model, "explanation_prompt": run.prompt, "guard_problems": problems,
                         "explanation_routes": routes}

@@ -43,6 +43,10 @@ class Settings(BaseSettings):
     resolve_models: bool = True
     gemini_base_url: str = ""  # tests / proxies only
     model_timeout_s: float = 12.0  # per model attempt, so a stuck model hands over quickly; a call allows 2.5x this
+    # Answer cache (answer_cache.py): model answers that passed their checks, reused for the same request. In memory
+    # only; 0 items turns it off.
+    answer_cache_items: int = 512
+    answer_cache_ttl_s: int = 24 * 3600
 
     # Knowledge
     seeds_dir: Path = REPO_ROOT / "data" / "seeds"

@@ -6,7 +6,7 @@ Type or photograph a meal and see in seconds whether it is likely to bother *you
 
 International AI Builders Congress 2026 · HealthSphere AI · ChronicCare AI · **Live app:** https://happygut-web.vercel.app (three test accounts with simulated patients: [`docs/portal/test-credentials.md`](docs/portal/test-credentials.md))
 
-> **Reviewing the project?** [`docs/criteria-map.md`](docs/criteria-map.md) maps each judging topic (AI-DLC, guardrails, AI evaluation, token optimization, LLM use, vibe coding, RAG, MCP, docs, local AI) to the code, the command that reproduces it, the measured number and its limits.
+> **Reviewing the project?** [`docs/criteria-map.md`](docs/criteria-map.md) maps each judging topic (AI-DLC, guardrails, AI evaluation, token optimization, LLM use, vibe coding, RAG, MCP, docs, local AI) to the code, the command that reproduces it, the measured number and its limits. [`docs/judging-gaps.md`](docs/judging-gaps.md) explains what we changed for the AI-led judging and which gap each change closes.
 
 > HappyGut is a self-management support tool, not a medical device. It doesn't diagnose, treat, or replace a clinician. All patients in the app and in the evaluations are **simulated**.
 
@@ -35,7 +35,7 @@ Every answer has a "How this answer was made" panel showing which steps used AI,
 | **Contextual hybrid RAG** | 30 CC BY papers, 842 section-aware passages (120–320 words) with LLM-written context headers; BM25 + embeddings fused by RRF | Answering passage in top 5: embeddings + headers 89%, hybrid 82%, keywords 73%; faithfulness 94% ([RAG](evals/RAG.md)) |
 | **Ask HappyGut** | A tool-using assistant over the person's own diary and the papers: planner → 6 read-only tools → writer → answer check | Right tool 24/24; medicine and danger-sign questions handled with no model 4/4 ([ASSISTANT](evals/ASSISTANT.md)) |
 | **Guardrails** | Red-flag rules first, PII scrub, medicine rules, prompt-attack screen (Llama Prompt Guard 2), output guard, read-only tools | Red-flag suite 31/31 caught, 0/30 false alarms; red team: 30/32 attacks stopped on the first run, both misses fixed ([GUARDRAILS](evals/GUARDRAILS.md)) |
-| **Token use** | Rules before models, local dish matching, offline query embeddings, small models first | Typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; danger signs 0 tokens; deciding verdicts with a model would need 55,505 tokens of knowledge per request ([TOKENS](evals/TOKENS.md)) |
+| **Token use** | Rules before models, local dish matching, offline query embeddings, small models first, an answer cache, prompts ordered for the provider's cache | Typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; danger signs 0 tokens; the same 30 meals sent again 16,518 tokens instead of 71,505; deciding verdicts with a model would need 55,505 tokens of knowledge per request ([TOKENS](evals/TOKENS.md)) |
 | **Pattern Finder** | Bayesian N-of-1 over food components, sleep, stress and missed doses | With realistic diary mistakes, finds 39% of hidden food triggers after 120 days (older version 14%), on 200 simulated patients ([MISTAKES](evals/MISTAKES.md)) |
 | **Flare-risk model** | LightGBM with SHAP drivers | ROC AUC 0.658 vs 0.558 for rules, held-out simulated patients ([FLARE_MODEL](evals/FLARE_MODEL.md)) |
 | **MCP servers** | 4 read-only servers: food graph, guidelines, evaluations, a patient's own journal | 25 tests ([services/mcp](services/mcp)) |
@@ -67,6 +67,7 @@ With a coding agent (Claude Code) inside an AI-DLC loop: specs (GitHub Spec-Kit)
 | Doc | Contents |
 |---|---|
 | [Criteria map](docs/criteria-map.md) | Each judging topic → code, command, number, limits |
+| [Judging gaps](docs/judging-gaps.md) | What we changed for the AI-led judging, and which gap each change closes |
 | [Architecture](docs/02-architecture.md) | As built (system, data flow, assistant, RAG), then the original design and the decision log |
 | [Data lifecycle](docs/03-data.md) | Sources, licences, storage, governance |
 | [AI-DLC and learning log](docs/aidlc.md) | How we build with AI; what went wrong and what changed |

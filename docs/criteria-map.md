@@ -66,9 +66,11 @@ Last checked against `main`: 13 Dec 2026.
 | Small model first; a stronger model only when an answer fails a check | `router.py`, `model_catalog.py` | 1 of 30 explanations needed a stronger model; 0 fell back to the template |
 | Paper search is local; the app's query embeddings are computed offline | `pipelines/src/happygut_pipelines/passages.py`, `data/seeds/corpus/queries.json` | 0 embedding calls per meal check |
 | Structured output (Pydantic schemas): no free-text parsing, fewer retries | `agents.py`, `assistant.py` | — |
+| Answer cache: the same request reuses the earlier checked answer | `answer_cache.py`, `flow.py`, `assistant.py` | The same 30 meals again: 16,518 tokens instead of 71,505; the same 24 questions again: 0 instead of 37,312 |
+| Prompts ordered for the provider's prompt cache (fixed rules first, data last) | `prompts/runtime/meal-explanation/v3.md`, `ask-answer/v2.md`, `ask-plan/v2.md`; `prompts.py` `Prompt.parts` | Cached input: 2% of explanations, 5% of Ask HappyGut (small, because our instructions are short) |
 | Median cost per use | `evals/TOKENS.md` | Typed meal check ≈ 3,200 tokens (median in + out); Ask HappyGut question ≈ 2,100; danger signs and medicine questions 0 |
 
-**Not used:** provider context caching, prompt compression, batching.
+**Not used:** explicit context caching (Gemini `cachedContents`), semantic caching, prompt compression, batching.
 
 ## Use of LLMs
 

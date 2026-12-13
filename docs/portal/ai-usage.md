@@ -37,7 +37,9 @@ If no model answers, a fixed template is shown, so a check never fails
 - ✅ Structured outputs / JSON mode
 - ✅ Cheap-model routing (with escalation on a failed check)
 - ✅ Token usage tracking (per call, per feature)
-- ❌ Not used: provider context caching, semantic chunk dedup, prompt compression, KV-cache reuse, response caching
+- ✅ Response caching: an exact-match answer cache. The same meal, photo, or question with the same facts reuses the earlier checked answer with no model call. The same 30 test meals sent again used 16,518 tokens instead of 71,505 (`evals/TOKENS.md`, `answer_cache.py`)
+- ✅ Prompt caching, only if the portal has a separate tick for it: the prompts are reordered so the provider's automatic prompt cache (Groq) can reuse the fixed rules, and cached tokens are recorded on every call. Give the measured result: 2% of explanation input and 5% of Ask HappyGut input. Don't describe it as a large saving
+- ❌ Not used: explicit context caching (Gemini `cachedContents`), semantic caching, semantic chunk dedup, prompt compression, KV-cache reuse
 
 ## LLMs / models used (tick)
 - ✅ Gemini: Flash-Lite and Flash (runtime), gemini-embedding-001 (embeddings)

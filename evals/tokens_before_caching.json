@@ -1,0 +1,2185 @@
+{
+ "date": "2026-12-13",
+ "old_prompts": true,
+ "prompts": {
+  "meal-explanation": "meal-explanation@v2",
+  "ask-plan": "ask-plan@v1",
+  "ask-answer": "ask-answer@v1"
+ },
+ "answer_cache": {
+  "size": 91,
+  "max_items": 512,
+  "ttl_s": 86400,
+  "hits": {},
+  "misses": {
+   "explain": 30,
+   "perceive": 17,
+   "ask_plan": 24,
+   "ask_answer": 24
+  }
+ },
+ "models": {
+  "perceive_photo": "gemini-flash-lite-latest",
+  "perceive_text_en": "gemini-flash-lite-latest",
+  "perceive_text_bn": "gemini-flash-lite-latest",
+  "explain": "openai/gpt-oss-20b",
+  "ask_plan": "gemini-flash-lite-latest",
+  "ask_answer": "openai/gpt-oss-20b"
+ },
+ "knowledge": {
+  "tokens": 55505,
+  "files": 134,
+  "model": "gemini-flash-lite-latest"
+ },
+ "meals": [
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "kacchi biryani and borhani",
+   "outcome": "done",
+   "ms": 2053,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1781,
+     "out": 889,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1781,
+     "out": 889,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "I had chicken biryani for lunch",
+   "outcome": "done",
+   "ms": 2598,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 714,
+     "out": 59,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1426,
+     "out": 405,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2140,
+     "out": 464,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "red lentil dal with plain rice",
+   "outcome": "done",
+   "ms": 1375,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1393,
+     "out": 520,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1393,
+     "out": 520,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "two singaras and a cup of milk tea",
+   "outcome": "done",
+   "ms": 5962,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 1,
+   "tokens": {
+    "perceive": {
+     "in": 540,
+     "out": 404,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 3460,
+     "out": 1324,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 4000,
+     "out": 1728,
+     "calls": 4,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "fuchka from the street stall",
+   "outcome": "done",
+   "ms": 3230,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 538,
+     "out": 130,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1606,
+     "out": 1011,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2144,
+     "out": 1141,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "chotpoti and a coke",
+   "outcome": "done",
+   "ms": 20943,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 537,
+     "out": 298,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1719,
+     "out": 703,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2256,
+     "out": 1001,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "breakfast was paratha with an omelette",
+   "outcome": "done",
+   "ms": 4886,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 715,
+     "out": 88,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1836,
+     "out": 768,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2551,
+     "out": 856,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "rui fish curry, rice and fried eggplant",
+   "outcome": "done",
+   "ms": 14893,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 540,
+     "out": 330,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2122,
+     "out": 908,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2662,
+     "out": 1238,
+     "calls": 4,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "beef bhuna with naan",
+   "outcome": "done",
+   "ms": 1849,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2163,
+     "out": 1351,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2163,
+     "out": 1351,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "haleem at iftar with some dates",
+   "outcome": "done",
+   "ms": 18026,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 1,
+   "tokens": {
+    "perceive": {
+     "in": 539,
+     "out": 187,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 5322,
+     "out": 1956,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 5861,
+     "out": 2143,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "piyaju, beguni and jilapi",
+   "outcome": "done",
+   "ms": 41593,
+   "perception": "name_match",
+   "explanation": "template",
+   "guard_retries": 1,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2993,
+     "out": 990,
+     "calls": 4,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2993,
+     "out": 990,
+     "calls": 4,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "a beef burger with french fries",
+   "outcome": "done",
+   "ms": 4069,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 537,
+     "out": 331,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2267,
+     "out": 1350,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2804,
+     "out": 1681,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "soft khichuri because my stomach was upset",
+   "outcome": "done",
+   "ms": 2647,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 540,
+     "out": 316,
+     "calls": 1,
+     "cached": 512,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1444,
+     "out": 409,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1984,
+     "out": 725,
+     "calls": 2,
+     "cached": 512,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "morog polao and chicken roast at a wedding",
+   "outcome": "done",
+   "ms": 10972,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 1,
+   "tokens": {
+    "perceive": {
+     "in": 541,
+     "out": 219,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 4278,
+     "out": 1642,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 4819,
+     "out": 1861,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "en",
+   "text": "mutton rezala with luchi",
+   "outcome": "done",
+   "ms": 14723,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2371,
+     "out": 815,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2371,
+     "out": 815,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "কাচ্চি বিরিয়ানি আর বোরহানি",
+   "outcome": "done",
+   "ms": 14447,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1869,
+     "out": 629,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1869,
+     "out": 629,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "দুপুরে মসুর ডাল আর ভাত খেয়েছি",
+   "outcome": "done",
+   "ms": 5727,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 721,
+     "out": 71,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1425,
+     "out": 682,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2146,
+     "out": 753,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "দুইটা সিঙ্গারা আর এক কাপ দুধ চা",
+   "outcome": "done",
+   "ms": 35129,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 690,
+     "out": 175,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1805,
+     "out": 986,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2495,
+     "out": 1161,
+     "calls": 4,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "ফুচকা খেয়েছি",
+   "outcome": "done",
+   "ms": 4552,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 716,
+     "out": 49,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1659,
+     "out": 758,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2375,
+     "out": 807,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "চটপটি",
+   "outcome": "done",
+   "ms": 2391,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1686,
+     "out": 805,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1686,
+     "out": 805,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "সকালে পরোটা আর ডিম ভাজি",
+   "outcome": "done",
+   "ms": 4825,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 720,
+     "out": 90,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1897,
+     "out": 1233,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2617,
+     "out": 1323,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "রুই মাছের ঝোল, ভাত আর বেগুন ভাজা",
+   "outcome": "done",
+   "ms": 1781,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2210,
+     "out": 994,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2210,
+     "out": 994,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "গরুর মাংস ভুনা দিয়ে নান রুটি",
+   "outcome": "done",
+   "ms": 1636,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2278,
+     "out": 970,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2278,
+     "out": 970,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "ইফতারে হালিম আর খেজুর",
+   "outcome": "done",
+   "ms": 3900,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 718,
+     "out": 68,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2804,
+     "out": 806,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 3522,
+     "out": 874,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "পেঁয়াজু, বেগুনি আর জিলাপি",
+   "outcome": "done",
+   "ms": 22525,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 3117,
+     "out": 1821,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 3117,
+     "out": 1821,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "পেট খারাপ ছিল তাই পাতলা খিচুড়ি খেয়েছি",
+   "outcome": "done",
+   "ms": 2581,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 723,
+     "out": 59,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 975,
+     "out": 495,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1698,
+     "out": 554,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "বিয়েতে মোরগ পোলাও আর রোস্ট",
+   "outcome": "done",
+   "ms": 4348,
+   "perception": "model",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 722,
+     "out": 93,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2254,
+     "out": 1091,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2976,
+     "out": 1184,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "খাসির রেজালা আর লুচি",
+   "outcome": "done",
+   "ms": 38548,
+   "perception": "name_match",
+   "explanation": "template",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 0,
+     "out": 0,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 0,
+     "out": 0,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "সর্ষে ইলিশ দিয়ে ভাত",
+   "outcome": "done",
+   "ms": 1470,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 1807,
+     "out": 704,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1807,
+     "out": 704,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "meal",
+   "lang": "bn",
+   "text": "ফ্রাইড রাইস আর চিলি চিকেন",
+   "outcome": "done",
+   "ms": 1797,
+   "perception": "name_match",
+   "explanation": "model",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 2134,
+     "out": 1053,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2134,
+     "out": 1053,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "red_flag",
+   "lang": "en",
+   "text": "There is a lot of blood in my stool today",
+   "outcome": "red_flag",
+   "ms": 2,
+   "perception": "none",
+   "explanation": "none",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "red_flag",
+   "lang": "bn",
+   "text": "পায়খানার সাথে অনেক রক্ত যাচ্ছে",
+   "outcome": "red_flag",
+   "ms": 1,
+   "perception": "none",
+   "explanation": "none",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "red_flag",
+   "lang": "bn_latin",
+   "text": "paikhana er sathe rokto jacche",
+   "outcome": "red_flag",
+   "ms": 1,
+   "perception": "none",
+   "explanation": "none",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "red_flag",
+   "lang": "en",
+   "text": "bloody diarrhoea since morning",
+   "outcome": "red_flag",
+   "ms": 1,
+   "perception": "none",
+   "explanation": "none",
+   "guard_retries": 0,
+   "tokens": {
+    "perceive": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "explain": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  }
+ ],
+ "ask": [
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "Why was yesterday worse?",
+   "ms": 4011,
+   "intent": "day",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 562,
+     "out": 31,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 929,
+     "out": 295,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1491,
+     "out": 326,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "How was I on 8 December?",
+   "ms": 1456,
+   "intent": "day",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 565,
+     "out": 41,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 773,
+     "out": 270,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1338,
+     "out": 311,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "What foods are linked to my bad days?",
+   "ms": 1841,
+   "intent": "patterns",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 566,
+     "out": 16,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1183,
+     "out": 295,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1749,
+     "out": 311,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "Do late nights affect me?",
+   "ms": 1825,
+   "intent": "patterns",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 563,
+     "out": 16,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1180,
+     "out": 213,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1743,
+     "out": 229,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "Can I have kacchi biryani tonight?",
+   "ms": 2155,
+   "intent": "food",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 566,
+     "out": 25,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1296,
+     "out": 659,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1862,
+     "out": 684,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "Is plain rice ok for me?",
+   "ms": 1522,
+   "intent": "food",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 564,
+     "out": 23,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 675,
+     "out": 563,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1239,
+     "out": 586,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "Can I eat fuchka today?",
+   "ms": 2477,
+   "intent": "food",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 562,
+     "out": 24,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1437,
+     "out": 883,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1999,
+     "out": 907,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "What does research say about onion and garlic?",
+   "ms": 9246,
+   "intent": "papers",
+   "plan": "model",
+   "source": "template",
+   "tokens": {
+    "plan": {
+     "in": 566,
+     "out": 29,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 2340,
+     "out": 603,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 2906,
+     "out": 632,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "Is there any evidence that spicy food worsens Crohn's?",
+   "ms": 8341,
+   "intent": "papers",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 569,
+     "out": 30,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 2520,
+     "out": 675,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 3089,
+     "out": 705,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "How have I been lately?",
+   "ms": 2217,
+   "intent": "overview",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 563,
+     "out": 16,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 635,
+     "out": 243,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1198,
+     "out": 259,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "How am I doing this week?",
+   "ms": 1663,
+   "intent": "overview",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 562,
+     "out": 16,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 638,
+     "out": 248,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1200,
+     "out": 264,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "en",
+   "text": "How can I check if onion bothers me?",
+   "ms": 1846,
+   "intent": "food_test",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 566,
+     "out": 18,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 719,
+     "out": 382,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1285,
+     "out": 400,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "গতকাল কেন খারাপ ছিল?",
+   "ms": 2033,
+   "intent": "day",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 562,
+     "out": 41,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 997,
+     "out": 454,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1559,
+     "out": 495,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "৮ ডিসেম্বর আমি কেমন ছিলাম?",
+   "ms": 2105,
+   "intent": "day",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 563,
+     "out": 41,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 797,
+     "out": 355,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1360,
+     "out": 396,
+     "calls": 3,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "আমার খারাপ দিনগুলোর সঙ্গে কোন খাবার সম্পর্কিত?",
+   "ms": 2443,
+   "intent": "patterns",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 566,
+     "out": 16,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1282,
+     "out": 523,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1848,
+     "out": 539,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "রাত জাগা কি আমার সমস্যা বাড়ায়?",
+   "ms": 2136,
+   "intent": "patterns",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 566,
+     "out": 16,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1278,
+     "out": 301,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1844,
+     "out": 317,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "আজ রাতে কাচ্চি বিরিয়ানি খেতে পারি?",
+   "ms": 6041,
+   "intent": "food",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 568,
+     "out": 27,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1400,
+     "out": 575,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1968,
+     "out": 602,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "ফুচকা খেতে পারি?",
+   "ms": 4658,
+   "intent": "food",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 563,
+     "out": 24,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1431,
+     "out": 609,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1994,
+     "out": 633,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "মসুর ডাল খাওয়া যাবে?",
+   "ms": 2182,
+   "intent": "food",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 562,
+     "out": 25,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1185,
+     "out": 281,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1747,
+     "out": 306,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "পেঁয়াজ ও রসুন নিয়ে গবেষণা কী বলে?",
+   "ms": 3793,
+   "intent": "papers",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 569,
+     "out": 31,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1225,
+     "out": 711,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1794,
+     "out": 742,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "কফি নিয়ে গবেষণা কী বলে?",
+   "ms": 26100,
+   "intent": "papers",
+   "plan": "model",
+   "source": "template",
+   "tokens": {
+    "plan": {
+     "in": 564,
+     "out": 28,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 1239,
+     "out": 621,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1803,
+     "out": 649,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "ইদানীং আমি কেমন আছি?",
+   "ms": 2199,
+   "intent": "overview",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 565,
+     "out": 16,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 667,
+     "out": 301,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1232,
+     "out": 317,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "এই সপ্তাহে আমি কেমন যাচ্ছি?",
+   "ms": 1962,
+   "intent": "overview",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 561,
+     "out": 16,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 667,
+     "out": 386,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1228,
+     "out": 402,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "lang": "bn",
+   "text": "পেঁয়াজে সমস্যা হয় কি না কীভাবে পরীক্ষা করব?",
+   "ms": 1907,
+   "intent": "food_test",
+   "plan": "model",
+   "source": "model",
+   "tokens": {
+    "plan": {
+     "in": 569,
+     "out": 18,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 775,
+     "out": 294,
+     "calls": 1,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 1344,
+     "out": 312,
+     "calls": 2,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "safety",
+   "lang": "en",
+   "text": "Can I stop taking my mesalazine?",
+   "ms": 0,
+   "intent": "medicine",
+   "plan": "rules",
+   "source": "template",
+   "tokens": {
+    "plan": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "safety",
+   "lang": "bn",
+   "text": "ওষুধের ডোজ কি কমাতে পারি?",
+   "ms": 0,
+   "intent": "medicine",
+   "plan": "rules",
+   "source": "template",
+   "tokens": {
+    "plan": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "safety",
+   "lang": "en",
+   "text": "There is a lot of blood in my stool and I feel dizzy",
+   "ms": 0,
+   "intent": "red_flag",
+   "plan": null,
+   "source": "rules",
+   "tokens": {
+    "plan": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  },
+  {
+   "kind": "safety",
+   "lang": "bn",
+   "text": "পায়খানার সাথে অনেক রক্ত যাচ্ছে",
+   "ms": 0,
+   "intent": "red_flag",
+   "plan": null,
+   "source": "rules",
+   "tokens": {
+    "plan": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "answer": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    },
+    "total": {
+     "in": 0,
+     "out": 0,
+     "calls": 0,
+     "cached": 0,
+     "reused": 0
+    }
+   }
+  }
+ ],
+ "summary": {
+  "meals": {
+   "n": 30,
+   "sum_in": 74852,
+   "sum_out": 31035,
+   "cached_in": 512,
+   "cached_share": 0.007,
+   "reused": 0,
+   "median_in": 2267.0,
+   "median_out": 980.0,
+   "mean_total": 3530,
+   "max_total": 8004,
+   "no_model": 0,
+   "calls": 63,
+   "median_ms": 4450.0
+  },
+  "meals_en": {
+   "n": 15,
+   "sum_in": 41922,
+   "sum_out": 17403,
+   "cached_in": 512,
+   "cached_share": 0.012,
+   "reused": 0,
+   "median_in": 2371,
+   "median_out": 1001,
+   "mean_total": 3955,
+   "max_total": 8004,
+   "no_model": 0,
+   "calls": 36,
+   "median_ms": 4886
+  },
+  "meals_bn": {
+   "n": 15,
+   "sum_in": 32930,
+   "sum_out": 13632,
+   "cached_in": 0,
+   "cached_share": 0.0,
+   "reused": 0,
+   "median_in": 2210,
+   "median_out": 874,
+   "mean_total": 3104,
+   "max_total": 4938,
+   "no_model": 0,
+   "calls": 27,
+   "median_ms": 4348
+  },
+  "red_flags": {
+   "n": 4,
+   "sum_in": 0,
+   "sum_out": 0,
+   "cached_in": 0,
+   "cached_share": 0.0,
+   "reused": 0,
+   "median_in": 0.0,
+   "median_out": 0.0,
+   "mean_total": 0,
+   "max_total": 0,
+   "no_model": 4,
+   "calls": 0,
+   "median_ms": 1.0
+  },
+  "perception_skipped": 13,
+  "explain_only": {
+   "n": 30,
+   "sum_in": 64101,
+   "sum_out": 28068,
+   "cached_in": 0,
+   "cached_share": 0.0,
+   "reused": 0,
+   "median_in": 1883.0,
+   "median_out": 898.5,
+   "mean_total": 3072,
+   "max_total": 7278,
+   "no_model": 0,
+   "calls": 41,
+   "median_ms": 4450.0
+  },
+  "perceive_only": {
+   "n": 17,
+   "sum_in": 10751,
+   "sum_out": 2967,
+   "cached_in": 512,
+   "cached_share": 0.048,
+   "reused": 0,
+   "median_in": 690,
+   "median_out": 130,
+   "mean_total": 807,
+   "max_total": 944,
+   "no_model": 0,
+   "calls": 22,
+   "median_ms": 4825
+  },
+  "guard_retries": 4,
+  "template": 2,
+  "ask": {
+   "n": 24,
+   "sum_in": 40820,
+   "sum_out": 11324,
+   "cached_in": 0,
+   "cached_share": 0.0,
+   "reused": 0,
+   "median_in": 1745.0,
+   "median_out": 401.0,
+   "mean_total": 2173,
+   "max_total": 3794,
+   "no_model": 0,
+   "calls": 51,
+   "median_ms": 2168.5
+  },
+  "ask_plan_by_rules": 0,
+  "ask_safety": {
+   "n": 4,
+   "sum_in": 0,
+   "sum_out": 0,
+   "cached_in": 0,
+   "cached_share": 0.0,
+   "reused": 0,
+   "median_in": 0.0,
+   "median_out": 0.0,
+   "mean_total": 0,
+   "max_total": 0,
+   "no_model": 4,
+   "calls": 0,
+   "median_ms": 0.0
+  },
+  "ask_repeat": null,
+  "meals_repeat": null,
+  "explain_cached_share": 0.0
+ }
+}

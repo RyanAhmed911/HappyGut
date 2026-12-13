@@ -42,22 +42,26 @@ _BANGLA = re.compile(r"[ঀ-৿]")
 _LATIN = re.compile(r"[A-Za-z]")
 
 
-# Tokens used by the model call that is running now. A call reports its run's usage with note_usage(), and the
-# router copies it onto that attempt, so every trace says how many tokens each model call took.
+# Tokens used by the model call that is running now: [input, output, input read from the provider's prompt cache].
+# A call reports its run's usage with note_usage(), and the router copies it onto that attempt, so every trace says
+# how many tokens each model call took and how many of its input tokens the provider served from its cache.
 _tokens: ContextVar[list[int] | None] = ContextVar("happygut_tokens", default=None)
 
 
 def note_usage(result: object) -> None:
-    """Record a Pydantic-AI run's token usage (input, output) for the attempt in progress. Safe outside the router."""
+    """Record a Pydantic-AI run's token usage (input, output, cached input) for the attempt in progress. Safe outside
+    the router. Cached input tokens are part of the input count (Pydantic-AI's convention), billed at a lower price."""
     box = _tokens.get()
     if box is None:
         return
     try:
-        u = result.usage()  # type: ignore[attr-defined]
+        u = result.usage  # type: ignore[attr-defined]  # a property in Pydantic-AI 2.66+, a method before
+        u = u if hasattr(u, "input_tokens") else u()  # the property's value can also be called (deprecated)
     except Exception:  # an output without usage (a test fake) counts as unmeasured
         return
     box[0] += int(getattr(u, "input_tokens", 0) or 0)
     box[1] += int(getattr(u, "output_tokens", 0) or 0)
+    box[2] += int(getattr(u, "cache_read_tokens", 0) or 0)
 
 
 @dataclass(frozen=True)
@@ -79,10 +83,11 @@ class Attempt:
     ms: int = 0
     tokens_in: int = 0  # 0 when the provider reported no usage (or the call failed before answering)
     tokens_out: int = 0
+    tokens_cached: int = 0  # input tokens the provider read from its prompt cache (included in tokens_in)
 
     def as_dict(self) -> dict:
         return {"model": self.model, "role": self.role, "outcome": self.outcome, "reason": self.reason, "ms": self.ms,
-                "tokens_in": self.tokens_in, "tokens_out": self.tokens_out}
+                "tokens_in": self.tokens_in, "tokens_out": self.tokens_out, "tokens_cached": self.tokens_cached}
 
 
 @dataclass
@@ -100,6 +105,7 @@ class Routed(Generic[T]):
     def trace(self) -> dict:
         tin, tout = self.tokens()
         return {"task": self.task, "model": self.model, "weak": self.weak, "tokens_in": tin, "tokens_out": tout,
+                "tokens_cached": sum(a.tokens_cached for a in self.attempts),
                 "attempts": [a.as_dict() for a in self.attempts]}
 
 
@@ -231,7 +237,7 @@ class Router:
                 attempts.append(Attempt(name, role, "skipped", "cooling"))
                 return None
             started = time.perf_counter()
-            box = [0, 0]
+            box = [0, 0, 0]
             token = _tokens.set(box)
             try:
                 out = await call(self.models[name])
