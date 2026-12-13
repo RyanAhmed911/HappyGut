@@ -228,8 +228,8 @@ export const SECTIONS: DocSection[] = [
     "pitch",
     { en: "Team", bn: "দল" },
     {
-      en: "The people building HappyGut. The five core members all worked on both the frontend and the backend, and Sakib Zubair joins as our NRB (non-resident Bangladeshi) member; each role shows who owns that area.",
-      bn: "যাঁরা HappyGut তৈরি করছেন। মূল পাঁচজনই ফ্রন্টএন্ড ও ব্যাকএন্ড দুটোতেই কাজ করেছি, আর সাকিব জুবায়ের আমাদের প্রবাসী বাংলাদেশি (NRB) সদস্য হিসেবে যুক্ত হয়েছেন; প্রত্যেকের ভূমিকা দেখায় কোন দিকটা কার দায়িত্বে।",
+      en: "The people building HappyGut. Five members in Bangladesh and Sakib Zubair, our NRB (non-resident Bangladeshi) member in Canada; each card shows the roles we declared in the portal.",
+      bn: "যাঁরা HappyGut তৈরি করছেন। বাংলাদেশে পাঁচজন, আর কানাডা থেকে আমাদের প্রবাসী বাংলাদেশি (NRB) সদস্য সাকিব জুবায়ের; প্রত্যেকের কার্ডে পোর্টালে ঘোষিত ভূমিকাগুলো দেখানো হয়েছে।",
     },
     [],
     [],

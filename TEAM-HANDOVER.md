@@ -368,16 +368,18 @@ The guide forbids "fabricated demos" and "fake or simulated results" (§20.4) bu
 
 ## 9. Roles
 
-The guide makes this **mandatory** (§13.2): every member has a named role, declared in the documentation and the submission. One person may hold more than one role. Team **Cinnamon Syrups**; the five core members also built frontend and backend features, and Sakib Zubair is the team's NRB member.
+The guide makes this **mandatory** (§13.2): every member has a named role, declared in the documentation and the submission. One person may hold more than one role. Team **Cinnamon Syrups**; roles as declared in the AIBC portal; Sakib Zubair is the team's NRB member, in Canada.
 
 | Official role | Name | Leads |
 |---|---|---|
 | Team Leader / Coordinator | Ryan Ahmed | Scope decisions, integration, portal, merges |
-| Business Analyst / Data Scientist | Al-Saihan Tajvi, Zarin Tasnim | KPIs, clinician interviews, business model, evaluation, Pattern Finder |
-| UI/UX / Frontend Developer | Ryan Ahmed, Raiyan Rahman | Web app, Bangla text, accessibility, deployment on Vercel |
-| Backend / Data Engineer | Ryan Ahmed, Raiyan Rahman | API, AI models, database, knowledge loading, deployment on Render |
-| Presentation / Communication Lead | Nusayba Mahfuza Zaman | Video, one-page summary, portal text, pitch rehearsal |
-| NRB member (guide §13.3) | Sakib Zubair | Full-stack development and product / UX design |
+| Business Analyst / Data Scientist | Al-Saihan Tajvi, Zarin Tasnim | KPIs, business model, evaluation, Pattern Finder |
+| UI/UX / Frontend Developer | Zarin Tasnim and Sakib Zubair (Product / UX); Ryan Ahmed, Raiyan Rahman (full-stack) | Product and UX design, web app, Bangla text, accessibility, Vercel |
+| Backend / Data Engineer | Ryan Ahmed, Raiyan Rahman, Sakib Zubair (full-stack) | API, database, knowledge loading, deployment on Render |
+| AI/ML Engineer | Ryan Ahmed, Raiyan Rahman | Model router, RAG, guardrails, Pattern Finder and flare models |
+| Presentation / Communication Lead | Nusayba Mahfuza Zaman, Al-Saihan Tajvi | Video, one-page summary, portal text, pitch |
+| Domain Expert | Ryan Ahmed, Nusayba Mahfuza Zaman | IBD and Bangladeshi food knowledge, sources |
+| NRB member (guide §13.3) | Sakib Zubair (Canada, remote) | Full-stack development, product / UX design |
 
 ---
 

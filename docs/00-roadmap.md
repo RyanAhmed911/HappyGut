@@ -57,9 +57,11 @@ The team works across everything, but the portal needs named owners. This mappin
 
 | Official role | Name | Leads |
 |---|---|---|
-| Team Leader / Coordinator | Ryan Ahmed | Roadmap, scope decisions, clinical-advisor outreach, integration |
-| Business Analyst / Data Scientist | Al-Saihan Tajvi, Zarin Tasnim | KPIs, synthetic cohort, Trigger Discovery + Flare models, eval harness, business model |
-| UI/UX / Frontend Developer | Ryan Ahmed, Raiyan Rahman | PWA, Bangla UI/voice, verdict card, accessibility, Figma |
-| Backend / Data Engineer | Ryan Ahmed, Raiyan Rahman | APIs, Neo4j + pgvector, scrapers/parsers, agents, MCP servers, n8n, deployment |
-| Presentation / Communication Lead | Nusayba Mahfuza Zaman | Storyboard, video, 1-page summary, user interviews, portal documentation |
-| NRB member (guide §13.3) | Sakib Zubair | Full-stack development, product / UX design |
+| Team Leader / Coordinator | Ryan Ahmed | Scope decisions, integration, portal, merges |
+| Business Analyst / Data Scientist | Al-Saihan Tajvi, Zarin Tasnim | KPIs, business model, evaluation, Pattern Finder |
+| UI/UX / Frontend Developer | Zarin Tasnim and Sakib Zubair (Product / UX); Ryan Ahmed, Raiyan Rahman (full-stack) | Product and UX design, web app, Bangla text, accessibility, Vercel |
+| Backend / Data Engineer | Ryan Ahmed, Raiyan Rahman, Sakib Zubair (full-stack) | API, database, knowledge loading, deployment on Render |
+| AI/ML Engineer | Ryan Ahmed, Raiyan Rahman | Model router, RAG, guardrails, Pattern Finder and flare models |
+| Presentation / Communication Lead | Nusayba Mahfuza Zaman, Al-Saihan Tajvi | Video, one-page summary, portal text, pitch |
+| Domain Expert | Ryan Ahmed, Nusayba Mahfuza Zaman | IBD and Bangladeshi food knowledge, sources |
+| NRB member (guide §13.3) | Sakib Zubair (Canada, remote) | Full-stack development, product / UX design |
