@@ -139,8 +139,18 @@ function Architecture({ live, lang }: { live: DocsLive; lang: DocLang }) {
         <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
           <Box tone="guard" title={bn ? "খাবার যাচাই (LangGraph)" : "Meal check (LangGraph)"}>
             {bn
-              ? "বিপদ সংকেত → ব্যক্তিগত তথ্য মোছা → এআই পড়া → জ্ঞানভান্ডার → ইঞ্জিনের সিদ্ধান্ত → এআই ব্যাখ্যা + যাচাই"
-              : "Red flags → PII scrub → AI perception → knowledge graph → engine decides → AI explains + guard"}
+              ? "বিপদ সংকেত → ব্যক্তিগত তথ্য মোছা → প্রম্পট-আক্রমণ যাচাই → এআই পড়া → জ্ঞানভান্ডার + গবেষণাপত্র → ইঞ্জিনের সিদ্ধান্ত → এআই ব্যাখ্যা + রক্ষী"
+              : "Red flags → PII scrub → prompt-attack screen → AI perception → knowledge graph + papers → engine decides → AI explains + guard"}
+          </Box>
+          <Box tone="ai" title={bn ? "Ask HappyGut (টুল-ব্যবহারকারী সহায়ক)" : "Ask HappyGut (tool-using assistant)"}>
+            {bn
+              ? "নিয়ম (ওষুধ, বিপদ) → পরিকল্পক → ৬টি শুধু-পড়ার টুলের একটি → লেখক → যাচাই → শক্তিশালী মডেল বা ছক"
+              : "Rules (medicine, danger) → planner → one of 6 read-only tools → writer → check → stronger model or template"}
+          </Box>
+          <Box tone="plain" title={bn ? "মডেল রাউটার" : "Model router"}>
+            {bn
+              ? "প্রতিটি কাজের প্রথম মডেল, বিকল্প ও উন্নীতকরণ; প্রতিটি কলের টোকেন গোনা"
+              : "First model, fallbacks and escalation per task; tokens counted on every call"}
           </Box>
           <Box tone="brand" title={bn ? "ব্যক্তিগত স্তর" : "Personal layer"}>
             {bn
@@ -150,9 +160,18 @@ function Architecture({ live, lang }: { live: DocsLive; lang: DocLang }) {
         </div>
       </div>
       <Down />
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <Box tone="ai" title={bn ? "এআই মডেল" : "AI models"}>
-          {live.model_names.perception?.[0] ?? "Gemini"} · {live.model_names.explanation?.at(-1) ?? "Groq"}
+          {bn ? "Gemini Flash-Lite / Flash, Groq-এ gpt-oss ও Prompt Guard" : "Gemini Flash-Lite / Flash, gpt-oss and Prompt Guard on Groq"}
+        </Box>
+        <Box title={bn ? "গবেষণাপত্র (RAG)" : "Papers (RAG)"}>
+          {live.passage_index
+            ? bn
+              ? `${n(live.passage_index.passages)}টি অংশ · ${n(live.passage_index.papers)}টি গবেষণাপত্র · BM25 + এমবেডিং`
+              : `${live.passage_index.passages} passages · ${live.passage_index.papers} papers · BM25 + embeddings`
+            : bn
+              ? "এই সার্ভারে লোড করা নেই"
+              : "not loaded on this server"}
         </Box>
         <Box title={bn ? "জ্ঞানভান্ডার" : "Knowledge"}>
           {bn
@@ -175,13 +194,13 @@ function Architecture({ live, lang }: { live: DocsLive; lang: DocLang }) {
 
 const FLOW: { title: L; text: L; tone: "plain" | "brand" | "ai" | "guard" }[] = [
   { title: { en: "1 · Input", bn: "১ · ইনপুট" }, text: { en: "Photo of a plate, label or menu, or text in Bangla or English", bn: "প্লেট, মোড়ক বা মেনুর ছবি, অথবা বাংলা বা ইংরেজিতে লেখা" }, tone: "plain" },
-  { title: { en: "2 · Safety first", bn: "২ · আগে নিরাপত্তা" }, text: { en: "Red-flag check on the raw text; a warning sign stops here and shows the escalation screen", bn: "মূল লেখায় বিপদ সংকেত খোঁজা; সংকেত থাকলে এখানেই থেমে জরুরি পরামর্শের পাতা" }, tone: "guard" },
-  { title: { en: "3 · Privacy", bn: "৩ · গোপনীয়তা" }, text: { en: "Personal details removed; photo checked and stripped of location data", bn: "ব্যক্তিগত তথ্য মোছা; ছবি যাচাই ও অবস্থানের তথ্য সরানো" }, tone: "guard" },
-  { title: { en: "4 · AI reads", bn: "৪ · এআই পড়ে" }, text: { en: "Gemini returns the dishes as JSON (typed names are matched without a model)", bn: "Gemini খাবারগুলো JSON আকারে দেয় (লেখা নাম মডেল ছাড়াই মেলে)" }, tone: "ai" },
-  { title: { en: "5 · Knowledge + you", bn: "৫ · জ্ঞানভান্ডার + আপনি" }, text: { en: "Dish → components → Rule Cards for this patient, plus their own diary patterns", bn: "খাবার → উপাদান → এই রোগীর নিয়ম-কার্ড, সঙ্গে তাঁর নিজের ডায়েরির প্যাটার্ন" }, tone: "plain" },
+  { title: { en: "2 · Safety first", bn: "২ · আগে নিরাপত্তা" }, text: { en: "Red-flag check on the raw text, by rules (0 tokens); a warning sign stops here and shows the escalation screen", bn: "মূল লেখায় নিয়ম দিয়ে বিপদ সংকেত খোঁজা (০ টোকেন); সংকেত থাকলে এখানেই থেমে জরুরি পরামর্শের পাতা" }, tone: "guard" },
+  { title: { en: "3 · Privacy and attack screen", bn: "৩ · গোপনীয়তা ও আক্রমণ-যাচাই" }, text: { en: "Personal details removed; photo stripped of location data; Prompt Guard flags injection attempts (a signal, not the defence)", bn: "ব্যক্তিগত তথ্য মোছা; ছবি থেকে অবস্থানের তথ্য সরানো; Prompt Guard আক্রমণের চেষ্টা চিহ্নিত করে (সংকেত, প্রতিরক্ষা নয়)" }, tone: "guard" },
+  { title: { en: "4 · AI reads", bn: "৪ · এআই পড়ে" }, text: { en: "The router's reading model returns the dishes as JSON (known typed names are matched with no model)", bn: "রাউটারের পড়ার মডেল খাবারগুলো JSON আকারে দেয় (চেনা লেখা নাম মডেল ছাড়াই মেলে)" }, tone: "ai" },
+  { title: { en: "5 · Knowledge + papers + you", bn: "৫ · জ্ঞানভান্ডার + গবেষণাপত্র + আপনি" }, text: { en: "Dish → components → Rule Cards for this patient; matching paper passages (local hybrid search); their own diary patterns", bn: "খাবার → উপাদান → এই রোগীর নিয়ম-কার্ড; মিলে যাওয়া গবেষণাপত্রের অংশ (স্থানীয় হাইব্রিড খোঁজ); তাঁর নিজের ডায়েরির প্যাটার্ন" }, tone: "plain" },
   { title: { en: "6 · Engine decides", bn: "৬ · ইঞ্জিন সিদ্ধান্ত নেয়" }, text: { en: "Deterministic, tested verdict per dish; stricture rules first; no evidence → not sure", bn: "প্রতিটি খাবারে নির্দিষ্ট, পরীক্ষিত মতামত; আগে স্ট্রিকচারের নিয়ম; প্রমাণ না থাকলে নিশ্চিত নই" }, tone: "brand" },
-  { title: { en: "7 · AI explains", bn: "৭ · এআই ব্যাখ্যা করে" }, text: { en: "The why in Bangla or English, checked against the verdict", bn: "বাংলা বা ইংরেজিতে কারণ, মতামতের সঙ্গে মিলিয়ে দেখা" }, tone: "ai" },
-  { title: { en: "8 · Output", bn: "৮ · ফলাফল" }, text: { en: "Verdict cards streamed to the phone, with citations and a gentler option", bn: "সূত্র ও হালকা বিকল্পসহ মতামতের কার্ড ফোনে ধাপে ধাপে আসে" }, tone: "plain" },
+  { title: { en: "7 · AI explains", bn: "৭ · এআই ব্যাখ্যা করে" }, text: { en: "The why in Bangla or English, checked by the guard; a weak answer goes to a stronger model, then a template", bn: "বাংলা বা ইংরেজিতে কারণ, রক্ষী দিয়ে যাচাই; দুর্বল উত্তর শক্তিশালী মডেলে, তারপর নির্দিষ্ট ছকে" }, tone: "ai" },
+  { title: { en: "8 · Output", bn: "৮ · ফলাফল" }, text: { en: "Verdict cards streamed to the phone, with citations, a gentler option and \"How this answer was made\" (models, tokens)", bn: "সূত্র, হালকা বিকল্প আর \"এই উত্তর কীভাবে তৈরি হলো\" (মডেল, টোকেন)-সহ মতামতের কার্ড ফোনে ধাপে ধাপে আসে" }, tone: "plain" },
 ];
 
 function DataFlow({ lang }: { lang: DocLang }) {
@@ -233,6 +252,57 @@ function Endpoints({ live }: { live: DocsLive }) {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+const ROUTE_LABELS: Record<string, L> = {
+  perceive_photo: { en: "Read a photo", bn: "ছবি পড়া" },
+  perceive_text_en: { en: "Read a typed meal (English)", bn: "লেখা খাবার পড়া (ইংরেজি)" },
+  perceive_text_bn: { en: "Read a typed meal (Bangla)", bn: "লেখা খাবার পড়া (বাংলা)" },
+  explain: { en: "Write the explanation", bn: "ব্যাখ্যা লেখা" },
+  ask_plan: { en: "Ask HappyGut: choose the tool", bn: "Ask HappyGut: টুল বাছাই" },
+  ask_answer: { en: "Ask HappyGut: write the answer", bn: "Ask HappyGut: উত্তর লেখা" },
+};
+
+function Routes({ live, lang }: { live: DocsLive; lang: DocLang }) {
+  const { t } = useTranslation();
+  const routes = live.routes ? Object.entries(live.routes) : [];
+  if (!routes.length) return <p className="text-sm text-ink-faint">{t("docs.routes_none")}</p>;
+  return (
+    <div className="overflow-x-auto rounded-xl border border-line">
+      <table className="w-full min-w-[520px] text-left text-sm">
+        <thead className="bg-paper-deep/60 text-xs uppercase tracking-wide text-ink-faint">
+          <tr>
+            <th className="px-3 py-2.5 font-semibold">{t("docs.route_task")}</th>
+            <th className="px-3 py-2.5 font-semibold">{t("docs.route_first")}</th>
+            <th className="px-3 py-2.5 font-semibold">{t("docs.route_backup")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {routes.map(([task, r]) => (
+            <tr key={task} className="border-t border-line bg-card align-top">
+              <td className="px-3 py-2">{ROUTE_LABELS[task] ? pick(ROUTE_LABELS[task]!, lang) : task}</td>
+              <td className="px-3 py-2 font-mono text-[13px]">{r.first ?? "—"}</td>
+              <td className="px-3 py-2 font-mono text-[12px] text-ink-soft">{[...r.fallbacks, ...r.escalation].join(", ") || "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PassageIndex({ live, lang }: { live: DocsLive; lang: DocLang }) {
+  const { t } = useTranslation();
+  const idx = live.passage_index;
+  if (!idx) return <p className="text-sm text-ink-faint">{t("docs.rag_none")}</p>;
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <Tile value={num(idx.passages, lang)} label={t("docs.rag_passages")} />
+      <Tile value={num(idx.papers, lang)} label={t("docs.rag_papers")} />
+      <Tile value={idx.variant || "—"} label={t("docs.rag_variant")} />
+      <Tile value={idx.dims ? num(idx.dims, lang) : "—"} label={t("docs.rag_dims")} note={idx.embedding_model || undefined} />
     </div>
   );
 }
@@ -396,6 +466,12 @@ function Widget({ id, page, lang }: { id: string; page: DocsPage; lang: DocLang 
       return <Endpoints live={live} />;
     case "ai_layer":
       return <AiLive live={live} lang={lang} />;
+    case "llm_use":
+      return <Routes live={live} lang={lang} />;
+    case "rag":
+      return <PassageIndex live={live} lang={lang} />;
+    case "ai_eval":
+      return <Results lang={lang} />;
     case "analytics":
       return <Usage live={live} lang={lang} />;
     case "changelog":
@@ -420,8 +496,10 @@ function markdown(page: DocsPage, lang: DocLang, ordered: DocSection[]): string 
       });
     if (section.id === "features") live.features.forEach((f) => out.push(`- ${FEATURE_LABELS[f.id] ? pick(FEATURE_LABELS[f.id]!, lang) : f.id}: ${f.status}`));
     if (section.id === "api") live.endpoints.forEach((e) => out.push(`- \`${e.method} ${e.path}\` (${e.access})`));
+    if (section.id === "llm_use" && live.routes)
+      Object.entries(live.routes).forEach(([task, r]) => out.push(`- ${task}: ${r.first ?? "—"}${r.fallbacks.length + r.escalation.length ? ` (then ${[...r.fallbacks, ...r.escalation].join(", ")})` : ""}`));
     if (section.id === "changelog") CHANGELOG.forEach((c) => out.push(`- ${c.date}: ${pick(c.text, lang)}`));
-    if (["team", "features", "api", "changelog"].includes(section.id)) out.push("");
+    if (["team", "features", "api", "changelog", "llm_use"].includes(section.id)) out.push("");
   }
   return out.join("\n");
 }

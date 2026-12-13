@@ -29,6 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 PITCH_SECTIONS = ("problem", "solution", "why_now", "demo", "market", "business_model", "traction", "competition",
                   "advantage", "go_to_market", "team", "vision")
 TECH_SECTIONS = ("overview", "features", "architecture", "data_flow", "stack", "api", "data_layer", "ai_layer",
+                 "llm_use", "rag", "ai_eval", "guardrails", "tokens", "aidlc",
                  "roadmap", "performance", "security", "analytics", "changelog")
 SECTION_IDS = PITCH_SECTIONS + TECH_SECTIONS
 
@@ -232,8 +233,11 @@ def usage(store: Any) -> dict[str, int] | None:
     }
 
 
-def features(models: dict[str, bool], tracing_on: bool, jobs_on: bool, flare_model: bool) -> list[dict[str, str]]:
-    """Feature matrix with a status computed from the running system, not typed by hand."""
+def features(models: dict[str, bool], tracing_on: bool, jobs_on: bool, flare_model: bool, *, routed: bool = False,
+             passages: bool = False, assistant_models: bool = False, screen: bool = False) -> list[dict[str, str]]:
+    """Feature matrix with a status computed from the running system, not typed by hand.
+
+    "built" = in the repository and run by CI or offline, not served by this server; "planned" = not built yet."""
     live, off = "live", "off"
     rows = [
         ("meal_check_text", live), ("meal_check_photo", live if models.get("perception") else off),
@@ -242,10 +246,24 @@ def features(models: dict[str, bool], tracing_on: bool, jobs_on: bool, flare_mod
         ("flare_risk_v0", live), ("flare_risk_v1", live if flare_model else off), ("doctor_report", live),
         ("medicines_tests", live), ("weight", live), ("food_guide", live), ("bangla_english", live),
         ("tracing", live if tracing_on else off), ("scheduled_jobs", live if jobs_on else off),
-        ("mcp_servers", "built"), ("real_signup", "planned"), ("neo4j_pgvector", "planned"),
-        ("clinic_pilot", "planned"), ("research_aggregates", "planned"),
+        ("model_router", live if routed else off), ("token_tracking", live if routed else off),
+        ("paper_rag", live if passages else off), ("ask_assistant", live if assistant_models else "template"),
+        ("prompt_guard", live if screen else off), ("export_delete", live), ("ai_transparency", live),
+        ("eval_gate", "built"), ("red_team", "built"), ("mcp_servers", "built"),
+        ("graph_guided_rag", "planned"), ("response_cache", "planned"), ("human_review", "planned"),
+        ("real_signup", "planned"), ("neo4j_pgvector", "planned"), ("clinic_pilot", "planned"), ("research_aggregates", "planned"),
     ]
     return [{"id": key, "status": status} for key, status in rows]
+
+
+def passage_index(passages: Any) -> dict[str, Any] | None:
+    """Size and settings of the paper-passage index the meal check and Ask HappyGut search (None = not loaded)."""
+    chunks = getattr(passages, "chunks", None)
+    if not chunks:
+        return None
+    return {"passages": len(chunks), "papers": len(getattr(passages, "papers", {}) or {}),
+            "variant": getattr(passages, "variant", ""), "embedding_model": getattr(passages, "embedding_model", ""),
+            "dims": getattr(passages, "dims", 0)}
 
 
 def now_utc() -> datetime:

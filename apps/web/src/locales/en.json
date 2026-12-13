@@ -935,7 +935,16 @@
     "flare_caught": "Flagging 10% of days catches {{v1}} of {{of}} flare starts ({{v0}} with the rules)",
     "simulated_note": "Trained and tested on simulated patients only; it says nothing yet about real patients.",
     "role_unset": "Role to be added",
-    "edited_at": "Last edited by an admin: {{at}}"
+    "edited_at": "Last edited by an admin: {{at}}",
+    "routes_none": "The model router is off on this server, so no routing table is shown.",
+    "route_task": "Task",
+    "route_first": "First model",
+    "route_backup": "Fallbacks and escalation",
+    "rag_none": "The paper index isn't loaded on this server.",
+    "rag_passages": "paper passages",
+    "rag_papers": "CC BY papers",
+    "rag_variant": "embedding variant",
+    "rag_dims": "embedding dimensions"
   },
   "docs_admin": {
     "badge": "Docs admin",
