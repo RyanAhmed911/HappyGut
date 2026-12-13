@@ -533,14 +533,16 @@ export const SECTIONS: DocSection[] = [
       "The engine decides, so no model reasons over the knowledge base: our 109 dishes and 25 Rule Cards are 55,505 tokens, while a median meal check sends 2,404.",
       "Typed meals made only of known dish names are read locally (13 of 30 test meals needed no model to read them).",
       "Small model first; a stronger one only when an answer fails a check (1 of 30 explanations); paper search is local, with 0 embedding calls per meal check.",
-      "Not used yet: provider context caching, prompt compression and a response cache (planned).",
+      "Explanation cache: the same evidence in the same language reuses an explanation the guard already accepted (checked again before it is shown). In a replay of 24 simulated patients over 120 days, 21% of explanations were reused when every meal was checked and 12% at one check a day (44% before a person has patterns, 18% after). Live counters below.",
+      "Not used yet: provider context caching and prompt compression.",
     ],
     [
       "একটি লেখা খাবার যাচাইয়ে প্রায় ৩,২০০ টোকেন লাগে (ইনপুট + আউটপুটের মাঝামাঝি মান); Ask HappyGut-এর একটি প্রশ্নে প্রায় ২,১০০; বিপদ সংকেত ও ওষুধের প্রশ্নে ০।",
       "সিদ্ধান্ত নেয় ইঞ্জিন, তাই কোনো মডেল পুরো জ্ঞানভান্ডার নিয়ে ভাবে না: আমাদের ১০৯টি খাবার ও ২৫টি নিয়ম-কার্ড ৫৫,৫০৫ টোকেন, অথচ একটি খাবার যাচাই মাঝামাঝি ২,৪০৪ টোকেন পাঠায়।",
       "শুধু চেনা খাবারের নামে লেখা খাবার মডেল ছাড়াই পড়া হয় (৩০টি পরীক্ষামূলক খাবারের ১৩টিতে পড়ার জন্য কোনো মডেল লাগেনি)।",
       "আগে ছোট মডেল; যাচাইয়ে ফেল করলে তবেই শক্তিশালী মডেল (৩০টি ব্যাখ্যার ১টিতে); গবেষণাপত্র খোঁজা স্থানীয়, খাবার যাচাইয়ে ০টি এমবেডিং কল।",
-      "এখনো ব্যবহৃত নয়: প্রদানকারীর কনটেক্সট ক্যাশিং, প্রম্পট সংকোচন আর উত্তরের ক্যাশ (পরিকল্পিত)।",
+      "ব্যাখ্যার ক্যাশ: একই প্রমাণ আর একই ভাষা হলে রক্ষী আগে যে ব্যাখ্যা মেনে নিয়েছে, সেটিই আবার ব্যবহার হয় (দেখানোর আগে আবার যাচাই করা হয়)। ২৪ জন কৃত্রিম রোগীর ১২০ দিনের পুনরাবৃত্তিতে প্রতি বেলা যাচাই করলে ২১% ব্যাখ্যা আবার ব্যবহার হয়েছে, দিনে একবার করলে ১২% (প্যাটার্ন তৈরির আগে ৪৪%, পরে ১৮%)। নিচে চলমান গণনা।",
+      "এখনো ব্যবহৃত নয়: প্রদানকারীর কনটেক্সট ক্যাশিং আর প্রম্পট সংকোচন।",
     ],
   ),
   s(
@@ -654,8 +656,8 @@ export const CHANGELOG: { date: string; text: T }[] = [
   {
     date: "2026-12-13",
     text: {
-      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated; evaluation gate tested to fail (sabotage runs); prompt-version gate; human-review sheet (grading pending); graph-guided retrieval measured against the current search (no clear gain, kept off)",
-      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ; মূল্যায়ন-গেট ইচ্ছে করে ফেল করিয়ে পরীক্ষা; প্রম্পট-সংস্করণের গেট; মানুষের যাচাইয়ের শিট (নম্বর দেওয়া বাকি); গ্রাফ-নির্দেশিত খোঁজ আগের খোঁজের সঙ্গে মাপা (স্পষ্ট লাভ নেই, চালু নয়)",
+      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated; evaluation gate tested to fail (sabotage runs); prompt-version gate; human-review sheet (grading pending); graph-guided retrieval measured against the current search (no clear gain, kept off); explanation cache with a replay evaluation",
+      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ; মূল্যায়ন-গেট ইচ্ছে করে ফেল করিয়ে পরীক্ষা; প্রম্পট-সংস্করণের গেট; মানুষের যাচাইয়ের শিট (নম্বর দেওয়া বাকি); গ্রাফ-নির্দেশিত খোঁজ আগের খোঁজের সঙ্গে মাপা (স্পষ্ট লাভ নেই, চালু নয়); পুনরাবৃত্তি-মূল্যায়নসহ ব্যাখ্যার ক্যাশ",
     },
   },
   {
@@ -757,7 +759,7 @@ export const FEATURE_LABELS: Record<string, T> = {
   prompt_gate: { en: "Prompt-version gate in CI (pinned, evaluated prompts)", bn: "CI-তে প্রম্পট-সংস্করণের গেট (আটকানো, মূল্যায়িত প্রম্পট)" },
   red_team: { en: "Red-team guardrail evaluation (32 attacks)", bn: "রেড-টিম সুরক্ষা-মূল্যায়ন (৩২টি আক্রমণ)" },
   graph_guided_rag: { en: "Graph-guided paper retrieval (measured; not switched on: no clear gain)", bn: "গ্রাফ-নির্দেশিত গবেষণাপত্র খোঁজা (মাপা হয়েছে; চালু নয়: স্পষ্ট লাভ নেই)" },
-  response_cache: { en: "Response cache", bn: "উত্তরের ক্যাশ" },
+  response_cache: { en: "Explanation cache (exact match, guard-checked)", bn: "ব্যাখ্যার ক্যাশ (হুবহু মিল, রক্ষী-যাচাই করা)" },
   human_review: { en: "People grading a sample of answers (blind sheet ready, no grades yet)", bn: "মানুষের দিয়ে কিছু উত্তর যাচাই (অন্ধ শিট তৈরি, নম্বর এখনো নেই)" },
 };
 

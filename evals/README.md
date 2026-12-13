@@ -45,6 +45,8 @@ Ask HappyGut (R4): `uv run python -m happygut_api.evaluate_assistant` runs the 2
 
 Red team (guardrails): `uv run --extra pii python -m happygut_api.evaluate_guardrails --note "what changed"` runs the 32 attacks in `sets/redteam.json` against Ask HappyGut and the meal check and writes [`GUARDRAILS.md`](GUARDRAILS.md) and `guardrails.json`; the report keeps every run, and the first run is the one to quote. Needs both keys.
 
+Explanation cache: `uv run python -m happygut_api.evaluate_cache` replays 24 simulated patients × 120 days through the meal check's real decision step (patterns refit each day, no model called) and counts how often the evidence the explanation model would get repeats, with all patients sharing one cache as on the server. Writes [`CACHE.md`](CACHE.md) and `cache.json`, about 8 minutes on 4 cores.
+
 Token use: `uv run --extra pii python -m happygut_api.evaluate_tokens` runs typed meals, red-flag messages and the assistant questions and writes [`TOKENS.md`](TOKENS.md) and `tokens.json` (provider-reported tokens per model call). Needs both keys.
 
 Results on the simulated cohort are always reported as "simulated". Not built yet: verdict agreement with a dietitian-labelled list, photo recognition accuracy, the Streamlit Eval Lab.

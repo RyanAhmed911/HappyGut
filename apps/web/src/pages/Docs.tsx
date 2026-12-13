@@ -307,6 +307,20 @@ function PassageIndex({ live, lang }: { live: DocsLive; lang: DocLang }) {
   );
 }
 
+function CacheStats({ live, lang }: { live: DocsLive; lang: DocLang }) {
+  const { t } = useTranslation();
+  const c = live.explanation_cache;
+  if (!c) return <p className="text-sm text-ink-faint">{t("docs.cache_none")}</p>;
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <Tile value={num(c.hits + c.misses, lang)} label={t("docs.cache_asked")} note={t("docs.cache_since")} />
+      <Tile value={num(c.hits, lang)} label={t("docs.cache_hits")} />
+      <Tile value={c.hit_rate == null ? "—" : `${num(Math.round(c.hit_rate * 100), lang)}%`} label={t("docs.cache_rate")} />
+      <Tile value={num(c.tokens_saved, lang)} label={t("docs.cache_tokens")} />
+    </div>
+  );
+}
+
 function Usage({ live, lang }: { live: DocsLive; lang: DocLang }) {
   const { t } = useTranslation();
   if (!live.usage) return <p className="text-sm text-ink-faint">{t("docs.usage_none")}</p>;
@@ -472,6 +486,8 @@ function Widget({ id, page, lang }: { id: string; page: DocsPage; lang: DocLang 
       return <PassageIndex live={live} lang={lang} />;
     case "ai_eval":
       return <Results lang={lang} />;
+    case "tokens":
+      return <CacheStats live={live} lang={lang} />;
     case "analytics":
       return <Usage live={live} lang={lang} />;
     case "changelog":

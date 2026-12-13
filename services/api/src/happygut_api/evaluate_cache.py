@@ -166,8 +166,11 @@ def markdown(r: dict) -> str:
         f"**All {r['patients']} patients are simulated** (the cohort of `RESULTS.md`, {r['days']} days each; even-numbered "
         "patients have Crohn's disease, odd ones ulcerative colitis; two in three use Bangla). No model was called.", "",
         f"Each logged meal went through the meal check's real decision step with the person's patterns refit on their diary "
-        f"so far, giving {r['meal_checks']:,} meal checks, of which {r['explained']:,} would ask the model for an explanation "
-        "(the rest are Not sure or have nothing to explain). The cache key is the exact evidence the model would get "
+        f"so far, giving {r['meal_checks']:,} meal checks"
+        + (" (every simulated dish is in the knowledge base, so each would ask the model for an explanation)"
+           if r["explained"] == r["meal_checks"] else
+           f", of which {r['explained']:,} would ask the model for an explanation (the rest are Not sure)")
+        + ". The cache key is the exact evidence the model would get "
         f"(`explain_cache.py`, prompt {r['prompt']}): the dishes, rules, paper quote, and this person's pattern counts. "
         "All patients share one cache, as on the server: 1,000 entries, kept 7 days.", "",
         "| How people use it | Explanations asked for | Reused from the cache (shared) | Reused if each person had their own cache | "
