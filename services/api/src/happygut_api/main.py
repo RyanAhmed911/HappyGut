@@ -792,7 +792,8 @@ def create_app(services: Services | None = None) -> FastAPI:
             "usage": docs.usage(s.store), "flare_model": card,
             "features": docs.features(models, tracing.enabled(), bool(s.settings.jobs_token), card is not None,
                                       routed=bool(routes), passages=index is not None, assistant_models=assistant_models,
-                                      screen=s.flow.screener is not None),
+                                      screen=s.flow.screener is not None,
+                                      cache=getattr(s.flow, "cache", None) is not None),
             "endpoints": docs.endpoints(app.routes),
             "routes": routes, "passage_index": index,
         }

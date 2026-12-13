@@ -1,6 +1,6 @@
 # Token use per feature
 
-Run on 2026-12-13 by `uv run --extra pii python -m happygut_api.evaluate_tokens` on the simulated test accounts; every row in `tokens.json`. **Cost per use** below is from the run of 2026-12-13 with meal-explanation@v2, ask-plan@v1, ask-answer@v1 (every row in `tokens_before_caching.json`), where 2 of 30 explanations fell back to the template against 10 in the caching run; the newer prompts hold the same text, reordered. Token counts are the providers' own (input + output), summed over every model attempt, including weak answers and rewrites. A failed call that returned no usage counts as 0. Models: perceive_photo → gemini-flash-lite-latest, perceive_text_en → gemini-flash-lite-latest, perceive_text_bn → gemini-flash-lite-latest, explain → openai/gpt-oss-20b, ask_plan → gemini-flash-lite-latest, ask_answer → openai/gpt-oss-20b.
+Run on 2026-12-13 by `uv run --extra pii python -m happygut_api.evaluate_tokens` on the simulated test accounts; every row in `tokens.json`. **Cost per use** below is from the run of 2026-12-13 with meal-explanation@v2, ask-plan@v1, ask-answer@v1 (every row in `tokens_before_caching.json`), where 2 of 30 explanations fell back to the template against 3 in the caching run; the newer prompts hold the same text, reordered. Token counts are the providers' own (input + output), summed over every model attempt, including weak answers and rewrites. A failed call that returned no usage counts as 0. Models: perceive_photo → gemini-flash-lite-latest, perceive_text_en → gemini-flash-lite-latest, perceive_text_bn → gemini-flash-lite-latest, explain → openai/gpt-oss-20b, ask_plan → gemini-flash-lite-latest, ask_answer → openai/gpt-oss-20b.
 
 ## What one use costs
 
@@ -36,23 +36,23 @@ Two caches (`services/api/src/happygut_api/answer_cache.py`, decision AR23 in `d
 | | Runs | Input tokens | Read from the provider's cache | Share | Answers reused | Model calls |
 |---|---|---|---|---|---|---|
 | Explanations, earlier prompts (2026-12-13, meal-explanation@v2, ask-plan@v1, ask-answer@v1) | 30 | 64,101 | 0 | 0% | 0 | 41 |
-| Explanations, cache-friendly prompts | 30 | 41,699 | 1,024 | 2% | 0 | 33 |
-| Reading typed meals (Gemini) | 15 | 10,405 | 0 | 0% | 0 | 17 |
+| Explanations, cache-friendly prompts | 30 | 57,558 | 2,048 | 4% | 0 | 34 |
+| Reading typed meals (Gemini) | 17 | 11,836 | 0 | 0% | 0 | 19 |
 | Ask HappyGut, earlier prompts | 24 | 40,820 | 0 | 0% | 0 | 51 |
-| Ask HappyGut, cache-friendly prompts | 24 | 31,088 | 1,536 | 5% | 0 | 38 |
-| The same meals again | 30 | 11,698 | 1,536 | 13% | 35 | 15 |
-| The same questions again | 24 | 0 | 0 | 0% | 37 | 0 |
+| Ask HappyGut, cache-friendly prompts | 24 | 17,524 | 0 | 0% | 0 | 22 |
+| The same meals again | 30 | 0 | 0 | 0% | 44 | 0 |
+| The same questions again | 24 | 0 | 0 | 0% | 21 | 0 |
 
-Both runs used the same 30 meals and 24 questions. Free-tier limits differ from run to run: explanations that fell back to the fixed template because no model answered were 2 of 30 with the earlier prompts and 10 of 30 now, so compare the cache share rather than the totals.
+Both runs used the same 30 meals and 24 questions. Free-tier limits differ from run to run: explanations that fell back to the fixed template were 2 of 30 with the earlier prompts and 3 of 30 now; Ask HappyGut answers that fell back were 2 of 24 and 15 of 24. A fallback sends less, so compare the cache share rather than the totals.
 
-The provider reported cached input tokens on 2 of 30 meals' explanations. Our instructions are short, because the engine, not the model, holds the knowledge, so there is little for the provider's cache to reuse.
+The provider reported cached input tokens on 4 of 30 meals' explanations. Our instructions are short, because the engine, not the model, holds the knowledge, so there is little for the provider's cache to reuse.
 
-Sending the same 30 meals again used 16,518 tokens and 15 model calls, against 71,505 tokens and 54 calls the first time.
-The 9 meals that called a model again were ones whose first explanation had fallen back to the template (9 of 9): an answer that didn't pass is never stored, so it is tried again.
+Sending the same 30 meals again used 0 tokens and 0 model calls, against 95,496 tokens and 53 calls the first time.
+Every explanation that passed its checks was reused. The 3 meals whose first explanation had fallen back to the template are never stored, so they would be tried again; in this run they made no new call because the models were still cooling down after free-tier quota errors.
 
 ## Limits
 
-- A second run of the cache-friendly prompts on 13 Dec, with 20-second pauses, started after the day's free quotas were spent: 19 of 30 explanations fell back to the template, so it is not used.
+- Earlier runs of the cache-friendly prompts on 13 Dec: the first is kept in `tokens_caching_first_run.json` (10 of 30 explanations fell back to the template; the same 30 meals again used 16,518 tokens instead of 71,505, because the 9 meals whose explanation had fallen back called a model again; Ask HappyGut input read from the provider's cache: 5%). A second started after the day's free quotas were spent (19 of 30 fell back) and is not used.
 - Typed meals written by the coding agent (the router benchmark set), not from users; no photos in this run.
 - Free-tier limits shape the numbers: when a model is out of quota, the router moves on, so a run on another day can pick different models.
 - The knowledge-base comparison counts tokens; it doesn't claim a model could decide verdicts well from them.

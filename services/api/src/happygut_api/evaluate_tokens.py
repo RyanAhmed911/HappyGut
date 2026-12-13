@@ -219,9 +219,12 @@ def caching_section(data: dict, sm: dict, before: dict | None) -> list[str]:
     row("The same meals again", sm.get("meals_repeat"))
     row("The same questions again", sm.get("ask_repeat"))
     if b:
+        def ask_templates(run: dict) -> int:
+            return sum(1 for r in run.get("ask", []) if r["kind"] == "question" and r.get("source") == "template")
         lines += ["", f"Both runs used the same 30 meals and 24 questions. Free-tier limits differ from run to run: explanations "
-                  f"that fell back to the fixed template because no model answered were {b.get('template', 0)} of 30 with the "
-                  f"earlier prompts and {sm['template']} of 30 now, so compare the cache share rather than the totals."]
+                  f"that fell back to the fixed template were {b.get('template', 0)} of 30 with the earlier prompts and "
+                  f"{sm['template']} of 30 now; Ask HappyGut answers that fell back were {ask_templates(before)} of 24 and "
+                  f"{ask_templates(data)} of 24. A fallback sends less, so compare the cache share rather than the totals."]
     lines += ["", f"The provider reported cached input tokens on {sm['explain_only'].get('cached_calls', 0)} of "
               f"{sm['explain_only']['n']} meals' explanations. Our instructions are short, because the engine, not the "
               "model, holds the knowledge, so there is little for the provider's cache to reuse."]
@@ -234,8 +237,14 @@ def caching_section(data: dict, sm: dict, before: dict | None) -> list[str]:
         repeats = [r for r in data["meals"] if r["kind"] == "meal_repeat"]
         called = [(f, r) for f, r in zip(firsts, repeats) if r["tokens"]["total"]["calls"]]
         fell_back = sum(1 for f, _ in called if f["explanation"] == "template")
-        lines.append(f"The {len(called)} meals that called a model again were ones whose first explanation had fallen back to the "
-                     f"template ({fell_back} of {len(called)}): an answer that didn't pass is never stored, so it is tried again.")
+        templates = sum(1 for f in firsts if f["explanation"] == "template")
+        if called:
+            lines.append(f"The {len(called)} meals that called a model again were ones whose first explanation had fallen back to the "
+                         f"template ({fell_back} of {len(called)}): an answer that didn't pass is never stored, so it is tried again.")
+        elif templates:
+            lines.append(f"Every explanation that passed its checks was reused. The {templates} meals whose first explanation had "
+                         "fallen back to the template are never stored, so they would be tried again; in this run they made no "
+                         "new call because the models were still cooling down after free-tier quota errors.")
     return lines
 
 
@@ -295,8 +304,11 @@ def markdown(data: dict, sm: dict, before: dict | None = None) -> str:
                      f"{hs['ask_plan_by_rules']} of {hs['ask']['n']} questions were routed by rules when no model answered |")
     lines += caching_section(data, sm, before)
     lines += ["", "## Limits", "",
-              "- A second run of the cache-friendly prompts on 13 Dec, with 20-second pauses, started after the day's free "
-              "quotas were spent: 19 of 30 explanations fell back to the template, so it is not used.",
+              "- Earlier runs of the cache-friendly prompts on 13 Dec: the first is kept in `tokens_caching_first_run.json` "
+              "(10 of 30 explanations fell back to the template; the same 30 meals again used 16,518 tokens instead of "
+              "71,505, because the 9 meals whose explanation had fallen back called a model again; Ask HappyGut input "
+              "read from the provider's cache: 5%). A second started after the day's free quotas were spent "
+              "(19 of 30 fell back) and is not used.",
               "- Typed meals written by the coding agent (the router benchmark set), not from users; no photos in this run.",
               "- Free-tier limits shape the numbers: when a model is out of quota, the router moves on, so a run on another "
               "day can pick different models.",

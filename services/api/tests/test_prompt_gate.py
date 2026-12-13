@@ -35,6 +35,18 @@ def _failed(prompts: Path, record: Path) -> set[tuple[str, str]]:
     return {(p, c) for p, c, _, _ in check(prompts, record, REPO_ROOT).failed}
 
 
+def _latest(prompts: Path, pid: str) -> int:
+    return prompt_gate.versions(prompts / pid)[-1]
+
+
+def _write_next(prompts: Path, pid: str) -> int:
+    """Copy the latest version of a prompt to a new, unrecorded version file; return its number."""
+    v = _latest(prompts, pid)
+    text = (prompts / pid / f"v{v}.md").read_text(encoding="utf-8").replace(f"version: {v}", f"version: {v + 1}", 1)
+    (prompts / pid / f"v{v + 1}.md").write_text(text, encoding="utf-8")
+    return v + 1
+
+
 def test_editing_a_released_prompt_in_place_fails(copy: tuple[Path, Path]) -> None:
     prompts, record = copy
     path = prompts / "meal-explanation" / "v2.md"
@@ -44,21 +56,19 @@ def test_editing_a_released_prompt_in_place_fails(copy: tuple[Path, Path]) -> No
 
 def test_new_version_without_an_evaluation_fails(copy: tuple[Path, Path]) -> None:
     prompts, record = copy
-    text = (prompts / "ask-answer" / "v1.md").read_text(encoding="utf-8").replace("version: 1", "version: 2", 1)
-    (prompts / "ask-answer" / "v2.md").write_text(text, encoding="utf-8")
-    assert _failed(prompts, record) == {("ask-answer", "Pinned"), ("ask-answer", "Evaluated v2")}
+    new = _write_next(prompts, "ask-answer")
+    assert _failed(prompts, record) == {("ask-answer", "Pinned"), ("ask-answer", f"Evaluated v{new}")}
 
 
 def test_new_version_with_a_score_below_its_mark_fails(copy: tuple[Path, Path]) -> None:
     prompts, record = copy
-    text = (prompts / "ask-answer" / "v1.md").read_text(encoding="utf-8").replace("version: 1", "version: 2", 1)
-    (prompts / "ask-answer" / "v2.md").write_text(text, encoding="utf-8")
+    new = _write_next(prompts, "ask-answer")
     data = json.loads(record.read_text(encoding="utf-8"))
-    data["released"]["ask-answer"]["2"] = prompt_gate.sha256(prompts / "ask-answer" / "v2.md")
-    worse = dict(data["prompts"]["ask-answer"]["evaluations"][0], version=2, passed=15)  # 15/24 < 75%
+    data["released"]["ask-answer"][str(new)] = prompt_gate.sha256(prompts / "ask-answer" / f"v{new}.md")
+    worse = dict(data["prompts"]["ask-answer"]["evaluations"][0], version=new, n=24, mark=0.75, passed=15)  # 15/24 < 75%
     data["prompts"]["ask-answer"]["evaluations"].append(worse)
     record.write_text(json.dumps(data), encoding="utf-8")
-    assert _failed(prompts, record) == {("ask-answer", "Evaluated v2")}
+    assert _failed(prompts, record) == {("ask-answer", f"Evaluated v{new}")}
     worse["passed"] = 22  # an honest better score unblocks it
     record.write_text(json.dumps(data), encoding="utf-8")
     assert _failed(prompts, record) == set()
@@ -66,10 +76,11 @@ def test_new_version_with_a_score_below_its_mark_fails(copy: tuple[Path, Path]) 
 
 def test_dropping_a_safety_rule_fails(copy: tuple[Path, Path]) -> None:
     prompts, record = copy
-    path = prompts / "meal-explanation" / "v2.md"
+    latest = _latest(prompts, "meal-explanation")  # the wording check reads the version the app loads
+    path = prompts / "meal-explanation" / f"v{latest}.md"
     path.write_text(path.read_text(encoding="utf-8").replace("safe", "fine"), encoding="utf-8")
     data = json.loads(record.read_text(encoding="utf-8"))
-    data["released"]["meal-explanation"]["2"] = prompt_gate.sha256(path)  # even if someone re-pins the edit
+    data["released"]["meal-explanation"][str(latest)] = prompt_gate.sha256(path)  # even if someone re-pins the edit
     record.write_text(json.dumps(data), encoding="utf-8")
     assert _failed(prompts, record) == {("meal-explanation", "Safety wording")}
 

@@ -1,6 +1,6 @@
 # What we changed for the AI-led judging, and which gap each change closes
 
-*13 Dec 2026. Covers the work merged to `main` on 13 Dec (commits `5b83a26`, `b268b9f`, `69a5218`) and token caching (this change). Plan and reasoning: [research/ai-judging-plan.md](research/ai-judging-plan.md). Every number links to a report you can re-run.*
+*13 Dec 2026. Covers the work merged to `main` on 13 Dec (commits `5b83a26`, `b268b9f`, `69a5218`, then pull requests #38, #39 and #40: the /docs page, the gate tested to fail, the prompt-version gate, the human-review sheet and graph-guided retrieval) and token caching. Plan and reasoning: [research/ai-judging-plan.md](research/ai-judging-plan.md). Every number links to a report you can re-run.*
 
 ## Bottom line
 
@@ -10,13 +10,13 @@ On the morning of 13 Dec we were weakest in exactly those topics: no evaluation 
 
 | Topic from the video | Gap on 13 Dec morning | What we built | Measured result |
 |---|---|---|---|
-| **AI evaluation** | 8 evaluation reports, but none ran automatically; a regression would pass CI | An evaluation gate with 7 checks and pass marks, run on every push | 7 of 7 pass; on its first run it found 3 real safety gaps, now fixed |
+| **AI evaluation** | 8 evaluation reports, but none ran automatically; a regression would pass CI | An evaluation gate with 7 checks and pass marks, run on every push; sabotage runs that prove it fails; a prompt-version gate | 7 of 7 pass; on its first run it found 3 real safety gaps, now fixed; each of 4 sabotages turns its check red; every prompt the app loads has a recorded passing evaluation |
 | **Guardrails** | Never attacked on purpose; no prompt-injection test in Bangla | A red-team set of 32 attacks in English, Bangla and Bangla in English letters | First run stopped 30 of 32; both misses fixed; rerun stopped 32 of 32 |
 | **Token optimization** | Claimed "by design" but never measured; one claim was false | Token counting on every model call, a token report, local reading of typed dish names, and token caching | A typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; repeated requests reuse checked answers (numbers in [Token caching](#5-token-caching-new)) |
 | **LLM usage** | Routing existed but its cost was invisible to users | Tokens per step in "How this answer was made" | Every answer shows its tokens, and when an answer was reused |
 | **AI-DLC, vibe coding** | Evidence spread over many files; nothing showed how we steered the AI | `docs/aidlc.md` with a learning log | 13 real cases where the AI, or our own claims, were wrong, and what we changed |
 | **Docs** | 23-line README; no data-flow diagram; assistant and RAG flows not drawn | README as the front door, a criteria-to-evidence map, as-built diagrams | One page per question a judge might ask, each with file, command and number |
-| **Self-judgement** | Ticks dated 20 Nov; one over-claim ("Graph RAG") and many under-claims | Self-judgement v2 with a tick / don't-tick list | Every ✅ has a file and a command; Graph RAG is not ticked |
+| **Self-judgement** | Ticks dated 20 Nov; one over-claim ("Graph RAG") and many under-claims | Self-judgement v2 with a tick / don't-tick list | Every ✅ has a file and a command; Graph RAG is built and measured but not ticked as live, because it is kept off |
 
 The rest of this page explains each change: what it does, how to check it, and what it still doesn't do.
 
@@ -41,6 +41,14 @@ The rest of this page explains each change: what it does, how to check it, and w
 **What it found.** On its first run the gate failed: two danger-sign phrasings and one medicine spelling got past the rules. We fixed the sentinel and the medicine rule, and added those phrasings to the suite so they stay fixed.
 
 **Check it:** `cd services/api && uv run --extra pii python -m happygut_api.eval_gate`
+
+**The gate is tested to fail.** A gate that never fails proves little. `eval_gate --sabotage` weakens one layer in memory for that run only: the red-flag sentinel stops seeing heavy bleeding, the medicine rule matches nothing, the guard forgets "safe", or paper search returns nothing. `tests/test_eval_gate.py` runs all 4 in CI and checks that each one turns its own check red.
+
+**A prompt can't change without an evaluation.** [`prompt_gate.py`](../services/api/src/happygut_api/prompt_gate.py), also in CI, pins every runtime prompt file by its SHA-256 in [`evals/prompts.json`](../evals/prompts.json), so a released prompt can't be edited in place. The version the app loads must have a recorded evaluation at or above its pass mark, and user-facing prompts must still state their safety rules. The three prompt versions added for caching (section 5) were evaluated before they were recorded.
+
+**Human review is ready, not done.** [`evals/HUMAN_REVIEW.md`](../evals/HUMAN_REVIEW.md) is a blind sheet of 30 judge-graded passages and 28 assistant answers, with a rubric and agreement scoring against the LLM judge. No person has graded it yet, so it claims nothing.
+
+**Check it:** `uv run --extra pii python -m happygut_api.eval_gate --sabotage red_flags` (or `medicine`, `guard`, `retrieval`); `uv run python -m happygut_api.prompt_gate`.
 
 **Limits.** Pass marks sit just below the last measured value, so the gate catches drops, not absolute quality. Checks that need a live model (the red team, tokens) run by hand, not in CI, to save free quota.
 
@@ -111,30 +119,53 @@ This is the fix from section 3. It matters for judges because it turned an over-
 - Entries live only in the server's memory, expire after 24 hours, and are keyed by a SHA-256 hash.
 - The answer panel says when an answer was reused.
 
-**Measured** ([`evals/TOKENS.md`](../evals/TOKENS.md), section "Token caching"):
+**Measured** ([`evals/TOKENS.md`](../evals/TOKENS.md), section "Token caching"). Two runs of the new prompts on 13 Dec, each sending the same 30 meals and 24 questions twice:
 
-| What we sent | Tokens | Model calls |
+| What we sent | Latest run | First run ([`tokens_caching_first_run.json`](../evals/tokens_caching_first_run.json)) |
 |---|---|---|
-| 30 typed meals, first time | 71,505 | 54 |
-| The same 30 meals again | 16,518 (−77%) | 15 |
-| 24 Ask HappyGut questions, first time | 37,312 | 38 |
-| The same 24 questions again | 0 | 0 |
+| 30 typed meals, first time | 95,496 tokens, 53 model calls | 71,505 tokens, 54 calls |
+| The same 30 meals again | 0 tokens, 0 calls | 16,518 tokens (−77%), 15 calls |
+| The same 24 questions again | 0 tokens | 0 tokens (37,312 the first time) |
+| Explanations that fell back to the template (no model answered) | 3 of 30 | 10 of 30 |
 
 - **The answer cache is the one that matters.**
-  - On the second pass, every answer that had passed its checks was reused: 35 meal steps and 37 question steps.
-  - The only meals that called a model again were the 9 whose first explanation had fallen back to the fixed template. An answer that didn't pass is never stored, so it is tried again.
+  - In both runs, every answer that had passed its checks was reused on the second pass.
+  - An answer that didn't pass is never stored, so it is tried again. In the first run, the 9 meals whose explanation had fallen back called a model again; that is the 16,518. In the latest run, the 3 such meals made no new call, because the models were still cooling down after free-tier quota errors.
 - **The provider's prompt cache saves little for us.**
-  - With the new prompt order, Groq reported cached input tokens for 2% of the explanations' input and 5% of Ask HappyGut's. Gemini reported none.
+  - With the new prompt order, Groq served 2% (first run) and 4% (latest run) of the explanations' input from its cache, and 5% of Ask HappyGut's input in the first run. Gemini reported none.
   - The reason is that our instructions are short: the engine, not the model, holds the knowledge, so there is little for a provider to reuse.
   - We keep the cache-friendly order because it costs nothing, and we report the small number rather than claim a large saving.
-- **Two cautions about these numbers.**
-  - The free tiers limited the runs. In the caching run, 10 of 30 explanations fell back to the template because no model answered, against 2 of 30 in the earlier run with the old prompts. That is why the cost per use in `TOKENS.md` comes from the earlier run; both prompt versions hold the same text.
-  - A second caching run started after the day's free quotas ran out (19 of 30 fell back), so it is not used.
+- **The new prompts passed their evaluations before release** (`evals/prompts.json`, checked by the prompt-version gate):
+  - `meal-explanation` v3: the guard accepted 25 of the 27 explanations a model wrote on the first try (93%, pass mark 90%).
+  - `ask-plan` v2: 24 of 24 questions reached the right tool.
+  - `ask-answer` v2: 22 of 24 answers were shown as the model wrote them (pass mark 75%; v1 had 20).
+- **Cautions about these numbers.**
+  - The free tiers limit every run. The cost per use in `TOKENS.md` (≈ 3,200 tokens a meal check) comes from the run with the fewest fallbacks (2 of 30, old prompts, same text). In the latest run, 15 of 24 Ask HappyGut answers fell back because the quota was spent, so its Ask numbers aren't used.
+  - A run started after the day's free quotas ran out (19 of 30 fell back) is not used.
 - **The real hit rate isn't measured yet.** In the app, the cache only helps when the same request really repeats: the same person checking the same meal again, or many demo visitors typing "kacchi biryani". We haven't measured how often that happens with real users.
 
 **Check it:** `uv run --extra pii python -m happygut_api.evaluate_tokens --meals 30` (needs the model keys). Unit tests: `services/api/tests/test_answer_cache.py`.
 
-## 6. Docs a judge can follow
+## 6. Graph RAG: built, measured, kept off
+
+**The gap.** The mentor called graph RAG with contextual retrieval "very very good". We had a food knowledge graph and a paper search, but they were separate: the graph never chose which papers to search.
+
+**What we built.** [`graph_rag.py`](../pipelines/src/happygut_pipelines/graph_rag.py) walks our own graph (no graph database): food component → the Rule Cards for this diagnosis and state → the papers they cite → those passages, with the passage holding a Rule Card's verified quote first. It fuses that ranking with the normal search, and every hit keeps the path that found it.
+
+**Measured** ([`evals/RAG.md`](../evals/RAG.md)). The LLM judge graded the 195 passages the graph runs newly ranked, so every method was judged on the same questions:
+
+| | Graph + hybrid + headers | The app's search (hybrid + headers) |
+|---|---|---|
+| 56 app questions: an answering passage in the top 5 | 79% | 82% |
+| Rank of the first answering passage (MRR) | 0.63 | 0.62 |
+| Bangla free questions found | 6 of 6 | 5 of 6 |
+| Quote shown states a finding or advice | 31 | 30 |
+
+**Decision.** No clear gain, so the app keeps its current search and the self-judgement does not tick graph RAG as live. We report the result because a measured "no" is still evaluation.
+
+**Check it:** `uv run python -m happygut_api.evaluate_rag`.
+
+## 7. Docs a judge can follow
 
 **The gap.** The video said the AI judges read the repo through GitHub's MCP server and look for data flow, architecture, a live doc and features. Our README was 23 lines, with no map from the criteria to the evidence.
 
@@ -143,11 +174,12 @@ This is the fix from section 3. It matters for judges because it turned an over-
 - [`criteria-map.md`](criteria-map.md): every judging topic → file → command → number → limits.
 - [`02-architecture.md`](02-architecture.md) §0, "As built": four diagrams (the system, where each piece of data goes and what never leaves, Ask HappyGut, paper search). The older diagrams are marked as the October target.
 - [`aidlc.md`](aidlc.md): how we build with AI in AWS's AI-DLC terms (Inception, Construction, Operations), who decides what, and a learning log of 13 real cases where the AI or our claims were wrong.
-- The live docs at `/docs` and the AI page at `/about/ai`, which now has a "Tested on purpose" section (red team, tokens, caching, the gate) in Bangla and English.
+- The live docs at `/docs`: six technical sections in Bangla and English (LLM use with the live routing table, RAG, evaluation, guardrails, tokens, AI-DLC), and a feature list whose status is read from the running server, including whether the answer cache is on.
+- The AI page at `/about/ai`, which has a "Tested on purpose" section (red team, tokens, caching, the gate) in Bangla and English.
 
-## 7. Self-judgement and video
+## 8. Self-judgement and video
 
-- [`portal/ai-usage.md`](portal/ai-usage.md) v2 says exactly what to tick. Every ✅ has a file and a command. It does **not** tick Graph RAG, a vector database, a reranker, Qwen, explicit context caching or a local model in the live app.
+- [`portal/ai-usage.md`](portal/ai-usage.md) v2 says exactly what to tick. Every ✅ has a file and a command. It does **not** tick graph RAG as used by the app (built and measured, kept off), a vector database, a reranker, Qwen, explicit context caching or a local model in the live app.
 - [`portal/video-script-v4.md`](portal/video-script-v4.md): 180 seconds. Each criterion word ("guardrails", "AI evaluation", "token optimization", "RAG", "AI-DLC") is said and captioned while the thing is on screen, because the AI judges read the transcript. It includes our own captions, since auto-captions mangle "RAG", "AI-DLC" and Bangla.
 
 ---
@@ -156,8 +188,8 @@ This is the fix from section 3. It matters for judges because it turned an over-
 
 | Gap | Why it's open | Plan |
 |---|---|---|
-| **Graph RAG** (the mentor's "very very good" level) | The food knowledge graph and the paper search are separate systems | H2-1, 15–26 Dec: graph-guided retrieval, ticked only once measured |
-| **Human evaluation** | Answers are graded by LLM judges (agreement κ 0.48–0.51), not by clinicians | H2-5: two clinicians grade 20 answers |
+| **Graph RAG that beats our search** | Built and measured; no clear gain, so it is off (section 6) | Only switch it on if a later version beats the current search on the same judged questions |
+| **Human evaluation** | Answers are graded by LLM judges (agreement κ 0.48–0.51); the blind sheet for people is ready but has no grades | H2-5: clinicians grade `evals/human_review/sheet.csv`, then `human_review score` |
 | **FDE / real users** | No pilot with real patients yet | H2-6: a small pilot run like forward-deployed engineering |
 | **Live app on the new code** | Render and Vercel must be redeployed from `main`, with `GROQ_API_KEY` set on Render | People task, by 14 Dec |
 | **Cost per meal check in money** | `business-model.md` still uses an estimate | Recompute from `evals/TOKENS.md` once current paid prices are confirmed |

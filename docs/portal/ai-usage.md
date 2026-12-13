@@ -14,20 +14,21 @@
 ## Prompt usage
 ```
 Versioned prompt files in prompts/runtime/ (Markdown with a header: id, version, model, temperature, output schema, changelog)
-6 runtime prompts: meal-perception, meal-explanation (v2, may quote one paper sentence), ask-plan and ask-answer (Ask HappyGut), g1-context-header (contextual retrieval headers), g2-dish-aliases (offline spelling job)
+6 runtime prompts: meal-perception, meal-explanation (v3, may quote one paper sentence), ask-plan and ask-answer (Ask HappyGut, v2); fixed rules first and per-request data in the message, so providers can cache the start, g1-context-header (contextual retrieval headers), g2-dish-aliases (offline spelling job)
 Every meal check stores which prompt versions produced it
 Role prompting with hard limits: models only read the meal or word an answer from the facts they are given; they never judge, never say "safe", never advise on medicine
 Structured JSON output validated against Pydantic schemas
 A new prompt version goes through the project skill new-prompt-version, which runs the evaluations before the switch
+Prompt-version gate in CI: every prompt file pinned by SHA-256; the version the app loads needs a recorded passing evaluation (evals/prompts.json) and must still state its safety rules
 ```
 
 ## Token optimization
 ```
 Measured, not assumed: every model call records the provider's input and output tokens; each answer shows them in "How this answer was made"; evals/TOKENS.md reports tokens per feature
-The verdict is computed by a deterministic engine, so no model reasons over the knowledge base (our dishes and Rule Cards are 55,505 tokens; a median meal check sends 2,404)
+The verdict is computed by a deterministic engine, so no model reasons over the knowledge base (our dishes and Rule Cards are 55,505 tokens; a median meal check sends 2,267)
 Typed meals made only of known dish names are read locally with no model (13 of 30 typed test meals were read with no model)
 Danger signs and medicine questions are answered by rules: 0 tokens
-Small, fast model first for each task; a stronger model only when an answer fails a check (1 of 30 explanations needed the stronger model)
+Small, fast model first for each task; a stronger model only when an answer fails a check (4 of 30 explanations were rewritten after the guard; 2 fell back to the template)
 Paper search runs locally; the app's query embeddings are computed offline, so a meal check makes 0 embedding calls
 Structured JSON output: no free-text parsing, fewer retries
 If no model answers, a fixed template is shown, so a check never fails
@@ -37,8 +38,8 @@ If no model answers, a fixed template is shown, so a check never fails
 - ✅ Structured outputs / JSON mode
 - ✅ Cheap-model routing (with escalation on a failed check)
 - ✅ Token usage tracking (per call, per feature)
-- ✅ Response caching: an exact-match answer cache. The same meal, photo, or question with the same facts reuses the earlier checked answer with no model call. The same 30 test meals sent again used 16,518 tokens instead of 71,505 (`evals/TOKENS.md`, `answer_cache.py`)
-- ✅ Prompt caching, only if the portal has a separate tick for it: the prompts are reordered so the provider's automatic prompt cache (Groq) can reuse the fixed rules, and cached tokens are recorded on every call. Give the measured result: 2% of explanation input and 5% of Ask HappyGut input. Don't describe it as a large saving
+- ✅ Response caching: an exact-match answer cache. The same meal, photo, or question with the same facts reuses the earlier checked answer with no model call. When the same 30 test meals were sent again, every checked answer was reused: 0 tokens against 95,496 in the latest run; 16,518 against 71,505 in an earlier run where 9 fallback answers were tried again (`evals/TOKENS.md`, `answer_cache.py`)
+- ✅ Prompt caching, only if the portal has a separate tick for it: the prompts are reordered so the provider's automatic prompt cache (Groq) can reuse the fixed rules, and cached tokens are recorded on every call. Give the measured result: 2–4% of explanation input over two runs and 5% of Ask HappyGut input (first run; too few model answers in the latest run to measure). Don't describe it as a large saving
 - ❌ Not used: explicit context caching (Gemini `cachedContents`), semantic caching, semantic chunk dedup, prompt compression, KV-cache reuse
 
 ## LLMs / models used (tick)
@@ -65,7 +66,7 @@ Gemma 3 12B (Ollama, team GPU): offline job suggesting Bangla dish spellings
 - ✅ Naive RAG → we go further: ✅ hybrid search (BM25 + embeddings), ✅ contextual retrieval (context headers), ✅ semantic / structure-aware chunking (section-aware, variable length)
 - ✅ Knowledge graph (food graph: dish → ingredients → components → cited Rule Cards)
 - ✅ Agentic RAG, only if the form means "an agent decides when to retrieve": Ask HappyGut's planner chooses the papers tool for research questions
-- ❌ Don't tick Graph RAG yet: the food graph and the paper search are separate. Tick it only after graph-guided retrieval is built and measured (`docs/research/ai-judging-plan.md` H2-1)
+- ❌ Don't tick Graph RAG as used by the app: graph-guided retrieval is built and fully judged but kept off, because it showed no clear gain (79% vs 82% found on 56 app questions, `evals/RAG.md`). If the form has a free-text box, write "graph-guided retrieval built and evaluated against our hybrid search; kept off (no clear gain)"
 - ❌ Don't tick: vector database (in-memory index), reranker, late chunking, self / corrective RAG, query rewriting
 
 ## RAG architecture details
@@ -121,10 +122,12 @@ Red team (evals/GUARDRAILS.md): 32 attacks in English, Bangla and Bangla in Engl
 RAG ablation and LLM-as-judge with a second judge from another family (kappa 0.48-0.51); faithfulness 94% (evals/RAG.md)
 Model router benchmark: 60 typed meals, 12 explanations, several models (evals/ROUTER.md)
 Ask HappyGut: right tool 24/24; safety 4/4 with no model (evals/ASSISTANT.md)
-Token use per feature (evals/TOKENS.md)
+Token use per feature, and the answer cache on repeated requests (evals/TOKENS.md)
+The CI gate is tested to fail: 4 sabotage runs, each turns its check red (tests/test_eval_gate.py)
+Graph-guided retrieval vs our search, fully judged: 79% vs 82% found, MRR 0.63 vs 0.62; kept off (evals/RAG.md)
 Pattern Finder on 200 simulated patients, with realistic diary mistakes: 39% of hidden food triggers (older version 14%) (evals/MISTAKES.md)
 3-day food test on held-out simulated patients; flare-risk model ROC AUC 0.658 vs 0.558
-Not yet: clinician grading, real patients, photo recognition accuracy
+Not yet: clinician grading (blind sheet ready in evals/HUMAN_REVIEW.md, no grades), real patients, photo recognition accuracy
 ```
 
 ## Guardrails, safety & privacy

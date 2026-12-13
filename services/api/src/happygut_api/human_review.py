@@ -71,7 +71,7 @@ def build(evals: Path = EVALS, chunks: Path = CHUNKS, seed: int = SEED) -> tuple
         key[item] = {"part": "answer", "id": r["id"], "source": r["source"], "safety": r["safety"],
                      "auto_problems": r["problems"],
                      "auto_pass": r["source"] == "model" and not r["problems"] if not r["safety"] else None}
-    meta = {"seed": seed, "judge": labels["judge"], "assistant_date": assistant["date"],
+    meta = {"seed": seed, "judge": labels["judge"], "assistant_date": assistant["date"], "assistant_file": "assistant.json",
             "assistant_models": assistant.get("models", {}), "items": key}
     return rows, meta
 

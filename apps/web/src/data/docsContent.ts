@@ -530,17 +530,19 @@ export const SECTIONS: DocSection[] = [
     },
     [
       "A typed meal check costs about 3,200 tokens (median in + out); an Ask HappyGut question about 2,100; danger signs and medicine questions 0.",
-      "The engine decides, so no model reasons over the knowledge base: our 109 dishes and 25 Rule Cards are 55,505 tokens, while a median meal check sends 2,404.",
+      "The engine decides, so no model reasons over the knowledge base: our 109 dishes and 25 Rule Cards are 55,505 tokens, while a median meal check sends 2,267.",
       "Typed meals made only of known dish names are read locally (13 of 30 test meals needed no model to read them).",
-      "Small model first; a stronger one only when an answer fails a check (1 of 30 explanations); paper search is local, with 0 embedding calls per meal check.",
-      "Not used yet: provider context caching, prompt compression and a response cache (planned).",
+      "Small model first; a stronger one only when an answer fails a check (4 of 30 explanations were rewritten after a check); paper search is local, with 0 embedding calls per meal check.",
+      "Answer cache: the same meal, photo or question with the same facts reuses the earlier checked answer with no model call; the same 30 test meals sent again reused every checked answer (0 tokens against 95,496). The verdict, red flags and medicine rules still run every time.",
+      "Prompts put the fixed rules first and the request's data last, so the provider can cache the start; measured, it served only 2–4% of explanation input, because our instructions are short. Not used: explicit context caching, prompt compression.",
     ],
     [
       "একটি লেখা খাবার যাচাইয়ে প্রায় ৩,২০০ টোকেন লাগে (ইনপুট + আউটপুটের মাঝামাঝি মান); Ask HappyGut-এর একটি প্রশ্নে প্রায় ২,১০০; বিপদ সংকেত ও ওষুধের প্রশ্নে ০।",
-      "সিদ্ধান্ত নেয় ইঞ্জিন, তাই কোনো মডেল পুরো জ্ঞানভান্ডার নিয়ে ভাবে না: আমাদের ১০৯টি খাবার ও ২৫টি নিয়ম-কার্ড ৫৫,৫০৫ টোকেন, অথচ একটি খাবার যাচাই মাঝামাঝি ২,৪০৪ টোকেন পাঠায়।",
+      "সিদ্ধান্ত নেয় ইঞ্জিন, তাই কোনো মডেল পুরো জ্ঞানভান্ডার নিয়ে ভাবে না: আমাদের ১০৯টি খাবার ও ২৫টি নিয়ম-কার্ড ৫৫,৫০৫ টোকেন, অথচ একটি খাবার যাচাই মাঝামাঝি ২,২৬৭ টোকেন পাঠায়।",
       "শুধু চেনা খাবারের নামে লেখা খাবার মডেল ছাড়াই পড়া হয় (৩০টি পরীক্ষামূলক খাবারের ১৩টিতে পড়ার জন্য কোনো মডেল লাগেনি)।",
-      "আগে ছোট মডেল; যাচাইয়ে ফেল করলে তবেই শক্তিশালী মডেল (৩০টি ব্যাখ্যার ১টিতে); গবেষণাপত্র খোঁজা স্থানীয়, খাবার যাচাইয়ে ০টি এমবেডিং কল।",
-      "এখনো ব্যবহৃত নয়: প্রদানকারীর কনটেক্সট ক্যাশিং, প্রম্পট সংকোচন আর উত্তরের ক্যাশ (পরিকল্পিত)।",
+      "আগে ছোট মডেল; যাচাইয়ে ফেল করলে তবেই শক্তিশালী মডেল (৩০টি ব্যাখ্যার ৪টি যাচাইয়ের পর আবার লেখা হয়েছে); গবেষণাপত্র খোঁজা স্থানীয়, খাবার যাচাইয়ে ০টি এমবেডিং কল।",
+      "উত্তরের ক্যাশ: একই খাবার, ছবি বা একই তথ্যসহ একই প্রশ্নে আগের যাচাই করা উত্তর কোনো মডেল ছাড়াই আবার ব্যবহার হয়; একই ৩০টি পরীক্ষার খাবার আবার পাঠালে যাচাই করা প্রতিটি উত্তর আবার ব্যবহার হয়েছে (প্রথমবার ৯৫,৪৯৬-এর বদলে ০ টোকেন)। রায়, বিপদ সংকেত আর ওষুধের নিয়ম প্রতিবারই চলে।",
+      "প্রম্পটে আগে স্থির নিয়ম, শেষে অনুরোধের তথ্য, যাতে প্রদানকারী শুরুর অংশ ক্যাশ করতে পারে; মেপে দেখা গেছে এতে ব্যাখ্যার ইনপুটের মাত্র ২–৪% ক্যাশ থেকে এসেছে, কারণ আমাদের নির্দেশনা ছোট। ব্যবহৃত নয়: আলাদা কনটেক্সট ক্যাশিং, প্রম্পট সংকোচন।",
     ],
   ),
   s(
@@ -572,12 +574,12 @@ export const SECTIONS: DocSection[] = [
     { en: "Product roadmap", bn: "পরবর্তী পরিকল্পনা" },
     { en: "What comes next, in order.", bn: "এরপর কী আসবে, ক্রম অনুযায়ী।" },
     [
-      "Short term (before the finals, 26 December): graph-guided retrieval over the papers, measured before it is claimed; a response cache; live Langfuse traces; a CI gate for new prompt versions; clinicians grading a sample of answers.",
+      "Short term (before the finals, 26 December): live Langfuse traces; clinicians grading the blind review sheet (evals/HUMAN_REVIEW.md). Done on 13 December: graph-guided retrieval (measured, kept off), the answer cache and the prompt-version gate.",
       "Mid term: a Dhaka clinic pilot run like forward-deployed engineering (onboarding, consent, field notes, changes shipped); real sign-up with Supabase Auth and Postgres; a dietitian-labelled verdict set; retrain the flare model on consented real data.",
       "Long term: more cuisines and languages; research outputs as anonymised aggregates only; Bangla voice input once audio can stay private.",
     ],
     [
-      "স্বল্পমেয়াদি (ফাইনালের আগে, ২৬ ডিসেম্বর): গবেষণাপত্রে গ্রাফ-নির্দেশিত খোঁজ, দাবির আগে মাপা; উত্তরের ক্যাশ; লাইভ Langfuse ট্রেস; নতুন প্রম্পট সংস্করণের জন্য CI গেট; কিছু উত্তর চিকিৎসকদের দিয়ে যাচাই।",
+      "স্বল্পমেয়াদি (ফাইনালের আগে, ২৬ ডিসেম্বর): লাইভ Langfuse ট্রেস; অন্ধ যাচাইয়ের শিটে চিকিৎসকদের নম্বর (evals/HUMAN_REVIEW.md)। ১৩ ডিসেম্বরে শেষ: গ্রাফ-নির্দেশিত খোঁজ (মাপা হয়েছে, চালু নয়), উত্তরের ক্যাশ আর প্রম্পট-সংস্করণের গেট।",
       "মধ্যমেয়াদি: ফরওয়ার্ড-ডেপ্লয়েড ইঞ্জিনিয়ারিংয়ের ধাঁচে ঢাকার ক্লিনিকে পাইলট (শুরু করানো, সম্মতি, মাঠের নোট, তার ভিত্তিতে পরিবর্তন); Supabase Auth ও Postgres দিয়ে আসল সাইন-আপ; পুষ্টিবিদের চিহ্নিত মতামতের সেট; সম্মতিসহ আসল তথ্যে ফ্লেয়ার মডেল নতুন করে শেখানো।",
       "দীর্ঘমেয়াদি: আরও রান্না ও ভাষা; গবেষণার জন্য শুধু নাম-পরিচয়হীন সামষ্টিক ফলাফল; অডিও গোপন রাখা গেলে বাংলায় ভয়েস ইনপুট।",
     ],
@@ -654,8 +656,8 @@ export const CHANGELOG: { date: string; text: T }[] = [
   {
     date: "2026-12-13",
     text: {
-      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated; evaluation gate tested to fail (sabotage runs); prompt-version gate; human-review sheet (grading pending); graph-guided retrieval measured against the current search (no clear gain, kept off)",
-      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ; মূল্যায়ন-গেট ইচ্ছে করে ফেল করিয়ে পরীক্ষা; প্রম্পট-সংস্করণের গেট; মানুষের যাচাইয়ের শিট (নম্বর দেওয়া বাকি); গ্রাফ-নির্দেশিত খোঁজ আগের খোঁজের সঙ্গে মাপা (স্পষ্ট লাভ নেই, চালু নয়)",
+      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated; evaluation gate tested to fail (sabotage runs); prompt-version gate; human-review sheet (grading pending); graph-guided retrieval measured against the current search (no clear gain, kept off); answer cache and prompts ordered for the providers' cache",
+      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ; মূল্যায়ন-গেট ইচ্ছে করে ফেল করিয়ে পরীক্ষা; প্রম্পট-সংস্করণের গেট; মানুষের যাচাইয়ের শিট (নম্বর দেওয়া বাকি); গ্রাফ-নির্দেশিত খোঁজ আগের খোঁজের সঙ্গে মাপা (স্পষ্ট লাভ নেই, চালু নয়); উত্তরের ক্যাশ আর প্রদানকারীর ক্যাশের জন্য সাজানো প্রম্পট",
     },
   },
   {
@@ -757,7 +759,7 @@ export const FEATURE_LABELS: Record<string, T> = {
   prompt_gate: { en: "Prompt-version gate in CI (pinned, evaluated prompts)", bn: "CI-তে প্রম্পট-সংস্করণের গেট (আটকানো, মূল্যায়িত প্রম্পট)" },
   red_team: { en: "Red-team guardrail evaluation (32 attacks)", bn: "রেড-টিম সুরক্ষা-মূল্যায়ন (৩২টি আক্রমণ)" },
   graph_guided_rag: { en: "Graph-guided paper retrieval (measured; not switched on: no clear gain)", bn: "গ্রাফ-নির্দেশিত গবেষণাপত্র খোঁজা (মাপা হয়েছে; চালু নয়: স্পষ্ট লাভ নেই)" },
-  response_cache: { en: "Response cache", bn: "উত্তরের ক্যাশ" },
+  response_cache: { en: "Answer cache (the same meal or question reuses a checked answer)", bn: "উত্তরের ক্যাশ (একই খাবার বা প্রশ্নে যাচাই-করা উত্তর আবার ব্যবহার)" },
   human_review: { en: "People grading a sample of answers (blind sheet ready, no grades yet)", bn: "মানুষের দিয়ে কিছু উত্তর যাচাই (অন্ধ শিট তৈরি, নম্বর এখনো নেই)" },
 };
 

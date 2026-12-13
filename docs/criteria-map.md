@@ -67,11 +67,11 @@ Last checked against `main`: 13 Dec 2026.
 | The engine decides the verdict, so no model reasons over the knowledge base | `engine/` | Our 109 dishes and 25 Rule Cards are 55,505 tokens (counted with Gemini's tokenizer); a median meal check sends 2,404 input tokens |
 | Typed meals made only of known dish names skip the model | `flow.py` `_exact_names` | 13 of 30 typed test meals were read with no model |
 | Danger signs and medicine questions are answered by rules | `redflag.py`, `assistant.py` | 0 tokens (`evals/TOKENS.md`) |
-| Small model first; a stronger model only when an answer fails a check | `router.py`, `model_catalog.py` | 1 of 30 explanations needed a stronger model; 0 fell back to the template |
+| Small model first; a stronger model only when an answer fails a check | `router.py`, `model_catalog.py` | 4 of 30 explanations were rewritten after the guard; 2 fell back to the template (`evals/TOKENS.md`, cost-per-use run) |
 | Paper search is local; the app's query embeddings are computed offline | `pipelines/src/happygut_pipelines/passages.py`, `data/seeds/corpus/queries.json` | 0 embedding calls per meal check |
 | Structured output (Pydantic schemas): no free-text parsing, fewer retries | `agents.py`, `assistant.py` | — |
-| Answer cache: the same request reuses the earlier checked answer | `answer_cache.py`, `flow.py`, `assistant.py` | The same 30 meals again: 16,518 tokens instead of 71,505; the same 24 questions again: 0 instead of 37,312 |
-| Prompts ordered for the provider's prompt cache (fixed rules first, data last) | `prompts/runtime/meal-explanation/v3.md`, `ask-answer/v2.md`, `ask-plan/v2.md`; `prompts.py` `Prompt.parts` | Cached input: 2% of explanations, 5% of Ask HappyGut (small, because our instructions are short) |
+| Answer cache: the same request reuses the earlier checked answer | `answer_cache.py`, `flow.py`, `assistant.py` | The same 30 meals again reused every checked answer: 0 tokens vs 95,496 (latest run); 16,518 vs 71,505 in the first run (`tokens_caching_first_run.json`), where 9 fallback answers were tried again. The same 24 questions again: 0 tokens in both runs |
+| Prompts ordered for the provider's prompt cache (fixed rules first, data last) | `prompts/runtime/meal-explanation/v3.md`, `ask-answer/v2.md`, `ask-plan/v2.md`; `prompts.py` `Prompt.parts` | Cached input: 2–4% of explanations over two runs, 5% of Ask HappyGut in the first run (small, because our instructions are short) |
 | Median cost per use | `evals/TOKENS.md` | Typed meal check ≈ 3,200 tokens (median in + out); Ask HappyGut question ≈ 2,100; danger signs and medicine questions 0 |
 
 **Not used:** explicit context caching (Gemini `cachedContents`), semantic caching, prompt compression, batching.
@@ -101,7 +101,7 @@ The live routing table is at `/v1/health` and on `/about/ai`. Decisions: `docs/0
 | Hybrid search: BM25 + embeddings, reciprocal rank fusion | `passages.py` | Built |
 | Knowledge-graph retrieval: dish → ingredients → components → cited Rule Cards for this diagnosis and state | `pipelines/src/happygut_pipelines/graph.py`, MCP `foodgraph` | Built |
 | Sentence-level quoting with a check that the sentence stands alone | `passages.py` `_POINTS_BACK` | Built, in the CI gate |
-| Graph-guided passage retrieval (the food graph choosing which papers to search) | — | **Not built yet**; planned in `docs/research/ai-judging-plan.md` H2-1 |
+| Graph-guided passage retrieval (the food graph choosing which papers to search) | `pipelines/src/happygut_pipelines/graph_rag.py`, `evals/RAG.md` | Built and fully judged, **kept off**: no clear gain over the app's search (found 79% vs 82% on 56 app questions; Bangla free questions 6/6 vs 5/6). See the Evaluation table |
 | Vector database, reranker | — | Not used (in-memory index; corpus is small) |
 
 ## MCP

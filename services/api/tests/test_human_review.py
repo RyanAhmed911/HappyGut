@@ -19,7 +19,9 @@ def test_committed_sheet_still_matches_its_sources() -> None:
     assert set(rows) == set(meta["items"]) and all(r["grade"] == "" for r in rows.values())
     labels = json.loads((hr.EVALS / "rag_labels.json").read_text(encoding="utf-8"))["grades"]
     chunks = {c["id"]: c["text"] for c in map(json.loads, hr.CHUNKS.read_text(encoding="utf-8").splitlines()) if c}
-    answers = {r["id"]: r for r in json.loads((hr.EVALS / "assistant.json").read_text(encoding="utf-8"))["rows"]}
+    # A later assistant run replaces assistant.json; the frozen sheet names the file its answers came from.
+    source = hr.EVALS / meta.get("assistant_file", "assistant.json")
+    answers = {r["id"]: r for r in json.loads(source.read_text(encoding="utf-8"))["rows"]}
     situation = {q["id"]: q["situation"] for q in hr.questions()}
     for item, k in meta["items"].items():
         row = rows[item]
