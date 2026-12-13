@@ -188,3 +188,13 @@ class KnowledgeGraph:
         return {"rule_cards": len(self.rules), "rule_cards_citing_corpus": len(self.cited),
                 "anchor_passages": sum(len(v) for v in self.anchors.values()), "dishes": len(self.dishes),
                 "edges": rel, "passages": len(self.p.chunks), "papers": len(self.p.papers)}
+
+    def evidence(self, component: str, diagnosis: str, state: str, stricturing: bool = False, k: int = 5,
+                 exclude: set[str] = frozenset(), method: str = "hybrid"):
+        """The meal check's quote, chosen from the graph-guided ranking with the same sentence rules."""
+        from .passages import query_for
+
+        query = query_for(component, diagnosis, state, stricturing)
+        hits = [g.hit for g in self.search(query, k=k, entities=Entities((component,), (), diagnosis, state, stricturing),
+                                           method=method)]
+        return self.p.evidence(component, diagnosis, state, stricturing, k=k, exclude=exclude, hits=hits)

@@ -250,7 +250,7 @@ def features(models: dict[str, bool], tracing_on: bool, jobs_on: bool, flare_mod
         ("paper_rag", live if passages else off), ("ask_assistant", live if assistant_models else "template"),
         ("prompt_guard", live if screen else off), ("export_delete", live), ("ai_transparency", live),
         ("eval_gate", "built"), ("prompt_gate", "built"), ("red_team", "built"), ("mcp_servers", "built"),
-        ("graph_guided_rag", "planned"), ("response_cache", "planned"), ("human_review", "planned"),
+        ("graph_guided_rag", "built"), ("response_cache", "planned"), ("human_review", "planned"),
         ("real_signup", "planned"), ("neo4j_pgvector", "planned"), ("clinic_pilot", "planned"), ("research_aggregates", "planned"),
     ]
     return [{"id": key, "status": status} for key, status in rows]

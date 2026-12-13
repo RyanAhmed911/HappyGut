@@ -253,16 +253,21 @@ def run(second: int = 0) -> dict:
 
     # The quote the app would show for each app query, from the default index, and the judge's grade of the
     # sentence itself (is it a finding or advice about this food for this person, or only background?).
-    quotes = []
-    for q in qs:
-        if q["set"] != "app":
-            continue
-        quote = p.evidence(q["component"], q["diagnosis"], q["state"], q["stricturing"])
-        quotes.append({"id": q["id"], "situation": q["situation"], "passage": quote.id if quote else None,
-                       "passage_grade": labels["grades"].get(q["id"], {}).get(quote.id) if quote else None,
-                       "sentence": quote.sentence if quote else None})
+    def quote_rows(pick) -> list[dict]:
+        rows = []
+        for q in qs:
+            if q["set"] != "app":
+                continue
+            quote = pick(q["component"], q["diagnosis"], q["state"], q["stricturing"])
+            rows.append({"id": q["id"], "situation": q["situation"], "passage": quote.id if quote else None,
+                         "passage_grade": labels["grades"].get(q["id"], {}).get(quote.id) if quote else None,
+                         "sentence": quote.sentence if quote else None})
+        return rows
+
+    quotes, graph_quotes = quote_rows(p.evidence), quote_rows(graph.evidence)
     seen = labels.setdefault("quotes", {})
-    todo = [x for x in quotes if x["sentence"] and x["sentence"] not in seen.get(x["id"], {})]
+    todo = [x for x in quotes + graph_quotes if x["sentence"] and x["sentence"] not in seen.get(x["id"], {})]
+    todo = list({(x["id"], x["sentence"]): x for x in todo}.values())
     if todo:
         with httpx.Client() as client:
             for start in range(0, len(todo), 20):
@@ -272,13 +277,17 @@ def run(second: int = 0) -> dict:
                     if x["id"] in graded:
                         seen.setdefault(x["id"], {})[x["sentence"]] = graded[x["id"]]
         LABELS.write_text(json.dumps(labels, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for x in quotes:
-        x["grade"] = seen.get(x["id"], {}).get(x["sentence"]) if x["sentence"] else None
-        x.pop("situation")
-    results["quotes"] = {"shown": sum(1 for x in quotes if x["passage"]), "total": len(quotes),
-                         "grade2": sum(1 for x in quotes if x["grade"] == 2), "grade1": sum(1 for x in quotes if x["grade"] == 1),
-                         "grade0": sum(1 for x in quotes if x["grade"] == 0),
-                         "unjudged": sum(1 for x in quotes if x["passage"] and x["grade"] is None), "rows": quotes}
+    def summarise(rows: list[dict]) -> dict:
+        for x in rows:
+            x["grade"] = seen.get(x["id"], {}).get(x["sentence"]) if x["sentence"] else None
+            x.pop("situation")
+        return {"shown": sum(1 for x in rows if x["passage"]), "total": len(rows),
+                "grade2": sum(1 for x in rows if x["grade"] == 2), "grade1": sum(1 for x in rows if x["grade"] == 1),
+                "grade0": sum(1 for x in rows if x["grade"] == 0),
+                "unjudged": sum(1 for x in rows if x["passage"] and x["grade"] is None), "rows": rows}
+
+    results["quotes"] = summarise(quotes)
+    results["quotes_graph"] = summarise(graph_quotes)
 
     a, b = [], []
     for qid, sec in labels.get("second", {}).items():
@@ -338,6 +347,12 @@ def markdown(r: dict) -> str:
               f"sentence itself as support for the verdict: {qq['grade2']} state a finding or advice, {qq['grade1']} only mention the "
               f"food (definition or background), {qq['grade0']} not useful (unjudged: {qq['unjudged']}). With no quote, the explanation "
               "uses the Rule Cards only.", ""]
+    if (gq := r.get("quotes_graph")):
+        lines += ["| Ranking the quote is picked from | Quote found | Finding or advice | Only mentions the food | Not useful | Unjudged |",
+                  "|---|---|---|---|---|---|"]
+        for label, x in (("hybrid + headers (the app today)", qq), ("graph + hybrid + headers", gq)):
+            lines.append(f"| {label} | {x['shown']}/{x['total']} | {x['grade2']} | {x['grade1']} | {x['grade0']} | {x['unjudged']} |")
+        lines.append("")
     ag = r["agreement"]
     if ag["pairs"]:
         lines += ["## Do two judges agree?", "",

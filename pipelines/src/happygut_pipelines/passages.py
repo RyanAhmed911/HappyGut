@@ -360,15 +360,17 @@ class Passages:
         return best[1] if best[0] > 0 else None
 
     def evidence(self, component: str, diagnosis: str, state: str, stricturing: bool = False,
-                 k: int = 5, exclude: set[str] = frozenset(), method: str = "hybrid") -> Quote | None:
+                 k: int = 5, exclude: set[str] = frozenset(), method: str = "hybrid",
+                 hits: list[Hit] | None = None) -> Quote | None:
         """The best quote for one verdict situation, or None when no top passage has a quotable sentence.
 
         Looks at the top ``k`` passages, skipping methods sections; a sentence's score is weighted by its
         passage's rank (1, 1/2, 1/3 …) so a strong sentence in the second passage can beat a weak one in the
-        first. ``exclude`` skips papers (PMCIDs) already shown, so two dishes don't repeat one quote."""
+        first. ``exclude`` skips papers (PMCIDs) already shown, so two dishes don't repeat one quote. ``hits``: a
+        ranking from elsewhere (the graph-guided search) instead of this index's own."""
         query = query_for(component, diagnosis, state, stricturing)
         best: tuple[float, Hit, str] | None = None
-        for hit in self.search(query, k=k, method=method):
+        for hit in (hits[:k] if hits is not None else self.search(query, k=k, method=method)):
             if hit.pmcid in exclude or _METHODS_SECTION.search(hit.section):
                 continue
             for sentence in split_sentences(hit.text):
