@@ -22,6 +22,8 @@ from langgraph.graph import END, START, StateGraph
 from happygut_engine import DEFAULT_CONFIG, DishEvidence, MealVerdict, Verdict, assess_meal, check_red_flags
 
 from . import guard, i18n, tracing
+from .answer_cache import AnswerCache, cached_route
+from .answer_cache import cache_key as answer_key
 from .agents import Explainer, Explanation, PerceivedItem, Perceiver, Perception, describe_error
 from .evidence import DishContext, build_evidence, packet, paper_evidence
 from .explain_cache import ExplanationCache, cache_key
@@ -76,13 +78,14 @@ class Event:
 class MealCheckFlow:
     def __init__(self, knowledge: Knowledge, perceiver: Perceiver, explainer: Explainer, scrubber: Scrubber, store: Store,
                  personal: Callable[[Patient], Awaitable[dict]] | None = None, screener: Screener | None = None,
-                 passages=None, cache: ExplanationCache | None = None):
+                 passages=None, cache: ExplanationCache | None = None, answers: AnswerCache | None = None):
         self.knowledge, self.perceiver, self.explainer, self.scrubber, self.store = (
             knowledge, perceiver, explainer, scrubber, store)
         self.cache = cache  # exact-match explanation cache (explain_cache); None = always ask the model
         self.passages = passages  # paper passages for exact quotes (happygut_pipelines.passages); None = Rule Cards only
         self.screener = screener  # optional prompt-injection classifier for typed text
         self.personal = personal  # the patient's learned food evidence (spec 003); default: the store's
+        self.answers = answers  # meal readings reused for the same words or photo (answer_cache.py); None = off
         self.graph = self._build()
 
     # ------------------------------------------------------------ graph
@@ -139,16 +142,31 @@ class MealCheckFlow:
             # Every part of the typed meal is exactly a known dish name: no model needed to read it (token saving).
             return {"perception": local, "perception_model": "none", "perception_prompt": "none",
                     "perception_route": None, "screen": None}
+        image = s.get("image")
+        key = None
+        if self.answers is not None:
+            # Same words (after the privacy scrub) or the same photo, same language and prompt: reuse the reading.
+            ref = getattr(getattr(self.perceiver, "prompt", None), "ref", "")
+            key = answer_key("perceive", ref, s["lang"], text or "", image.data if image is not None else b"")
+            hit = self.answers.get("perceive", key)
+            if hit is not None:
+                update, task = hit
+                return {**update, "perception": update["perception"].model_copy(deep=True),
+                        "perception_route": cached_route(task, update["perception_model"])}
         screening = asyncio.create_task(self.screener.screen(text)) if self.screener and text else None
         try:
-            run = await self.perceiver.perceive(text=text, image=s.get("image"), lang=s["lang"])
+            run = await self.perceiver.perceive(text=text, image=image, lang=s["lang"])
         except Exception as exc:  # every model on the route failed
             log.warning("perception failed: %s", describe_error(exc))
             update = await self._without_model(s, exc)
             update["screen"] = await _screen_result(screening)
             return update
-        return {"perception": run.output, "perception_model": run.model, "perception_prompt": run.prompt,
-                "perception_route": run.route, "screen": await _screen_result(screening)}
+        update = {"perception": run.output, "perception_model": run.model, "perception_prompt": run.prompt,
+                  "screen": await _screen_result(screening)}
+        if key is not None and not (run.route or {}).get("weak"):  # a weak reading is never reused
+            task = (run.route or {}).get("task") or ("perceive_photo" if image is not None else "perceive_text_en")
+            self.answers.put(key, ({**update, "perception": run.output.model_copy(deep=True)}, task))
+        return {**update, "perception_route": run.route}
 
     def _exact_names(self, text: str) -> Perception | None:
         """A Perception when every part of the text (split on commas, "and", "ও", "আর"…) is exactly one dish's name

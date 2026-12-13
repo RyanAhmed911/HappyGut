@@ -2,6 +2,7 @@
   "seed": 20261213,
   "judge": "gemini-flash-lite-latest",
   "assistant_date": "2026-12-12",
+  "assistant_file": "assistant_v1_2026-12-12.json",
   "assistant_models": {
     "ask_plan": "gemini-flash-lite-latest",
     "ask_answer": "openai/gpt-oss-20b"

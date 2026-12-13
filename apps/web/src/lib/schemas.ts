@@ -72,6 +72,7 @@ const RouteAttempt = z.object({
   ms: z.number(),
   tokens_in: z.number().optional(),
   tokens_out: z.number().optional(),
+  tokens_cached: z.number().optional(),
 });
 const RouteTrace = z.object({
   task: z.string(),
@@ -79,6 +80,8 @@ const RouteTrace = z.object({
   weak: z.string().nullable(),
   tokens_in: z.number().optional(),
   tokens_out: z.number().optional(),
+  tokens_cached: z.number().optional(), // input tokens the provider served from its prompt cache
+  cached: z.boolean().optional(), // the answer was reused from our answer cache: no model call
   attempts: z.array(RouteAttempt),
 });
 export type RouteTrace = z.infer<typeof RouteTrace>;

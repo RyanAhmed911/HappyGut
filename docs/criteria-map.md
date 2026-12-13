@@ -13,7 +13,7 @@ Last checked against `main`: 13 Dec 2026.
 | Specs before code | `specs/001–003` (spec, plan, tasks), GitHub Spec-Kit, `.claude/skills/speckit-*` | — |
 | Bolts: one step, one PR, CI must pass | `.github/workflows/tests.yml` | 150 commits, 32 merges since 24 Sep |
 | Operations | Render + Vercel, `n8n/workflows/` (4), `/v1/health` (routes, model cooldowns), Langfuse traces | — |
-| What we learned | `docs/aidlc.md` §5: 13 real cases where the AI or our claims were wrong, how we caught each, what changed | — |
+| What we learned | `docs/aidlc.md` §5: 20 real cases where the AI or our claims were wrong, how we caught each, what changed | — |
 
 ## Vibe coding
 
@@ -67,13 +67,15 @@ Last checked against `main`: 13 Dec 2026.
 | The engine decides the verdict, so no model reasons over the knowledge base | `engine/` | Our 109 dishes and 25 Rule Cards are 55,505 tokens (counted with Gemini's tokenizer); a median meal check sends 2,404 input tokens |
 | Typed meals made only of known dish names skip the model | `flow.py` `_exact_names` | 13 of 30 typed test meals were read with no model |
 | Danger signs and medicine questions are answered by rules | `redflag.py`, `assistant.py` | 0 tokens (`evals/TOKENS.md`) |
-| Small model first; a stronger model only when an answer fails a check | `router.py`, `model_catalog.py` | 1 of 30 explanations needed a stronger model; 0 fell back to the template |
+| Small model first; a stronger model only when an answer fails a check | `router.py`, `model_catalog.py` | 4 of 30 explanations were rewritten after the guard; 2 fell back to the template (`evals/TOKENS.md`, cost-per-use run) |
 | Paper search is local; the app's query embeddings are computed offline | `pipelines/src/happygut_pipelines/passages.py`, `data/seeds/corpus/queries.json` | 0 embedding calls per meal check |
 | Structured output (Pydantic schemas): no free-text parsing, fewer retries | `agents.py`, `assistant.py` | — |
 | **Explanation cache**: exact match on the evidence the model would get (prompt version, language, diagnosis, dishes, rules, quote, the person's pattern counts); only guard-accepted answers kept, re-checked on reuse; in memory, 7 days | `explain_cache.py`, `flow.py`, `evals/CACHE.md` | Replay of 24 simulated patients × 120 days (8,340 meal checks, no model called): 21% of explanations reused if every meal is checked, 12% at one check a day; 44% before a person has patterns, 18% after. Shared cache vs one per person: 21% vs 9% | `uv run python -m happygut_api.evaluate_cache` |
+| **Answer cache** for the other model steps: the same words or photo reuse the meal reading; the same Ask HappyGut question with the same facts reuses the checked answer, for that person only; in memory, 24 hours | `answer_cache.py`, `flow.py`, `assistant.py` | The same 30 meals sent twice (both caches on): the second pass reused every checked answer, 0 tokens vs 95,496; in the first run 16,518 vs 71,505 (`tokens_caching_first_run.json`), where 9 fallback answers were tried again. The same 24 questions again: 0 tokens | `uv run --extra pii python -m happygut_api.evaluate_tokens --meals 30` |
+| Prompts ordered for the provider's prompt cache (fixed rules first, data last) | `prompts/runtime/meal-explanation/v3.md`, `ask-answer/v2.md`, `ask-plan/v2.md`; `prompts.py` `Prompt.parts` | Cached input: 2–4% of explanations over two runs, 5% of Ask HappyGut in the first run (small, because our instructions are short) |
 | Median cost per use | `evals/TOKENS.md` | Typed meal check ≈ 3,200 tokens (median in + out); Ask HappyGut question ≈ 2,100; danger signs and medicine questions 0 |
 
-**Not used:** provider context caching, prompt compression, batching. The cache's hit rate in real use isn't measured yet (the live counters are on `/docs`).
+**Not used:** explicit context caching (Gemini `cachedContents`), semantic caching, prompt compression, batching. The caches' hit rate in real use isn't measured yet (the explanation cache's live counters are on `/docs`).
 
 ## Use of LLMs
 
@@ -100,7 +102,7 @@ The live routing table is at `/v1/health` and on `/about/ai`. Decisions: `docs/0
 | Hybrid search: BM25 + embeddings, reciprocal rank fusion | `passages.py` | Built |
 | Knowledge-graph retrieval: dish → ingredients → components → cited Rule Cards for this diagnosis and state | `pipelines/src/happygut_pipelines/graph.py`, MCP `foodgraph` | Built |
 | Sentence-level quoting with a check that the sentence stands alone | `passages.py` `_POINTS_BACK` | Built, in the CI gate |
-| Graph-guided passage retrieval (the food graph choosing which papers to search) | `pipelines/src/happygut_pipelines/graph_rag.py` | Built and measured (`evals/RAG.md`): no clear gain over hybrid search on the app's questions (79% vs 82%), so **off** in the app |
+| Graph-guided passage retrieval (the food graph choosing which papers to search) | `pipelines/src/happygut_pipelines/graph_rag.py`, `evals/RAG.md` | Built and fully judged, **kept off**: no clear gain over the app's search (found 79% vs 82% on 56 app questions; Bangla free questions 6/6 vs 5/6). See the Evaluation table |
 | Vector database, reranker | — | Not used (in-memory index; corpus is small) |
 
 ## MCP

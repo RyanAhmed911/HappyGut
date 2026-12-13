@@ -8,14 +8,18 @@ Written 13 Dec from the organizers' video summary, a check of the repo on branch
 |---|---|
 | H1-1 Merge to `main` | ✅ `main` fast-forwarded to `5b83a26` (assistant, `/about/ai`, paper search). **People:** redeploy Render and set `GROQ_API_KEY` |
 | H1-2 README + criteria map | ✅ `README.md`, `docs/criteria-map.md` |
-| H1-3 AI-DLC + learning log | ✅ `docs/aidlc.md` (13 real cases) |
+| H1-3 AI-DLC + learning log | ✅ `docs/aidlc.md` (20 real cases) |
 | H1-4 Data-flow diagrams | ✅ `docs/02-architecture.md` §0 (system as built, data flow, assistant, RAG); the old diagrams are marked as the October target |
 | H1-5 CI evaluation gate | ✅ `eval_gate.py`, 7 checks, in `tests.yml`. It found 3 real safety gaps on its first run |
 | H1-6 Red team | ✅ `evals/GUARDRAILS.md`: 30/32 first run; fixed; 32/32 rerun |
 | H1-7 Token report | ✅ per-call token counting, shown in "How this answer was made"; `evals/TOKENS.md`. Also built the local-first reading of typed dish names, which the old self-judgement claimed but the code didn't do |
 | H1-8 Self-judgement v2 | ✅ `docs/portal/ai-usage.md` v2. **People:** paste and tick in the portal |
 | H1-9 Video v4 | ✅ script `docs/portal/video-script-v4.md`. **People:** record, caption, upload by 14 Dec |
-| H2-* | Open (15–26 Dec) |
+| H2-2 Response cache | ✅ Done early, 13 Dec, with token caching: the answer cache plus prompts ordered for the provider's cache (AR23, `evals/TOKENS.md`). The same 30 meals sent again reused every checked answer (0 tokens against 95,496; 16,518 against 71,505 in the first run). The provider cache gave only 2–5%. What each change closes: [`docs/judging-gaps.md`](../judging-gaps.md) |
+| H2-1 Graph-guided RAG | ✅ Built and fully judged, 13 Dec (PR #40): 79% vs 82% found on 56 app questions, MRR 0.63 vs 0.62, Bangla 6/6 vs 5/6. No clear gain, so it is kept off and Graph RAG is not ticked as live |
+| H2-4 Prompt-version gate | ✅ Done, 13 Dec (PR #39): `prompt_gate.py` in CI, record in `evals/prompts.json`; the gate is also tested to fail (sabotage runs) |
+| H2-5 Human review | Kit ready (PR #39, `evals/HUMAN_REVIEW.md`); grading by people still open |
+| Other H2-* | Open (15–26 Dec) |
 
 ## Bottom line
 

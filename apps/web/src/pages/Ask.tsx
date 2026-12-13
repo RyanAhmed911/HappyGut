@@ -54,13 +54,15 @@ function HowAnswered({ reply }: { reply: AskResponse }) {
   const rows = steps.map((s) => {
     if (s.step === "privacy") return { icon: EyeOff, ai: false, title: t("ask.how_privacy"), detail: t("ask.how_privacy_text", { n: num(s.removed ?? 0, lang) }) };
     if (s.step === "plan") return { icon: MessageCircleQuestion, ai: s.ai, title: t("ask.how_plan"),
-      detail: s.ai ? t("ask.how_plan_model", { model: modelName(s.route?.model ?? ""), tool: t(`ask.tool_${s.intent}`, { defaultValue: s.intent }) })
+      detail: s.route?.cached ? t("how.cached", { model: modelName(s.route.model) })
+        : s.ai ? t("ask.how_plan_model", { model: modelName(s.route?.model ?? ""), tool: t(`ask.tool_${s.intent}`, { defaultValue: s.intent }) })
                    : t("ask.how_plan_rules", { tool: t(`ask.tool_${s.intent}`, { defaultValue: s.intent }) }) };
     if (s.step === "tool") return { icon: Cog, ai: false, title: t("ask.how_tool"), detail: t("ask.how_tool_text") };
     if (s.step === "answer") {
       const last = s.routes?.at(-1);
       return { icon: PenLine, ai: s.ai, title: t("ask.how_answer"),
-        detail: s.ai ? t((s.routes?.length ?? 0) > 1 ? "ask.how_answer_escalated" : "ask.how_answer_model", { model: modelName(last?.model ?? "") })
+        detail: last?.cached ? t("how.cached", { model: modelName(last.model) })
+          : s.ai ? t((s.routes?.length ?? 0) > 1 ? "ask.how_answer_escalated" : "ask.how_answer_model", { model: modelName(last?.model ?? "") })
                      : t("ask.how_answer_template") };
     }
     return { icon: Cog, ai: false, title: s.step, detail: "" };

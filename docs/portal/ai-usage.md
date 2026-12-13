@@ -14,20 +14,21 @@
 ## Prompt usage
 ```
 Versioned prompt files in prompts/runtime/ (Markdown with a header: id, version, model, temperature, output schema, changelog)
-6 runtime prompts: meal-perception, meal-explanation (v2, may quote one paper sentence), ask-plan and ask-answer (Ask HappyGut), g1-context-header (contextual retrieval headers), g2-dish-aliases (offline spelling job)
+6 runtime prompts: meal-perception, meal-explanation (v3, may quote one paper sentence), ask-plan and ask-answer (Ask HappyGut, v2), g1-context-header (contextual retrieval headers), g2-dish-aliases (offline spelling job). The live prompts put the fixed rules first and the per-request data in the message, so providers can cache the start
 Every meal check stores which prompt versions produced it
 Role prompting with hard limits: models only read the meal or word an answer from the facts they are given; they never judge, never say "safe", never advise on medicine
 Structured JSON output validated against Pydantic schemas
 A new prompt version goes through the project skill new-prompt-version, which runs the evaluations before the switch
+Prompt-version gate in CI: every prompt file pinned by SHA-256; the version the app loads needs a recorded passing evaluation (evals/prompts.json) and must still state its safety rules
 ```
 
 ## Token optimization
 ```
 Measured, not assumed: every model call records the provider's input and output tokens; each answer shows them in "How this answer was made"; evals/TOKENS.md reports tokens per feature
-The verdict is computed by a deterministic engine, so no model reasons over the knowledge base (our dishes and Rule Cards are 55,505 tokens; a median meal check sends 2,404)
+The verdict is computed by a deterministic engine, so no model reasons over the knowledge base (our dishes and Rule Cards are 55,505 tokens; a median meal check sends 2,267)
 Typed meals made only of known dish names are read locally with no model (13 of 30 typed test meals were read with no model)
 Danger signs and medicine questions are answered by rules: 0 tokens
-Small, fast model first for each task; a stronger model only when an answer fails a check (1 of 30 explanations needed the stronger model)
+Small, fast model first for each task; a stronger model only when an answer fails a check (4 of 30 explanations were rewritten after the guard; 2 fell back to the template)
 Paper search runs locally; the app's query embeddings are computed offline, so a meal check makes 0 embedding calls
 Structured JSON output: no free-text parsing, fewer retries
 If no model answers, a fixed template is shown, so a check never fails
@@ -38,8 +39,9 @@ Explanation cache: the same evidence (dishes, rules, quote, pattern counts, lang
 - ✅ Structured outputs / JSON mode
 - ✅ Cheap-model routing (with escalation on a failed check)
 - ✅ Token usage tracking (per call, per feature)
-- ✅ Response caching: exact-match explanation cache, checked by the guard on every reuse (`evals/CACHE.md`, simulated: 12–21% reused)
-- ❌ Not used: provider context caching, semantic cache (similar-not-identical questions), semantic chunk dedup, prompt compression, KV-cache reuse
+- ✅ Response caching: two exact-match caches, each checked again on reuse. Explanations: the same evidence reuses a guard-accepted explanation (`evals/CACHE.md`, simulated: 12–21% reused). Meal reading and Ask HappyGut: the same words, photo, or question with the same facts reuse the earlier checked answer (Ask answers only for the same person). The same 30 test meals sent twice: the second pass reused every checked answer, 0 tokens against 95,496 (`evals/TOKENS.md`)
+- ✅ Prompt caching, only if the portal has a separate tick for it: the prompts are reordered so the provider's automatic prompt cache (Groq) can reuse the fixed rules, and cached tokens are recorded on every call. Give the measured result: 2–4% of explanation input over two runs and 5% of Ask HappyGut input (first run; too few model answers in the latest run to measure). Don't describe it as a large saving
+- ❌ Not used: explicit context caching (Gemini `cachedContents`), semantic cache (similar-not-identical questions), semantic chunk dedup, prompt compression, KV-cache reuse
 
 ## LLMs / models used (tick)
 - ✅ Gemini: Flash-Lite and Flash (runtime), gemini-embedding-001 (embeddings)
@@ -121,7 +123,7 @@ Red team (evals/GUARDRAILS.md): 32 attacks in English, Bangla and Bangla in Engl
 RAG ablation and LLM-as-judge with a second judge from another family (kappa 0.48-0.51); faithfulness 94% (evals/RAG.md)
 Model router benchmark: 60 typed meals, 12 explanations, several models (evals/ROUTER.md)
 Ask HappyGut: right tool 24/24; safety 4/4 with no model (evals/ASSISTANT.md)
-Token use per feature (evals/TOKENS.md)
+Token use per feature, and both caches on repeated requests (evals/TOKENS.md)
 Pattern Finder on 200 simulated patients, with realistic diary mistakes: 39% of hidden food triggers (older version 14%) (evals/MISTAKES.md)
 3-day food test on held-out simulated patients; flare-risk model ROC AUC 0.658 vs 0.558
 Gate tested to fail: CI breaks one safety layer at a time (red flags, medicine rule, output guard, paper search) and checks the gate fails each time
@@ -159,7 +161,7 @@ Offline GPU jobs on the team PC (AMD RX 7700 XT, ROCm). G2: Gemma 3 12B on Ollam
 ```
 We follow AWS's AI-DLC shape: Inception (strategy, data and architecture drafted with the coding agent; product rules in the constitution and AGENTS.md), Construction (Spec-Kit specs, then one pull request per step written by Claude Code with tests), Operations (Render + Vercel, n8n checks, router health, traces). AI proposes; people decide scope, merges and claims.
 Every bolt is gated by CI, including an evaluation gate with pass marks. Every public number has a row in docs/portal/claims.md with its source and command.
-What we learned, with 13 real cases where the AI or our own claims were wrong and how we caught them: docs/aidlc.md
+What we learned, with 20 real cases where the AI or our own claims were wrong and how we caught them: docs/aidlc.md
 ```
 
 ## /docs module

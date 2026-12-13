@@ -147,6 +147,18 @@ def build_model(names: list[str], gemini_api_key: str, groq_api_key: str, gemini
 
 # ---------------------------------------------------------------- agents
 
+def explanation_parts(prompt: Prompt, packet: dict, lang: str, diagnosis: str) -> tuple[str, str]:
+    """(instructions, message) for the explanation. With a v3+ prompt the instructions are the same for every meal of a
+    diagnosis and language (provider prompt cache) and the evidence packet is the message; older prompts keep it all in
+    the instructions."""
+    instructions, message = prompt.parts(
+        packet=json.dumps(packet, ensure_ascii=False, indent=1),
+        language_name=LANGUAGE_NAMES[lang],
+        diagnosis_text=DIAGNOSIS_TEXT.get(diagnosis, "inflammatory bowel disease"),
+    )
+    return instructions, message or "Write the explanation."
+
+
 class PydanticPerceiver:
     def __init__(self, model: Model, prompt: Prompt, timeout_s: float = 20.0):
         self.model, self.prompt, self.timeout_s = model, prompt, timeout_s
@@ -178,13 +190,9 @@ class PydanticExplainer:
 
     async def explain(self, *, packet: dict, lang: str, diagnosis: str, escalate: bool = False,
                       avoid: tuple[str, ...] = ()) -> AgentRun[Explanation]:
-        instructions = self.prompt.render(
-            packet=json.dumps(packet, ensure_ascii=False, indent=1),
-            language_name=LANGUAGE_NAMES[lang],
-            diagnosis_text=DIAGNOSIS_TEXT.get(diagnosis, "inflammatory bowel disease"),
-        )
+        instructions, message = explanation_parts(self.prompt, packet, lang, diagnosis)
         result = await self.agent.run(
-            "Write the explanation.",
+            message,
             model=self.model,
             instructions=instructions,
             model_settings={"temperature": self.prompt.temperature, "timeout": self.timeout_s},
@@ -241,15 +249,11 @@ class RoutedExplainer:
 
     async def explain(self, *, packet: dict, lang: str, diagnosis: str, escalate: bool = False,
                       avoid: tuple[str, ...] = ()) -> AgentRun[Explanation]:
-        instructions = self.prompt.render(
-            packet=json.dumps(packet, ensure_ascii=False, indent=1),
-            language_name=LANGUAGE_NAMES[lang],
-            diagnosis_text=DIAGNOSIS_TEXT.get(diagnosis, "inflammatory bowel disease"),
-        )
+        instructions, message = explanation_parts(self.prompt, packet, lang, diagnosis)
 
         async def call(model: Model) -> Explanation:
             result = await self.agent.run(
-                "Write the explanation.", model=model, instructions=instructions,
+                message, model=model, instructions=instructions,
                 model_settings={"temperature": self.prompt.temperature, "timeout": self.timeout_s},
                 timeout=self.timeout_s * 1.5,
             )

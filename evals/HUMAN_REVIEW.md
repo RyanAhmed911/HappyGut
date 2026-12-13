@@ -46,7 +46,7 @@ Two graders give a human-vs-human κ as well. A clinician or dietitian grader, i
 
 ## Limits
 - 30 passages and 28 answers are small samples; the passage sample has equal numbers of each judge grade, so it over-represents grade 0 compared with all grades (85 of 1,005).
-- The answers come from one run (`assistant.json`, 12 Dec 2026) on simulated test accounts.
+- The answers come from one run on 12 Dec 2026 (now `assistant_v1_2026-12-12.json`, prompts ask-plan v1 and ask-answer v1) on simulated test accounts. The app has since moved to v2 of both prompts (same rules, reordered for caching; `assistant.json` is the v2 run). The sheet stays frozen; if no one has started grading, `human_review export --force` rebuilds it with the v2 answers.
 - Graders on the team know the app, which can make them lenient; the comments column keeps the reasons visible.
 
 Rebuild the sheet (deterministic, seed in `key.json`): `uv run python -m happygut_api.human_review export`.

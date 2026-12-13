@@ -3,3 +3,6 @@ services/api/src/happygut_api/models/*.txt text eol=lf
 
 # Passage embeddings (raw float16): never convert line endings.
 *.f16 binary
+
+# The prompt-version gate pins each prompt file by its SHA-256 (evals/prompts.json); CRLF on a Windows checkout would change the hash.
+prompts/runtime/**/*.md text eol=lf

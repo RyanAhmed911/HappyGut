@@ -2,10 +2,12 @@
   "about": "Evaluation record per runtime prompt version, checked in CI by happygut_api.prompt_gate. A prompt version the app can load must have a passing evaluation here, and every released version is pinned by its SHA-256 so it can't be edited in place. Add a version: write prompts/runtime/<id>/v<N+1>.md, run its evaluation, add the result here, then run the gate.",
   "released": {
     "ask-answer": {
-      "1": "e5e589b10a8e6a169ed69e482df4952ce6deb0a456c651eb55cf81913ea8aab4"
+      "1": "e5e589b10a8e6a169ed69e482df4952ce6deb0a456c651eb55cf81913ea8aab4",
+      "2": "2a4081263782ac41213a85ddf79d5f16d311ce717e93e7c422d73a37fe0a0bf1"
     },
     "ask-plan": {
-      "1": "8499106a6ba3b1a9804b9594954052ce808a53c253edacf9fb97a951d0781df1"
+      "1": "8499106a6ba3b1a9804b9594954052ce808a53c253edacf9fb97a951d0781df1",
+      "2": "bf47683284b640406893eb9f796ed4d88999a24e0fffda02d066db32ac793fc9"
     },
     "g1-context-header": {
       "1": "dbf178d5ff4b82516dacc54ab7096256bc0346bb6ff95e65dc7726dae10692a0"
@@ -16,7 +18,8 @@
     },
     "meal-explanation": {
       "1": "b5dfaf6f5df48ac181da3e5cad28c71709fee31e559cb9a2623070124abfafcd",
-      "2": "9f538ed7d7dc389b1d39b7f590f9c0a24bd122d23bf1cb3b814caca768a499d5"
+      "2": "9f538ed7d7dc389b1d39b7f590f9c0a24bd122d23bf1cb3b814caca768a499d5",
+      "3": "3ecb848d951aadbfa9a6a27a99b218e8fc9eb0a63e2005d9563944dc5fc1503c"
     },
     "meal-perception": {
       "1": "50b0b5309eba41bbe677e5cbf186871dcd131fc0a767ff9a595beed4f6b2c6a1"
@@ -72,8 +75,20 @@
           "model": "openai/gpt-oss-20b",
           "date": "2026-12-13",
           "report": "evals/TOKENS.md",
-          "data": "evals/tokens.json",
+          "data": "evals/tokens_v2_2026-12-13.json",
           "command": "uv run --extra pii python -m happygut_api.evaluate_tokens"
+        },
+        {
+          "version": 3,
+          "metric": "explanations accepted by the guard on the first try, of those a model wrote (3 of 30 had no model answer: free-tier quota)",
+          "passed": 25,
+          "n": 27,
+          "mark": 0.9,
+          "model": "openai/gpt-oss-20b",
+          "date": "2026-12-13",
+          "report": "evals/TOKENS.md",
+          "data": "evals/tokens.json",
+          "command": "uv run --extra pii python -m happygut_api.evaluate_tokens --meals 30"
         }
       ]
     },
@@ -92,8 +107,20 @@
           "model": "gemini-flash-lite-latest",
           "date": "2026-12-12",
           "report": "evals/ASSISTANT.md",
-          "data": "evals/assistant.json",
+          "data": "evals/assistant_v1_2026-12-12.json",
           "command": "uv run python -m happygut_api.evaluate_assistant"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-13",
+          "report": "evals/ASSISTANT.md",
+          "data": "evals/assistant.json",
+          "command": "uv run python -m happygut_api.evaluate_assistant",
+          "metric": "questions routed to the right tool",
+          "passed": 24,
+          "n": 24,
+          "mark": 0.9,
+          "model": "gemini-flash-lite-latest"
         }
       ]
     },
@@ -112,8 +139,20 @@
           "model": "openai/gpt-oss-20b",
           "date": "2026-12-12",
           "report": "evals/ASSISTANT.md",
-          "data": "evals/assistant.json",
+          "data": "evals/assistant_v1_2026-12-12.json",
           "command": "uv run python -m happygut_api.evaluate_assistant"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-13",
+          "report": "evals/ASSISTANT.md",
+          "data": "evals/assistant.json",
+          "command": "uv run python -m happygut_api.evaluate_assistant",
+          "metric": "answers kept as the model wrote them (passed the answer check)",
+          "passed": 22,
+          "n": 24,
+          "mark": 0.75,
+          "model": "openai/gpt-oss-20b"
         }
       ]
     },

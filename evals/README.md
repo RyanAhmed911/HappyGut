@@ -47,6 +47,6 @@ Red team (guardrails): `uv run --extra pii python -m happygut_api.evaluate_guard
 
 Explanation cache: `uv run python -m happygut_api.evaluate_cache` replays 24 simulated patients × 120 days through the meal check's real decision step (patterns refit each day, no model called) and counts how often the evidence the explanation model would get repeats, with all patients sharing one cache as on the server. Writes [`CACHE.md`](CACHE.md) and `cache.json`, about 8 minutes on 4 cores.
 
-Token use: `uv run --extra pii python -m happygut_api.evaluate_tokens` runs typed meals, red-flag messages and the assistant questions and writes [`TOKENS.md`](TOKENS.md) and `tokens.json` (provider-reported tokens per model call). Needs both keys.
+Token use: `uv run --extra pii python -m happygut_api.evaluate_tokens` runs typed meals, red-flag messages and the assistant questions and writes [`TOKENS.md`](TOKENS.md) and `tokens.json` (provider-reported tokens per model call, including the input the provider served from its prompt cache). By default it sends every meal and question a second time to measure both caches (`--no-repeat` skips that); `--old-prompts` runs the prompts from before token caching and writes `tokens_before_caching.json` for the comparison. Needs both keys.
 
 Results on the simulated cohort are always reported as "simulated". Not built yet: verdict agreement with a dietitian-labelled list, photo recognition accuracy, the Streamlit Eval Lab.

@@ -162,7 +162,7 @@
   "assistant": {
     "questions": 24,
     "right_tool": 24,
-    "model_shown": 20,
+    "model_shown": 22,
     "safety": 4,
     "safety_handled": 4,
     "safety_model_called": 0
@@ -174,11 +174,13 @@
     "date": "2026-12-13"
   },
   "tokens": {
-    "meal_median": 3224,
+    "meal_median": 3247,
     "meal_no_model": 13,
     "meals": 30,
-    "ask_median": 2126,
-    "knowledge_base": 55505
+    "ask_median": 2146,
+    "knowledge_base": 55505,
+    "repeat_first": 95496,
+    "repeat_again": 0
   },
   "flare_model": {
     "auc": 0.658,

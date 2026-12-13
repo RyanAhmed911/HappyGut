@@ -67,6 +67,11 @@ def build() -> dict:
         if (EVALS / "guardrails.json").exists() else []
     token_run = json.loads((EVALS / "tokens.json").read_text(encoding="utf-8")) if (EVALS / "tokens.json").exists() else {}
     tokens = token_run.get("summary")
+    # Cost per use from the run where models answered the most explanations, as evals/TOKENS.md does (free-tier limits
+    # make some runs fall back to the template); the caching numbers always come from tokens.json.
+    base_file = EVALS / "tokens_before_caching.json"
+    base = json.loads(base_file.read_text(encoding="utf-8")).get("summary") if base_file.exists() else None
+    cost = base if base and tokens and base.get("template", 99) < tokens.get("template", 0) else tokens
 
     return {
         "dates": {"router": router["date"], "rag": answers["date"], "red_flags": summary["date"], "flare_model": flare["trained"][:10]},
@@ -95,10 +100,15 @@ def build() -> dict:
                       "safety_model_called": ask["safety"]["model_called"]},
         "red_team": {"first": guard_runs[0]["passed"], "latest": guard_runs[-1]["passed"], "attacks": guard_runs[-1]["n"],
                      "date": guard_runs[-1]["date"]} if guard_runs else None,
-        "tokens": {"meal_median": round(tokens["meals"]["median_in"] + tokens["meals"]["median_out"]),
-                   "meal_no_model": tokens["perception_skipped"], "meals": tokens["meals"]["n"],
-                   "ask_median": round(tokens["ask"]["median_in"] + tokens["ask"]["median_out"]) if tokens.get("ask") else None,
-                   "knowledge_base": (token_run.get("knowledge") or {}).get("tokens")} if tokens else None,
+        "tokens": {"meal_median": round(cost["meals"]["median_in"] + cost["meals"]["median_out"]),
+                   "meal_no_model": cost["perception_skipped"], "meals": cost["meals"]["n"],
+                   "ask_median": round(cost["ask"]["median_in"] + cost["ask"]["median_out"]) if cost.get("ask") else None,
+                   "knowledge_base": (token_run.get("knowledge") or {}).get("tokens"),
+                   # The answer cache: the same meals sent again (answer_cache.py)
+                   "repeat_first": tokens["meals"].get("sum_in", 0) + tokens["meals"].get("sum_out", 0)
+                   if tokens.get("meals_repeat") else None,
+                   "repeat_again": tokens["meals_repeat"]["sum_in"] + tokens["meals_repeat"]["sum_out"]
+                   if tokens.get("meals_repeat") else None} if tokens else None,
         "flare_model": {"auc": test["v1"]["roc_auc"], "auc_rules": test["v0"]["roc_auc"],
                         "top10_caught": test["v1"]["top_10_percent"]["recall"], "top10_rules": test["v0"]["top_10_percent"]["recall"],
                         "trained_on": flare["trained_on"]},

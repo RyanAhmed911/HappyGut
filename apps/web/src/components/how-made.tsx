@@ -25,11 +25,16 @@ function provider(id: string): string {
   return id.startsWith("gemini") || id.startsWith("gemma") ? "Google AI Studio" : "Groq";
 }
 
-type Step = { icon: typeof Cog; title: string; detail: string; ai: boolean; extra?: string[]; tokens?: number };
+type Step = { icon: typeof Cog; title: string; detail: string; ai: boolean; extra?: string[]; tokens?: number; cached?: number };
 
 /** Input + output tokens the providers reported over these routes (every model tried, including rewrites). */
 function tokens(routes: (RouteTrace | null | undefined)[]): number {
   return routes.reduce((sum, r) => sum + (r?.tokens_in ?? 0) + (r?.tokens_out ?? 0), 0);
+}
+
+/** Input tokens the providers served from their prompt cache (part of the tokens above, at a lower price). */
+function cachedTokens(routes: (RouteTrace | null | undefined)[]): number {
+  return routes.reduce((sum, r) => sum + (r?.tokens_cached ?? 0), 0);
 }
 
 /** One line per model that was tried before the one that answered: "Gemini Flash-Lite: out of free quota". */
@@ -57,8 +62,9 @@ export function HowMade({ trace }: { trace: AnswerTrace }) {
   }
   steps.push(p.method === "model"
     ? { icon: ScanSearch, title: t(`how.read_${trace.input}`), ai: true,
-        detail: t(`how.role.${roleOf(p.route)}.${p.route?.task ?? "perceive_text_en"}`, { model: modelName(p.route?.model ?? p.model), provider: provider(p.route?.model ?? p.model) }),
-        extra: tried(p.route, t), tokens: tokens([p.route]) }
+        detail: p.route?.cached ? t("how.cached", { model: modelName(p.route.model) })
+          : t(`how.role.${roleOf(p.route)}.${p.route?.task ?? "perceive_text_en"}`, { model: modelName(p.route?.model ?? p.model), provider: provider(p.route?.model ?? p.model) }),
+        extra: tried(p.route, t), tokens: tokens([p.route]), cached: cachedTokens([p.route]) }
     : { icon: ScanSearch, title: t(`how.read_${trace.input}`), ai: false, detail: t("how.name_match"), extra: tried(p.route, t) });
   if (trace.screen) {
     steps.push({ icon: ShieldCheck, title: t("how.screen"), ai: true,
@@ -76,8 +82,8 @@ export function HowMade({ trace }: { trace: AnswerTrace }) {
     : [];
   steps.push(e.source === "model"
     ? { icon: PenLine, title: t("how.explanation"), ai: true,
-        detail: t(e.cached ? "how.explain_cached" : e.guard_retries > 0 ? "how.explain_escalated" : "how.explain_model", { model: modelName(last?.model ?? e.model), n: num(e.citations, lang) }),
-        extra: [...e.routes.flatMap((r) => tried(r, t)), ...rejected], tokens: tokens(e.routes) }
+        detail: t(e.cached || last?.cached ? "how.explain_cached" : e.guard_retries > 0 ? "how.explain_escalated" : "how.explain_model", { model: modelName(last?.model ?? e.model), n: num(e.citations, lang) }),
+        extra: [...e.routes.flatMap((r) => tried(r, t)), ...rejected], tokens: tokens(e.routes), cached: cachedTokens(e.routes) }
     : { icon: PenLine, title: t("how.explanation"), ai: false, detail: t("how.explain_template"),
         extra: [...e.routes.flatMap((r) => tried(r, t)), ...rejected] });
 
@@ -110,6 +116,7 @@ export function HowMade({ trace }: { trace: AnswerTrace }) {
                 <p className="text-ink-soft">{s.detail}</p>
                 {s.extra?.map((x, j) => <p key={j} className="text-xs text-ink-faint">{x}</p>)}
                 {s.tokens ? <p className="text-xs text-ink-faint">{t("how.tokens", { n: num(s.tokens, lang) })}</p> : null}
+                {s.cached ? <p className="text-xs text-ink-faint">{t("how.tokens_cached", { n: num(s.cached, lang) })}</p> : null}
               </div>
             </li>
           ))}

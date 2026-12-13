@@ -37,6 +37,7 @@ from .knowledge import Knowledge, MemoryKnowledge
 from .model_catalog import choose, choose_routes
 from .pii import Scrubber, build_scrubber
 from .prompts import load_prompt
+from .answer_cache import AnswerCache
 from .assistant import Assistant, RoutedAsk, gemini_embedder
 from .router import ASK_PLAN, Router
 from .screen import PromptGuard
@@ -113,7 +114,7 @@ class Services:
                 models = RoutedAsk(self.router, load_prompt(cfg.prompts_dir, "ask-plan"), load_prompt(cfg.prompts_dir, "ask-answer"),
                                    cfg.model_timeout_s)
             self.assistant = Assistant(self.insights, self.flow, self.knowledge, models, self.flow.passages,
-                                       gemini_embedder(cfg.gemini_api_key))
+                                       gemini_embedder(cfg.gemini_api_key), answers=getattr(self.flow, "answers", None))
 
 
 class AskIn(BaseModel):
@@ -151,7 +152,8 @@ def build_services(settings: Settings) -> Services:
         log.warning("no explanation model key: explanations use the cited template")
         explainer, models["explanation"] = Unavailable(), False
     scrubber = build_scrubber(settings.pii_presidio, settings.pii_bengali_ner_model, knowledge.all_names())
-    flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, passages=load_passages(settings))
+    flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, passages=load_passages(settings),
+                         answers=_answer_cache(settings))
     verifier: Verifier = demo if demo else SupabaseVerifier(settings.supabase_url, settings.jwt_audience)
     names = {"perception": perception_names if models["perception"] else [],
              "explanation": explanation_names if models["explanation"] else []}
@@ -187,6 +189,10 @@ def perception_check(knowledge: Knowledge):
     return check
 
 
+def _answer_cache(settings: Settings) -> AnswerCache | None:
+    return AnswerCache(settings.answer_cache_items, settings.answer_cache_ttl_s) if settings.answer_cache_items > 0 else None
+
+
 def _routed_services(settings: Settings, knowledge: MemoryKnowledge, store: Store, demo, accounts) -> Services:
     """Each AI task on its own route (router.py), with the names checked against what the keys can use."""
     if settings.resolve_models:
@@ -210,7 +216,7 @@ def _routed_services(settings: Settings, knowledge: MemoryKnowledge, store: Stor
     scrubber = build_scrubber(settings.pii_presidio, settings.pii_bengali_ner_model, knowledge.all_names())
     cache = ExplanationCache(settings.explanation_cache_size) if settings.explanation_cache_size > 0 else None
     flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, screener=screener,
-                         passages=load_passages(settings), cache=cache)
+                         passages=load_passages(settings), cache=cache, answers=_answer_cache(settings))
     verifier: Verifier = demo if demo else SupabaseVerifier(settings.supabase_url, settings.jwt_audience)
     table = router.describe()
     model_names = {"perception": list(dict.fromkeys([table["perceive_photo"]["first"], *table["perceive_photo"]["fallbacks"]])),
@@ -290,6 +296,8 @@ def create_app(services: Services | None = None) -> FastAPI:
             "model_names": s.model_names or {},
             "routes": s.router.describe() if s.router else None,
             "route_health": s.router.health.status() if s.router else None,
+            "explanation_cache": s.flow.cache.stats() if getattr(s.flow, "cache", None) is not None else None,
+            "answer_cache": s.flow.answers.stats() if getattr(s.flow, "answers", None) is not None else None,
         }
 
     @app.post("/v1/auth/login")
