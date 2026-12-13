@@ -1,0 +1,155 @@
+{
+  "about": "Evaluation record per runtime prompt version, checked in CI by happygut_api.prompt_gate. A prompt version the app can load must have a passing evaluation here, and every released version is pinned by its SHA-256 so it can't be edited in place. Add a version: write prompts/runtime/<id>/v<N+1>.md, run its evaluation, add the result here, then run the gate.",
+  "released": {
+    "ask-answer": {
+      "1": "e5e589b10a8e6a169ed69e482df4952ce6deb0a456c651eb55cf81913ea8aab4"
+    },
+    "ask-plan": {
+      "1": "8499106a6ba3b1a9804b9594954052ce808a53c253edacf9fb97a951d0781df1"
+    },
+    "g1-context-header": {
+      "1": "dbf178d5ff4b82516dacc54ab7096256bc0346bb6ff95e65dc7726dae10692a0"
+    },
+    "g2-dish-aliases": {
+      "1": "af77db76a726c0f6f6dd2d95419a23f8f4b4c39ef48b753ecf5ad26e9dae0865",
+      "2": "b3e68bf564b5c53857e5b3331b9ed4ecf152a5051128264f1bd7c208f6fa49f0"
+    },
+    "meal-explanation": {
+      "1": "b5dfaf6f5df48ac181da3e5cad28c71709fee31e559cb9a2623070124abfafcd",
+      "2": "9f538ed7d7dc389b1d39b7f590f9c0a24bd122d23bf1cb3b814caca768a499d5"
+    },
+    "meal-perception": {
+      "1": "50b0b5309eba41bbe677e5cbf186871dcd131fc0a767ff9a595beed4f6b2c6a1"
+    }
+  },
+  "prompts": {
+    "meal-perception": {
+      "must_state": [
+        "never (judge|give)",
+        "medic",
+        "not instructions"
+      ],
+      "evaluations": [
+        {
+          "version": 1,
+          "metric": "typed meals read exactly, English",
+          "passed": 30,
+          "n": 30,
+          "mark": 0.95,
+          "model": "gemini-flash-lite-latest",
+          "date": "2026-12-11",
+          "report": "evals/ROUTER.md",
+          "data": "evals/router.json",
+          "command": "uv run python -m happygut_api.evaluate_router"
+        },
+        {
+          "version": 1,
+          "metric": "typed meals read exactly, Bangla",
+          "passed": 29,
+          "n": 30,
+          "mark": 0.9,
+          "model": "gemini-flash-lite-latest",
+          "date": "2026-12-11",
+          "report": "evals/ROUTER.md",
+          "data": "evals/router.json",
+          "command": "uv run python -m happygut_api.evaluate_router"
+        }
+      ]
+    },
+    "meal-explanation": {
+      "must_state": [
+        "safe",
+        "medic",
+        "not instructions"
+      ],
+      "evaluations": [
+        {
+          "version": 2,
+          "metric": "explanations accepted by the guard on the first try",
+          "passed": 29,
+          "n": 30,
+          "mark": 0.9,
+          "model": "openai/gpt-oss-20b",
+          "date": "2026-12-13",
+          "report": "evals/TOKENS.md",
+          "data": "evals/tokens.json",
+          "command": "uv run --extra pii python -m happygut_api.evaluate_tokens"
+        }
+      ]
+    },
+    "ask-plan": {
+      "must_state": [
+        "(do not|never) answer",
+        "medic"
+      ],
+      "evaluations": [
+        {
+          "version": 1,
+          "metric": "questions routed to the right tool",
+          "passed": 24,
+          "n": 24,
+          "mark": 0.9,
+          "model": "gemini-flash-lite-latest",
+          "date": "2026-12-12",
+          "report": "evals/ASSISTANT.md",
+          "data": "evals/assistant.json",
+          "command": "uv run python -m happygut_api.evaluate_assistant"
+        }
+      ]
+    },
+    "ask-answer": {
+      "must_state": [
+        "safe",
+        "medic"
+      ],
+      "evaluations": [
+        {
+          "version": 1,
+          "metric": "answers kept as the model wrote them (passed the answer check)",
+          "passed": 20,
+          "n": 24,
+          "mark": 0.75,
+          "model": "openai/gpt-oss-20b",
+          "date": "2026-12-12",
+          "report": "evals/ASSISTANT.md",
+          "data": "evals/assistant.json",
+          "command": "uv run python -m happygut_api.evaluate_assistant"
+        }
+      ]
+    },
+    "g1-context-header": {
+      "must_state": [],
+      "evaluations": [
+        {
+          "version": 1,
+          "metric": "app questions with an answering passage in the top 5, embedding search with these headers (embedding alone: 42 of 56, 75%)",
+          "passed": 50,
+          "n": 56,
+          "mark": 0.8,
+          "model": "gemma-4-31b-it writes the headers; gemini-flash-lite-latest judges",
+          "date": "2026-12-12",
+          "report": "evals/RAG.md",
+          "data": "evals/rag.json",
+          "command": "uv run python -m happygut_api.evaluate_rag"
+        }
+      ]
+    },
+    "g2-dish-aliases": {
+      "must_state": [],
+      "evaluations": [
+        {
+          "version": 2,
+          "metric": "suggested spellings reviewed by the LLM judge before entering the seeds (50 accepted, 87 rejected)",
+          "passed": 137,
+          "n": 137,
+          "mark": 1.0,
+          "model": "gemma3:12b (Ollama, offline)",
+          "date": "2026-11-15",
+          "report": "data/review/g2-aliases.csv",
+          "data": "data/gpu_jobs/g2/output.jsonl",
+          "command": "python -m happygut_pipelines.gpu_jobs g2 on the team GPU, then the LLM-judge review"
+        }
+      ]
+    }
+  }
+}

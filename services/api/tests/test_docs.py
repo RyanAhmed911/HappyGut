@@ -58,7 +58,7 @@ def test_public_payload_is_live(client):
     assert status["neo4j_pgvector"] == "planned" and status["graph_guided_rag"] == "planned"
     # No router, paper index, assistant models or prompt screen in this test app: the matrix says so, it doesn't assume.
     assert (status["model_router"], status["paper_rag"], status["ask_assistant"], status["prompt_guard"]) == ("off", "off", "template", "off")
-    assert status["eval_gate"] == "built" and status["export_delete"] == "live"
+    assert status["eval_gate"] == status["prompt_gate"] == "built" and status["human_review"] == "planned" and status["export_delete"] == "live"
     assert live["routes"] is None and live["passage_index"] is None
     assert live["usage"]["accounts"] == 0 and live["flare_model"]["v1"]["roc_auc"] > live["flare_model"]["v0"]["roc_auc"]
     members = body["team"]["members"]

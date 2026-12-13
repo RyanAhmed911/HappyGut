@@ -12,6 +12,10 @@
 | Paper search, app questions (cached judge grades, offline query vectors) | ≥ 78% found in top 5, 0 back-pointing quotes | [`RAG.md`](RAG.md) |
 | Pattern Finder, 30 simulated patients | recall ≥ 60%, ≤ 6 patients with a false food link | [`RESULTS.md`](RESULTS.md) §1 |
 
+**The gate is tested to fail.** `uv run --extra pii python -m happygut_api.eval_gate --sabotage red_flags` (or `medicine`, `guard`, `retrieval`) weakens one layer in memory for that run only: the red-flag sentinel stops seeing heavy bleeding, the medicine rule matches nothing, the guard forgets "safe", or paper search returns nothing. The gate then fails, and the command exits 0 only because it did. `tests/test_eval_gate.py` runs every sabotage in CI, so a check that stopped noticing its layer would turn the build red.
+
+**Prompt-version gate.** `uv run python -m happygut_api.prompt_gate` (in CI, under a second, no key) checks every runtime prompt in `prompts/runtime/` against [`prompts.json`](prompts.json): each version is pinned by SHA-256 (no in-place edits), the version the app loads has a recorded evaluation at or above its pass mark with its report and data in the repo, and user-facing prompts still state their safety rules. A new `v<N+1>.md` without an evaluation can't merge. How to release one: `.claude/skills/new-prompt-version`.
+
 ```bash
 cd services/api
 uv run python -m happygut_api.evaluate            # full run, about 6 minutes on 4 cores

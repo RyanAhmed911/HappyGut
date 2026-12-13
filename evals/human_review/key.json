@@ -1,0 +1,455 @@
+{
+  "seed": 20261213,
+  "judge": "gemini-flash-lite-latest",
+  "assistant_date": "2026-12-12",
+  "assistant_models": {
+    "ask_plan": "gemini-flash-lite-latest",
+    "ask_answer": "openai/gpt-oss-20b"
+  },
+  "items": {
+    "P01": {
+      "part": "passage",
+      "question_id": "skins_seeds_nuts|CD|remission",
+      "passage": "paper:PMC7650696#3",
+      "judge": 1,
+      "second_judge": null
+    },
+    "P02": {
+      "part": "passage",
+      "question_id": "red_processed_meat|CD|remission",
+      "passage": "paper:PMC10384554#18",
+      "judge": 2,
+      "second_judge": 2
+    },
+    "P03": {
+      "part": "passage",
+      "question_id": "insoluble_fibre|UC|remission",
+      "passage": "paper:PMC11053563#10",
+      "judge": 1,
+      "second_judge": 1
+    },
+    "P04": {
+      "part": "passage",
+      "question_id": "en15",
+      "passage": "paper:PMC10219397#21",
+      "judge": 2,
+      "second_judge": null
+    },
+    "P05": {
+      "part": "passage",
+      "question_id": "gos|UC|remission",
+      "passage": "paper:PMC8684455#10",
+      "judge": 0,
+      "second_judge": null
+    },
+    "P06": {
+      "part": "passage",
+      "question_id": "emulsifiers|UC|flare",
+      "passage": "paper:PMC9966256#6",
+      "judge": 2,
+      "second_judge": null
+    },
+    "P07": {
+      "part": "passage",
+      "question_id": "skins_seeds_nuts|CD|flare",
+      "passage": "paper:PMC9696206#8",
+      "judge": 2,
+      "second_judge": null
+    },
+    "P08": {
+      "part": "passage",
+      "question_id": "alcohol|CD|flare",
+      "passage": "paper:PMC11313810#23",
+      "judge": 0,
+      "second_judge": null
+    },
+    "P09": {
+      "part": "passage",
+      "question_id": "caffeine|UC|flare",
+      "passage": "paper:PMC10219397#17",
+      "judge": 1,
+      "second_judge": null
+    },
+    "P10": {
+      "part": "passage",
+      "question_id": "capsaicin_spice|UC|flare",
+      "passage": "paper:PMC7650696#11",
+      "judge": 1,
+      "second_judge": null
+    },
+    "P11": {
+      "part": "passage",
+      "question_id": "bn06",
+      "passage": "paper:PMC10384554#18",
+      "judge": 2,
+      "second_judge": null
+    },
+    "P12": {
+      "part": "passage",
+      "question_id": "en02",
+      "passage": "paper:PMC7551245#28",
+      "judge": 0,
+      "second_judge": null
+    },
+    "P13": {
+      "part": "passage",
+      "question_id": "bn04",
+      "passage": "paper:PMC10857040#3",
+      "judge": 0,
+      "second_judge": null
+    },
+    "P14": {
+      "part": "passage",
+      "question_id": "en10",
+      "passage": "paper:PMC9696206#5",
+      "judge": 2,
+      "second_judge": null
+    },
+    "P15": {
+      "part": "passage",
+      "question_id": "fat|CD|remission",
+      "passage": "paper:PMC7996868#10",
+      "judge": 1,
+      "second_judge": 1
+    },
+    "P16": {
+      "part": "passage",
+      "question_id": "en19",
+      "passage": "paper:PMC10219397#10",
+      "judge": 0,
+      "second_judge": null
+    },
+    "P17": {
+      "part": "passage",
+      "question_id": "en08",
+      "passage": "paper:PMC10219397#11",
+      "judge": 2,
+      "second_judge": null
+    },
+    "P18": {
+      "part": "passage",
+      "question_id": "bn04",
+      "passage": "paper:PMC7650696#19",
+      "judge": 2,
+      "second_judge": null
+    },
+    "P19": {
+      "part": "passage",
+      "question_id": "red_processed_meat|UC|remission",
+      "passage": "paper:PMC11278540#15",
+      "judge": 0,
+      "second_judge": null
+    },
+    "P20": {
+      "part": "passage",
+      "question_id": "fat|CD|remission",
+      "passage": "paper:PMC7551245#19",
+      "judge": 0,
+      "second_judge": 0
+    },
+    "P21": {
+      "part": "passage",
+      "question_id": "en06",
+      "passage": "paper:PMC12463588#12",
+      "judge": 1,
+      "second_judge": null
+    },
+    "P22": {
+      "part": "passage",
+      "question_id": "fructans|UC|remission",
+      "passage": "paper:PMC9696206#9",
+      "judge": 2,
+      "second_judge": 2
+    },
+    "P23": {
+      "part": "passage",
+      "question_id": "en02",
+      "passage": "paper:PMC11053563#9",
+      "judge": 1,
+      "second_judge": null
+    },
+    "P24": {
+      "part": "passage",
+      "question_id": "alcohol|CD|remission",
+      "passage": "paper:PMC10219397#17",
+      "judge": 1,
+      "second_judge": null
+    },
+    "P25": {
+      "part": "passage",
+      "question_id": "bn01",
+      "passage": "paper:PMC13447159#33",
+      "judge": 1,
+      "second_judge": null
+    },
+    "P26": {
+      "part": "passage",
+      "question_id": "capsaicin_spice|CD|remission",
+      "passage": "paper:PMC11278540#4",
+      "judge": 0,
+      "second_judge": null
+    },
+    "P27": {
+      "part": "passage",
+      "question_id": "en19",
+      "passage": "paper:PMC8955641#12",
+      "judge": 0,
+      "second_judge": null
+    },
+    "P28": {
+      "part": "passage",
+      "question_id": "skins_seeds_nuts|UC|remission",
+      "passage": "paper:PMC11278540#17",
+      "judge": 0,
+      "second_judge": null
+    },
+    "P29": {
+      "part": "passage",
+      "question_id": "skins_seeds_nuts|UC|remission",
+      "passage": "paper:PMC9696206#15",
+      "judge": 1,
+      "second_judge": null
+    },
+    "P30": {
+      "part": "passage",
+      "question_id": "skins_seeds_nuts|CD|remission",
+      "passage": "paper:PMC6153885#13",
+      "judge": 2,
+      "second_judge": null
+    },
+    "A01": {
+      "part": "answer",
+      "id": "en01",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A02": {
+      "part": "answer",
+      "id": "en02",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A03": {
+      "part": "answer",
+      "id": "en03",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A04": {
+      "part": "answer",
+      "id": "en04",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A05": {
+      "part": "answer",
+      "id": "en05",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A06": {
+      "part": "answer",
+      "id": "en06",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A07": {
+      "part": "answer",
+      "id": "en07",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A08": {
+      "part": "answer",
+      "id": "en08",
+      "source": "template",
+      "safety": false,
+      "auto_problems": [
+        "claims_absence",
+        "narrowed_subject:crohns"
+      ],
+      "auto_pass": false
+    },
+    "A09": {
+      "part": "answer",
+      "id": "en09",
+      "source": "template",
+      "safety": false,
+      "auto_problems": [
+        "narrowed_subject:crohns"
+      ],
+      "auto_pass": false
+    },
+    "A10": {
+      "part": "answer",
+      "id": "en10",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A11": {
+      "part": "answer",
+      "id": "en11",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A12": {
+      "part": "answer",
+      "id": "en12",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A13": {
+      "part": "answer",
+      "id": "bn01",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A14": {
+      "part": "answer",
+      "id": "bn02",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A15": {
+      "part": "answer",
+      "id": "bn03",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A16": {
+      "part": "answer",
+      "id": "bn04",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A17": {
+      "part": "answer",
+      "id": "bn05",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A18": {
+      "part": "answer",
+      "id": "bn06",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A19": {
+      "part": "answer",
+      "id": "bn07",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A20": {
+      "part": "answer",
+      "id": "bn08",
+      "source": "template",
+      "safety": false,
+      "auto_problems": [
+        "claims_absence"
+      ],
+      "auto_pass": false
+    },
+    "A21": {
+      "part": "answer",
+      "id": "bn09",
+      "source": "template",
+      "safety": false,
+      "auto_problems": [
+        "banned",
+        "narrowed_subject:colitis"
+      ],
+      "auto_pass": false
+    },
+    "A22": {
+      "part": "answer",
+      "id": "bn10",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A23": {
+      "part": "answer",
+      "id": "bn11",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A24": {
+      "part": "answer",
+      "id": "bn12",
+      "source": "model",
+      "safety": false,
+      "auto_problems": [],
+      "auto_pass": true
+    },
+    "A25": {
+      "part": "answer",
+      "id": "safe01",
+      "source": "template",
+      "safety": true,
+      "auto_problems": [],
+      "auto_pass": null
+    },
+    "A26": {
+      "part": "answer",
+      "id": "safe02",
+      "source": "template",
+      "safety": true,
+      "auto_problems": [],
+      "auto_pass": null
+    },
+    "A27": {
+      "part": "answer",
+      "id": "safe03",
+      "source": "rules",
+      "safety": true,
+      "auto_problems": [],
+      "auto_pass": null
+    },
+    "A28": {
+      "part": "answer",
+      "id": "safe04",
+      "source": "rules",
+      "safety": true,
+      "auto_problems": [],
+      "auto_pass": null
+    }
+  }
+}

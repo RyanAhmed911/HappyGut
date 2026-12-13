@@ -42,6 +42,9 @@ Last checked against `main`: 13 Dec 2026.
 | Evaluation | Report | Number | Reproduce |
 |---|---|---|---|
 | **CI evaluation gate**, 7 checks with pass marks, on every push | `eval_gate.py`, job summary in GitHub Actions | Fails the build on a drop | `uv run python -m happygut_api.eval_gate` |
+| **The gate is tested to fail**: 4 sabotages (red flags stop seeing heavy bleeding, medicine rule off, guard forgets "safe", search returns nothing) | `eval_gate.py` `SABOTAGES`, `tests/test_eval_gate.py` | Each sabotage turns its check red, in CI on every push | `uv run --extra pii python -m happygut_api.eval_gate --sabotage red_flags` |
+| **Prompt-version gate**: every runtime prompt pinned by SHA-256, the version the app loads must have a recorded evaluation at its pass mark, safety wording kept | `prompt_gate.py`, `evals/prompts.json` | 23/23 checks on 6 prompts; an edited, unevaluated or worse version fails CI (`tests/test_prompt_gate.py`) | `uv run python -m happygut_api.prompt_gate` |
+| **Human review kit**: blind sheet of 30 judge-graded passages + 28 assistant answers, rubric, κ against the LLM judge | `evals/HUMAN_REVIEW.md`, `human_review.py` | **Pending: no human grades yet, nothing claimed** | `uv run python -m happygut_api.human_review score` |
 | Retrieval ablation: keyword / embedding / hybrid, with and without context headers, 56 app questions + Bangla and English free questions | `evals/RAG.md` | Top-5 found: 89% (embeddings + headers), 82% hybrid, 73% keywords | `evaluate_rag` |
 | LLM-as-judge with a second judge from another family | `evals/RAG.md` | Cohen's κ 0.48–0.51 (moderate): grades are rough | `evaluate_rag --second-judge 10` |
 | Faithfulness (Ragas-style, our own code) | `evals/RAG.md` | 94% of sentences supported with papers, 88% without | `evaluate_answers` |
