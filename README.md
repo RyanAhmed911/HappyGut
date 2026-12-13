@@ -77,6 +77,7 @@ With a coding agent (Claude Code) inside an AI-DLC loop: specs (GitHub Spec-Kit)
 | [AI transparency page](https://happygut-web.vercel.app/about/ai) | Each AI part, what it sees and how accurate it is, in Bangla and English |
 | [Setup](docs/setup.md) | Free accounts, local run, GPU jobs |
 | [Roadmap and roles](docs/00-roadmap.md) | Steps, dates and who leads what |
+| [Congress Day checklist](docs/portal/finals-day-checklist.md) | Freeze, live test (script + by hand), what to do if something fails |
 
 ## Run it locally
 
@@ -84,6 +85,7 @@ With a coding agent (Claude Code) inside an AI-DLC loop: specs (GitHub Spec-Kit)
 cd services/api && uv run --extra pii uvicorn --factory happygut_api.main:app --port 8000   # .env at the repo root (docs/setup.md)
 cd apps/web && npm ci && npm run dev
 cd services/api && uv run python -m happygut_api.eval_gate                    # the CI evaluation gate, no keys needed
+cd services/api && uv run python -m happygut_api.live_check                   # smoke test of the live app (Render + Vercel)
 ```
 
 ## Honest limits
