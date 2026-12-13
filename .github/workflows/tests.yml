@@ -24,6 +24,9 @@ jobs:
       - name: Evaluation gate (AI quality with pass marks, no API keys; table in the job summary)
         working-directory: services/api
         run: uv run --extra pii python -m happygut_api.eval_gate
+      - name: Prompt-version gate (every runtime prompt pinned, evaluated and above its pass mark)
+        working-directory: services/api
+        run: uv run python -m happygut_api.prompt_gate
       - name: Knowledge seeds (validator + engine sanity on real seeds)
         working-directory: pipelines
         run: |

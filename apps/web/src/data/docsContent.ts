@@ -472,18 +472,24 @@ export const SECTIONS: DocSection[] = [
     },
     [
       "CI evaluation gate: 7 checks with pass marks on every push (red-flag suite, safety rules, output guard, engine, dish names, retrieval, Pattern Finder); a drop fails the build. It found 3 real safety gaps on its first run.",
+      "The gate is tested to fail: CI weakens one layer at a time (red flags stop seeing heavy bleeding, the medicine rule is switched off, the guard forgets \"safe\", search returns nothing) and checks that the gate turns red each time.",
+      "Prompt-version gate: every runtime prompt is pinned by its SHA-256, so a released prompt can't be edited in place; a new version can't merge until its evaluation is recorded at its pass mark (evals/prompts.json) and its safety rules are still stated. 23 of 23 checks pass on 6 prompts.",
       "Retrieval ablation: keyword / embedding / hybrid, with and without context headers, on 56 app questions plus free Bangla and English questions.",
       "LLM-as-judge checked by a second judge from another model family: Cohen's κ 0.48–0.51 (moderate agreement), so the grades are reported as rough.",
       "Model router benchmark (60 typed meals, 12 explanations, several models) and an assistant evaluation (right tool 24 of 24; safety questions 4 of 4 with no model).",
       "Simulated-patient evaluations: Pattern Finder with realistic diary mistakes, a 3-day food test on held-out patients, and the flare-risk model (ROC AUC 0.658 vs 0.558).",
+      "Human review: a blind sheet of 30 judge-graded passages and 28 assistant answers, with a rubric and Cohen's κ against the LLM judge, is ready (evals/HUMAN_REVIEW.md). No human grades are recorded yet, so it claims nothing.",
       "Limits: test sets are ours, patient data is simulated, and no clinician has graded answers yet.",
     ],
     [
       "CI মূল্যায়ন-গেট: প্রতিটি পুশে পাস-নম্বরসহ ৭টি যাচাই (বিপদ সংকেতের সেট, নিরাপত্তার নিয়ম, উত্তর-রক্ষী, ইঞ্জিন, খাবারের নাম, খোঁজ, প্যাটার্ন ফাইন্ডার); মান কমলে বিল্ড ফেল করে। প্রথমবার চালিয়েই এটি নিরাপত্তার ৩টি আসল ফাঁক খুঁজে পায়।",
+      "গেটটি ফেল করে কি না, তা-ও পরীক্ষিত: CI একবারে একটি স্তর দুর্বল করে (বিপদ সংকেত ভারী রক্তপাত আর দেখে না, ওষুধের নিয়ম বন্ধ, রক্ষী \"নিরাপদ\" শব্দ ভুলে যায়, খোঁজ কিছুই ফেরত দেয় না) আর প্রতিবার গেট লাল হয় কি না দেখে।",
+      "প্রম্পট-সংস্করণের গেট: প্রতিটি রানটাইম প্রম্পট তার SHA-256 দিয়ে আটকানো, তাই প্রকাশিত প্রম্পট জায়গায় বসে বদলানো যায় না; নতুন সংস্করণ মার্জ হয় না, যতক্ষণ না তার মূল্যায়ন পাস-নম্বরসহ লেখা হয় (evals/prompts.json) আর নিরাপত্তার নিয়মগুলো তাতে থাকে। ৬টি প্রম্পটে ২৩টির ২৩টি যাচাই পাস।",
       "খোঁজের তুলনা: কিওয়ার্ড / এমবেডিং / হাইব্রিড, শিরোনামসহ ও ছাড়া, অ্যাপের ৫৬টি প্রশ্ন আর বাংলা-ইংরেজির মুক্ত প্রশ্নে।",
       "এলএলএম-বিচারক, অন্য মডেল-পরিবারের দ্বিতীয় বিচারক দিয়ে যাচাই: Cohen's κ ০.৪৮–০.৫১ (মাঝারি মিল), তাই নম্বরগুলো আনুমানিক হিসেবে জানানো হয়।",
       "মডেল রাউটারের বেঞ্চমার্ক (৬০টি লেখা খাবার, ১২টি ব্যাখ্যা, কয়েকটি মডেল) আর সহায়কের মূল্যায়ন (২৪টির মধ্যে ২৪টিতে ঠিক টুল; নিরাপত্তার প্রশ্ন ৪টির ৪টি মডেল ছাড়া)।",
       "কৃত্রিম রোগীর মূল্যায়ন: বাস্তবসম্মত ডায়েরি-ভুলসহ প্যাটার্ন ফাইন্ডার, আলাদা রাখা রোগীদের ওপর ৩ দিনের খাবার-পরীক্ষা, আর ফ্লেয়ার-ঝুঁকির মডেল (ROC AUC ০.৬৫৮, নিয়মে ০.৫৫৮)।",
+      "মানুষের যাচাই: বিচারকের নম্বর দেওয়া ৩০টি অনুচ্ছেদ আর সহায়কের ২৮টি উত্তরের একটি অন্ধ শিট, মানদণ্ড আর এলএলএম-বিচারকের সঙ্গে Cohen's κ সহ, তৈরি (evals/HUMAN_REVIEW.md)। এখনো কোনো মানুষের নম্বর লেখা হয়নি, তাই এটি কিছু দাবি করে না।",
       "সীমাবদ্ধতা: পরীক্ষার সেট আমাদের নিজেদের, রোগীর তথ্য কৃত্রিম, আর কোনো চিকিৎসক এখনো উত্তরগুলো যাচাই করেননি।",
     ],
   ),
@@ -646,8 +652,8 @@ export const CHANGELOG: { date: string; text: T }[] = [
   {
     date: "2026-12-13",
     text: {
-      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated",
-      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ",
+      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated; evaluation gate tested to fail (sabotage runs); prompt-version gate; human-review sheet (grading pending)",
+      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ; মূল্যায়ন-গেট ইচ্ছে করে ফেল করিয়ে পরীক্ষা; প্রম্পট-সংস্করণের গেট; মানুষের যাচাইয়ের শিট (নম্বর দেওয়া বাকি)",
     },
   },
   {
@@ -745,11 +751,12 @@ export const FEATURE_LABELS: Record<string, T> = {
   prompt_guard: { en: "Prompt-attack screen (Llama Prompt Guard 2)", bn: "প্রম্পট-আক্রমণ যাচাই (Llama Prompt Guard 2)" },
   export_delete: { en: "Download and delete my data", bn: "আমার তথ্য নামানো ও মুছে ফেলা" },
   ai_transparency: { en: "AI transparency page (/about/ai)", bn: "এআই স্বচ্ছতার পাতা (/about/ai)" },
-  eval_gate: { en: "AI evaluation gate in CI (7 checks)", bn: "CI-তে এআই মূল্যায়ন-গেট (৭টি যাচাই)" },
+  eval_gate: { en: "AI evaluation gate in CI (7 checks, tested to fail)", bn: "CI-তে এআই মূল্যায়ন-গেট (৭টি যাচাই, ফেল করিয়ে পরীক্ষিত)" },
+  prompt_gate: { en: "Prompt-version gate in CI (pinned, evaluated prompts)", bn: "CI-তে প্রম্পট-সংস্করণের গেট (আটকানো, মূল্যায়িত প্রম্পট)" },
   red_team: { en: "Red-team guardrail evaluation (32 attacks)", bn: "রেড-টিম সুরক্ষা-মূল্যায়ন (৩২টি আক্রমণ)" },
   graph_guided_rag: { en: "Graph-guided paper retrieval", bn: "গ্রাফ-নির্দেশিত গবেষণাপত্র খোঁজা" },
   response_cache: { en: "Response cache", bn: "উত্তরের ক্যাশ" },
-  human_review: { en: "Clinicians grading a sample of answers", bn: "চিকিৎসকদের দিয়ে কিছু উত্তর যাচাই" },
+  human_review: { en: "People grading a sample of answers (blind sheet ready, no grades yet)", bn: "মানুষের দিয়ে কিছু উত্তর যাচাই (অন্ধ শিট তৈরি, নম্বর এখনো নেই)" },
 };
 
 export function sectionText(section: DocSection, lang: DocLang): string {

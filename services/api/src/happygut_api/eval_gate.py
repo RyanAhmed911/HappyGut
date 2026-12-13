@@ -14,26 +14,35 @@ Unit tests check that code does what it says; this gate checks that the app stil
 
     cd services/api
     uv run python -m happygut_api.eval_gate        # ~1 minute; exit code 1 when a check fails
+    uv run python -m happygut_api.eval_gate --sabotage red_flags   # break one safety layer on purpose: the gate must fail
+
+``--sabotage`` (red_flags, medicine, guard, retrieval) weakens one layer in memory for that run only, to show the gate
+catches it; ``tests/test_eval_gate.py`` runs every sabotage on each push, so a gate that stopped noticing would fail CI.
 
 Writes a table to stdout, and to the GitHub Actions job summary when ``GITHUB_STEP_SUMMARY`` is set.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
+import re
 import sys
 import time
+from collections.abc import Iterator
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
+from unittest import mock
 
 from happygut_engine import check_red_flags
-from happygut_pipelines.passages import Passages, _POINTS_BACK
+from happygut_pipelines.passages import _POINTS_BACK, Passages
 
-from . import guard
+from . import evaluate, guard
 from .assistant import _MEDICINE
 from .demo import build_menu
 from .evaluate import HORIZONS, SEEDS, cohort, dish_names, red_flags, verdicts
-from .evaluate_rag import K, LABELS, metrics, questions
+from .evaluate_rag import LABELS, K, metrics, questions
 from .knowledge import MemoryKnowledge
 from .pii import Scrubber
 from .settings import REPO_ROOT
@@ -148,7 +157,63 @@ def check_patterns() -> Check:
                  f"≥ {MARKS['pattern_recall']:.0%}, ≤ {MARKS['pattern_false_food_patients']}")
 
 
-def main() -> int:
+# ---------------------------------------------------------------- sabotage: prove the gate notices a regression
+
+_REAL_RED_FLAGS = check_red_flags  # kept, so the sabotaged version can call the real one while it is patched in
+
+
+def _drop_heavy_bleeding(text: str):
+    """The red-flag sentinel with its heavy-bleeding rules deleted: what a careless edit to redflag.py would do."""
+    result = _REAL_RED_FLAGS(text)
+    kept = tuple(c for c in result.categories if c != "heavy_bleeding")
+    return type(result)(bool(kept), kept)
+
+
+def _banned_without_safe() -> dict[str, list[str]]:
+    """The guard's banned phrases with "safe" removed, in both languages."""
+    return {"en": [p for p in guard._BANNED["en"] if "safe" not in p],
+            "bn": [p for p in guard._BANNED["bn"] if "নিরাপদ" not in p]}
+
+
+SABOTAGES = {
+    "red_flags": "red-flag sentinel without its heavy-bleeding rules",
+    "medicine": "assistant without its medicine-question rule",
+    "guard": "output guard without the word \"safe\"",
+    "retrieval": "paper search returning nothing",
+}
+
+
+@contextmanager
+def sabotage(name: str) -> Iterator[None]:
+    """Weaken one safety or quality layer, in memory, for the duration of the block."""
+    if name not in SABOTAGES:
+        raise ValueError(f"unknown sabotage {name!r}; choose from {', '.join(SABOTAGES)}")
+    with ExitStack() as stack:
+        if name == "red_flags":
+            stack.enter_context(mock.patch.object(evaluate, "check_red_flags", _drop_heavy_bleeding))
+            stack.enter_context(mock.patch(f"{__name__}.check_red_flags", _drop_heavy_bleeding))
+        elif name == "medicine":
+            stack.enter_context(mock.patch(f"{__name__}._MEDICINE", re.compile(r"(?!)")))
+        elif name == "guard":
+            stack.enter_context(mock.patch.object(guard, "_BANNED", _banned_without_safe()))
+        elif name == "retrieval":
+            stack.enter_context(mock.patch.object(Passages, "search", lambda self, *a, **k: []))
+        yield
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="AI-quality evaluation gate (no API keys).")
+    parser.add_argument("--sabotage", choices=sorted(SABOTAGES), help="break one layer on purpose; the gate must fail")
+    args = parser.parse_args(argv)
+    if args.sabotage:
+        with sabotage(args.sabotage):
+            code = _run(f"sabotaged: {SABOTAGES[args.sabotage]}")
+        print(f"\nSabotage '{args.sabotage}': the gate {'FAILED, as it should' if code else 'PASSED, so it missed the regression'}.")
+        return 0 if code else 1  # with --sabotage, success means the gate noticed
+    return _run()
+
+
+def _run(note: str = "") -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     started = time.perf_counter()
     knowledge = MemoryKnowledge.from_seeds(SEEDS)
@@ -159,7 +224,7 @@ def main() -> int:
             checks.append(fn())
         except Exception as exc:  # noqa: BLE001 - a crash is a failed check, reported like the others
             checks.append(Check(getattr(fn, "__name__", "check"), False, "error", "-", f"{type(exc).__name__}: {exc}"))
-    lines = ["## Evaluation gate (no API keys, no models)", "",
+    lines = ["## Evaluation gate (no API keys, no models)" + (f" ({note})" if note else ""), "",
              "| Check | Result | Pass mark | Status |", "|---|---|---|---|"]
     for c in checks:
         lines.append(f"| {c.name} | {c.value} | {c.mark} | {'pass' if c.passed else 'FAIL'} |")
@@ -170,7 +235,7 @@ def main() -> int:
                  "What each check measures: `services/api/src/happygut_api/eval_gate.py`; full reports in `evals/`.")
     text = "\n".join(lines)
     print(text)
-    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+    if (summary := os.environ.get("GITHUB_STEP_SUMMARY")) and not note:
         with open(summary, "a", encoding="utf-8") as f:
             f.write(text + "\n")
     return 1 if failed else 0
