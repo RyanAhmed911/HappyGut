@@ -48,11 +48,13 @@ Nov–Dec 2026: deployment, real diaries from consenting users, photo-recognitio
 |---|---|
 | Team Leader / Coordinator | Ryan Ahmed |
 | Business Analyst / Data Scientist | Al-Saihan Tajvi, Zarin Tasnim |
-| UI/UX / Frontend Developer | Ryan Ahmed, Raiyan Rahman |
-| Backend / Data Engineer | Ryan Ahmed, Raiyan Rahman |
-| Presentation / Communication Lead | Nusayba Mahfuza Zaman |
-| NRB member · Full-Stack Developer, Product / UX Designer | Sakib Zubair |
+| UI/UX / Frontend Developer | Zarin Tasnim and Sakib Zubair (Product / UX); Ryan Ahmed, Raiyan Rahman (full-stack) |
+| Backend / Data Engineer | Ryan Ahmed, Raiyan Rahman, Sakib Zubair (full-stack) |
+| AI/ML Engineer | Ryan Ahmed, Raiyan Rahman |
+| Presentation / Communication Lead | Nusayba Mahfuza Zaman, Al-Saihan Tajvi |
+| Domain Expert | Ryan Ahmed, Nusayba Mahfuza Zaman |
+| NRB member (guide §13.3) | Sakib Zubair (Canada, remote) |
 
-The five core members also built frontend and backend features; Sakib Zubair is the team's NRB (non-resident Bangladeshi) member. The table names who owns each role.
+Roles as declared in the portal. Sakib Zubair is the team's NRB (non-resident Bangladeshi) member, based in Canada and working remotely.
 
 AI tools used to build it are documented in `docs/portal/ai-usage.md`.

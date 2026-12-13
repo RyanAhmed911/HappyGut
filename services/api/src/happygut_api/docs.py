@@ -33,22 +33,25 @@ TECH_SECTIONS = ("overview", "features", "architecture", "data_flow", "stack", "
                  "roadmap", "performance", "security", "analytics", "changelog")
 SECTION_IDS = PITCH_SECTIONS + TECH_SECTIONS
 
-# Team Cinnamon Syrups (roles per AIBC guide §13.2; the five core members also built frontend and backend;
-# Sakib Zubair is the team's NRB member, guide §13.3).
+# Team Cinnamon Syrups: roles as declared in the AIBC portal (guide §13.2); Sakib Zubair is the team's NRB
+# member, based in Canada (guide §13.3).
 # Photos are cropped, resized and metadata-free copies in apps/web/public/team/.
 DEFAULT_TEAM: tuple[dict[str, str], ...] = (
-    {"name": "Ryan Ahmed", "role": "Team Leader · Frontend & Backend", "role_bn": "টিম লিডার · ফ্রন্টএন্ড ও ব্যাকএন্ড",
+    {"name": "Ryan Ahmed", "role": "Team Lead · Full-Stack Developer · AI/ML Engineer · Domain Expert",
+     "role_bn": "টিম লিড · ফুল-স্ট্যাক ডেভেলপার · এআই/এমএল ইঞ্জিনিয়ার · ডোমেইন বিশেষজ্ঞ",
      "email": "ryanahmed9110@gmail.com", "photo_url": "/team/ryan-ahmed.jpg"},
-    {"name": "Nusayba Mahfuza Zaman", "role": "Presentation & Communication Lead", "role_bn": "প্রেজেন্টেশন ও যোগাযোগ প্রধান",
-     "email": "nusaybazaman3@gmail.com", "photo_url": "/team/nusayba-mahfuza-zaman.jpg"},
-    {"name": "Raiyan Rahman", "role": "Frontend & Backend Developer", "role_bn": "ফ্রন্টএন্ড ও ব্যাকএন্ড ডেভেলপার",
+    {"name": "Nusayba Mahfuza Zaman", "role": "Presentation & Communication Lead · Domain Expert",
+     "role_bn": "প্রেজেন্টেশন ও যোগাযোগ প্রধান · ডোমেইন বিশেষজ্ঞ", "email": "nusaybazaman3@gmail.com", "photo_url": "/team/nusayba-mahfuza-zaman.jpg"},
+    {"name": "Raiyan Rahman", "role": "Full-Stack Developer · AI/ML Engineer", "role_bn": "ফুল-স্ট্যাক ডেভেলপার · এআই/এমএল ইঞ্জিনিয়ার",
      "email": "c.raiyan.rahman0@gmail.com", "photo_url": "/team/raiyan-rahman.jpg"},
-    {"name": "Al-Saihan Tajvi", "role": "Business Analyst / Data Scientist", "role_bn": "বিজনেস অ্যানালিস্ট / ডেটা সায়েন্টিস্ট",
+    {"name": "Al-Saihan Tajvi", "role": "Business Analyst / Data Scientist · Presentation & Communication",
+     "role_bn": "বিজনেস অ্যানালিস্ট / ডেটা সায়েন্টিস্ট · প্রেজেন্টেশন ও যোগাযোগ",
      "email": "al.saihan.bafsd.5@gmail.com", "photo_url": "/team/al-saihan-tajvi.jpg"},
-    {"name": "Zarin Tasnim", "role": "Business Analyst / Data Scientist", "role_bn": "বিজনেস অ্যানালিস্ট / ডেটা সায়েন্টিস্ট",
+    {"name": "Zarin Tasnim", "role": "Business Analyst / Data Scientist · Product / UX Designer",
+     "role_bn": "বিজনেস অ্যানালিস্ট / ডেটা সায়েন্টিস্ট · প্রোডাক্ট / ইউএক্স ডিজাইনার",
      "email": "zarin_nadia@yahoo.com", "photo_url": "/team/zarin-tasnim.jpg"},
-    {"name": "Sakib Zubair", "role": "NRB member · Full-Stack Developer & Product / UX Designer",
-     "role_bn": "প্রবাসী বাংলাদেশি (NRB) সদস্য · ফুল-স্ট্যাক ডেভেলপার ও প্রোডাক্ট / ইউএক্স ডিজাইনার",
+    {"name": "Sakib Zubair", "role": "NRB member (Canada, remote) · Full-Stack Developer · Product / UX Designer",
+     "role_bn": "প্রবাসী বাংলাদেশি (NRB) সদস্য (কানাডা, অনলাইনে) · ফুল-স্ট্যাক ডেভেলপার · প্রোডাক্ট / ইউএক্স ডিজাইনার",
      "email": "", "photo_url": "/team/sakib-zubair.jpg"},
 )
 TEAM_NAME = "Cinnamon Syrups"
