@@ -27,6 +27,7 @@ import time
 
 import httpx
 
+from happygut_pipelines.graph_rag import Entities, KnowledgeGraph
 from happygut_pipelines.passages import DIAGNOSIS_WORDS, Passages, app_queries
 
 from .settings import REPO_ROOT, get_settings
@@ -37,13 +38,17 @@ LABELS = EVALS / "rag_labels.json"
 K = 5
 JUDGE = "gemini-flash-lite-latest"
 SECOND_JUDGE = "openai/gpt-oss-120b"
-RUNS = {  # name -> (method, use headers)
-    "keyword": ("keyword", False),
-    "keyword + headers": ("keyword", True),
-    "embedding": ("embedding", False),
-    "embedding + headers": ("embedding", True),
-    "hybrid": ("hybrid", False),
-    "hybrid + headers": ("hybrid", True),
+RUNS = {  # name -> (method, use headers, graph-guided)
+    "keyword": ("keyword", False, False),
+    "keyword + headers": ("keyword", True, False),
+    "embedding": ("embedding", False, False),
+    "embedding + headers": ("embedding", True, False),
+    "hybrid": ("hybrid", False, False),
+    "hybrid + headers": ("hybrid", True, False),
+    # Graph-guided (happygut_pipelines.graph_rag): the knowledge-graph walk fused with the same search.
+    "graph + keyword + headers": ("keyword", True, True),
+    "graph + embedding + headers": ("embedding", True, True),
+    "graph + hybrid + headers": ("hybrid", True, True),
 }
 COMPONENT_PLAIN = {
     "fat": "high-fat and fried food", "insoluble_fibre": "insoluble fibre", "lactose": "lactose (milk and dairy)",
@@ -192,6 +197,7 @@ def kappa(a: list[int], b: list[int]) -> float:
 def run(second: int = 0) -> dict:
     s = get_settings()
     p = Passages(all_variants=True)
+    graph = KnowledgeGraph(p)
     qs = questions()
     labels = json.loads(LABELS.read_text(encoding="utf-8")) if LABELS.exists() else {"judge": JUDGE, "grades": {}, "second": {}}
     rankings: dict[str, dict[str, list[str]]] = {}
@@ -201,11 +207,15 @@ def run(second: int = 0) -> dict:
             if not v[1] or (p.headers_complete and (v[0] == "keyword" or "headers" in p.vectors))}
     for q in qs:
         rankings[q["id"]] = {}
-        for name, (method, headers) in runs.items():
+        for name, (method, headers, guided) in runs.items():
             t0 = time.perf_counter()
-            hits = p.search(q["query"], k=K, method=method, headers=headers)
+            if guided:  # the meal check knows its situation; free questions are linked from their text
+                ents = Entities((q["component"],), (), q["diagnosis"], q["state"], q["stricturing"]) if q["set"] == "app" else None
+                ids = [g.hit.id for g in graph.search(q["query"], k=K, entities=ents, method=method, headers=headers)]
+            else:
+                ids = [h.id for h in p.search(q["query"], k=K, method=method, headers=headers)]
             timings[name].append((time.perf_counter() - t0) * 1000)
-            rankings[q["id"]][name] = [h.id for h in hits]
+            rankings[q["id"]][name] = ids
 
     with httpx.Client() as client:
         for n, q in enumerate(qs, 1):
@@ -230,6 +240,7 @@ def run(second: int = 0) -> dict:
             "free_bn": "Free-form questions, Bangla"}
     results: dict = {"k": K, "judge": JUDGE, "questions": {k: sum(1 for q in qs if q["set"] == k) for k in sets},
                      "passages": len(p.chunks), "papers": len(p.papers), "headers": len(p.headers),
+                     "graph": graph.stats(),
                      "embedding_model": p.embedding_model, "header_vectors": "headers" in p.vectors, "default": f"hybrid{' + headers' if p.variant == 'headers' else ''}",
                      "runs": {}}
     for name in runs:
@@ -304,6 +315,13 @@ def markdown(r: dict) -> str:
         "- MRR = 1 / rank of the first answering passage (0 when none)",
         "- nDCG = graded ranking quality against the best order of the judged passages (1 = perfect)",
         f"- Precision = share of the top {r['k']} that answers", "",
+
+        *([f"**Graph-guided** methods walk the knowledge graph (`happygut_pipelines.graph_rag`): food component → Rule Cards "
+            f"for that diagnosis and state → the papers they cite → those passages, with the passage holding a Rule Card's verified quote "
+            f"first, then fuse that ranking with the named search. Graph: {r['graph']['rule_cards']} Rule Cards "
+            f"({r['graph']['rule_cards_citing_corpus']} cite a paper in the corpus), {r['graph']['anchor_passages']} quoted passages, "
+            f"{r['graph']['dishes']} dishes. App questions pass their situation directly; free questions are linked from their text "
+            "(dish names and the app's component labels).", ""] if r.get("graph") else []),
     ]
     for key, title in sets:
         lines += [f"## {title}", "", "| Method | Found | MRR | nDCG@5 | Precision@5 | Median time |", "|---|---|---|---|---|---|"]
