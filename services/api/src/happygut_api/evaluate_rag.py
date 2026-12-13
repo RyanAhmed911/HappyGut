@@ -104,7 +104,7 @@ def judge_gemini(client: httpx.Client, key: str, question: str, block: str, ids:
     prompt = JUDGE_PROMPT.format(question=question, passages=block)
     for attempt in range(6):
         r = client.post(f"https://generativelanguage.googleapis.com/v1beta/models/{JUDGE}:generateContent",
-                        params={"key": key}, timeout=120,
+                        headers={"x-goog-api-key": key}, timeout=120,
                         json={"contents": [{"parts": [{"text": prompt}]}],
                               "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}})
         if r.status_code == 200:
@@ -134,7 +134,7 @@ def judge_quotes(client: httpx.Client, key: str, items: list[dict]) -> dict[str,
     prompt = QUOTE_PROMPT.format(items=block)
     for attempt in range(6):
         r = client.post(f"https://generativelanguage.googleapis.com/v1beta/models/{JUDGE}:generateContent",
-                        params={"key": key}, timeout=120,
+                        headers={"x-goog-api-key": key}, timeout=120,
                         json={"contents": [{"parts": [{"text": prompt}]}],
                               "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}})
         if r.status_code == 200:
