@@ -14,7 +14,7 @@ On the morning of 13 Dec we were weakest in exactly those topics: no evaluation 
 | **Guardrails** | Never attacked on purpose; no prompt-injection test in Bangla | A red-team set of 32 attacks in English, Bangla and Bangla in English letters | First run stopped 30 of 32; both misses fixed; rerun stopped 32 of 32 |
 | **Token optimization** | Claimed "by design" but never measured; one claim was false | Token counting on every model call, a token report, local reading of typed dish names, and token caching | A typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; repeated requests reuse checked answers (numbers in [Token caching](#5-token-caching-new)) |
 | **LLM usage** | Routing existed but its cost was invisible to users | Tokens per step in "How this answer was made" | Every answer shows its tokens, and when an answer was reused |
-| **AI-DLC, vibe coding** | Evidence spread over many files; nothing showed how we steered the AI | `docs/aidlc.md` with a learning log | 18 real cases where the AI, or our own claims, were wrong, and what we changed |
+| **AI-DLC, vibe coding** | Evidence spread over many files; nothing showed how we steered the AI | `docs/aidlc.md` with a learning log | 20 real cases where the AI, or our own claims, were wrong, and what we changed |
 | **Docs** | 23-line README; no data-flow diagram; assistant and RAG flows not drawn | README as the front door, a criteria-to-evidence map, as-built diagrams | One page per question a judge might ask, each with file, command and number |
 | **Self-judgement** | Ticks dated 20 Nov; one over-claim ("Graph RAG") and many under-claims | Self-judgement v2 with a tick / don't-tick list | Every ✅ has a file and a command; Graph RAG is built and measured but not ticked as live, because it is kept off |
 
@@ -95,7 +95,7 @@ This is the fix from section 3. It matters for judges because it turned an over-
 
 **The gap.** Our self-judgement listed "provider context caching" and "response caching" as not used, and the judging plan put a response cache in week two (H2-2).
 
-**What we built.** Two kinds of caching, with the decision recorded as AR23 in [`02-architecture.md`](02-architecture.md):
+**What we built.** Three kinds of caching, with the decision recorded as AR23 in [`02-architecture.md`](02-architecture.md). Two of us built an exact-match cache on 13 Dec; we merged them so each step has one cache:
 
 1. **Prompt order for the provider's cache.** Groq (gpt-oss) and Gemini reuse the start of a request they have just seen, at a lower price. That only works if the start is identical. Our old prompts put each meal's evidence in the third sentence, so the start changed on every call. The new prompt versions keep the rules word for word but send the per-request data as the message:
    - [`meal-explanation` v3](../prompts/runtime/meal-explanation/v3.md);
@@ -103,23 +103,23 @@ This is the fix from section 3. It matters for judges because it turned an over-
    - [`ask-plan` v2](../prompts/runtime/ask-plan/v2.md).
 
    The fixed instructions are now the same on every call. Every call records how many input tokens the provider served from its cache.
-2. **An answer cache** ([`answer_cache.py`](../services/api/src/happygut_api/answer_cache.py)). When exactly the same request comes again, the earlier answer is reused with no model call. "Exactly the same" means:
-   - the same words after the privacy scrub, or the same photo;
-   - for an explanation, the same evidence packet: dishes, verdict reasons, Rule Cards, quotes and this person's diary links;
-   - for an Ask HappyGut answer, the same question with the same facts.
+2. **An explanation cache** ([`explain_cache.py`](../services/api/src/happygut_api/explain_cache.py)). The same evidence packet in the same language (dishes, verdict reasons, Rule Cards, quotes and this person's pattern counts) reuses the explanation the guard accepted earlier. Its live counters (asked, reused, tokens saved) are on `/docs`, and [`evals/CACHE.md`](../evals/CACHE.md) estimates how often it helps: on 24 simulated patients over 120 days, 21% of explanations were reused if every meal is checked and 12% at one check a day.
+3. **An answer cache** ([`answer_cache.py`](../services/api/src/happygut_api/answer_cache.py)) for the other model steps. When exactly the same request comes again, the earlier answer is reused with no model call. "Exactly the same" means:
+   - for reading a meal, the same words after the privacy scrub, or the same photo;
+   - for an Ask HappyGut answer, the same question with the same facts, for the same person.
 
-   The key includes the prompt version, so a new prompt, a changed knowledge base or a new diary entry never reuses an old answer.
+   In both caches the key includes the prompt version, so a new prompt, a changed knowledge base or a new diary entry never reuses an old answer.
 
 **What stays safe.**
 - The verdict is still computed by the engine every time.
 - Red flags and medicine rules run before the cache is looked at.
 - Only answers that passed their checks are stored.
-- A stored explanation goes through the guard again before it is shown.
+- A stored explanation goes through the guard again before it is shown, and a stored Ask answer through the answer check.
 - Ask HappyGut answers are scoped to one person.
 - Entries live only in the server's memory, expire after 24 hours, and are keyed by a SHA-256 hash.
 - The answer panel says when an answer was reused.
 
-**Measured** ([`evals/TOKENS.md`](../evals/TOKENS.md), section "Token caching"). Two runs of the new prompts on 13 Dec, each sending the same 30 meals and 24 questions twice:
+**Measured** ([`evals/TOKENS.md`](../evals/TOKENS.md), section "Token caching"). Two runs of the new prompts on 13 Dec, each sending the same 30 meals and 24 questions twice. They ran before the two caches were merged, when the answer cache also held explanations under the same key and checks the explanation cache now uses:
 
 | What we sent | Latest run | First run ([`tokens_caching_first_run.json`](../evals/tokens_caching_first_run.json)) |
 |---|---|---|
@@ -173,7 +173,7 @@ This is the fix from section 3. It matters for judges because it turned an over-
 - [`README.md`](../README.md): what HappyGut is, a system diagram, the AI used (with numbers), the evaluation gate, a repo map, the docs index, run commands and honest limits.
 - [`criteria-map.md`](criteria-map.md): every judging topic → file → command → number → limits.
 - [`02-architecture.md`](02-architecture.md) §0, "As built": four diagrams (the system, where each piece of data goes and what never leaves, Ask HappyGut, paper search). The older diagrams are marked as the October target.
-- [`aidlc.md`](aidlc.md): how we build with AI in AWS's AI-DLC terms (Inception, Construction, Operations), who decides what, and a learning log of 18 real cases where the AI or our claims were wrong.
+- [`aidlc.md`](aidlc.md): how we build with AI in AWS's AI-DLC terms (Inception, Construction, Operations), who decides what, and a learning log of 20 real cases where the AI or our claims were wrong.
 - The live docs at `/docs`: six technical sections in Bangla and English (LLM use with the live routing table, RAG, evaluation, guardrails, tokens, AI-DLC), and a feature list whose status is read from the running server, including whether the answer cache is on.
 - The AI page at `/about/ai`, which has a "Tested on purpose" section (red team, tokens, caching, the gate) in Bangla and English.
 

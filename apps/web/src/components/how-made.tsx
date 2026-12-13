@@ -82,8 +82,7 @@ export function HowMade({ trace }: { trace: AnswerTrace }) {
     : [];
   steps.push(e.source === "model"
     ? { icon: PenLine, title: t("how.explanation"), ai: true,
-        detail: last?.cached ? t("how.cached", { model: modelName(last.model) })
-          : t(e.guard_retries > 0 ? "how.explain_escalated" : "how.explain_model", { model: modelName(last?.model ?? e.model), n: num(e.citations, lang) }),
+        detail: t(e.cached || last?.cached ? "how.explain_cached" : e.guard_retries > 0 ? "how.explain_escalated" : "how.explain_model", { model: modelName(last?.model ?? e.model), n: num(e.citations, lang) }),
         extra: [...e.routes.flatMap((r) => tried(r, t)), ...rejected], tokens: tokens(e.routes), cached: cachedTokens(e.routes) }
     : { icon: PenLine, title: t("how.explanation"), ai: false, detail: t("how.explain_template"),
         extra: [...e.routes.flatMap((r) => tried(r, t)), ...rejected] });

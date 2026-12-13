@@ -1,16 +1,21 @@
 """Answer cache: a model answer that passed its checks is reused when exactly the same request comes again.
 
-Two kinds of caching save tokens in HappyGut (evals/TOKENS.md):
+It covers reading a meal (the same words or photo) and Ask HappyGut (the plan, and the answer for the same person,
+question and facts). Meal explanations have their own cache, ``explain_cache.py``, with the same rules.
+
+The kinds of caching that save tokens in HappyGut (evals/TOKENS.md, evals/CACHE.md):
 
 - **Provider prompt cache.** Groq (gpt-oss) and Gemini reuse the start of a request they have just seen at a lower
   price. Our prompts put the fixed rules first and the request's data last (``Prompt.parts``) so that start repeats.
   The providers decide and report it; ``router.note_usage`` records the cached tokens.
-- **This cache.** The same words typed again, the same photo again, or the same evidence packet again: the earlier
-  answer is reused and no model is called (0 tokens). The key is a hash of everything the model would have seen,
-  including the prompt version, so a new prompt, a changed knowledge base or a different diary misses.
+- **Explanation cache** (``explain_cache.py``). The same evidence packet in the same language: the earlier
+  explanation is reused, after the guard checks it again.
+- **This cache.** The same words typed again, the same photo again, or the same Ask HappyGut question with the same
+  facts: the earlier answer is reused and no model is called (0 tokens). The key is a hash of everything the model
+  would have seen, including the prompt version, so a new prompt, a changed knowledge base or a different diary misses.
 
-Only answers that passed their checks are stored (the explanation guard, the Ask HappyGut answer check), and a stored
-explanation is checked again before it is reused. Entries live in this process's memory only, never on disk, and
+Only answers that passed their checks are stored (a confident meal reading, the Ask HappyGut answer check), and a
+stored Ask answer is checked again before it is reused. Entries live in this process's memory only, never on disk, and
 expire after ``ttl_s``. The least recently used entry is dropped when the cache is full. Keys are SHA-256 hashes,
 so the cache holds no typed text as a key; values are model outputs (dish names, explanations, answers).
 """

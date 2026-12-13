@@ -28,10 +28,13 @@ Run on 2026-12-13 by `uv run --extra pii python -m happygut_api.evaluate_tokens`
 
 ## Token caching
 
-Two caches (`services/api/src/happygut_api/answer_cache.py`, decision AR23 in `docs/02-architecture.md`):
+Three kinds of caching (decision AR23 in `docs/02-architecture.md`):
 
 1. **Provider prompt cache.** Groq (gpt-oss) and Gemini automatically reuse the start of a request they have seen recently and bill those input tokens at a lower price (Groq: half). It only works if the start is identical, so the prompts now put the fixed rules first and this request's data last (meal-explanation@v3, ask-plan@v2, ask-answer@v2). The providers report the cached tokens; we record them on every model attempt.
-2. **Answer cache.** The same words typed again (or the same photo), the same evidence packet or the same question with the same facts: the earlier answer, which passed its checks, is reused with no model call. The verdict is still computed by the engine every time, red flags and medicine rules still run first, and a stored explanation is checked by the guard again before it is shown.
+2. **Explanation cache** (`explain_cache.py`). The same evidence packet in the same language: the explanation the guard accepted earlier is reused, after the guard checks it again. How often that happens in use is estimated on simulated patients in `CACHE.md`.
+3. **Answer cache** (`answer_cache.py`). The same words typed again (or the same photo), or the same Ask HappyGut question with the same facts for the same person: the earlier reading or answer, which passed its checks, is reused with no model call.
+
+In both, the verdict is still computed by the engine every time and red flags and medicine rules still run first. The repeat runs below were measured on 13 Dec before the two caches were combined, when the answer cache also held explanations under the same key (prompt version, language, diagnosis, evidence packet) with the same guard re-check; the explanation cache now does that step.
 
 | | Runs | Input tokens | Read from the provider's cache | Share | Answers reused | Model calls |
 |---|---|---|---|---|---|---|

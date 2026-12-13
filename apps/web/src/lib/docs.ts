@@ -40,6 +40,10 @@ export const DocsLive = z.object({
     .object({ passages: z.number(), papers: z.number(), variant: z.string(), embedding_model: z.string(), dims: z.number() })
     .nullable()
     .default(null),
+  explanation_cache: z
+    .object({ entries: z.number(), hits: z.number(), misses: z.number(), hit_rate: z.number().nullable(), tokens_saved: z.number() })
+    .nullable()
+    .default(null),
 });
 export type DocsLive = z.infer<typeof DocsLive>;
 

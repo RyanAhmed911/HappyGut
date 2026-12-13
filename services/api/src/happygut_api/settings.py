@@ -42,9 +42,10 @@ class Settings(BaseSettings):
     # Configured names are checked against what the keys can use at start-up; unavailable ones are replaced.
     resolve_models: bool = True
     gemini_base_url: str = ""  # tests / proxies only
+    explanation_cache_size: int = 1000  # explanations kept in memory (explain_cache); 0 turns the cache off
     model_timeout_s: float = 12.0  # per model attempt, so a stuck model hands over quickly; a call allows 2.5x this
-    # Answer cache (answer_cache.py): model answers that passed their checks, reused for the same request. In memory
-    # only; 0 items turns it off.
+    # Answer cache (answer_cache.py): meal readings and Ask HappyGut plans and answers that passed their checks,
+    # reused for exactly the same request (explanations use explain_cache). In memory only; 0 items turns it off.
     answer_cache_items: int = 512
     answer_cache_ttl_s: int = 24 * 3600
 

@@ -22,13 +22,15 @@ from langgraph.graph import END, START, StateGraph
 from happygut_engine import DEFAULT_CONFIG, DishEvidence, MealVerdict, Verdict, assess_meal, check_red_flags
 
 from . import guard, i18n, tracing
-from .answer_cache import AnswerCache, cache_key, cached_route
+from .answer_cache import AnswerCache, cached_route
+from .answer_cache import cache_key as answer_key
 from .agents import Explainer, Explanation, PerceivedItem, Perceiver, Perception, describe_error
 from .evidence import DishContext, build_evidence, packet, paper_evidence
+from .explain_cache import ExplanationCache, cache_key
 from .images import CleanImage
 from .knowledge import Knowledge
 from .pii import Scrubber
-from .router import EXPLAIN, RouteFailed
+from .router import RouteFailed
 from .screen import Screener
 from .store import MealCheckRecord, Patient, Store
 
@@ -58,6 +60,7 @@ class State(TypedDict, total=False):
     explanation_model: str
     explanation_prompt: str
     explanation_routes: list[dict]  # one router trace per attempt (the second one escalates)
+    explanation_cached: bool  # reused from the explanation cache, no model call
     guard_problems: list[str]
     meal_check_id: str
 
@@ -75,13 +78,14 @@ class Event:
 class MealCheckFlow:
     def __init__(self, knowledge: Knowledge, perceiver: Perceiver, explainer: Explainer, scrubber: Scrubber, store: Store,
                  personal: Callable[[Patient], Awaitable[dict]] | None = None, screener: Screener | None = None,
-                 passages=None, cache: AnswerCache | None = None):
+                 passages=None, cache: ExplanationCache | None = None, answers: AnswerCache | None = None):
         self.knowledge, self.perceiver, self.explainer, self.scrubber, self.store = (
             knowledge, perceiver, explainer, scrubber, store)
+        self.cache = cache  # exact-match explanation cache (explain_cache); None = always ask the model
         self.passages = passages  # paper passages for exact quotes (happygut_pipelines.passages); None = Rule Cards only
         self.screener = screener  # optional prompt-injection classifier for typed text
         self.personal = personal  # the patient's learned food evidence (spec 003); default: the store's
-        self.cache = cache  # answers that passed their checks, reused for the same request (answer_cache.py); None = off
+        self.answers = answers  # meal readings reused for the same words or photo (answer_cache.py); None = off
         self.graph = self._build()
 
     # ------------------------------------------------------------ graph
@@ -140,11 +144,11 @@ class MealCheckFlow:
                     "perception_route": None, "screen": None}
         image = s.get("image")
         key = None
-        if self.cache is not None:
+        if self.answers is not None:
             # Same words (after the privacy scrub) or the same photo, same language and prompt: reuse the reading.
             ref = getattr(getattr(self.perceiver, "prompt", None), "ref", "")
-            key = cache_key("perceive", ref, s["lang"], text or "", image.data if image is not None else b"")
-            hit = self.cache.get("perceive", key)
+            key = answer_key("perceive", ref, s["lang"], text or "", image.data if image is not None else b"")
+            hit = self.answers.get("perceive", key)
             if hit is not None:
                 update, task = hit
                 return {**update, "perception": update["perception"].model_copy(deep=True),
@@ -161,7 +165,7 @@ class MealCheckFlow:
                   "screen": await _screen_result(screening)}
         if key is not None and not (run.route or {}).get("weak"):  # a weak reading is never reused
             task = (run.route or {}).get("task") or ("perceive_photo" if image is not None else "perceive_text_en")
-            self.cache.put(key, ({**update, "perception": run.output.model_copy(deep=True)}, task))
+            self.answers.put(key, ({**update, "perception": run.output.model_copy(deep=True)}, task))
         return {**update, "perception_route": run.route}
 
     def _exact_names(self, text: str) -> Perception | None:
@@ -250,18 +254,14 @@ class MealCheckFlow:
         diagnosis = s["patient"].diagnosis.value
         key = None
         if self.cache is not None:
-            # The packet is everything the model sees (dishes, verdict reasons, Rule Cards, quotes, this person's diary
-            # links), so the same packet, language, diagnosis and prompt version gives an answer we can reuse.
-            ref = getattr(getattr(self.explainer, "prompt", None), "ref", "")
-            key = cache_key("explain", ref, lang, diagnosis, data)
-            hit = self.cache.get("explain", key)
-            if hit is not None:
-                output, model, prompt_ref = hit
-                if guard.check(output, contexts, lang).ok:  # checked again before it is shown
-                    return {"explanation": guard.complete(output.model_copy(deep=True), contexts, lang),
-                            "explanation_source": "model", "explanation_model": model, "explanation_prompt": prompt_ref,
-                            "guard_problems": [], "explanation_routes": [cached_route(EXPLAIN, model)]}
-                self.cache.forget(key)
+            key = cache_key(getattr(getattr(self.explainer, "prompt", None), "ref", "none"), lang, diagnosis, data)
+            hit = self.cache.get(key)
+            if hit is not None and guard.check(hit.explanation, contexts, lang).ok:  # checked again before it is shown
+                return {"explanation": guard.complete(hit.explanation, contexts, lang), "explanation_source": "model",
+                        "explanation_model": hit.model, "explanation_prompt": hit.prompt, "guard_problems": [],
+                        "explanation_cached": True,
+                        "explanation_routes": [{"task": "explain", "model": hit.model, "weak": None, "cached": True,
+                                                "tokens_in": 0, "tokens_out": 0, "attempts": []}]}
         rejected: tuple[str, ...] = ()  # the model whose draft the guard rejected
         for attempt in range(2):  # one regeneration on a different, stronger model, then the template (plan decision MC5)
             try:
@@ -277,8 +277,9 @@ class MealCheckFlow:
                 routes.append(run.route)
             result = guard.check(run.output, contexts, lang)
             if result.ok:
-                if key is not None:
-                    self.cache.put(key, (run.output.model_copy(deep=True), run.model, run.prompt))
+                if key is not None:  # only answers the guard accepted are kept
+                    used = sum(int(r.get("tokens_in", 0)) + int(r.get("tokens_out", 0)) for r in routes)
+                    self.cache.put(key, run.output, run.model, run.prompt, used)
                 return {"explanation": guard.complete(run.output, contexts, lang), "explanation_source": "model",
                         "explanation_model": run.model, "explanation_prompt": run.prompt, "guard_problems": problems,
                         "explanation_routes": routes}
@@ -330,6 +331,8 @@ class MealCheckFlow:
                             span.set_attribute("happygut.dishes", len(event.data["dishes"]))
                         elif event.name == "explanation":
                             span.set_attribute("happygut.explanation_source", event.data.get("source", ""))
+                            span.set_attribute("happygut.explanation_cached",
+                                               bool(((event.data.get("trace") or {}).get("explanation") or {}).get("cached")))
                         elif event.name == "red_flag":
                             span.set_attribute("happygut.red_flag", True)
                         elif event.name == "done":
@@ -450,6 +453,7 @@ def answer_trace(s: dict) -> dict:
         "verdict": {"method": "engine", "engine_version": meal.config_version if meal else None},
         "retrieval": _retrieval_trace(s),
         "explanation": {"source": s.get("explanation_source", "template"), "model": s.get("explanation_model", "none"),
+                        "cached": bool(s.get("explanation_cached")),
                         "routes": s.get("explanation_routes") or [],
                         "guard_retries": max(0, len(s.get("explanation_routes") or []) - 1),
                         "guard_problems": sorted({p.split(":")[0] for p in s.get("guard_problems") or []}),

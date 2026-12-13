@@ -533,7 +533,8 @@ export const SECTIONS: DocSection[] = [
       "The engine decides, so no model reasons over the knowledge base: our 109 dishes and 25 Rule Cards are 55,505 tokens, while a median meal check sends 2,267.",
       "Typed meals made only of known dish names are read locally (13 of 30 test meals needed no model to read them).",
       "Small model first; a stronger one only when an answer fails a check (4 of 30 explanations were rewritten after a check); paper search is local, with 0 embedding calls per meal check.",
-      "Answer cache: the same meal, photo or question with the same facts reuses the earlier checked answer with no model call; the same 30 test meals sent again reused every checked answer (0 tokens against 95,496). The verdict, red flags and medicine rules still run every time.",
+      "Explanation cache: the same evidence in the same language reuses an explanation the guard already accepted (checked again before it is shown). In a replay of 24 simulated patients over 120 days, 21% of explanations were reused when every meal was checked and 12% at one check a day (44% before a person has patterns, 18% after). Live counters below.",
+      "Answer cache for the other model steps: the same words or photo reuse the earlier meal reading, and the same Ask HappyGut question with the same facts reuses the earlier checked answer (one person's answers are never shown to another). Sending the same 30 test meals twice, the second pass reused every checked answer: 0 tokens against 95,496.",
       "Prompts put the fixed rules first and the request's data last, so the provider can cache the start; measured, it served only 2–4% of explanation input, because our instructions are short. Not used: explicit context caching, prompt compression.",
     ],
     [
@@ -541,7 +542,8 @@ export const SECTIONS: DocSection[] = [
       "সিদ্ধান্ত নেয় ইঞ্জিন, তাই কোনো মডেল পুরো জ্ঞানভান্ডার নিয়ে ভাবে না: আমাদের ১০৯টি খাবার ও ২৫টি নিয়ম-কার্ড ৫৫,৫০৫ টোকেন, অথচ একটি খাবার যাচাই মাঝামাঝি ২,২৬৭ টোকেন পাঠায়।",
       "শুধু চেনা খাবারের নামে লেখা খাবার মডেল ছাড়াই পড়া হয় (৩০টি পরীক্ষামূলক খাবারের ১৩টিতে পড়ার জন্য কোনো মডেল লাগেনি)।",
       "আগে ছোট মডেল; যাচাইয়ে ফেল করলে তবেই শক্তিশালী মডেল (৩০টি ব্যাখ্যার ৪টি যাচাইয়ের পর আবার লেখা হয়েছে); গবেষণাপত্র খোঁজা স্থানীয়, খাবার যাচাইয়ে ০টি এমবেডিং কল।",
-      "উত্তরের ক্যাশ: একই খাবার, ছবি বা একই তথ্যসহ একই প্রশ্নে আগের যাচাই করা উত্তর কোনো মডেল ছাড়াই আবার ব্যবহার হয়; একই ৩০টি পরীক্ষার খাবার আবার পাঠালে যাচাই করা প্রতিটি উত্তর আবার ব্যবহার হয়েছে (প্রথমবার ৯৫,৪৯৬-এর বদলে ০ টোকেন)। রায়, বিপদ সংকেত আর ওষুধের নিয়ম প্রতিবারই চলে।",
+      "ব্যাখ্যার ক্যাশ: একই প্রমাণ আর একই ভাষা হলে রক্ষী আগে যে ব্যাখ্যা মেনে নিয়েছে, সেটিই আবার ব্যবহার হয় (দেখানোর আগে আবার যাচাই করা হয়)। ২৪ জন কৃত্রিম রোগীর ১২০ দিনের পুনরাবৃত্তিতে প্রতি বেলা যাচাই করলে ২১% ব্যাখ্যা আবার ব্যবহার হয়েছে, দিনে একবার করলে ১২% (প্যাটার্ন তৈরির আগে ৪৪%, পরে ১৮%)। নিচে চলমান গণনা।",
+      "বাকি মডেল-ধাপের জন্য উত্তরের ক্যাশ: একই লেখা বা ছবি হলে আগের পড়া খাবার, আর একই তথ্যসহ Ask HappyGut-এর একই প্রশ্নে আগের যাচাই করা উত্তর আবার ব্যবহার হয় (একজনের উত্তর কখনো অন্যজনকে দেখানো হয় না)। একই ৩০টি পরীক্ষার খাবার দুবার পাঠালে দ্বিতীয়বার যাচাই করা প্রতিটি উত্তর আবার ব্যবহার হয়েছে: প্রথমবার ৯৫,৪৯৬-এর বদলে ০ টোকেন।",
       "প্রম্পটে আগে স্থির নিয়ম, শেষে অনুরোধের তথ্য, যাতে প্রদানকারী শুরুর অংশ ক্যাশ করতে পারে; মেপে দেখা গেছে এতে ব্যাখ্যার ইনপুটের মাত্র ২–৪% ক্যাশ থেকে এসেছে, কারণ আমাদের নির্দেশনা ছোট। ব্যবহৃত নয়: আলাদা কনটেক্সট ক্যাশিং, প্রম্পট সংকোচন।",
     ],
   ),
@@ -557,14 +559,14 @@ export const SECTIONS: DocSection[] = [
       "Inception: strategy, data and architecture drafted with the coding agent; decisions logged; versioned build prompts in prompts/build/.",
       "Construction: Spec-Kit specs before code (specs/001–003); rules every coding agent follows (AGENTS.md, CLAUDE.md, a constitution); project skills for repeatable jobs; Claude Code wrote most of the code, tests and evaluations.",
       "Operations: one pull request per step, merged only when CI and the evaluation gate pass; Render and Vercel; n8n jobs; route health at /v1/health.",
-      "Learning log: 18 real cases where the AI or our own claims were wrong, how we caught each and what changed, e.g. Flash-Lite passed our source check 1 of 12 times, so explanations moved to gpt-oss-20b.",
+      "Learning log: 20 real cases where the AI or our own claims were wrong, how we caught each and what changed, e.g. Flash-Lite passed our source check 1 of 12 times, so explanations moved to gpt-oss-20b.",
       "Humans decide: every claim needs a file, a command and a number (docs/criteria-map.md); the team reviews and merges every change.",
     ],
     [
       "শুরু: কোডিং এজেন্টের সঙ্গে কৌশল, তথ্য ও কাঠামোর খসড়া; সিদ্ধান্ত লিখে রাখা; prompts/build/-এ সংস্করণসহ তৈরির প্রম্পট।",
       "নির্মাণ: কোডের আগে Spec-Kit স্পেক (specs/001–003); প্রতিটি কোডিং এজেন্টের মানার নিয়ম (AGENTS.md, CLAUDE.md, একটি সংবিধান); বারবার করার কাজের জন্য প্রকল্পের স্কিল; বেশির ভাগ কোড, পরীক্ষা ও মূল্যায়ন লিখেছে Claude Code।",
       "পরিচালনা: প্রতি ধাপে একটি পুল রিকোয়েস্ট, CI আর মূল্যায়ন-গেট পাস করলে তবেই যুক্ত; Render ও Vercel; n8n-এর কাজ; /v1/health-এ রুটের অবস্থা।",
-      "শেখার খাতা: ১৮টি আসল ঘটনা যেখানে এআই বা আমাদের নিজেদের দাবি ভুল ছিল, কীভাবে ধরা পড়ল আর কী বদলাল; যেমন Flash-Lite আমাদের সূত্র-যাচাইয়ে ১২ বারে ১ বার পাস করেছিল, তাই ব্যাখ্যা gpt-oss-20b-তে সরানো হয়।",
+      "শেখার খাতা: ২০টি আসল ঘটনা যেখানে এআই বা আমাদের নিজেদের দাবি ভুল ছিল, কীভাবে ধরা পড়ল আর কী বদলাল; যেমন Flash-Lite আমাদের সূত্র-যাচাইয়ে ১২ বারে ১ বার পাস করেছিল, তাই ব্যাখ্যা gpt-oss-20b-তে সরানো হয়।",
       "সিদ্ধান্ত মানুষের: প্রতিটি দাবির জন্য একটি ফাইল, একটি কমান্ড আর একটি সংখ্যা লাগে (docs/criteria-map.md); দল প্রতিটি পরিবর্তন দেখে তবেই যুক্ত করে।",
     ],
   ),
@@ -656,8 +658,8 @@ export const CHANGELOG: { date: string; text: T }[] = [
   {
     date: "2026-12-13",
     text: {
-      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated; evaluation gate tested to fail (sabotage runs); prompt-version gate; human-review sheet (grading pending); graph-guided retrieval measured against the current search (no clear gain, kept off); answer cache and prompts ordered for the providers' cache",
-      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ; মূল্যায়ন-গেট ইচ্ছে করে ফেল করিয়ে পরীক্ষা; প্রম্পট-সংস্করণের গেট; মানুষের যাচাইয়ের শিট (নম্বর দেওয়া বাকি); গ্রাফ-নির্দেশিত খোঁজ আগের খোঁজের সঙ্গে মাপা (স্পষ্ট লাভ নেই, চালু নয়); উত্তরের ক্যাশ আর প্রদানকারীর ক্যাশের জন্য সাজানো প্রম্পট",
+      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated; evaluation gate tested to fail (sabotage runs); prompt-version gate; human-review sheet (grading pending); graph-guided retrieval measured against the current search (no clear gain, kept off); explanation cache with a replay evaluation; answer cache for meal reading and Ask HappyGut; prompts ordered for the providers' cache",
+      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ; মূল্যায়ন-গেট ইচ্ছে করে ফেল করিয়ে পরীক্ষা; প্রম্পট-সংস্করণের গেট; মানুষের যাচাইয়ের শিট (নম্বর দেওয়া বাকি); গ্রাফ-নির্দেশিত খোঁজ আগের খোঁজের সঙ্গে মাপা (স্পষ্ট লাভ নেই, চালু নয়); পুনরাবৃত্তি-মূল্যায়নসহ ব্যাখ্যার ক্যাশ; খাবার পড়া ও Ask HappyGut-এর জন্য উত্তরের ক্যাশ; প্রদানকারীর ক্যাশের জন্য সাজানো প্রম্পট",
     },
   },
   {
@@ -759,7 +761,7 @@ export const FEATURE_LABELS: Record<string, T> = {
   prompt_gate: { en: "Prompt-version gate in CI (pinned, evaluated prompts)", bn: "CI-তে প্রম্পট-সংস্করণের গেট (আটকানো, মূল্যায়িত প্রম্পট)" },
   red_team: { en: "Red-team guardrail evaluation (32 attacks)", bn: "রেড-টিম সুরক্ষা-মূল্যায়ন (৩২টি আক্রমণ)" },
   graph_guided_rag: { en: "Graph-guided paper retrieval (measured; not switched on: no clear gain)", bn: "গ্রাফ-নির্দেশিত গবেষণাপত্র খোঁজা (মাপা হয়েছে; চালু নয়: স্পষ্ট লাভ নেই)" },
-  response_cache: { en: "Answer cache (the same meal or question reuses a checked answer)", bn: "উত্তরের ক্যাশ (একই খাবার বা প্রশ্নে যাচাই-করা উত্তর আবার ব্যবহার)" },
+  response_cache: { en: "Explanation and answer caches (exact match, checked again before reuse)", bn: "ব্যাখ্যা ও উত্তরের ক্যাশ (হুবহু মিল, আবার ব্যবহারের আগে আবার যাচাই)" },
   human_review: { en: "People grading a sample of answers (blind sheet ready, no grades yet)", bn: "মানুষের দিয়ে কিছু উত্তর যাচাই (অন্ধ শিট তৈরি, নম্বর এখনো নেই)" },
 };
 

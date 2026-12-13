@@ -11,6 +11,7 @@ from happygut_api.agents import DishExplanation, Explanation
 from happygut_api.answer_cache import AnswerCache, cache_key
 from happygut_api.assistant import AskAnswer, AskPlan, Assistant
 from happygut_api.auth import SupabaseVerifier
+from happygut_api.explain_cache import ExplanationCache
 from happygut_api.flow import MealCheckFlow
 from happygut_api.main import Services, create_app
 from happygut_api.pii import Scrubber
@@ -100,9 +101,10 @@ def test_cache_expires_and_drops_the_least_recently_used():
 
 
 # ---------------------------------------------------------------- the meal check reuses checked answers
+# Both caches, as on the server: explain_cache for explanations, the answer cache for reading the meal.
 
 def _client(knowledge, store, issuer, perceiver, explainer, cache):
-    flow = MealCheckFlow(knowledge, perceiver, explainer, Scrubber(), store, cache=cache)
+    flow = MealCheckFlow(knowledge, perceiver, explainer, Scrubber(), store, cache=ExplanationCache(), answers=cache)
     settings = Settings(_env_file=None, supabase_url=SUPABASE_URL, seeds_dir=FIXTURE_SEEDS)
     return TestClient(create_app(Services(settings, knowledge, store,
                                           SupabaseVerifier(SUPABASE_URL, jwks_client=issuer.jwks_client()), flow)))
@@ -121,7 +123,7 @@ def test_the_same_meal_again_uses_no_model(knowledge, store, issuer):
     assert trace["perception"]["route"]["cached"] and trace["perception"]["method"] == "model"
     assert trace["explanation"]["routes"][0]["cached"] and trace["explanation"]["routes"][0]["tokens_in"] == 0
     assert trace["explanation"]["source"] == "model" and trace["explanation"]["model"] == "fake-writer"
-    assert health["answer_cache"]["hits"] == {"perceive": 1, "explain": 1}
+    assert health["answer_cache"]["hits"] == {"perceive": 1} and health["explanation_cache"]["hits"] == 1
 
 
 def test_a_different_person_or_wording_is_not_reused(knowledge, store, issuer):

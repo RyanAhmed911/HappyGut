@@ -8,7 +8,7 @@ Written 13 Dec from the organizers' video summary, a check of the repo on branch
 |---|---|
 | H1-1 Merge to `main` | ✅ `main` fast-forwarded to `5b83a26` (assistant, `/about/ai`, paper search). **People:** redeploy Render and set `GROQ_API_KEY` |
 | H1-2 README + criteria map | ✅ `README.md`, `docs/criteria-map.md` |
-| H1-3 AI-DLC + learning log | ✅ `docs/aidlc.md` (13 real cases) |
+| H1-3 AI-DLC + learning log | ✅ `docs/aidlc.md` (20 real cases) |
 | H1-4 Data-flow diagrams | ✅ `docs/02-architecture.md` §0 (system as built, data flow, assistant, RAG); the old diagrams are marked as the October target |
 | H1-5 CI evaluation gate | ✅ `eval_gate.py`, 7 checks, in `tests.yml`. It found 3 real safety gaps on its first run |
 | H1-6 Red team | ✅ `evals/GUARDRAILS.md`: 30/32 first run; fixed; 32/32 rerun |
@@ -160,6 +160,8 @@ If time runs out, cut in this order: H1-7, then H1-4. Never cut H1-1, H1-2, H1-8
 ---
 
 ## 5. Plan for 15–26 Dec (the repo and the app still count)
+
+> **Status, 13 Dec:** H2-1 built and measured, no clear gain over hybrid search, so off in the app (`evals/RAG.md`). H2-2 done (`evals/CACHE.md`; live counters on `/docs`). H2-3 done (Langfuse traces live on Render). H2-4 done (`prompt_gate.py`, plus the gate-fails-on-purpose test). H2-5: grading kit ready (`evals/HUMAN_REVIEW.md`), not graded yet. H2-6 dropped for time.
 
 | # | Task | Why | Done when |
 |---|---|---|---|
