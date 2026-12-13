@@ -13,7 +13,7 @@ Last checked against `main`: 13 Dec 2026.
 | Specs before code | `specs/001–003` (spec, plan, tasks), GitHub Spec-Kit, `.claude/skills/speckit-*` | — |
 | Bolts: one step, one PR, CI must pass | `.github/workflows/tests.yml` | 150 commits, 32 merges since 24 Sep |
 | Operations | Render + Vercel, `n8n/workflows/` (4), `/v1/health` (routes, model cooldowns), Langfuse traces | — |
-| What we learned | `docs/aidlc.md` §5: 13 real cases where the AI or our claims were wrong, how we caught each, what changed | — |
+| What we learned | `docs/aidlc.md` §5: 18 real cases where the AI or our claims were wrong, how we caught each, what changed | — |
 
 ## Vibe coding
 
