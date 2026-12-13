@@ -17,7 +17,9 @@
    "paper:PMC10384554#18": 2,
    "paper:PMC7996868#10": 1,
    "paper:PMC5372922#12": 1,
-   "paper:PMC9966256#4": 1
+   "paper:PMC9966256#4": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC9966256#20": 1
   },
   "fat|CD|flare": {
    "paper:PMC7823614#21": 1,
@@ -32,7 +34,10 @@
    "paper:PMC9607252#33": 1,
    "paper:PMC10219397#17": 1,
    "paper:PMC10384554#18": 2,
-   "paper:PMC7996868#10": 1
+   "paper:PMC7996868#10": 1,
+   "paper:PMC7650696#1": 1,
+   "paper:PMC7650696#20": 1,
+   "paper:PMC7650696#21": 1
   },
   "fat|UC|remission": {
    "paper:PMC7823614#21": 1,
@@ -49,7 +54,8 @@
    "paper:PMC7650696#20": 2,
    "paper:PMC9607252#33": 2,
    "paper:PMC5372922#12": 1,
-   "paper:PMC9966256#4": 2
+   "paper:PMC9966256#4": 2,
+   "paper:PMC5372922#14": 2
   },
   "fat|UC|flare": {
    "paper:PMC7823614#21": 1,
@@ -63,7 +69,9 @@
    "paper:PMC7650696#20": 1,
    "paper:PMC11313810#19": 1,
    "paper:PMC9607252#33": 2,
-   "paper:PMC10219397#17": 2
+   "paper:PMC10219397#17": 2,
+   "paper:PMC7650696#1": 1,
+   "paper:PMC7650696#21": 1
   },
   "insoluble_fibre|CD|remission": {
    "paper:PMC11053563#9": 2,
@@ -75,7 +83,10 @@
    "paper:PMC7996868#13": 2,
    "paper:PMC10384554#23": 2,
    "paper:PMC7650696#22": 1,
-   "paper:PMC8684455#22": 2
+   "paper:PMC8684455#22": 2,
+   "paper:PMC12157630#46": 1,
+   "paper:PMC12157630#30": 1,
+   "paper:PMC12157630#33": 2
   },
   "insoluble_fibre|CD|remission|stricturing": {
    "paper:PMC8684455#22": 1,
@@ -87,7 +98,8 @@
    "paper:PMC9696206#8": 1,
    "paper:PMC6675761#49": 1,
    "paper:PMC11053563#10": 1,
-   "paper:PMC12157630#33": 2
+   "paper:PMC12157630#33": 2,
+   "paper:PMC12157630#30": 2
   },
   "insoluble_fibre|CD|flare": {
    "paper:PMC5372922#17": 2,
@@ -100,7 +112,13 @@
    "paper:PMC7996868#13": 2,
    "paper:PMC7823614#12": 1,
    "paper:PMC9696206#5": 2,
-   "paper:PMC11053563#11": 1
+   "paper:PMC11053563#11": 1,
+   "paper:PMC9607252#30": 2,
+   "paper:PMC12157630#30": 2,
+   "paper:PMC12157630#46": 2,
+   "paper:PMC9607252#32": 2,
+   "paper:PMC12157630#33": 2,
+   "paper:PMC5372922#28": 1
   },
   "insoluble_fibre|CD|flare|stricturing": {
    "paper:PMC8684455#22": 2,
@@ -111,7 +129,10 @@
    "paper:PMC12157630#46": 2,
    "paper:PMC6675761#49": 1,
    "paper:PMC9696206#5": 1,
-   "paper:PMC12157630#33": 2
+   "paper:PMC12157630#33": 2,
+   "paper:PMC9607252#30": 1,
+   "paper:PMC12157630#30": 1,
+   "paper:PMC9607252#32": 2
   },
   "insoluble_fibre|UC|remission": {
    "paper:PMC11053563#9": 2,
@@ -126,7 +147,8 @@
    "paper:PMC6675761#49": 1,
    "paper:PMC12157630#32": 2,
    "paper:PMC7400838#21": 2,
-   "paper:PMC7996868#13": 2
+   "paper:PMC7996868#13": 2,
+   "paper:PMC11063602#20": 1
   },
   "insoluble_fibre|UC|flare": {
    "paper:PMC5372922#17": 2,
@@ -141,7 +163,9 @@
    "paper:PMC6675761#49": 2,
    "paper:PMC7996868#13": 2,
    "paper:PMC11053563#11": 1,
-   "paper:PMC7400838#21": 2
+   "paper:PMC7400838#21": 2,
+   "paper:PMC9607252#30": 2,
+   "paper:PMC9607252#32": 1
   },
   "lactose|CD|remission": {
    "paper:PMC8070715#17": 2,
@@ -158,7 +182,8 @@
    "paper:PMC11313810#5": 1,
    "paper:PMC11313810#14": 1,
    "paper:PMC11313810#21": 1,
-   "paper:PMC10857040#11": 2
+   "paper:PMC10857040#11": 2,
+   "paper:PMC6675761#35": 2
   },
   "lactose|CD|flare": {
    "paper:PMC11313810#18": 1,
@@ -170,7 +195,9 @@
    "paper:PMC11313810#23": 2,
    "paper:PMC6153885#16": 2,
    "paper:PMC11313810#15": 1,
-   "paper:PMC10857040#11": 2
+   "paper:PMC10857040#11": 2,
+   "paper:PMC9607252#14": 1,
+   "paper:PMC9607252#13": 2
   },
   "lactose|UC|remission": {
    "paper:PMC8070715#17": 2,
@@ -202,7 +229,9 @@
    "paper:PMC11313810#23": 1,
    "paper:PMC11313810#5": 1,
    "paper:PMC8070715#16": 2,
-   "paper:PMC11313810#15": 1
+   "paper:PMC11313810#15": 1,
+   "paper:PMC9607252#14": 1,
+   "paper:PMC9607252#13": 2
   },
   "fructans|CD|remission": {
    "paper:PMC5372922#20": 2,
@@ -218,7 +247,14 @@
    "paper:PMC8684455#1": 2,
    "paper:PMC9696206#9": 2,
    "paper:PMC7400838#8": 1,
-   "paper:PMC5372922#21": 2
+   "paper:PMC5372922#21": 2,
+   "paper:PMC9607252#18": 2,
+   "paper:PMC10857040#25": 1,
+   "paper:PMC11053563#16": 1,
+   "paper:PMC7650696#8": 1,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC10384554#21": 2,
+   "paper:PMC11053563#11": 1
   },
   "fructans|CD|flare": {
    "paper:PMC8684455#24": 2,
@@ -233,7 +269,10 @@
    "paper:PMC12326053#2": 1,
    "paper:PMC7650696#9": 1,
    "paper:PMC7996868#13": 1,
-   "paper:PMC9696206#9": 2
+   "paper:PMC9696206#9": 2,
+   "paper:PMC11313810#23": 1,
+   "paper:PMC7650696#8": 1,
+   "paper:PMC9607252#18": 2
   },
   "fructans|UC|remission": {
    "paper:PMC5372922#20": 1,
@@ -250,7 +289,14 @@
    "paper:PMC12326053#2": 1,
    "paper:PMC9696206#9": 2,
    "paper:PMC8955641#1": 1,
-   "paper:PMC5372922#21": 2
+   "paper:PMC5372922#21": 2,
+   "paper:PMC10857040#25": 1,
+   "paper:PMC9607252#18": 2,
+   "paper:PMC11053563#16": 1,
+   "paper:PMC12157630#19": 1,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC7823614#27": 2,
+   "paper:PMC7650696#9": 1
   },
   "fructans|UC|flare": {
    "paper:PMC8684455#24": 2,
@@ -267,7 +313,11 @@
    "paper:PMC7400838#21": 0,
    "paper:PMC7650696#3": 1,
    "paper:PMC9696206#9": 2,
-   "paper:PMC7650696#8": 1
+   "paper:PMC7650696#8": 1,
+   "paper:PMC7823614#27": 1,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC11053563#12": 1,
+   "paper:PMC7650696#12": 1
   },
   "gos|CD|remission": {
    "paper:PMC5372922#20": 1,
@@ -280,7 +330,16 @@
    "paper:PMC12326053#2": 1,
    "paper:PMC6153885#18": 1,
    "paper:PMC12157630#18": 2,
-   "paper:PMC10384554#21": 1
+   "paper:PMC10384554#21": 1,
+   "paper:PMC9607252#18": 1,
+   "paper:PMC7996868#9": 1,
+   "paper:PMC7650696#6": 1,
+   "paper:PMC11313810#23": 1,
+   "paper:PMC11053563#10": 1,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC7996868#10": 1,
+   "paper:PMC7650696#3": 0,
+   "paper:PMC5372922#21": 0
   },
   "gos|CD|flare": {
    "paper:PMC5372922#20": 1,
@@ -294,7 +353,12 @@
    "paper:PMC8684455#1": 1,
    "paper:PMC12157630#18": 1,
    "paper:PMC11313810#23": 2,
-   "paper:PMC7996868#13": 2
+   "paper:PMC7996868#13": 2,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC7650696#6": 1,
+   "paper:PMC7996868#10": 1,
+   "paper:PMC11053563#10": 2,
+   "paper:PMC9607252#18": 1
   },
   "gos|UC|remission": {
    "paper:PMC5372922#20": 1,
@@ -308,7 +372,14 @@
    "paper:PMC7760970#2": 1,
    "paper:PMC12157630#18": 1,
    "paper:PMC7400838#21": 0,
-   "paper:PMC9607252#18": 1
+   "paper:PMC9607252#18": 1,
+   "paper:PMC7996868#9": 1,
+   "paper:PMC7650696#6": 1,
+   "paper:PMC7400838#24": 1,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC12157630#19": 1,
+   "paper:PMC7996868#10": 1,
+   "paper:PMC5372922#21": 1
   },
   "gos|UC|flare": {
    "paper:PMC5372922#20": 1,
@@ -322,7 +393,13 @@
    "paper:PMC9607252#18": 2,
    "paper:PMC11313810#23": 1,
    "paper:PMC7400838#21": 0,
-   "paper:PMC8684455#24": 1
+   "paper:PMC8684455#24": 1,
+   "paper:PMC7650696#6": 1,
+   "paper:PMC7996868#10": 1,
+   "paper:PMC10857040#2": 1,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC7823614#20": 1,
+   "paper:PMC12157630#19": 1
   },
   "polyols|CD|remission": {
    "paper:PMC8684455#24": 1,
@@ -335,7 +412,11 @@
    "paper:PMC6153885#18": 2,
    "paper:PMC9696206#9": 2,
    "paper:PMC12157630#18": 2,
-   "paper:PMC7996868#13": 1
+   "paper:PMC7996868#13": 1,
+   "paper:PMC12326053#2": 2,
+   "paper:PMC7400838#24": 2,
+   "paper:PMC5372922#21": 1,
+   "paper:PMC6675761#24": 2
   },
   "polyols|CD|flare": {
    "paper:PMC8684455#24": 2,
@@ -348,7 +429,10 @@
    "paper:PMC12326053#2": 1,
    "paper:PMC12157630#18": 2,
    "paper:PMC8684455#23": 1,
-   "paper:PMC9696206#9": 2
+   "paper:PMC9696206#9": 2,
+   "paper:PMC11313810#23": 1,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC7650696#3": 1
   },
   "polyols|UC|remission": {
    "paper:PMC8684455#24": 1,
@@ -361,7 +445,13 @@
    "paper:PMC12326053#2": 1,
    "paper:PMC9696206#5": 0,
    "paper:PMC9696206#9": 2,
-   "paper:PMC7650696#3": 1
+   "paper:PMC7650696#3": 1,
+   "paper:PMC7400838#24": 2,
+   "paper:PMC5372922#21": 2,
+   "paper:PMC8955641#21": 2,
+   "paper:PMC12157630#19": 2,
+   "paper:PMC7996868#13": 2,
+   "paper:PMC7760970#2": 2
   },
   "polyols|UC|flare": {
    "paper:PMC8684455#24": 1,
@@ -375,7 +465,13 @@
    "paper:PMC12157630#18": 1,
    "paper:PMC8684455#22": 0,
    "paper:PMC9696206#9": 1,
-   "paper:PMC7650696#3": 1
+   "paper:PMC7650696#3": 1,
+   "paper:PMC7823614#27": 1,
+   "paper:PMC7996868#13": 1,
+   "paper:PMC8955641#14": 1,
+   "paper:PMC12157630#19": 1,
+   "paper:PMC12326053#1": 1,
+   "paper:PMC11053563#9": 1
   },
   "excess_fructose|CD|remission": {
    "paper:PMC5372922#20": 1,
@@ -390,7 +486,10 @@
    "paper:PMC12326053#2": 1,
    "paper:PMC9607252#18": 2,
    "paper:PMC10857040#12": 1,
-   "paper:PMC9696206#9": 1
+   "paper:PMC9696206#9": 1,
+   "paper:PMC11053563#9": 1,
+   "paper:PMC8684455#24": 1,
+   "paper:PMC5372922#21": 1
   },
   "excess_fructose|CD|flare": {
    "paper:PMC5372922#20": 1,
@@ -405,7 +504,10 @@
    "paper:PMC12326053#2": 1,
    "paper:PMC10857040#12": 1,
    "paper:PMC7650696#3": 1,
-   "paper:PMC8684455#17": 1
+   "paper:PMC8684455#17": 1,
+   "paper:PMC11313810#23": 0,
+   "paper:PMC11053563#9": 0,
+   "paper:PMC7996868#13": 0
   },
   "excess_fructose|UC|remission": {
    "paper:PMC5372922#20": 1,
@@ -420,7 +522,12 @@
    "paper:PMC9607252#18": 2,
    "paper:PMC8684455#22": 0,
    "paper:PMC8955641#2": 1,
-   "paper:PMC9696206#9": 1
+   "paper:PMC9696206#9": 1,
+   "paper:PMC11053563#9": 1,
+   "paper:PMC7823614#14": 1,
+   "paper:PMC12157630#19": 0,
+   "paper:PMC5372922#21": 0,
+   "paper:PMC8955641#14": 0
   },
   "excess_fructose|UC|flare": {
    "paper:PMC5372922#20": 1,
@@ -435,7 +542,12 @@
    "paper:PMC12326053#2": 1,
    "paper:PMC7823614#14": 2,
    "paper:PMC7650696#3": 1,
-   "paper:PMC8684455#17": 1
+   "paper:PMC8684455#17": 1,
+   "paper:PMC11053563#9": 1,
+   "paper:PMC7823614#27": 1,
+   "paper:PMC12157630#19": 1,
+   "paper:PMC7650696#12": 1,
+   "paper:PMC7996868#13": 1
   },
   "capsaicin_spice|CD|remission": {
    "paper:PMC7650696#19": 2,
@@ -450,7 +562,8 @@
    "paper:PMC13511833#16": 1,
    "paper:PMC7400838#8": 0,
    "paper:PMC7996868#10": 1,
-   "paper:PMC7650696#9": 1
+   "paper:PMC7650696#9": 1,
+   "paper:PMC7650696#11": 1
   },
   "capsaicin_spice|CD|flare": {
    "paper:PMC7650696#19": 2,
@@ -480,7 +593,11 @@
    "paper:PMC13511833#11": 1,
    "paper:PMC13511833#16": 1,
    "paper:PMC7996868#9": 1,
-   "paper:PMC7400838#22": 0
+   "paper:PMC7400838#22": 0,
+   "paper:PMC7650696#15": 1,
+   "paper:PMC7650696#21": 1,
+   "paper:PMC7650696#11": 1,
+   "paper:PMC7650696#9": 1
   },
   "capsaicin_spice|UC|flare": {
    "paper:PMC7650696#19": 1,
@@ -524,7 +641,8 @@
    "paper:PMC9696206#5": 2,
    "paper:PMC7650696#19": 2,
    "paper:PMC11313810#23": 0,
-   "paper:PMC6675761#52": 1
+   "paper:PMC6675761#52": 1,
+   "paper:PMC6675761#34": 1
   },
   "alcohol|UC|remission": {
    "paper:PMC10219397#17": 1,
@@ -538,7 +656,10 @@
    "paper:PMC7996868#3": 1,
    "paper:PMC8684455#22": 0,
    "paper:PMC6675761#34": 2,
-   "paper:PMC6675761#52": 2
+   "paper:PMC6675761#52": 2,
+   "paper:PMC7650696#19": 1,
+   "paper:PMC7650696#21": 1,
+   "paper:PMC7650696#3": 1
   },
   "alcohol|UC|flare": {
    "paper:PMC10219397#17": 1,
@@ -552,7 +673,8 @@
    "paper:PMC7996868#3": 1,
    "paper:PMC10857040#2": 1,
    "paper:PMC6675761#52": 2,
-   "paper:PMC6675761#34": 2
+   "paper:PMC6675761#34": 2,
+   "paper:PMC11278540#17": 1
   },
   "caffeine|CD|remission": {
    "paper:PMC7996868#9": 1,
@@ -566,7 +688,8 @@
    "paper:PMC10857040#2": 1,
    "paper:PMC7996868#10": 1,
    "paper:PMC7400838#8": 1,
-   "paper:PMC10219397#17": 1
+   "paper:PMC10219397#17": 1,
+   "paper:PMC7650696#21": 1
   },
   "caffeine|CD|flare": {
    "paper:PMC11313810#18": 1,
@@ -582,7 +705,8 @@
    "paper:PMC7996868#10": 0,
    "paper:PMC7996868#9": 1,
    "paper:PMC7650696#21": 1,
-   "paper:PMC11313810#23": 0
+   "paper:PMC11313810#23": 0,
+   "paper:PMC10857040#6": 1
   },
   "caffeine|UC|remission": {
    "paper:PMC13511833#6": 1,
@@ -598,7 +722,9 @@
    "paper:PMC10857040#6": 1,
    "paper:PMC7400838#21": 0,
    "paper:PMC7650696#21": 1,
-   "paper:PMC13447159#33": 1
+   "paper:PMC13447159#33": 1,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC13447159#29": 1
   },
   "caffeine|UC|flare": {
    "paper:PMC11313810#18": 1,
@@ -616,7 +742,8 @@
    "paper:PMC7650696#21": 1,
    "paper:PMC13447159#33": 1,
    "paper:PMC7996868#10": 0,
-   "paper:PMC7996868#9": 1
+   "paper:PMC7996868#9": 1,
+   "paper:PMC13447159#25": 1
   },
   "skins_seeds_nuts|CD|remission": {
    "paper:PMC12157630#46": 2,
@@ -632,7 +759,9 @@
    "paper:PMC11053563#9": 2,
    "paper:PMC10384554#19": 2,
    "paper:PMC12157630#33": 2,
-   "paper:PMC12157630#30": 2
+   "paper:PMC12157630#30": 2,
+   "paper:PMC12157630#48": 0,
+   "paper:PMC12157630#47": 0
   },
   "skins_seeds_nuts|CD|remission|stricturing": {
    "paper:PMC8684455#22": 1,
@@ -645,7 +774,8 @@
    "paper:PMC9696206#8": 1,
    "paper:PMC6675761#49": 1,
    "paper:PMC12157630#33": 2,
-   "paper:PMC11053563#9": 2
+   "paper:PMC11053563#9": 2,
+   "paper:PMC12157630#30": 2
   },
   "skins_seeds_nuts|CD|flare": {
    "paper:PMC8684455#22": 2,
@@ -657,7 +787,11 @@
    "paper:PMC9696206#8": 2,
    "paper:PMC6153885#13": 2,
    "paper:PMC12157630#30": 2,
-   "paper:PMC11053563#9": 2
+   "paper:PMC11053563#9": 2,
+   "paper:PMC5372922#20": 1,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC12157630#33": 1,
+   "paper:PMC7650696#15": 2
   },
   "skins_seeds_nuts|CD|flare|stricturing": {
    "paper:PMC8684455#22": 2,
@@ -668,7 +802,10 @@
    "paper:PMC5372922#17": 2,
    "paper:PMC9696206#8": 2,
    "paper:PMC6153885#13": 2,
-   "paper:PMC11053563#9": 2
+   "paper:PMC11053563#9": 2,
+   "paper:PMC12157630#30": 2,
+   "paper:PMC12157630#47": 1,
+   "paper:PMC12157630#33": 2
   },
   "skins_seeds_nuts|UC|remission": {
    "paper:PMC12157630#46": 1,
@@ -684,7 +821,12 @@
    "paper:PMC6153885#13": 1,
    "paper:PMC11278540#17": 0,
    "paper:PMC11053563#9": 2,
-   "paper:PMC10384554#19": 2
+   "paper:PMC10384554#19": 2,
+   "paper:PMC5372922#32": 1,
+   "paper:PMC11053563#16": 1,
+   "paper:PMC7823614#26": 1,
+   "paper:PMC9696206#8": 1,
+   "paper:PMC7650696#21": 1
   },
   "skins_seeds_nuts|UC|flare": {
    "paper:PMC8684455#22": 2,
@@ -698,7 +840,11 @@
    "paper:PMC9696206#8": 2,
    "paper:PMC6153885#13": 2,
    "paper:PMC11313810#18": 0,
-   "paper:PMC11053563#9": 2
+   "paper:PMC11053563#9": 2,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC7650696#5": 0,
+   "paper:PMC7650696#21": 1,
+   "paper:PMC7650696#15": 2
   },
   "red_processed_meat|CD|remission": {
    "paper:PMC11278540#15": 2,
@@ -723,7 +869,8 @@
    "paper:PMC7823614#16": 2,
    "paper:PMC7996868#13": 1,
    "paper:PMC12463588#25": 1,
-   "paper:PMC10384554#18": 2
+   "paper:PMC10384554#18": 2,
+   "paper:PMC6153885#7": 2
   },
   "red_processed_meat|UC|remission": {
    "paper:PMC12463588#3": 2,
@@ -736,7 +883,8 @@
    "paper:PMC12463588#24": 2,
    "paper:PMC7400838#26": 2,
    "paper:PMC12463588#7": 0,
-   "paper:PMC12463588#22": 2
+   "paper:PMC12463588#22": 2,
+   "paper:PMC12463588#10": 1
   },
   "red_processed_meat|UC|flare": {
    "paper:PMC12463588#25": 1,
@@ -762,7 +910,8 @@
    "paper:PMC11174395#17": 2,
    "paper:PMC7551245#17": 1,
    "paper:PMC11174395#8": 2,
-   "paper:PMC7400838#23": 2
+   "paper:PMC7400838#23": 2,
+   "paper:PMC6675761#10": 2
   },
   "emulsifiers|CD|flare": {
    "paper:PMC7551245#3": 1,
@@ -775,7 +924,8 @@
    "paper:PMC7551245#17": 1,
    "paper:PMC11174395#8": 2,
    "paper:PMC11174395#18": 2,
-   "paper:PMC9966256#6": 1
+   "paper:PMC9966256#6": 1,
+   "paper:PMC6675761#10": 2
   },
   "emulsifiers|UC|remission": {
    "paper:PMC7551245#3": 1,
@@ -792,7 +942,10 @@
    "paper:PMC11174395#17": 1,
    "paper:PMC7400838#23": 1,
    "paper:PMC7400838#22": 2,
-   "paper:PMC7823614#24": 1
+   "paper:PMC7823614#24": 1,
+   "paper:PMC12073524#4": 2,
+   "paper:PMC9607252#33": 2,
+   "paper:PMC11174395#16": 2
   },
   "emulsifiers|UC|flare": {
    "paper:PMC7551245#3": 1,
@@ -808,7 +961,10 @@
    "paper:PMC11174395#18": 1,
    "paper:PMC11174395#17": 1,
    "paper:PMC7400838#22": 2,
-   "paper:PMC7823614#24": 1
+   "paper:PMC7823614#24": 1,
+   "paper:PMC12073524#4": 2,
+   "paper:PMC9607252#33": 2,
+   "paper:PMC11174395#16": 2
   },
   "en01": {
    "paper:PMC13447159#25": 2,
@@ -818,7 +974,8 @@
    "paper:PMC13447159#33": 2,
    "paper:PMC13447159#1": 2,
    "paper:PMC13511833#6": 1,
-   "paper:PMC13511833#17": 1
+   "paper:PMC13511833#17": 1,
+   "paper:PMC13511833#12": 2
   },
   "en02": {
    "paper:PMC7551245#29": 0,
@@ -836,7 +993,9 @@
    "paper:PMC11063602#16": 1,
    "paper:PMC11053563#9": 1,
    "paper:PMC12157630#33": 1,
-   "paper:PMC8684455#22": 1
+   "paper:PMC8684455#22": 1,
+   "paper:PMC7650696#5": 1,
+   "paper:PMC7650696#3": 1
   },
   "en03": {
    "paper:PMC9966256#16": 2,
@@ -848,7 +1007,11 @@
    "paper:PMC6675761#37": 2,
    "paper:PMC12157630#19": 2,
    "paper:PMC12326053#29": 2,
-   "paper:PMC7400838#24": 2
+   "paper:PMC7400838#24": 2,
+   "paper:PMC8955641#14": 2,
+   "paper:PMC7760970#23": 1,
+   "paper:PMC8955641#21": 2,
+   "paper:PMC7760970#2": 2
   },
   "en04": {
    "paper:PMC10219397#2": 0,
@@ -865,7 +1028,9 @@
    "paper:PMC11313810#21": 2,
    "paper:PMC11313810#2": 1,
    "paper:PMC11313810#27": 1,
-   "paper:PMC11313810#18": 2
+   "paper:PMC11313810#18": 2,
+   "paper:PMC11313810#17": 2,
+   "paper:PMC9607252#14": 2
   },
   "en05": {
    "paper:PMC10219397#17": 2,
@@ -892,7 +1057,8 @@
    "paper:PMC12463588#4": 0,
    "paper:PMC6153885#7": 2,
    "paper:PMC12463588#20": 2,
-   "paper:PMC12463588#1": 2
+   "paper:PMC12463588#1": 2,
+   "paper:PMC12463588#13": 1
   },
   "en07": {
    "paper:PMC7551245#1": 2,
@@ -921,7 +1087,8 @@
    "paper:PMC10219397#1": 2,
    "paper:PMC13511833#1": 2,
    "paper:PMC7996868#10": 2,
-   "paper:PMC7650696#9": 2
+   "paper:PMC7650696#9": 2,
+   "paper:PMC10219397#17": 1
   },
   "en09": {
    "paper:PMC10384554#16": 2,
@@ -940,7 +1107,12 @@
    "paper:PMC8684455#22": 2,
    "paper:PMC10384554#21": 2,
    "paper:PMC10384554#19": 2,
-   "paper:PMC10384554#17": 2
+   "paper:PMC10384554#17": 2,
+   "paper:PMC12157630#32": 2,
+   "paper:PMC9607252#30": 2,
+   "paper:PMC5372922#28": 2,
+   "paper:PMC5372922#17": 2,
+   "paper:PMC9607252#31": 2
   },
   "en10": {
    "paper:PMC6675761#51": 2,
@@ -952,7 +1124,9 @@
    "paper:PMC6675761#34": 2,
    "paper:PMC9696206#5": 2,
    "paper:PMC7400838#26": 2,
-   "paper:PMC13447159#32": 2
+   "paper:PMC13447159#32": 2,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC7650696#3": 1
   },
   "en11": {
    "paper:PMC9966256#19": 2,
@@ -985,7 +1159,9 @@
    "paper:PMC8070715#14": 2,
    "paper:PMC10857040#9": 2,
    "paper:PMC7996868#8": 1,
-   "paper:PMC10857040#8": 2
+   "paper:PMC10857040#8": 2,
+   "paper:PMC6675761#35": 1,
+   "paper:PMC9607252#14": 1
   },
   "en13": {
    "paper:PMC7650696#14": 1,
@@ -1000,7 +1176,12 @@
    "paper:PMC8955641#2": 1,
    "paper:PMC7650696#15": 1,
    "paper:PMC5372922#21": 1,
-   "paper:PMC7650696#3": 1
+   "paper:PMC7650696#3": 1,
+   "paper:PMC6675761#24": 1,
+   "paper:PMC10857040#25": 1,
+   "paper:PMC7650696#12": 1,
+   "paper:PMC7650696#8": 1,
+   "paper:PMC7650696#9": 1
   },
   "en14": {
    "paper:PMC9966256#10": 2,
@@ -1051,7 +1232,10 @@
    "paper:PMC7650696#20": 1,
    "paper:PMC7650696#11": 1,
    "paper:PMC5372922#13": 2,
-   "paper:PMC7996868#10": 2
+   "paper:PMC7996868#10": 2,
+   "paper:PMC7650696#8": 2,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC7650696#9": 2
   },
   "en17": {
    "paper:PMC7996868#11": 2,
@@ -1109,7 +1293,12 @@
    "paper:PMC11174395#20": 2,
    "paper:PMC11174395#15": 2,
    "paper:PMC11174395#3": 1,
-   "paper:PMC7823614#24": 1
+   "paper:PMC7823614#24": 1,
+   "paper:PMC7400838#23": 1,
+   "paper:PMC11174395#9": 0,
+   "paper:PMC11174395#17": 1,
+   "paper:PMC9966256#6": 2,
+   "paper:PMC12157630#40": 2
   },
   "bn01": {
    "paper:PMC13447159#25": 1,
@@ -1128,7 +1317,11 @@
    "paper:PMC10384554#19": 1,
    "paper:PMC11053563#9": 1,
    "paper:PMC9966256#20": 0,
-   "paper:PMC12157630#33": 1
+   "paper:PMC12157630#33": 1,
+   "paper:PMC7650696#3": 1,
+   "paper:PMC7650696#5": 0,
+   "paper:PMC7650696#15": 1,
+   "paper:PMC6675761#49": 1
   },
   "bn03": {
    "paper:PMC10857040#2": 1,
@@ -1147,7 +1340,9 @@
    "paper:PMC7823614#13": 1,
    "paper:PMC7650696#11": 2,
    "paper:PMC7650696#19": 2,
-   "paper:PMC7650696#9": 2
+   "paper:PMC7650696#9": 2,
+   "paper:PMC10219397#17": 1,
+   "paper:PMC7650696#14": 0
   },
   "bn05": {
    "paper:PMC10857040#10": 2,
@@ -1322,11 +1517,13 @@
  "quotes": {
   "fat|CD|remission": {
    "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.": 2,
-   "The study was not designed to explore the perceived effects of macronutrients; however, from the other responses received, 8% of participants specified foods with a high fat content, and 5% specified takeaways or deep-fried foods.": 1
+   "The study was not designed to explore the perceived effects of macronutrients; however, from the other responses received, 8% of participants specified foods with a high fat content, and 5% specified takeaways or deep-fried foods.": 1,
+   "In a study by Marsh et al., participants most frequently reported avoiding spicy foods (46%), lactose-containing foods (41%), deep-fried/fatty foods (39%) and alcohol (38%) during active disease and spicy foods (39%) and lactose-containing foods (39%) during remission.": 1
   },
   "fat|CD|flare": {
    "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.": 2,
-   "The study was not designed to explore the perceived effects of macronutrients; however, from the other responses received, 8% of participants specified foods with a high fat content, and 5% specified takeaways or deep-fried foods.": 1
+   "The study was not designed to explore the perceived effects of macronutrients; however, from the other responses received, 8% of participants specified foods with a high fat content, and 5% specified takeaways or deep-fried foods.": 1,
+   "In a study by Marsh et al., participants most frequently reported avoiding spicy foods (46%), lactose-containing foods (41%), deep-fried/fatty foods (39%) and alcohol (38%) during active disease and spicy foods (39%) and lactose-containing foods (39%) during remission.": 2
   },
   "fat|UC|remission": {
    "A prospective study of 412 patients with UC in clinical remission found an association between high dietary intake of myristic acid, a saturated fatty acid found in coconut and palm oils and dairy products and flare of disease.": 2,
@@ -1335,7 +1532,8 @@
   "fat|UC|flare": {
    "These findings are in agreement with previous and current studies where patients with IBD have identified fast food, fatty food, fried and fatty foods, deep-fried and fatty food, oily food, and fatty meats in symptom onset or exacerbation.": 2,
    "A prospective study of 412 patients with UC in clinical remission found an association between high dietary intake of myristic acid, a saturated fatty acid found in coconut and palm oils and dairy products and flare of disease.": 2,
-   "High-fat diets have also been shown to reduce the level of secretory Immunoglobulin A (IgA) coating the gut microbiota.": 2
+   "High-fat diets have also been shown to reduce the level of secretory Immunoglobulin A (IgA) coating the gut microbiota.": 2,
+   "In a study by Marsh et al., participants most frequently reported avoiding spicy foods (46%), lactose-containing foods (41%), deep-fried/fatty foods (39%) and alcohol (38%) during active disease and spicy foods (39%) and lactose-containing foods (39%) during remission.": 1
   },
   "insoluble_fibre|CD|remission": {
    "During remission, patients can include whole grains and a variety of fruits and vegetables in their daily eating plan; however, when there are symptoms, it is recommended to consume low-fiber foods.": 2,
@@ -1346,17 +1544,20 @@
    "This is not the same as a low-fiber diet which excludes only insoluble fiber.": 1,
    "Many patients perceive high fibre foods to worsen gut symptoms or induce a flare, and fibre restriction or a ‘low residue’ diet is frequently advised for symptom or stricture management during IBD flares.": 2,
    "This subgroup of patients could benefit from personalized nutritional support to restrict their intake of the insoluble fraction of dietary fiber and include foods rich in soluble fibers when consumed with adequate hydration.": 2,
-   "However, while the restriction of insoluble fibers could be logical for patients with stricturing CD, there are no substantial data to substantiate this practice in asymptomatic patients.": 2
+   "However, while the restriction of insoluble fibers could be logical for patients with stricturing CD, there are no substantial data to substantiate this practice in asymptomatic patients.": 2,
+   "While patients with radiologically confirmed but asymptomatic strictures are typically advised to consume a diet low in insoluble fiber, this practice, although logical, lacks strong supporting evidence.": 2
   },
   "insoluble_fibre|CD|flare": {
    "This is not the same as a low-fiber diet which excludes only insoluble fiber.": 1,
    "The review found no evidence that fiber should be restricted in IBD patients except during flares.": 2,
    "This subgroup of patients could benefit from personalized nutritional support to restrict their intake of the insoluble fraction of dietary fiber and include foods rich in soluble fibers when consumed with adequate hydration.": 2,
-   "However, while the restriction of insoluble fibers could be logical for patients with stricturing CD, there are no substantial data to substantiate this practice in asymptomatic patients.": 0
+   "However, while the restriction of insoluble fibers could be logical for patients with stricturing CD, there are no substantial data to substantiate this practice in asymptomatic patients.": 0,
+   "The exception concerns CD patients with existing intestinal strictures, who are recommended to limit their intake of the insoluble fraction of dietary fiber, thus reducing their intake of certain vegetables (cauliflower, Chinese cabbage, spinach, tomatoes, dry pulses) and fruits (raspberries, gooseberries, kiwi, avocados).": 2
   },
   "insoluble_fibre|CD|flare|stricturing": {
    "This is not the same as a low-fiber diet which excludes only insoluble fiber.": 1,
-   "Many patients perceive high fibre foods to worsen gut symptoms or induce a flare, and fibre restriction or a ‘low residue’ diet is frequently advised for symptom or stricture management during IBD flares.": 2
+   "Many patients perceive high fibre foods to worsen gut symptoms or induce a flare, and fibre restriction or a ‘low residue’ diet is frequently advised for symptom or stricture management during IBD flares.": 2,
+   "The exception concerns CD patients with existing intestinal strictures, who are recommended to limit their intake of the insoluble fraction of dietary fiber, thus reducing their intake of certain vegetables (cauliflower, Chinese cabbage, spinach, tomatoes, dry pulses) and fruits (raspberries, gooseberries, kiwi, avocados).": 2
   },
   "insoluble_fibre|UC|remission": {
    "During remission, patients can include whole grains and a variety of fruits and vegetables in their daily eating plan; however, when there are symptoms, it is recommended to consume low-fiber foods.": 2,
@@ -1369,21 +1570,25 @@
   },
   "lactose|CD|remission": {
    "Many diets recommended for patients with IBD tend to exclude or significantly reduce the consumption of milk and dairy products.": 1,
-   "Many patients believe that lactose-containing foods may lead to abdominal symptoms, and thereby, they restrict dairy products believing they cause their symptoms.": 2
+   "Many patients believe that lactose-containing foods may lead to abdominal symptoms, and thereby, they restrict dairy products believing they cause their symptoms.": 2,
+   "As demonstrated in studies, a significant group of IBD patients believes that eliminating lactose from their diet will reduce symptoms and maintain IBD remission, despite the absence of blood test-confirmed lactose intolerance.": 2
   },
   "lactose|CD|flare": {
    "Many diets recommended for patients with IBD tend to exclude or significantly reduce the consumption of milk and dairy products.": 1,
    "Walton et al. reported that 13% of UC patients excluded milk and dairy products, whereas 25% avoided them.": 1,
-   "Almost 50% of patients (45.8–48%) reported a relationship between the first IBD symptoms and milk and dairy consumption, whereas 34–87% reported a connection between those foods and IBD flare.": 2
+   "Almost 50% of patients (45.8–48%) reported a relationship between the first IBD symptoms and milk and dairy consumption, whereas 34–87% reported a connection between those foods and IBD flare.": 2,
+   "The lactose content of milk and milk products is similar, however, studies have confirmed that lacto-fermented products (such as yogurt) are better tolerated.": 2
   },
   "lactose|UC|remission": {
    "Many diets recommended for patients with IBD tend to exclude or significantly reduce the consumption of milk and dairy products.": 1,
    "As standalone dietary interventions, cow’s milk protein elimination diet and a low-calcium diet in UC and CD respectively have not been shown to be of benefit in inducing or maintaining remission.": 1,
-   "Many patients believe that lactose-containing foods may lead to abdominal symptoms, and thereby, they restrict dairy products believing they cause their symptoms.": 2
+   "Many patients believe that lactose-containing foods may lead to abdominal symptoms, and thereby, they restrict dairy products believing they cause their symptoms.": 2,
+   "As demonstrated in studies, a significant group of IBD patients believes that eliminating lactose from their diet will reduce symptoms and maintain IBD remission, despite the absence of blood test-confirmed lactose intolerance.": 2
   },
   "lactose|UC|flare": {
    "Almost 50% of patients (45.8–48%) reported a relationship between the first IBD symptoms and milk and dairy consumption, whereas 34–87% reported a connection between those foods and IBD flare.": 2,
-   "Walton et al. reported that 13% of UC patients excluded milk and dairy products, whereas 25% avoided them.": 1
+   "Walton et al. reported that 13% of UC patients excluded milk and dairy products, whereas 25% avoided them.": 1,
+   "The lactose content of milk and milk products is similar, however, studies have confirmed that lacto-fermented products (such as yogurt) are better tolerated.": 2
   },
   "fructans|CD|remission": {
    "Some patients with IBD are known to restrict grains and cereals, vegetables, and spicy foods [which can contain large quantities of onion and garlic, and therefore fructan], all major sources of FODMAPs, during an IBD flare or in an attempt to prevent a flare.": 2,
@@ -1394,30 +1599,36 @@
   },
   "fructans|UC|remission": {
    "Some patients with IBD are known to restrict grains and cereals, vegetables, and spicy foods [which can contain large quantities of onion and garlic, and therefore fructan], all major sources of FODMAPs, during an IBD flare or in an attempt to prevent a flare.": 2,
-   "In IBS, fermentable carbohydrates increase gut symptoms through luminal distension and potentially other mechanisms relating to changes in gut microbiota composition and output [e.g. alterations to short-chain fatty acid generation], and in some patients with IBD experiencing non-inflammatory gut symptoms that are adequately controlled with a low FODMAP diet, a fructan challenge can re-trigger symptoms.": 2
+   "In IBS, fermentable carbohydrates increase gut symptoms through luminal distension and potentially other mechanisms relating to changes in gut microbiota composition and output [e.g. alterations to short-chain fatty acid generation], and in some patients with IBD experiencing non-inflammatory gut symptoms that are adequately controlled with a low FODMAP diet, a fructan challenge can re-trigger symptoms.": 2,
+   "The dietary elements most frequently identified in symptom exacerbation were deep fried cooking method (60%); full-grain bread (55%); alcohol (49%); cabbage (48%); chilli sauce (48%); ice cream (47%); wheat (46%); wholemeal bread (46%); muesli (46%); and onion, chilli, and whole cow’s milk (45% each).": 1
   },
   "fructans|UC|flare": {
-   "Some patients with IBD are known to restrict grains and cereals, vegetables, and spicy foods [which can contain large quantities of onion and garlic, and therefore fructan], all major sources of FODMAPs, during an IBD flare or in an attempt to prevent a flare.": 2
+   "Some patients with IBD are known to restrict grains and cereals, vegetables, and spicy foods [which can contain large quantities of onion and garlic, and therefore fructan], all major sources of FODMAPs, during an IBD flare or in an attempt to prevent a flare.": 2,
+   "The dietary elements most frequently identified in symptom exacerbation were deep fried cooking method (60%); full-grain bread (55%); alcohol (49%); cabbage (48%); chilli sauce (48%); ice cream (47%); wheat (46%); wholemeal bread (46%); muesli (46%); and onion, chilli, and whole cow’s milk (45% each).": 2
   },
   "gos|CD|remission": {
    "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.": 1,
    "Despite some studies identifying beans and pulses as a self-reported gut symptom trigger in IBD, GOS intakes were not different across the groups.": 1,
-   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1
+   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1,
+   "The elimination diet was based upon two different approaches for patients with IBS: elimination of the most common food items reported as symptoms triggers, including milk, and the low-FODMAP (low-fermentable oligosaccharides, disaccharides, monosaccharides, and polyols) diet.": 1
   },
   "gos|CD|flare": {
    "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.": 1,
    "Despite some studies identifying beans and pulses as a self-reported gut symptom trigger in IBD, GOS intakes were not different across the groups.": 1,
-   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1
+   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1,
+   "The elimination diet was based upon two different approaches for patients with IBS: elimination of the most common food items reported as symptoms triggers, including milk, and the low-FODMAP (low-fermentable oligosaccharides, disaccharides, monosaccharides, and polyols) diet.": 1
   },
   "gos|UC|remission": {
    "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.": 1,
    "Despite some studies identifying beans and pulses as a self-reported gut symptom trigger in IBD, GOS intakes were not different across the groups.": 1,
-   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1
+   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1,
+   "The low Fermentable Oligosaccharides, Disaccharides, Monosaccharides And Polyols (FODMAPs) diet limits the intake of fermentable mono-, di- and oligosaccharides, and polyols.": 1
   },
   "gos|UC|flare": {
    "A further study evaluated the effect of FODMAP consumption in quiescent IBD patients allocated to a series of 3-day fermentable carbohydrate challenges in a random order (fructan: 12 g/die; galacto-oligosaccharides: GOS, 6 g/die; sorbitol: 6 g/die; and glucose placebo: 12 g/die), each separated by a washout period.": 1,
    "Despite some studies identifying beans and pulses as a self-reported gut symptom trigger in IBD, GOS intakes were not different across the groups.": 1,
-   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1
+   "FODMAPs comprise fructose, lactose, fructo- and galacto-oligosaccharides (fructans and galactans), and polyols (sorbitol, mannitol, xylitol and maltitol).": 1,
+   "The low Fermentable Oligosaccharides, Disaccharides, Monosaccharides And Polyols (FODMAPs) diet limits the intake of fermentable mono-, di- and oligosaccharides, and polyols.": 1
   },
   "polyols|CD|remission": {
    "The mechanisms behind IBS in IBD are unknown, but intake of the poorly absorbable fermentable oligo-, di-, and monosaccharides and polyols (FODMAPs) such as fructose, lactose, sorbitol, and mannitol has been found to exacerbate gastrointestinal (GI) symptoms.": 2,
@@ -1441,19 +1652,23 @@
   },
   "excess_fructose|CD|remission": {
    "Common food sources of foods containing FODMAPS are as follows: (1) fructans: onion, garlic and wheat; (2) fructose: fruits and fruit products, honey, and foods with added high-fructose sweeteners; (3) lactose: mainly dairy products; (4) oligosaccharides: legumes, nuts, seeds, some grains; and (5) polyols: fruits and vegetables, and sugar-free products.": 1,
-   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1
+   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1,
+   "A higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, or lactose may exceed intestinal absorptive ability and increase luminal sugar content as also osmotic load.": 2
   },
   "excess_fructose|CD|flare": {
    "Common food sources of foods containing FODMAPS are as follows: (1) fructans: onion, garlic and wheat; (2) fructose: fruits and fruit products, honey, and foods with added high-fructose sweeteners; (3) lactose: mainly dairy products; (4) oligosaccharides: legumes, nuts, seeds, some grains; and (5) polyols: fruits and vegetables, and sugar-free products.": 1,
-   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1
+   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1,
+   "Some patients with IBD are known to restrict grains and cereals, vegetables, and spicy foods [which can contain large quantities of onion and garlic, and therefore fructan], all major sources of FODMAPs, during an IBD flare or in an attempt to prevent a flare.": 1
   },
   "excess_fructose|UC|remission": {
    "Common food sources of foods containing FODMAPS are as follows: (1) fructans: onion, garlic and wheat; (2) fructose: fruits and fruit products, honey, and foods with added high-fructose sweeteners; (3) lactose: mainly dairy products; (4) oligosaccharides: legumes, nuts, seeds, some grains; and (5) polyols: fruits and vegetables, and sugar-free products.": 1,
-   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1
+   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1,
+   "A higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, or lactose may exceed intestinal absorptive ability and increase luminal sugar content as also osmotic load.": 2
   },
   "excess_fructose|UC|flare": {
    "Common food sources of foods containing FODMAPS are as follows: (1) fructans: onion, garlic and wheat; (2) fructose: fruits and fruit products, honey, and foods with added high-fructose sweeteners; (3) lactose: mainly dairy products; (4) oligosaccharides: legumes, nuts, seeds, some grains; and (5) polyols: fruits and vegetables, and sugar-free products.": 1,
-   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1
+   "The potential for higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, lactose, or polyols to exceed intestinal absorptive ability and to increase luminal sugar content as also osmotic load has been recognized.": 1,
+   "A higher consumption of “available” carbohydrates such as glucose, fructose, sucrose, or lactose may exceed intestinal absorptive ability and increase luminal sugar content as also osmotic load.": 2
   },
   "capsaicin_spice|CD|remission": {
    "Those most often eliminated during IBD remission were spicy foods (n = 41, 56.9%), milk and dairy products (n = 39, 54.2%) and fatty foods (n = 38, 52.8%).": 1,
@@ -1474,7 +1689,8 @@
   "capsaicin_spice|UC|flare": {
    "Similar findings were reported by Casanova et al. The food groups avoided to prevent flares and during flares were spicy foods, alcohol, carbonated beverages and fiber.": 2,
    "Among the foods most frequently avoided are spicy foods, milk and dairy products, heavily seasoned foods, carbonated drinks, energy drinks, fried foods, and alcoholic beverages.": 1,
-   "Fruit juice was likely identified for the same reason as fruit and vegetables, and the capsaicin content could explain why chilli sauce, and perhaps spicy foods also, are frequently deemed problematic.": 2
+   "Fruit juice was likely identified for the same reason as fruit and vegetables, and the capsaicin content could explain why chilli sauce, and perhaps spicy foods also, are frequently deemed problematic.": 2,
+   "Capsaicin, the principal bioactive compound in chili peppers, has also been shown experimentally to influence intestinal permeability, visceral sensitivity, gut microbial composition, and neurogenic inflammatory pathways through activation of transient receptor potential vanilloid-1 (TRPV1) receptors.": 2
   },
   "alcohol|CD|remission": {
    "The effect of alcohol in IBD is still controversial: some studies document positive effects of alcohol consumption in the development of UC but this effect seems to be nullified if alcohol consumption is associated with cigarette smoking.": 2,
@@ -1490,7 +1706,8 @@
   "alcohol|UC|remission": {
    "The effect of alcohol in IBD is still controversial: some studies document positive effects of alcohol consumption in the development of UC but this effect seems to be nullified if alcohol consumption is associated with cigarette smoking.": 2,
    "The study showed that 1 week of moderate consumption of red wine in inactive IBD was associated with a significant increase in intestinal permeability (p = 0.028), thus suggesting that patients with inactive IBD who drink red wine daily may be at an increased long-term risk for disease relapse.": 2,
-   "In a study by Marsh et al., participants most frequently reported avoiding spicy foods (46%), lactose-containing foods (41%), deep-fried/fatty foods (39%) and alcohol (38%) during active disease and spicy foods (39%) and lactose-containing foods (39%) during remission.": 1
+   "In a study by Marsh et al., participants most frequently reported avoiding spicy foods (46%), lactose-containing foods (41%), deep-fried/fatty foods (39%) and alcohol (38%) during active disease and spicy foods (39%) and lactose-containing foods (39%) during remission.": 1,
+   "Given that alcohol can cause GI symptoms in healthy individuals, it was unsurprising that wine and beer specifically, and alcohol in general, were frequently identified.": 1
   },
   "alcohol|UC|flare": {
    "The study showed that 1 week of moderate consumption of red wine in inactive IBD was associated with a significant increase in intestinal permeability (p = 0.028), thus suggesting that patients with inactive IBD who drink red wine daily may be at an increased long-term risk for disease relapse.": 2,
@@ -1505,11 +1722,13 @@
   },
   "caffeine|UC|remission": {
    "Processed meat was avoided in about 6.6% (only in 1.8% upon medical advice) and coffee in 12.6%.": 1,
-   "However, taking into account de Vries et al.’s observation that tea is the second most symptom improving food among 294 patients with IBD, and the findings of the present study, coffee and tea should be considered separately when investigating their purported effects on IBD symptoms.": 1
+   "However, taking into account de Vries et al.’s observation that tea is the second most symptom improving food among 294 patients with IBD, and the findings of the present study, coffee and tea should be considered separately when investigating their purported effects on IBD symptoms.": 1,
+   "Foods recommended for IBD are: low-fat and lactose-free milk and dairy products, lean and white meat, fish or eggs, grains with less than 2 g of fiber per serving, low-fiber vegetables and fruits (i.e., lettuce, strained vegetable juice, fruit juice without pulp, ripe banana or melons), less than eight teaspoons/day of oils and to drink water or beverages without caffeine.": 1
   },
   "caffeine|UC|flare": {
    "However, taking into account de Vries et al.’s observation that tea is the second most symptom improving food among 294 patients with IBD, and the findings of the present study, coffee and tea should be considered separately when investigating their purported effects on IBD symptoms.": 2,
-   "In the study by Crooks et al., the most commonly eliminated foods were spicy and fatty products, carbonated drinks, milk products, alcohol, coffee and red meat.": 1
+   "In the study by Crooks et al., the most commonly eliminated foods were spicy and fatty products, carbonated drinks, milk products, alcohol, coffee and red meat.": 1,
+   "Accordingly, their overall fibre content is low; dairy product number is limited and low in lactose; saturated fatty acid levels are minimal; wholegrains, spicy foods, alcohol, and caffeine are notably absent; gluten is avoided, and the cooking methods require little or no added fat.": 1
   },
   "skins_seeds_nuts|CD|remission": {
    "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 1
@@ -1524,10 +1743,12 @@
    "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 2
   },
   "skins_seeds_nuts|UC|remission": {
-   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 1
+   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 1,
+   "In patients with IBD without overt risk of obstruction, the restriction of dietary fiber is unnecessary, but all patients should be appropriately monitored for their tolerance to fiber intake.": 1
   },
   "skins_seeds_nuts|UC|flare": {
-   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 1
+   "Traditionally, patients with stricturing disease have been advised to avoid foods with high fiber content, particularly those that maintain their form during intestinal transit, such as raw fruits and vegetables with peels, nuts, seeds, and fibrous vegetables.": 1,
+   "A low-residue diet is often recommended for the management of an acute flare of IBD, especially in patients that have intestinal strictures or narrowing.": 2
   },
   "red_processed_meat|CD|remission": {
    "The low-meat diet, referred to as FACES (Frequency of Animal Consumption, Exclusion of Certain Foods, and Symptom Monitoring), restricts the consumption of red and processed meats to one serving per month or less.": 2,

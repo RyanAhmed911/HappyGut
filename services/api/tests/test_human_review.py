@@ -11,11 +11,31 @@ import pytest
 from happygut_api import human_review as hr
 
 
-def test_committed_sheet_matches_a_fresh_export() -> None:
-    rows, meta = hr.build()
+def test_committed_sheet_still_matches_its_sources() -> None:
+    """The sheet is frozen, so check every item against where it came from, not against a fresh sample."""
+    meta = json.loads((hr.DIR / "key.json").read_text(encoding="utf-8"))
     with (hr.DIR / "sheet.csv").open(encoding="utf-8-sig", newline="") as f:
-        assert list(csv.DictReader(f)) == rows
-    assert json.loads((hr.DIR / "key.json").read_text(encoding="utf-8")) == meta
+        rows = {r["item"]: r for r in csv.DictReader(f)}
+    assert set(rows) == set(meta["items"]) and all(r["grade"] == "" for r in rows.values())
+    labels = json.loads((hr.EVALS / "rag_labels.json").read_text(encoding="utf-8"))["grades"]
+    chunks = {c["id"]: c["text"] for c in map(json.loads, hr.CHUNKS.read_text(encoding="utf-8").splitlines()) if c}
+    answers = {r["id"]: r for r in json.loads((hr.EVALS / "assistant.json").read_text(encoding="utf-8"))["rows"]}
+    situation = {q["id"]: q["situation"] for q in hr.questions()}
+    for item, k in meta["items"].items():
+        row = rows[item]
+        if k["part"] == "passage":
+            assert labels[k["question_id"]][k["passage"]] == k["judge"]
+            assert row["text"] == chunks[k["passage"]] and row["question"] == situation[k["question_id"]]
+        else:
+            assert row["text"] == answers[k["id"]]["answer"]
+
+
+def test_build_is_deterministic_and_export_never_overwrites(tmp_path: Path) -> None:
+    assert hr.build() == hr.build()
+    hr.export(tmp_path)
+    with pytest.raises(FileExistsError):
+        hr.export(tmp_path)
+    hr.export(tmp_path, force=True)
 
 
 def test_sheet_is_blind_and_balanced() -> None:

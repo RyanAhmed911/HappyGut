@@ -61,7 +61,7 @@ async def _generate(client: httpx.AsyncClient, key: str, prompt: str, model: str
             config = {"temperature": 0.1, "maxOutputTokens": 2048}
             if model.startswith("gemma"):
                 config["thinkingConfig"] = {"thinkingLevel": "minimal"}
-            r = await client.post(f"{API}/{model}:generateContent", params={"key": key}, timeout=180,
+            r = await client.post(f"{API}/{model}:generateContent", headers={"x-goog-api-key": key}, timeout=180,
                                   json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": config})
         except httpx.TimeoutException:
             continue
@@ -160,7 +160,7 @@ def _embed(client: httpx.Client, key: str, texts: list[str], task: str) -> list[
         body = {"requests": [{"model": f"models/{EMBED_MODEL}", "content": {"parts": [{"text": t}]},
                               "taskType": task, "outputDimensionality": DIMS} for t in batch]}
         for attempt in range(12):
-            r = client.post(f"{API}/{EMBED_MODEL}:batchEmbedContents", params={"key": key}, json=body, timeout=120)
+            r = client.post(f"{API}/{EMBED_MODEL}:batchEmbedContents", headers={"x-goog-api-key": key}, json=body, timeout=120)
             if r.status_code == 200:
                 out += [e["values"] for e in r.json()["embeddings"]]
                 break

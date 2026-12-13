@@ -15,7 +15,7 @@ Run from ``services/api``::
     uv run python -m happygut_api.human_review export   # writes evals/human_review/sheet.csv and key.json
     uv run python -m happygut_api.human_review score    # reads evals/human_review/graded/*.csv, writes results.json
 
-Each grader copies ``sheet.csv`` to ``graded/<initials>.csv``, fills the ``grade`` column (and ``comment`` if useful),
+The sheet is frozen once written (``export`` won't replace it without ``--force``). Each grader copies ``sheet.csv`` to ``graded/<initials>.csv``, fills the ``grade`` column (and ``comment`` if useful),
 and doesn't open ``key.json``. Graders are team members unless the report says otherwise; this is not clinical review.
 """
 
@@ -76,7 +76,11 @@ def build(evals: Path = EVALS, chunks: Path = CHUNKS, seed: int = SEED) -> tuple
     return rows, meta
 
 
-def export(out: Path = DIR) -> tuple[Path, Path]:
+def export(out: Path = DIR, force: bool = False) -> tuple[Path, Path]:
+    """Write the sheet once. It is then frozen: new judge grades would change the sample under graders, so an
+    existing sheet is only replaced with ``force`` (and then any grades already given no longer match)."""
+    if (out / "sheet.csv").exists() and not force:
+        raise FileExistsError(f"{out / 'sheet.csv'} exists and may be being graded; use --force to replace it")
     rows, meta = build()
     out.mkdir(parents=True, exist_ok=True)
     (out / "graded").mkdir(exist_ok=True)
@@ -141,9 +145,10 @@ def _share(k: int, n: int) -> float | None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Human review sheet and agreement")
     parser.add_argument("action", choices=["export", "score"])
+    parser.add_argument("--force", action="store_true", help="replace an existing sheet (graders' files stop matching)")
     args = parser.parse_args(argv)
     if args.action == "export":
-        sheet, key = export()
+        sheet, key = export(force=args.force)
         print(f"wrote {sheet.relative_to(REPO_ROOT)} and {key.relative_to(REPO_ROOT)}")
         return 0
     result = score()

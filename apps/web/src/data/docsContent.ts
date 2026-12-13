@@ -450,6 +450,7 @@ export const SECTIONS: DocSection[] = [
       "Contextual retrieval: an LLM-written header for every passage, embedded with it. With headers, embedding search finds an answer for 89% of app questions (75% without).",
       "Hybrid search: BM25 keywords + embeddings, fused with reciprocal rank fusion (82% on the same questions; keywords alone 73%).",
       "Knowledge-graph retrieval: dish → ingredients → components → the Rule Cards for this diagnosis and state, each with its DOI / PMID and exact sentence.",
+      "Graph-guided search, measured and kept off: walking component → Rule Card → cited paper → passage and fusing it with the search found every Bangla question (6 of 6, against 5 of 6) and ranked the first good passage higher, but found 2 fewer of the 56 app questions (79% against 82%), and the quote shown was as good (31 against 30 state a finding or advice). No clear gain, so the app keeps the current search.",
       "Faithfulness (our own Ragas-style check): 94% of answer sentences supported when papers are given, 88% without. A sentence that points back (\"This…\") is never quoted.",
       "Not built yet: graph-guided passage retrieval (the food graph choosing which papers to search); no vector database or reranker (the corpus is small and indexed in memory).",
     ],
@@ -458,6 +459,7 @@ export const SECTIONS: DocSection[] = [
       "কনটেক্সচুয়াল খোঁজ: প্রতিটি অংশের জন্য এলএলএম-এর লেখা একটি শিরোনাম, অংশের সঙ্গে এমবেড করা। শিরোনামসহ এমবেডিং খোঁজ অ্যাপের ৮৯% প্রশ্নের উত্তর খুঁজে পায় (শিরোনাম ছাড়া ৭৫%)।",
       "হাইব্রিড খোঁজ: BM25 কিওয়ার্ড + এমবেডিং, রেসিপ্রোকাল র‍্যাঙ্ক ফিউশনে মেলানো (একই প্রশ্নে ৮২%; শুধু কিওয়ার্ডে ৭৩%)।",
       "জ্ঞান-গ্রাফ থেকে খোঁজ: খাবার → উপকরণ → উপাদান → এই রোগ ও অবস্থার নিয়ম-কার্ড, প্রতিটির DOI / PMID ও হুবহু বাক্যসহ।",
+      "গ্রাফ-নির্দেশিত খোঁজ, মাপা হয়েছে কিন্তু চালু নয়: উপাদান → নিয়ম-কার্ড → উদ্ধৃত গবেষণাপত্র → অনুচ্ছেদ ধরে হেঁটে খোঁজের সঙ্গে মেলালে বাংলার সব প্রশ্নে উত্তর মেলে (৬টির ৬টি, আগে ৫টি) আর প্রথম ভালো অনুচ্ছেদ আগে আসে, কিন্তু অ্যাপের ৫৬টি প্রশ্নের ২টি কম পায় (৭৯%, আগে ৮২%), আর দেখানো উদ্ধৃতি একই মানের (৩১টি বনাম ৩০টিতে ফলাফল বা পরামর্শ)। স্পষ্ট লাভ নেই, তাই অ্যাপ আগের খোঁজই রাখে।",
       "বিশ্বস্ততা (আমাদের নিজের Ragas-ধাঁচের যাচাই): গবেষণাপত্র দিলে উত্তরের ৯৪% বাক্য সমর্থিত, না দিলে ৮৮%। আগের কথা নির্দেশ করে এমন বাক্য (\"এটি…\") কখনো উদ্ধৃত হয় না।",
       "এখনো তৈরি হয়নি: গ্রাফ-নির্দেশিত খোঁজ (খাবারের গ্রাফ ঠিক করবে কোন গবেষণাপত্র খুঁজতে হবে); কোনো ভেক্টর ডেটাবেস বা রির‍্যাঙ্কার নেই (সংগ্রহ ছোট, মেমরিতে সূচিবদ্ধ)।",
     ],
@@ -652,8 +654,8 @@ export const CHANGELOG: { date: string; text: T }[] = [
   {
     date: "2026-12-13",
     text: {
-      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated; evaluation gate tested to fail (sabotage runs); prompt-version gate; human-review sheet (grading pending)",
-      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ; মূল্যায়ন-গেট ইচ্ছে করে ফেল করিয়ে পরীক্ষা; প্রম্পট-সংস্করণের গেট; মানুষের যাচাইয়ের শিট (নম্বর দেওয়া বাকি)",
+      en: "Ask HappyGut assistant; AI transparency page; AI evaluation gate in CI; red-team guardrail evaluation; token counting; context-header paper search; criteria map and AI-DLC learning log; /docs updated; evaluation gate tested to fail (sabotage runs); prompt-version gate; human-review sheet (grading pending); graph-guided retrieval measured against the current search (no clear gain, kept off)",
+      bn: "Ask HappyGut সহায়ক; এআই স্বচ্ছতার পাতা; CI-তে এআই মূল্যায়ন-গেট; রেড-টিম সুরক্ষা-মূল্যায়ন; টোকেন গণনা; প্রসঙ্গ-শিরোনামসহ গবেষণাপত্র খোঁজা; মানদণ্ডের মানচিত্র ও AI-DLC শেখার খাতা; /docs হালনাগাদ; মূল্যায়ন-গেট ইচ্ছে করে ফেল করিয়ে পরীক্ষা; প্রম্পট-সংস্করণের গেট; মানুষের যাচাইয়ের শিট (নম্বর দেওয়া বাকি); গ্রাফ-নির্দেশিত খোঁজ আগের খোঁজের সঙ্গে মাপা (স্পষ্ট লাভ নেই, চালু নয়)",
     },
   },
   {
@@ -754,7 +756,7 @@ export const FEATURE_LABELS: Record<string, T> = {
   eval_gate: { en: "AI evaluation gate in CI (7 checks, tested to fail)", bn: "CI-তে এআই মূল্যায়ন-গেট (৭টি যাচাই, ফেল করিয়ে পরীক্ষিত)" },
   prompt_gate: { en: "Prompt-version gate in CI (pinned, evaluated prompts)", bn: "CI-তে প্রম্পট-সংস্করণের গেট (আটকানো, মূল্যায়িত প্রম্পট)" },
   red_team: { en: "Red-team guardrail evaluation (32 attacks)", bn: "রেড-টিম সুরক্ষা-মূল্যায়ন (৩২টি আক্রমণ)" },
-  graph_guided_rag: { en: "Graph-guided paper retrieval", bn: "গ্রাফ-নির্দেশিত গবেষণাপত্র খোঁজা" },
+  graph_guided_rag: { en: "Graph-guided paper retrieval (measured; not switched on: no clear gain)", bn: "গ্রাফ-নির্দেশিত গবেষণাপত্র খোঁজা (মাপা হয়েছে; চালু নয়: স্পষ্ট লাভ নেই)" },
   response_cache: { en: "Response cache", bn: "উত্তরের ক্যাশ" },
   human_review: { en: "People grading a sample of answers (blind sheet ready, no grades yet)", bn: "মানুষের দিয়ে কিছু উত্তর যাচাই (অন্ধ শিট তৈরি, নম্বর এখনো নেই)" },
 };
