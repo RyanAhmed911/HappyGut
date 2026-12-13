@@ -77,6 +77,7 @@ With a coding agent (Claude Code) inside an AI-DLC loop: specs (GitHub Spec-Kit)
 | [AI transparency page](https://happygut-web.vercel.app/about/ai) | Each AI part, what it sees and how accurate it is, in Bangla and English |
 | [Setup](docs/setup.md) | Free accounts, local run, GPU jobs |
 | [Roadmap and roles](docs/00-roadmap.md) | Steps, dates and who leads what |
+| [Area briefs](docs/portal/area-briefs.md) | One page per area (router, RAG, guardrails, evaluation, Pattern Finder, tokens, AI-DLC) for rehearsals |
 | [Congress Day checklist](docs/portal/finals-day-checklist.md) | Freeze, live test (script + by hand), what to do if something fails |
 
 ## Run it locally
