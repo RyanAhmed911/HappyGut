@@ -368,7 +368,7 @@ The guide forbids "fabricated demos" and "fake or simulated results" (§20.4) bu
 
 ## 9. Roles
 
-The guide makes this **mandatory** (§13.2): every member has a named role, declared in the documentation and the submission. One person may hold more than one role. Team **Cinnamon Syrups**; all five members also built frontend and backend features.
+The guide makes this **mandatory** (§13.2): every member has a named role, declared in the documentation and the submission. One person may hold more than one role. Team **Cinnamon Syrups**; the five core members also built frontend and backend features, and Sakib Zubair is the team's NRB member.
 
 | Official role | Name | Leads |
 |---|---|---|
@@ -377,7 +377,7 @@ The guide makes this **mandatory** (§13.2): every member has a named role, decl
 | UI/UX / Frontend Developer | Ryan Ahmed, Raiyan Rahman | Web app, Bangla text, accessibility, deployment on Vercel |
 | Backend / Data Engineer | Ryan Ahmed, Raiyan Rahman | API, AI models, database, knowledge loading, deployment on Render |
 | Presentation / Communication Lead | Nusayba Mahfuza Zaman | Video, one-page summary, portal text, pitch rehearsal |
-| NRB / international advisor (optional, extra credit) | none yet | Architecture or product advice, documented |
+| NRB member (guide §13.3) | Sakib Zubair | Full-stack development and product / UX design |
 
 ---
 

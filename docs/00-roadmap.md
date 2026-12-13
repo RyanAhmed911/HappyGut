@@ -62,3 +62,4 @@ The team works across everything, but the portal needs named owners. This mappin
 | UI/UX / Frontend Developer | Ryan Ahmed, Raiyan Rahman | PWA, Bangla UI/voice, verdict card, accessibility, Figma |
 | Backend / Data Engineer | Ryan Ahmed, Raiyan Rahman | APIs, Neo4j + pgvector, scrapers/parsers, agents, MCP servers, n8n, deployment |
 | Presentation / Communication Lead | Nusayba Mahfuza Zaman | Storyboard, video, 1-page summary, user interviews, portal documentation |
+| NRB member (guide §13.3) | Sakib Zubair | Full-stack development, product / UX design |

@@ -33,7 +33,8 @@ TECH_SECTIONS = ("overview", "features", "architecture", "data_flow", "stack", "
                  "roadmap", "performance", "security", "analytics", "changelog")
 SECTION_IDS = PITCH_SECTIONS + TECH_SECTIONS
 
-# Team Cinnamon Syrups (roles per AIBC guide §13.2; all five also built frontend and backend).
+# Team Cinnamon Syrups (roles per AIBC guide §13.2; the five core members also built frontend and backend;
+# Sakib Zubair is the team's NRB member, guide §13.3).
 # Photos are cropped, resized and metadata-free copies in apps/web/public/team/.
 DEFAULT_TEAM: tuple[dict[str, str], ...] = (
     {"name": "Ryan Ahmed", "role": "Team Leader · Frontend & Backend", "role_bn": "টিম লিডার · ফ্রন্টএন্ড ও ব্যাকএন্ড",
@@ -46,6 +47,9 @@ DEFAULT_TEAM: tuple[dict[str, str], ...] = (
      "email": "al.saihan.bafsd.5@gmail.com", "photo_url": "/team/al-saihan-tajvi.jpg"},
     {"name": "Zarin Tasnim", "role": "Business Analyst / Data Scientist", "role_bn": "বিজনেস অ্যানালিস্ট / ডেটা সায়েন্টিস্ট",
      "email": "zarin_nadia@yahoo.com", "photo_url": "/team/zarin-tasnim.jpg"},
+    {"name": "Sakib Zubair", "role": "NRB member · Full-Stack Developer & Product / UX Designer",
+     "role_bn": "প্রবাসী বাংলাদেশি (NRB) সদস্য · ফুল-স্ট্যাক ডেভেলপার ও প্রোডাক্ট / ইউএক্স ডিজাইনার",
+     "email": "", "photo_url": "/team/sakib-zubair.jpg"},
 )
 TEAM_NAME = "Cinnamon Syrups"
 MIN_PASSWORD = 12

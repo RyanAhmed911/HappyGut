@@ -64,7 +64,9 @@ def test_public_payload_is_live(client):
     assert live["usage"]["accounts"] == 0 and live["flare_model"]["v1"]["roc_auc"] > live["flare_model"]["v0"]["roc_auc"]
     members = body["team"]["members"]
     assert [m["name"] for m in members][0] == "Ryan Ahmed" and body["team"]["name"] == "Cinnamon Syrups"
-    assert all(m["role"] and m["role_bn"] and m["email"] and m["photo_url"].startswith("/team/") for m in members)
+    assert all(m["role"] and m["role_bn"] and m["photo_url"].startswith("/team/") for m in members)
+    assert sum(1 for m in members if m["email"]) == 5  # the NRB member has no public email; the card hides it
+    assert any(m["name"] == "Sakib Zubair" and "NRB" in m["role"] for m in members)
     assert body["order"]["pitch"][0] == "problem" and body["sections"] == {}
 
 
