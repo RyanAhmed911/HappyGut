@@ -100,7 +100,7 @@ The live routing table is at `/v1/health` and on `/about/ai`. Decisions: `docs/0
 | Hybrid search: BM25 + embeddings, reciprocal rank fusion | `passages.py` | Built |
 | Knowledge-graph retrieval: dish → ingredients → components → cited Rule Cards for this diagnosis and state | `pipelines/src/happygut_pipelines/graph.py`, MCP `foodgraph` | Built |
 | Sentence-level quoting with a check that the sentence stands alone | `passages.py` `_POINTS_BACK` | Built, in the CI gate |
-| Graph-guided passage retrieval (the food graph choosing which papers to search) | — | **Not built yet**; planned in `docs/research/ai-judging-plan.md` H2-1 |
+| Graph-guided passage retrieval (the food graph choosing which papers to search) | `pipelines/src/happygut_pipelines/graph_rag.py` | Built and measured (`evals/RAG.md`): no clear gain over hybrid search on the app's questions (79% vs 82%), so **off** in the app |
 | Vector database, reranker | — | Not used (in-memory index; corpus is small) |
 
 ## MCP

@@ -32,15 +32,15 @@ Every answer has a "How this answer was made" panel showing which steps used AI,
 | Part | What it does | Measured (details in [`evals/`](evals/)) |
 |---|---|---|
 | **Model router** | Each task has its own model, fallbacks when a model fails, and a stronger model only when an answer fails a check | Typed meals: Gemini Flash-Lite named the right dishes in 30/30 English and 29/30 Bangla meals; explanations: gpt-oss-20b passed the source check 12/12 vs Flash-Lite 1/12 ([ROUTER](evals/ROUTER.md)) |
-| **Contextual hybrid RAG** | 30 CC BY papers, 842 section-aware passages (120–320 words) with LLM-written context headers; BM25 + embeddings fused by RRF | Answering passage in top 5: embeddings + headers 89%, hybrid 82%, keywords 73%; faithfulness 94% ([RAG](evals/RAG.md)) |
+| **Contextual hybrid RAG** | 30 CC BY papers, 842 section-aware passages (120–320 words) with LLM-written context headers; BM25 + embeddings fused by RRF. Graph-guided retrieval (dish → component → Rule Card → cited paper) built and tested too | Answering passage in top 5: embeddings + headers 89%, hybrid 82%, keywords 73%; graph-guided 79%, so it stays off; faithfulness 94% ([RAG](evals/RAG.md)) |
 | **Ask HappyGut** | A tool-using assistant over the person's own diary and the papers: planner → 6 read-only tools → writer → answer check | Right tool 24/24; medicine and danger-sign questions handled with no model 4/4 ([ASSISTANT](evals/ASSISTANT.md)) |
 | **Guardrails** | Red-flag rules first, PII scrub, medicine rules, prompt-attack screen (Llama Prompt Guard 2), output guard, read-only tools | Red-flag suite 31/31 caught, 0/30 false alarms; red team: 30/32 attacks stopped on the first run, both misses fixed ([GUARDRAILS](evals/GUARDRAILS.md)) |
-| **Token use** | Rules before models, local dish matching, offline query embeddings, small models first | Typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; danger signs 0 tokens; deciding verdicts with a model would need 55,505 tokens of knowledge per request ([TOKENS](evals/TOKENS.md)) |
+| **Token use** | Rules before models, local dish matching, offline query embeddings, small models first, an exact-match explanation cache (guard-checked on reuse) | Typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; danger signs 0 tokens; deciding verdicts with a model would need 55,505 tokens of knowledge per request ([TOKENS](evals/TOKENS.md)); cache reuse 12–21% on simulated patients ([CACHE](evals/CACHE.md)) |
 | **Pattern Finder** | Bayesian N-of-1 over food components, sleep, stress and missed doses | With realistic diary mistakes, finds 39% of hidden food triggers after 120 days (older version 14%), on 200 simulated patients ([MISTAKES](evals/MISTAKES.md)) |
 | **Flare-risk model** | LightGBM with SHAP drivers | ROC AUC 0.658 vs 0.558 for rules, held-out simulated patients ([FLARE_MODEL](evals/FLARE_MODEL.md)) |
 | **MCP servers** | 4 read-only servers: food graph, guidelines, evaluations, a patient's own journal | 25 tests ([services/mcp](services/mcp)) |
 
-**CI evaluation gate.** Every push runs the AI checks that need no API key, with pass marks: red-flag recall, safety by rules, the guard, verdict determinism and citations, dish names, retrieval quality, and the Pattern Finder. A drop fails the build ([`eval_gate.py`](services/api/src/happygut_api/eval_gate.py)).
+**CI evaluation gate.** Every push runs the AI checks that need no API key, with pass marks: red-flag recall, safety by rules, the guard, verdict determinism and citations, dish names, retrieval quality, and the Pattern Finder. A drop fails the build ([`eval_gate.py`](services/api/src/happygut_api/eval_gate.py)), and CI proves the gate notices by breaking each safety layer on purpose. A second gate pins every runtime prompt: a new version needs a recorded evaluation score above its pass mark ([`prompt_gate.py`](services/api/src/happygut_api/prompt_gate.py)).
 
 ## How we built it
 
@@ -73,6 +73,7 @@ With a coding agent (Claude Code) inside an AI-DLC loop: specs (GitHub Spec-Kit)
 | [Feature guide](docs/feature-guide.md) | Every feature: what it does and how to use it |
 | [Business model](docs/business-model.md) | Bangladesh pricing, costs, adoption, validation plan |
 | [Claims](docs/portal/claims.md) | Every number we say in public, with its source and command |
+| [Live docs](https://happygut-web.vercel.app/docs) | Pitch, architecture, data flow, live feature status, API, AI layer, evaluations, team |
 | [AI transparency page](https://happygut-web.vercel.app/about/ai) | Each AI part, what it sees and how accurate it is, in Bangla and English |
 | [Setup](docs/setup.md) | Free accounts, local run, GPU jobs |
 | [Roadmap and roles](docs/00-roadmap.md) | Steps, dates and who leads what |
@@ -88,6 +89,6 @@ cd services/api && uv run python -m happygut_api.eval_gate                    # 
 ## Honest limits
 
 - No real patients yet: every patient and every Pattern Finder number is simulated.
-- Knowledge was reviewed by an LLM judge against published sources, not by clinicians.
+- Knowledge was reviewed by an LLM judge against published sources, not by clinicians. A grading sheet for people is ready ([`evals/HUMAN_REVIEW.md`](evals/HUMAN_REVIEW.md)) but not graded yet.
 - Test sets were written by our coding agent, so they find failures; they don't prove there are none.
 - Free model tiers set the limits: when a model is out of quota the router moves on, and the app falls back to fixed templates.

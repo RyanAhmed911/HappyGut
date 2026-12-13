@@ -1,4 +1,4 @@
-# The 15 hardest questions, with answers
+# The 18 hardest questions, with answers
 
 For the finals Q&A (15 Dec). Owner: Nusayba; drafted 11 Dec. Each answer is short enough to say in about 20 seconds, then points to a row in [`claims.md`](claims.md) or a file a judge can open. If an answer needs a number, it uses only numbers from the claims list.
 
@@ -46,6 +46,15 @@ It's a web app that works on a phone browser, and it's built entirely on free ti
 
 **15. What would you do next with real patients?**
 A small consented pilot with a clinic: real diaries for 8–12 weeks, then the food test for any link it finds. We'd compare how often a test confirms a link, as on the simulated cohort, and measure whether the app is used. It needs ethics review and the consent in our draft. We'd also pool what's learnt across users, so new users get useful answers sooner.
+
+**16. Do you use Graph RAG?**
+We built it and measured it, and it didn't win, so the app doesn't use it. It walks from the dish to its food components, the Rule Cards, the papers they cite and those passages. Against our hybrid search it found an answering passage for 79% of the app's 56 questions versus 82%, though it got all 6 Bangla questions versus 5 (A11). We report the result rather than switch on something that isn't better.
+
+**17. How do you keep AI costs down?**
+Most of the work needs no model: the engine decides, and 13 of 30 typed meals were read with no model at all (A9). Each task uses the smallest model that passes our checks, with a stronger one only on a failed check. Explanations are cached: the same evidence reuses an approved explanation, 12–21% of the time on simulated patients (A12). Every answer shows its token count.
+
+**18. How do you stop a bad prompt change reaching users?**
+Two gates in CI. The evaluation gate fails the build if red flags, safety rules, the guard, verdicts, dish names, retrieval or the Pattern Finder drop below their marks, and CI proves it notices by breaking each layer on purpose (S12, S13). The prompt gate pins every prompt by its contents, so a new version can't merge without a recorded score above its pass mark (S14).
 
 ## If asked for a source on the spot
 

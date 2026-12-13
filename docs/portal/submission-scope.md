@@ -1,6 +1,6 @@
 # Preliminary submission scope (deadline Nov 20)
 
-> **Rule:** the live demo and video only show things that really work. Every portal tick or claim must be **A** (real), **B** (real but minimal), or removed / reworded as planned (**C**). Updated 20 Nov 2026 against the code: hosting moved to Render, and items that were planned but not built are now marked **C**.
+> **Rule:** the live demo and video only show things that really work. Every portal tick or claim must be **A** (real), **B** (real but minimal), or removed / reworded as planned (**C**). Updated 20 Nov 2026 against the code: hosting moved to Render, and items that were planned but not built are now marked **C**. AI rows re-checked 13 Dec (paper RAG, Graph RAG, response cache, evaluation gates).
 >
 > **No paid services, no card details.** Every service below has a free tier that needs no card.
 
@@ -86,8 +86,11 @@
 | Gemini (runtime), Groq gpt-oss-120b (fallback) | **A** |
 | Gemma 3 12B on Ollama, BGE-M3 with sentence-transformers (offline GPU jobs) | **A** |
 | Local Qwen3, Llama 3.1, DeepSeek-R1 | **C** (untick: never run) |
-| Knowledge graph / Graph RAG over cited Rule Cards | **A** |
-| Contextual RAG, semantic chunking, hybrid search, reranker, vector database | **C** (untick: no guideline corpus loaded) |
+| Knowledge graph over cited Rule Cards (dish → ingredients → components → Rule Cards) | **A** |
+| Contextual RAG (context headers), section-aware chunking, hybrid search over 30 CC BY papers (842 passages) | **A** (since 11 Dec; `evals/RAG.md`) |
+| Graph RAG (graph-guided retrieval) | **B**: built and measured, no clear gain, **off** in the app. Don't tick as used; describe it (`evals/RAG.md`) |
+| Response caching (exact-match explanation cache) | **A** (since 13 Dec; `evals/CACHE.md`, simulated reuse 12–21%) |
+| Reranker, vector database, semantic cache | **C** (untick) |
 | MCP built: foodgraph, guidelines, evals, journal (12 read-only tools) | **A** |
 | MCP built: research | **C** (untick) |
 | MCP used: GitHub | **A** |
@@ -97,7 +100,8 @@
 | Agent frameworks: CrewAI, smolagents, DSPy | **C** (untick) |
 | Fine-tuning | **C** (none; adaptation is prompt-level) |
 | Eval: red-flag suite, simulated-cohort pattern recovery, verdict rules, dish names, flare-model test (`evals/RESULTS.md`, `evals/FLARE_MODEL.md`) | **A** |
-| Eval: LLM judge (knowledge review), CI gate | **A** |
+| Eval: LLM judge (knowledge review), CI gate tested to fail, prompt-version gate | **A** |
+| Eval: human grading of AI outputs | **C** until graded (kit ready: `evals/HUMAN_REVIEW.md`) |
 | Eval: dietitian-labelled verdict set, photo set, RAG ablation, Ragas, McNemar, Eval Lab | **C** (untick) |
 | Guardrails (input + output) | **A** |
 | Frontend builders: Claude Code | **A** |

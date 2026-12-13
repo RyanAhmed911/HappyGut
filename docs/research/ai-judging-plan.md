@@ -157,6 +157,8 @@ If time runs out, cut in this order: H1-7, then H1-4. Never cut H1-1, H1-2, H1-8
 
 ## 5. Plan for 15–26 Dec (the repo and the app still count)
 
+> **Status, 13 Dec:** H2-1 built and measured, no clear gain over hybrid search, so off in the app (`evals/RAG.md`). H2-2 done (`evals/CACHE.md`; live counters on `/docs`). H2-3 done (Langfuse traces live on Render). H2-4 done (`prompt_gate.py`, plus the gate-fails-on-purpose test). H2-5: grading kit ready (`evals/HUMAN_REVIEW.md`), not graded yet. H2-6 dropped for time.
+
 | # | Task | Why | Done when |
 |---|---|---|---|
 | H2-1 | **Graph-guided contextual RAG** (see below) | Mentor's top RAG tier. It also fixes a real weakness: papers never mention Bangladeshi dishes | Ablation table in `evals/RAG.md`: hybrid vs graph + hybrid, on the old 56 questions plus 20 new dish-level questions |
