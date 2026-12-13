@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:01,768
+Nusrat has Crohn's disease.
+
+2
+00:00:01,818 --> 00:00:05,859
+There's no cure, and what triggers a flare is
+
+3
+00:00:05,909 --> 00:00:07,677
+different for every patient.
+
+4
+00:00:07,727 --> 00:00:12,223
+In a survey of 255 British South Asians with IBD,
+
+5
+00:00:12,273 --> 00:00:16,768
+89% avoided foods to prevent a flare, but people's own
+
+6
+00:00:16,818 --> 00:00:19,041
+food blame is often wrong.
+
+7
+00:00:19,091 --> 00:00:23,132
+In Bangladesh, most patients have no dietitian and no
+
+8
+00:00:23,182 --> 00:00:24,950
+app in their language.
+
+9
+00:00:25,000 --> 00:00:30,044
+HappyGut is an AI-native companion in Bangla and English.
+
+10
+00:00:30,094 --> 00:00:31,742
+Its core idea:
+
+11
+00:00:31,792 --> 00:00:36,271
+AI perceives and explains, a tested engine decides.
+
+12
+00:00:36,321 --> 00:00:37,969
+A chatbot guesses;
+
+13
+00:00:38,019 --> 00:00:43,629
+HappyGut reads the plate, computes the verdict with cited rules,
+
+14
+00:00:43,679 --> 00:00:48,158
+and learns her triggers from her own diary.
+
+15
+00:00:48,208 --> 00:00:54,950
+That's what's new: personal, measured, and unable to call a food 'safe'.
+
+16
+00:00:55,000 --> 00:00:56,810
+She types her lunch.
+
+17
+00:00:56,860 --> 00:01:01,462
+Both names are known dishes, so no model is needed
+
+18
+00:01:01,512 --> 00:01:03,787
+to read them: zero tokens.
+
+19
+00:01:03,837 --> 00:01:06,578
+The verdict comes from the engine.
+
+20
+00:01:06,628 --> 00:01:11,229
+A second model, chosen by our model router, explains it
+
+21
+00:01:11,279 --> 00:01:14,950
+and quotes one sentence from a research paper.
+
+22
+00:01:15,000 --> 00:01:20,719
+That quote comes from contextual hybrid retrieval: 30 open-licence papers,
+
+23
+00:01:20,769 --> 00:01:26,488
+split by section, each passage with an AI-written context header,
+
+24
+00:01:26,538 --> 00:01:29,950
+searched by keywords and embeddings together.
+
+25
+00:01:30,000 --> 00:01:34,565
+She asks in Bangla why yesterday was bad.
+
+26
+00:01:34,615 --> 00:01:40,335
+The assistant picks a tool, reads her own diary, and
+
+27
+00:01:40,385 --> 00:01:44,950
+answers with her numbers, not from its memory.
+
+28
+00:01:45,000 --> 00:01:51,061
+And when she types a danger sign, all food advice stops.
+
+29
+00:01:51,111 --> 00:01:54,950
+Rules catch it before any AI runs.
+
+30
+00:01:55,000 --> 00:01:58,550
+We measure every AI part before we claim it.
+
+31
+00:01:58,600 --> 00:02:02,550
+A red team of 32 attacks: the first run stopped
+
+32
+00:02:02,600 --> 00:02:05,350
+30, and we fixed the other two.
+
+33
+00:02:05,400 --> 00:02:09,350
+Every push runs our AI evaluation gate, and CI breaks
+
+34
+00:02:09,400 --> 00:02:13,350
+our safety layers on purpose to prove the gate notices.
+
+35
+00:02:13,400 --> 00:02:16,150
+No prompt ships without a passing score.
+
+36
+00:02:16,200 --> 00:02:19,750
+We tested graph RAG too; hybrid search scored higher,
+
+37
+00:02:19,800 --> 00:02:21,350
+so we kept hybrid.
+
+38
+00:02:21,400 --> 00:02:25,350
+Tokens are counted on every answer, explanations are cached, and
+
+39
+00:02:25,400 --> 00:02:26,950
+Langfuse traces each check.
+
+40
+00:02:26,1000 --> 00:02:30,950
+Built with an AI-DLC: specs, Claude Code, reviewed pull requests,
+
+41
+00:02:30,1000 --> 00:02:34,950
+and a learning log of what the AI got wrong.
+
+42
+00:02:35,000 --> 00:02:39,758
+Everything is open on our live docs and AI transparency
+
+43
+00:02:39,808 --> 00:02:44,565
+pages, in Bangla and English, and her data is hers
+
+44
+00:02:44,615 --> 00:02:48,892
+to download or delete, under Bangladesh's 2025 data ordinance.
+
+45
+00:02:48,942 --> 00:02:53,700
+HappyGut Plus costs 149 taka a month; safety stays free.
+
+46
+00:02:53,750 --> 00:02:56,104
+Next: a Dhaka clinic pilot.
+
+47
+00:02:56,154 --> 00:02:58,988
+Every patient you saw is simulated.
+
+48
+00:02:59,038 --> 00:02:59,950
+We're HappyGut.

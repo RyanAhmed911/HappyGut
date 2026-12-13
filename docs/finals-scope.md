@@ -1,5 +1,7 @@
 # What we can build by 14 Dec, and what waits
 
+> **Dates changed (13 Dec):** Congress Day (the finals) is **26 Dec 2026**. The portal (video, self-judgement, submission text) locks on **14 Dec, 11:59 BST**; whether the repo can still change after that isn't confirmed, so treat 14 Dec as the deadline for the repo too. This plan was written for an earlier 15 Dec demo date.
+
 With full effort, the four of us building this week (Raiyan, Tajvi, Zarin, Nusayba; Ryan is ill) can finish **the whole demo story plus a simple version of the food test**. Everything else waits until after the 15th.
 
 The limit isn't code. Coding agents make that fast. The slow parts are human: checking sources, testing with people, the clinician call, merging four people's work, Bangla checking and rehearsing. Start those today.

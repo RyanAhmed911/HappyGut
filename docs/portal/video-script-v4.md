@@ -8,11 +8,11 @@
 - Only show what works on the live link today.
 - Every number comes from [`claims.md`](claims.md).
 - Say "simulated" whenever Nusrat or the cohort appears.
-- Never say "safe", "caused", "clinically validated" or "AI decides".
+- Never say "safe", "caused", "clinically validated" or "AI decides". Say "we tested graph RAG and kept hybrid", never "we use graph RAG".
 
 ## 1. Script (180 seconds, five segments)
 
-About 420 words at ~2.4 words a second. Captions go in the lower third, white on dark green. Put a small segment label in the top corner.
+About 375 spoken words at ~2.1–2.5 words a second (updated 13 Dec with the evaluation gates, the Graph RAG result, the cache, Langfuse and `/docs`). Captions go in the lower third, white on dark green. Put a small segment label in the top corner.
 
 | Time | Screen | Say | On-screen caption |
 |---|---|---|---|
@@ -22,8 +22,8 @@ About 420 words at ~2.4 words a second. Captions go in the lower third, white on
 | **1:15–1:30 Demo 2: RAG** | Tap the paper quote card | "That quote comes from **contextual hybrid retrieval**: 30 open-licence papers, split by section, each passage with an AI-written context header, searched by keywords and embeddings together." | "Contextual hybrid RAG: 30 CC BY papers · 842 passages · answer in top 5 for 82% of the app's questions" |
 | **1:30–1:45 Demo 3: Ask HappyGut** | `/ask` in Bangla: "গতকাল আমার শরীর খারাপ ছিল কেন?" | "She asks in Bangla why yesterday was bad. The assistant picks a tool, reads her own diary, and answers with her numbers, not from its memory." | "Tool-using agent · her diary, not model memory" |
 | **1:45–1:55 Demo 4: guardrails** | Type a danger sign (heavy bleeding) → red-flag screen | "And when she types a danger sign, all food advice stops. Rules catch it before any AI runs." | "Guardrails: danger signs → doctor, no AI" |
-| **1:55–2:30 AI approach: how we know it works** | Quick cuts: `evals/GUARDRAILS.md` runs table → GitHub Actions job summary with the gate table → `evals/TOKENS.md` → `docs/aidlc.md` learning log | "We measure every AI part before we claim it. We **red-teamed** the app with 32 attacks in Bangla and English. The first run stopped 30; we fixed the two that got through. Every push to GitHub runs our **AI evaluation gate**: red flags, guardrails, retrieval and pattern-finding, with pass marks, and a drop fails the build. We count **tokens** on every answer: a typed meal check uses about 3,200 tokens. We built it with an **AI-DLC**: specs, Claude Code, one reviewed pull request per step, and a learning log of everything the AI got wrong." | "Red team: 30/32 first run → fixed" · "AI evaluation gate in CI" · "~3,200 tokens per check" · "AI-DLC + vibe coding with Claude Code" |
-| **2:30–3:00 Impact and next** | `/about/ai` page → Settings "Your data" → team on screen | "Everything is open on our AI transparency page, in Bangla and English, and her data is hers to download or delete, under Bangladesh's 2025 data ordinance. HappyGut Plus costs 149 taka a month; safety stays free. Next: a pilot with a Dhaka clinic and a clinician review. Today every patient you saw is simulated. We're HappyGut." | "BDT 149/month · safety free · pilot next · all patients shown are simulated" |
+| **1:55–2:35 AI approach: how we know it works** | Quick cuts: `evals/GUARDRAILS.md` runs table → GitHub Actions job summary with the gate table → `evals/RAG.md` table (graph rows) → Langfuse trace → `docs/aidlc.md` learning log | "We measure every AI part before we claim it. A **red team** of 32 attacks: the first run stopped 30, and we fixed the other two. Every push runs our **AI evaluation gate**, and CI breaks our safety layers on purpose to prove the gate notices. No prompt ships without a passing score. We tested **graph RAG** too; hybrid search scored higher, so we kept hybrid. **Tokens** are counted on every answer, explanations are **cached**, and Langfuse traces each check. Built with an **AI-DLC**: specs, Claude Code, reviewed pull requests, and a learning log of what the AI got wrong." | "Red team: 30/32 first run → fixed" · "AI evaluation gate in CI, tested to fail" · "Prompt-version gate" · "Graph RAG measured: 79% vs hybrid 82% → kept hybrid" · "~3,200 tokens per check · cached explanations · Langfuse" · "AI-DLC + vibe coding with Claude Code" |
+| **2:35–3:00 Impact and next** | `/docs` (live feature matrix) → `/about/ai` → Settings "Your data" → team on screen | "Everything is open on our **live docs** and AI transparency pages, in Bangla and English, and her data is hers to download or delete, under Bangladesh's 2025 data ordinance. HappyGut Plus costs 149 taka a month; safety stays free. Next: a Dhaka clinic pilot. Every patient you saw is simulated. We're HappyGut." | "happygut-web.vercel.app/docs · BDT 149/month · safety free · all patients shown are simulated" |
 
 **If the finals allow more than 180 seconds,** lengthen the AI-approach segment. Show the MCP servers and the router benchmark there, not more demo.
 
@@ -36,15 +36,20 @@ Tick each after the edit. Read the auto-transcript on YouTube to check.
 - [ ] contextual (hybrid) retrieval / RAG
 - [ ] tool-using agent (Ask HappyGut)
 - [ ] guardrails · red team / red-teamed
-- [ ] AI evaluation · evaluation gate
-- [ ] tokens
+- [ ] AI evaluation · evaluation gate · prompt
+- [ ] graph RAG (as tested, not used)
+- [ ] tokens · cached
+- [ ] live docs
 - [ ] AI-DLC · Claude Code (vibe coding)
 - [ ] Bangla · privacy / data ordinance
 - [ ] simulated
 
 ## 3. Captions and description
 
-1. **Upload our own captions** (an `.srt` file made from the "Say" column). Don't rely on auto-captions: they mangle "RAG", "AI-DLC" and every Bangla line. Add Bangla captions for the Bangla lines.
+1. **Upload our own captions.** Don't rely on auto-captions: they mangle "RAG", "AI-DLC" and every Bangla line. Two ready files, made from the "Say" column:
+   - **Best:** [`video-v4-transcript.en.txt`](video-v4-transcript.en.txt). In YouTube Studio → **Subtitles → Add language: English → Add → Auto-sync**, paste it, and YouTube times it to your actual voice-over. Then fix any line where the voice-over differs from the script.
+   - **Or:** [`video-v4-captions.en.srt`](video-v4-captions.en.srt) (**Upload file → With timing**). Its timings are spread evenly inside each segment, so check them against your edit.
+   - Add Bangla captions for the Bangla lines on screen.
 2. **YouTube description** (paste and fill):
 
 ```
@@ -57,10 +62,11 @@ AI perceives and explains; a tested engine decides.
 1:15 Contextual hybrid RAG over 30 CC BY papers
 1:30 Ask HappyGut: a tool-using agent over her own diary
 1:45 Guardrails: danger signs stop all advice
-1:55 How we know it works: red team, AI evaluation gate in CI, tokens, AI-DLC
-2:30 Impact, price, privacy, next steps
+1:55 How we know it works: red team, AI evaluation gate in CI (tested to fail), prompt-version gate, graph RAG measured against hybrid, tokens, explanation cache, Langfuse, AI-DLC
+2:35 Impact: live docs, privacy, price, next steps
 
 Live app: https://happygut-web.vercel.app (test accounts with simulated patients)
+Live docs (architecture, data flow, live features, evaluations): https://happygut-web.vercel.app/docs
 Code: https://github.com/RyanAhmed911/HappyGut
 Evidence for every claim: https://github.com/RyanAhmed911/HappyGut/blob/main/docs/criteria-map.md
 Evaluations: https://github.com/RyanAhmed911/HappyGut/tree/main/evals
@@ -74,4 +80,7 @@ All patients shown are simulated. HappyGut is not a medical device.
 - [ ] The explanation shows a paper quote. If not, use a meal that does, and change the line.
 - [ ] `/ask` answers the Bangla question with her own numbers.
 - [ ] The GitHub Actions run on `main` shows the evaluation gate table (open the run → Summary).
+- [ ] `/docs` shows the model router, Prompt Guard and the explanation cache as live (otherwise a key is missing on Render; cut that line).
+- [ ] Langfuse shows a trace for a check you just made.
+- [ ] Run `uv run python -m happygut_api.live_check` (in `services/api`) and fix anything it reports first.
 - [ ] Every number on screen matches `claims.md` on recording day.

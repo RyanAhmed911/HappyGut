@@ -1,6 +1,6 @@
 # The 18 hardest questions, with answers
 
-For the finals Q&A (15 Dec). Owner: Nusayba; drafted 11 Dec. Each answer is short enough to say in about 20 seconds, then points to a row in [`claims.md`](claims.md) or a file a judge can open. If an answer needs a number, it uses only numbers from the claims list.
+For the finals Q&A (26 Dec). Owner: Nusayba; drafted 11 Dec. Each answer is short enough to say in about 20 seconds, then points to a row in [`claims.md`](claims.md) or a file a judge can open. If an answer needs a number, it uses only numbers from the claims list.
 
 **1. Isn't this just correlation?**
 Yes, and we say so. The app calls a food "linked to" or a "likely contributor", never a cause. That's why we built the 3-day food test: it checks one link on purpose, three days with more of the food and three without. On simulated patients it confirmed 63% of real triggers and cleared 70% of false links (C9).
