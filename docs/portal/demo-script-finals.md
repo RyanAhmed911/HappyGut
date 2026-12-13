@@ -1,6 +1,6 @@
 # Finals demo script: Nusrat's story in 3 minutes
 
-For 15 Dec. Owner: Nusayba (presenter); Raiyan drives the app. Drafted 11 Dec. Every number below is in [`claims.md`](claims.md); re-read the on-screen numbers on the live link on 14 Dec, because Nusrat's screens are generated at server start.
+For Congress Day, 26 Dec. Owner: Nusayba (presenter); Raiyan drives the app. Drafted 11 Dec. Every number below is in [`claims.md`](claims.md); re-read the on-screen numbers on the live link on 14 Dec, because Nusrat's screens are generated at server start.
 
 **Setup:** live link open on a phone, mirrored, signed in as `nusrat@happygut.test`, language English (switch to Bangla once, at 2:10). Backup: the recorded video (same script) and screenshots in the slide deck.
 

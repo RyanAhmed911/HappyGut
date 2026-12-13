@@ -1,5 +1,7 @@
 # Team plan for the finals (9–14 Dec) and after
 
+> **Dates changed (13 Dec):** Congress Day (the finals) is **26 Dec 2026**. The portal (video, self-judgement, submission text) locks on **14 Dec, 11:59 BST**; whether the repo can still change after that isn't confirmed, so treat 14 Dec as the deadline for the repo too. This plan was written for an earlier 15 Dec demo date.
+
 Four of us are building this week: **Raiyan, Tajvi, Zarin and Nusayba**. Ryan is ill, so his work is split between the four below. Nothing on the critical path depends on him; if he's back and well, he picks from "When Ryan is back".
 
 Each person owns one slice end to end: they research it, build it (mostly with coding agents), measure it, and present it on demo day. Every claim on stage then has a person who checked the source, reviewed the code and ran the test. That's what makes the work credible to judges.
