@@ -19,6 +19,7 @@ For 15 Dec. Owner: Nusayba (presenter); Raiyan drives the app. Drafted 11 Dec. E
 
 - **Model busy or out of quota:** the router falls back to another model, or the explanation comes from a fixed template. Say: "the backup model answered; you can see it in the panel".
 - **Live link down:** switch to the recorded video at the same timestamp.
+- **Before the day:** run the live test in [`finals-day-checklist.md`](finals-day-checklist.md) (`uv run python -m happygut_api.live_check`).
 - **Numbers differ from the script:** read the screen, not the script. The claims list has the cohort numbers; Nusrat's screens can shift if the server restarts with new code.
 
 ## Recording the backup video (14 Dec)

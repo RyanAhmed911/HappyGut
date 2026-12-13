@@ -31,13 +31,15 @@ Small, fast model first for each task; a stronger model only when an answer fail
 Paper search runs locally; the app's query embeddings are computed offline, so a meal check makes 0 embedding calls
 Structured JSON output: no free-text parsing, fewer retries
 If no model answers, a fixed template is shown, so a check never fails
+Explanation cache: the same evidence (dishes, rules, quote, pattern counts, language) reuses a guard-approved explanation with no new model call; it is checked by the guard again before it is shown. Measured on 24 simulated patients × 120 days: 12–21% of explanations reused (evals/CACHE.md); live counters on /docs
 ```
 
 ## Token optimization tools and methods (tick)
 - ✅ Structured outputs / JSON mode
 - ✅ Cheap-model routing (with escalation on a failed check)
 - ✅ Token usage tracking (per call, per feature)
-- ❌ Not used: provider context caching, semantic chunk dedup, prompt compression, KV-cache reuse, response caching
+- ✅ Response caching: exact-match explanation cache, checked by the guard on every reuse (`evals/CACHE.md`, simulated: 12–21% reused)
+- ❌ Not used: provider context caching, semantic cache (similar-not-identical questions), semantic chunk dedup, prompt compression, KV-cache reuse
 
 ## LLMs / models used (tick)
 - ✅ Gemini: Flash-Lite and Flash (runtime), gemini-embedding-001 (embeddings)
@@ -63,7 +65,7 @@ Gemma 3 12B (Ollama, team GPU): offline job suggesting Bangla dish spellings
 - ✅ Naive RAG → we go further: ✅ hybrid search (BM25 + embeddings), ✅ contextual retrieval (context headers), ✅ semantic / structure-aware chunking (section-aware, variable length)
 - ✅ Knowledge graph (food graph: dish → ingredients → components → cited Rule Cards)
 - ✅ Agentic RAG, only if the form means "an agent decides when to retrieve": Ask HappyGut's planner chooses the papers tool for research questions
-- ❌ Don't tick Graph RAG yet: the food graph and the paper search are separate. Tick it only after graph-guided retrieval is built and measured (`docs/research/ai-judging-plan.md` H2-1)
+- ❌ Don't tick Graph RAG as used by the app: graph-guided retrieval (dish → component → Rule Card → cited paper → passage) is built and measured, but it didn't beat hybrid search on the app's questions (79% vs 82% found in the top 5; Bangla free questions 6/6 vs 5/6), so it is off. If the form has a text box, say exactly that (`evals/RAG.md`)
 - ❌ Don't tick: vector database (in-memory index), reranker, late chunking, self / corrective RAG, query rewriting
 
 ## RAG architecture details
@@ -122,6 +124,11 @@ Ask HappyGut: right tool 24/24; safety 4/4 with no model (evals/ASSISTANT.md)
 Token use per feature (evals/TOKENS.md)
 Pattern Finder on 200 simulated patients, with realistic diary mistakes: 39% of hidden food triggers (older version 14%) (evals/MISTAKES.md)
 3-day food test on held-out simulated patients; flare-risk model ROC AUC 0.658 vs 0.558
+Gate tested to fail: CI breaks one safety layer at a time (red flags, medicine rule, output guard, paper search) and checks the gate fails each time
+Prompt-version gate in CI: every runtime prompt is pinned by its contents; a new version needs a recorded evaluation score above its pass mark; user-facing prompts must keep their safety rules (23/23 checks, 6 prompts)
+Graph-guided retrieval ablation against hybrid search, fully judged: no clear gain, kept off (evals/RAG.md)
+Explanation cache replay: 8,340 simulated meal checks, 12–21% reused (evals/CACHE.md)
+Human-review kit ready (58 items, AI grades hidden, agreement script), not graded yet (evals/HUMAN_REVIEW.md)
 Not yet: clinician grading, real patients, photo recognition accuracy
 ```
 
