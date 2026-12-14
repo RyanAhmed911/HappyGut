@@ -136,7 +136,8 @@ export function Check() {
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
       const code = error instanceof ApiError ? error.code : "";
-      const key = code === "image_too_large" ? "check.err_too_large" : code === "not_an_image" || code === "unsupported_image_type" ? "check.err_not_image" : "app.error";
+      const key = code === "image_too_large" ? "check.err_too_large" : code === "not_an_image" || code === "unsupported_image_type" ? "check.err_not_image"
+        : code === "too_many_requests" ? "app.too_many_requests" : "app.error";
       setStage({ name: "message", kind: "error", text: t(key) });
     } finally {
       void queryClient.invalidateQueries({ queryKey: ["mealChecks"] });

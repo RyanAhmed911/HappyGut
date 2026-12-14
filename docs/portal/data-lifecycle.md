@@ -233,7 +233,7 @@ Prototype holds no real patient data: three sample accounts, labelled as sample 
 Personal details removed inside our backend before any cloud AI call: Bangladesh-specific rules (names after self-introduction, +880 phone numbers, NID / birth-registration numbers, emails, links) plus Microsoft Presidio
 Photos are never stored: type and size checked, location and other EXIF data stripped, read once, then discarded; the app never asks for location
 Only free-tier AI services, sent food photos and de-identified text only; no medication advice and no diagnosis
-HTTPS everywhere (Render and Vercel); sign-in tokens signed by the backend; failed-login lockout
+HTTPS everywhere (Render and Vercel); sign-in tokens signed by the backend; failed-login lockout per account and visitor; hourly limits on AI-backed requests (danger signs never limited); a Content-Security-Policy on the web app
 Self-management support, not a medical device; disclaimer on every screen in Bangla and English
 Prepared for real users (database migrations written and tested in CI, not yet live): row-level security on every patient table, revocable consent records per purpose, audit log
 Next: patient data export and deletion, consent screens, research outputs as aggregates only with small groups suppressed; built to GDPR principles and Bangladesh data-protection requirements

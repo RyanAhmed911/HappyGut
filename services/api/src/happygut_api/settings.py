@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     # reused for exactly the same request (explanations use explain_cache). In memory only; 0 items turns it off.
     answer_cache_items: int = 512
     answer_cache_ttl_s: int = 24 * 3600
+    # Meal checks and Ask HappyGut per hour (limits.UsageLimits): per person and visitor, and per person overall
+    # (several judges can share one test account). 0 turns a limit off.
+    usage_per_visitor_per_hour: int = 60
+    usage_per_person_per_hour: int = 300
 
     # Knowledge
     seeds_dir: Path = REPO_ROOT / "data" / "seeds"

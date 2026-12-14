@@ -15,6 +15,8 @@ The portal asks for at least one login, one row per role or user type. HappyGut 
 
 ## Good to know
 - Several judges can use the same account at once; they share its records. **Settings → Restore original records** resets one account, and restarting the backend resets all three.
-- Eight wrong passwords in five minutes lock that email for five minutes.
+- Eight wrong passwords in five minutes lock that email for five minutes *for the person typing them*, so a stranger can't lock the judges out (100 wrong passwords from anywhere lock it for everyone, to slow guessing).
+- Use long random passwords (12 characters or more; the backend warns at start-up about shorter ones). Generate one with `python -c "import secrets;print(secrets.token_urlsafe(12))"`.
+- Meal checks and Ask HappyGut allow 60 an hour per person and device and 300 per account, so one visitor can't use up the free AI quotas. Danger-sign messages are never limited.
 - Set `SESSION_SECRET` on Render so a restart doesn't sign everyone out.
 - Render's free service sleeps after 15 idle minutes and forgets what judges entered; a free uptime ping to `/v1/health` keeps it awake.

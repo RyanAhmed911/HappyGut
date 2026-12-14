@@ -17,6 +17,7 @@ Everything lives in the in-memory store and is rebuilt on every start.
 from __future__ import annotations
 
 import hmac
+import logging
 import random
 import secrets
 import time
@@ -37,6 +38,7 @@ from happygut_engine.simulate import (
 
 from .agents import AgentRun, PerceivedItem, Perception
 from .auth import AuthError
+from .limits import FailedSignIns
 from .care import AppointmentOut, MedicationOut, doses_for
 from .diary import DiaryFood, DiaryIn, Sleep, Stool, StressPeriodOut, build_entry
 from .flow import MealCheckFlow
@@ -92,6 +94,9 @@ _WEIGHTS = {"staple": 3.0, "dal": 2.0, "vegetable": 1.5, "fish": 1.5, "curry": 1
             "egg": 1.0, "drink": 1.0}
 
 
+log = logging.getLogger("happygut.api")
+
+
 class DemoVerifier:
     """Signs and checks session tokens. With no SESSION_SECRET the key lives only in this process."""
 
@@ -139,10 +144,15 @@ PERSONAS = (
 
 class TestAccounts:
     """Sign-in for the test accounts. Passwords come from the environment (TEST_PASSWORD_<NAME>);
-    an account without one gets a random password for this run, printed in the start-up log."""
+    an account without one gets a random password for this run, printed in the start-up log.
+
+    Wrong passwords are counted per account and visitor (limits.FailedSignIns), so a stranger can't lock an account
+    for the judges by typing wrong passwords; a per-account ceiling still slows guessing. Long random passwords are
+    what stop guessing, so a short one is reported at start-up."""
 
     __test__ = False  # not a pytest class
-    MAX_FAILURES, WINDOW_S = 8, 300
+    MAX_FAILURES, WINDOW_S = 8, 300  # per account and visitor
+    MIN_STRONG = 12  # shorter passwords are reported in the start-up log
 
     def __init__(self, passwords: dict[str, str]):
         self.generated: dict[str, str] = {}
@@ -151,25 +161,29 @@ class TestAccounts:
             password = passwords.get(p.key, "")
             if not password:
                 password = self.generated[p.email] = secrets.token_urlsafe(9)
+            elif len(password) < self.MIN_STRONG:
+                log.warning("TEST_PASSWORD_%s is shorter than %d characters: easy to guess; use a random one",
+                            p.key.upper(), self.MIN_STRONG)
             self._passwords[p.email] = password
-        self._failures: dict[str, list[float]] = {}
+        self.failures = FailedSignIns(per_visitor=self.MAX_FAILURES, window_s=self.WINDOW_S)
 
-    def locked(self, email: str) -> bool:
-        recent = [t for t in self._failures.get(email, []) if time.time() - t < self.WINDOW_S]
-        self._failures[email] = recent
-        return len(recent) >= self.MAX_FAILURES
+    def locked(self, email: str, ip: str = "unknown") -> bool:
+        return self.failures.locked(email.strip().lower(), ip)
 
-    def check(self, email: str, password: str) -> Persona | None:
+    def check(self, email: str, password: str, ip: str = "unknown") -> Persona | None:
         """The persona for a correct email and password, else None (and the failure is counted)."""
         email = email.strip().lower()
         expected = self._passwords.get(email)
         # Compare even for an unknown email, so timing doesn't reveal which emails exist.
         ok = hmac.compare_digest((expected or secrets.token_urlsafe(9)).encode(), password.encode()) and expected is not None
         if not ok:
-            self._failures.setdefault(email, []).append(time.time())
+            self.failures.failed(email, ip)
             return None
-        self._failures.pop(email, None)
+        self.failures.succeeded(email, ip)
         return next(p for p in PERSONAS if p.email == email)
+
+    def reset(self) -> None:
+        self.failures.reset()
 
 
 class ScriptedPerceiver:

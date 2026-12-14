@@ -7,12 +7,12 @@ import { modelName } from "@/components/how-made";
 import { useLang } from "@/components/shell";
 import { Button, Card, PageTitle, inputClass } from "@/components/ui";
 import { Escalation, VerdictPill } from "@/components/verdict";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { num } from "@/lib/format";
 import type { AskResponse, AskSource } from "@/lib/schemas";
 
-type Turn = { question: string; reply?: AskResponse; failed?: boolean };
+type Turn = { question: string; reply?: AskResponse; failed?: boolean; limited?: boolean };
 
 const SUGGESTED = ["why_yesterday", "can_i_have", "linked", "research", "lately", "test"] as const;
 
@@ -104,7 +104,8 @@ export function Ask() {
   const ask = useMutation({
     mutationFn: (q: string) => api.ask(q, lang),
     onSuccess: (reply, q) => setTurns((ts) => ts.map((x) => (x.question === q && !x.reply ? { ...x, reply } : x))),
-    onError: (_e, q) => setTurns((ts) => ts.map((x) => (x.question === q && !x.reply ? { ...x, failed: true } : x))),
+    onError: (e, q) => setTurns((ts) => ts.map((x) => (x.question === q && !x.reply
+      ? { ...x, failed: true, limited: e instanceof ApiError && e.code === "too_many_requests" } : x))),
   });
 
   const submit = (q: string): void => {
@@ -157,7 +158,7 @@ export function Ask() {
                 <HowAnswered reply={turn.reply} />
               </Card>
             ) : turn.failed ? (
-              <Card className="max-w-[95%] text-sm text-trigger">{t("ask.failed")}</Card>
+              <Card className="max-w-[95%] text-sm text-trigger">{t(turn.limited ? "app.too_many_requests" : "ask.failed")}</Card>
             ) : (
               <p className="flex items-center gap-2 text-sm text-ink-soft"><Loader2 className="h-4 w-4 animate-spin" />{t("ask.thinking")}</p>
             )}
