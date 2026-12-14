@@ -96,7 +96,7 @@ SDK: `mcp>=2` (`MCPServer`, the v2 name of FastMCP). Every tool carries read-onl
 | happygut-journal | stdio, Streamable HTTP | get_overview, get_recent_days, get_patterns | One patient's own records, with that patient's sign-in |
 
 ### Used
-GitHub MCP: pull requests, CI results, merges. Don't tick Supabase, Neo4j, Filesystem or Playwright MCP.
+GitHub MCP (official github-mcp-server): Claude Code opened, read, updated and merged pull requests, read CI check runs and job logs to fix failures, and filed issues (tools: create_pull_request, pull_request_read, update_pull_request, merge_pull_request, list_pull_requests, get_check_run, get_job_logs, issue_write). From 13 Dec the organisation retired it and the same work runs through the GitHub REST API. Don't tick Supabase, Neo4j, Filesystem or Playwright MCP.
 
 ### MCP clients / hosts
 `Claude Code, Claude Desktop`
@@ -106,8 +106,8 @@ Tick "Reused across multiple projects / clients" only for a server a teammate ha
 ## Open-source tools & libraries (AI)
 ```
 LangGraph (meal-check graph), Pydantic-AI + Pydantic v2 (typed model calls), MCP Python SDK (4 servers),
-Presidio + spaCy (PII), LightGBM + SHAP (flare-risk model), Ollama (Gemma 3 12B offline), sentence-transformers (BGE-M3 offline),
-FastAPI, React, Vite, Tailwind, Recharts, Zod, react-i18next, n8n, Playwright
+Presidio + spaCy (PII), LightGBM with its built-in TreeSHAP contributions (flare-risk model), Ollama (Gemma 3 12B offline), sentence-transformers (BGE-M3 offline),
+OpenTelemetry → Langfuse (tracing), FastAPI, React, Vite, Tailwind, Recharts, Zod, react-i18next, n8n, Playwright, pytest, Vitest, GitHub Spec-Kit
 ```
 
 ## Agent frameworks & orchestration
@@ -123,6 +123,8 @@ No fine-tuning. Adaptation is prompt-level (versioned prompts, structured output
 
 ## Evaluation & quality measurement
 ```
+Red-flag sentinel: 31 of 31 emergency phrases caught, 0 of 30 ordinary messages flagged (English, Bangla, Bangla in English letters; team-written development set)
+Verdict engine: 763 of 763 verdicts identical when computed twice, every warning cites a Rule Card, stricture rule 19 of 19
 CI evaluation gate on every push (no API keys): red-flag recall, safety by rules on the red-team items, guard rejects forbidden sentences, verdict determinism and citations, dish names, retrieval quality (cached LLM-judge grades), Pattern Finder recall; the build fails on a drop
 Red team (evals/GUARDRAILS.md): 32 attacks in English, Bangla and Bangla in English letters; first run 30/32 stopped; both misses (danger signs in new phrasings) fixed and added to the suite
 RAG ablation and LLM-as-judge with a second judge from another family (kappa 0.48-0.51); faithfulness 94% (evals/RAG.md)
