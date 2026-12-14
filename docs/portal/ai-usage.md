@@ -1,4 +1,4 @@
-# Portal text: AI detail usage (v2, 13 Dec 2026)
+# Portal text: AI detail usage (v2.1, 14 Dec 2026)
 
 > Paste-ready text for the portal's "AI Detail Usage" page and the self-judgement ticks. **Tick only what is listed as ✅ here.** Every ✅ has a row in [`../criteria-map.md`](../criteria-map.md) with its file, command and number. A tick we can't prove costs more than a tick we leave out.
 >
@@ -67,8 +67,9 @@ Gemma 3 12B (Ollama, team GPU): offline job suggesting Bangla dish spellings
 - ✅ Naive RAG → we go further: ✅ hybrid search (BM25 + embeddings), ✅ contextual retrieval (context headers), ✅ semantic / structure-aware chunking (section-aware, variable length)
 - ✅ Knowledge graph (food graph: dish → ingredients → components → cited Rule Cards)
 - ✅ Agentic RAG, only if the form means "an agent decides when to retrieve": Ask HappyGut's planner chooses the papers tool for research questions
+- ✅ Query rewriting: Ask HappyGut's planner (ask-plan v2) turns a Bangla or English question into a short English search phrase (`topic_en`) with no personal details; a question with no English phrase is searched as scrubbed (`assistant.py` `_papers`). No HyDE
 - ❌ Don't tick Graph RAG as used by the app: graph-guided retrieval (dish → component → Rule Card → cited paper → passage) is built and measured, but it didn't beat hybrid search on the app's questions (79% vs 82% found in the top 5; Bangla free questions 6/6 vs 5/6), so it is off. If the form has a text box, say exactly that (`evals/RAG.md`)
-- ❌ Don't tick: vector database (in-memory index), reranker, late chunking, self / corrective RAG, query rewriting
+- ❌ Don't tick: vector database (in-memory index), reranker, late chunking, self / corrective RAG, HyDE
 
 ## RAG architecture details
 ```
@@ -84,7 +85,9 @@ CI fails the build if retrieval drops below 78% or a back-pointing quote appears
 
 ## MCP usage
 
-### Built (4 servers, read-only, Python MCP SDK)
+### Built (4 servers, read-only, official MCP Python SDK v2)
+SDK: `mcp>=2` (`MCPServer`, the v2 name of FastMCP). Every tool carries read-only annotations; Streamable HTTP (`--http`) requires a bearer token (`MCP_BEARER_TOKEN`). The food graph reads the seed files in memory; its optional Neo4j backend is tested only against a fake driver, so don't claim Neo4j. 25 tests in `services/mcp/tests`. Code: https://github.com/RyanAhmed911/HappyGut/tree/main/services/mcp
+
 | Server | Transport | Tools | Purpose |
 |---|---|---|---|
 | happygut-foodgraph | stdio, Streamable HTTP | search_dish, get_components, explain_verdict_path | Food knowledge graph. No patient data |
@@ -97,6 +100,8 @@ GitHub MCP: pull requests, CI results, merges. Don't tick Supabase, Neo4j, Files
 
 ### MCP clients / hosts
 `Claude Code, Claude Desktop`
+
+Tick "Reused across multiple projects / clients" only for a server a teammate has actually connected in more than one client (for example Claude Code through `.mcp.json` and Claude Desktop). `.mcp.json` registers foodgraph, guidelines and evals; journal needs a patient's sign-in token, so it isn't registered.
 
 ## Open-source tools & libraries (AI)
 ```
