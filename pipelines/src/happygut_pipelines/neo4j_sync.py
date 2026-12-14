@@ -69,7 +69,7 @@ def expected_counts(graph: MemoryGraph) -> dict[str, int]:
         "contains": sum(len({i["id"] for i in d["ingredients"]}) for d in dish_rows),
         "gentler_alternative": sum(len({a for a in d["alternatives"] if a in dish_ids}) for d in dish_rows),
         "about": len(rule_rows),
-        "cites": sum(len({s["key"] for s in r["sources"]}) for r in rule_rows),
+        "cites": sum(len({(s["key"], s["quote"]) for s in r["sources"]}) for r in rule_rows),
     }
 
 

@@ -34,8 +34,8 @@ class FakeTx:
                 for r in MEM.rules:
                     if r.rule.component == comp:
                         rows.append(FakeRecord(
-                            component=comp.value, level=lvl.name.lower(),
-                            rule={"id": r.ref.id, "min_level": r.rule.min_level.name.lower(), "severity": r.ref.severity,
+                            component=comp.value, level=lvl.name.lower(), min_level=r.rule.min_level.name.lower(),
+                            rule={"id": r.ref.id, "severity": r.ref.severity,
                                   "hard": r.ref.hard, "diagnoses": [x.value for x in r.rule.diagnoses],
                                   "phenotypes": list(r.rule.phenotypes), "states": [x.value for x in r.rule.states],
                                   "title_en": r.ref.title_en, "status": r.ref.status},
