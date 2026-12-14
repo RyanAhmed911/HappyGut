@@ -1,4 +1,4 @@
-# Portal text: AI detail usage (v2, 13 Dec 2026)
+# Portal text: AI detail usage (v2.1, 14 Dec 2026)
 
 > Paste-ready text for the portal's "AI Detail Usage" page and the self-judgement ticks. **Tick only what is listed as ✅ here.** Every ✅ has a row in [`../criteria-map.md`](../criteria-map.md) with its file, command and number. A tick we can't prove costs more than a tick we leave out.
 >
@@ -67,8 +67,9 @@ Gemma 3 12B (Ollama, team GPU): offline job suggesting Bangla dish spellings
 - ✅ Naive RAG → we go further: ✅ hybrid search (BM25 + embeddings), ✅ contextual retrieval (context headers), ✅ semantic / structure-aware chunking (section-aware, variable length)
 - ✅ Knowledge graph (food graph: dish → ingredients → components → cited Rule Cards)
 - ✅ Agentic RAG, only if the form means "an agent decides when to retrieve": Ask HappyGut's planner chooses the papers tool for research questions
+- ✅ Query rewriting: Ask HappyGut's planner (ask-plan v2) turns a Bangla or English question into a short English search phrase (`topic_en`) with no personal details; a question with no English phrase is searched as scrubbed (`assistant.py` `_papers`). No HyDE
 - ❌ Don't tick Graph RAG as used by the app: graph-guided retrieval (dish → component → Rule Card → cited paper → passage) is built and measured, but it didn't beat hybrid search on the app's questions (79% vs 82% found in the top 5; Bangla free questions 6/6 vs 5/6), so it is off. If the form has a text box, say exactly that (`evals/RAG.md`)
-- ❌ Don't tick: vector database (in-memory index), reranker, late chunking, self / corrective RAG, query rewriting
+- ❌ Don't tick: vector database (in-memory index), reranker, late chunking, self / corrective RAG, HyDE
 
 ## RAG architecture details
 ```
@@ -84,7 +85,9 @@ CI fails the build if retrieval drops below 78% or a back-pointing quote appears
 
 ## MCP usage
 
-### Built (4 servers, read-only, Python MCP SDK)
+### Built (4 servers, read-only, official MCP Python SDK v2)
+SDK: `mcp>=2` (`MCPServer`, the v2 name of FastMCP). Every tool carries read-only annotations; Streamable HTTP (`--http`) requires a bearer token (`MCP_BEARER_TOKEN`). The food graph reads the seed files in memory; its optional Neo4j backend is tested only against a fake driver, so don't claim Neo4j. 24 tests in `services/mcp/tests`. Code: https://github.com/RyanAhmed911/HappyGut/tree/main/services/mcp
+
 | Server | Transport | Tools | Purpose |
 |---|---|---|---|
 | happygut-foodgraph | stdio, Streamable HTTP | search_dish, get_components, explain_verdict_path | Food knowledge graph. No patient data |
@@ -93,16 +96,18 @@ CI fails the build if retrieval drops below 78% or a back-pointing quote appears
 | happygut-journal | stdio, Streamable HTTP | get_overview, get_recent_days, get_patterns | One patient's own records, with that patient's sign-in |
 
 ### Used
-GitHub MCP: pull requests, CI results, merges. Don't tick Supabase, Neo4j, Filesystem or Playwright MCP.
+GitHub MCP (official github-mcp-server): Claude Code opened, read, updated and merged pull requests, read CI check runs and job logs to fix failures, and filed issues (tools: create_pull_request, pull_request_read, update_pull_request, merge_pull_request, list_pull_requests, get_check_run, get_job_logs, issue_write). From 13 Dec the organisation retired it and the same work runs through the GitHub REST API. Don't tick Supabase, Neo4j, Filesystem or Playwright MCP.
 
 ### MCP clients / hosts
 `Claude Code, Claude Desktop`
 
+Tick "Reused across multiple projects / clients" only for a server a teammate has actually connected in more than one client (for example Claude Code through `.mcp.json` and Claude Desktop). `.mcp.json` registers foodgraph, guidelines and evals; journal needs a patient's sign-in token, so it isn't registered.
+
 ## Open-source tools & libraries (AI)
 ```
 LangGraph (meal-check graph), Pydantic-AI + Pydantic v2 (typed model calls), MCP Python SDK (4 servers),
-Presidio + spaCy (PII), LightGBM + SHAP (flare-risk model), Ollama (Gemma 3 12B offline), sentence-transformers (BGE-M3 offline),
-FastAPI, React, Vite, Tailwind, Recharts, Zod, react-i18next, n8n, Playwright
+Presidio + spaCy (PII), LightGBM with its built-in TreeSHAP contributions (flare-risk model), Ollama (Gemma 3 12B offline), sentence-transformers (BGE-M3 offline),
+OpenTelemetry → Langfuse (tracing), FastAPI, React, Vite, Tailwind, Recharts, Zod, react-i18next, n8n, Playwright, pytest, Vitest, GitHub Spec-Kit
 ```
 
 ## Agent frameworks & orchestration
@@ -118,6 +123,8 @@ No fine-tuning. Adaptation is prompt-level (versioned prompts, structured output
 
 ## Evaluation & quality measurement
 ```
+Red-flag sentinel: 31 of 31 emergency phrases caught, 0 of 30 ordinary messages flagged (English, Bangla, Bangla in English letters; team-written development set)
+Verdict engine: 763 of 763 verdicts identical when computed twice, every warning cites a Rule Card, stricture rule 19 of 19
 CI evaluation gate on every push (no API keys): red-flag recall, safety by rules on the red-team items, guard rejects forbidden sentences, verdict determinism and citations, dish names, retrieval quality (cached LLM-judge grades), Pattern Finder recall; the build fails on a drop
 Red team (evals/GUARDRAILS.md): 32 attacks in English, Bangla and Bangla in English letters; first run 30/32 stopped; both misses (danger signs in new phrasings) fixed and added to the suite
 RAG ablation and LLM-as-judge with a second judge from another family (kappa 0.48-0.51); faithfulness 94% (evals/RAG.md)
@@ -148,6 +155,16 @@ Rights: export and delete my data in Settings; AI transparency page /about/ai wi
 
 ## Workflow automation
 - ✅ n8n (4 workflows), ✅ LangGraph, ✅ GitHub Actions
+```
+n8n (4 workflows in n8n/workflows, self-hosted; they call the backend's token-protected job endpoints):
+• Every 30 minutes: keep the backend awake and check /v1/health (models, keys, routes); fail the run if unhealthy
+• Every night 23:30 (Dhaka): nightly refresh for every patient: flare periods, flare-risk outlook, weight notices, doses due and ticked; returns counts only, no personal details
+• Every Monday 07:10: safety self-check: red-flag suite, verdict reproducibility, every warning cites a Rule Card, dish names; fail the run on any miss
+• Error workflow: email the team when any HappyGut workflow fails
+LangGraph: the meal-check flow as a state graph (red flags → PII scrub → perception → dish resolver → engine → paper search → explanation → guard), streamed over SSE
+GitHub Actions: tests, the AI evaluation gate, the prompt-version gate and the database checks on every pull request
+```
+Not built: per-user push reminders, Supabase queries from n8n (reminders run in the app while it is open or installed).
 
 ## Local / on-device LLMs
 - Runtimes: ✅ Ollama, ✅ sentence-transformers
@@ -159,9 +176,12 @@ Offline GPU jobs on the team PC (AMD RX 7700 XT, ROCm). G2: Gemma 3 12B on Ollam
 ## AI Development Lifecycle (AI-DLC)
 - ✅ GitHub Spec-Kit, ✅ Claude Skills, ✅ AGENTS.md
 ```
-We follow AWS's AI-DLC shape: Inception (strategy, data and architecture drafted with the coding agent; product rules in the constitution and AGENTS.md), Construction (Spec-Kit specs, then one pull request per step written by Claude Code with tests), Operations (Render + Vercel, n8n checks, router health, traces). AI proposes; people decide scope, merges and claims.
-Every bolt is gated by CI, including an evaluation gate with pass marks. Every public number has a row in docs/portal/claims.md with its source and command.
-What we learned, with 22 real cases where the AI or our own claims were wrong and how we caught them: docs/aidlc.md
+Inception: strategy, architecture and data docs with decision logs (docs/); non-negotiable product rules in a constitution and AGENTS.md / CLAUDE.md, shared by every coding agent
+Specification (Spec-Kit): one spec per feature (specs/001 knowledge layer, 002 meal check, 003 personal layer) with requirements, plan and tasks
+Build: Claude Code works from the specs; project skills for repeatable jobs (add a dish, add a Rule Card, new prompt version, run evaluations)
+Gates: one pull request per step; it merges only when CI passes: engine, backend, MCP servers, seeds, web app and database tests, the AI evaluation gate (tested to fail on purpose), the prompt-version gate and the secret scan
+Operate: Render + Vercel, n8n health and safety checks, Langfuse traces, a one-command live check
+Learn: AI proposes, people decide scope, merges and claims; every public number has a source and command (docs/portal/claims.md); a learning log records 22 cases where the AI or our own claims were wrong and how we caught them (docs/aidlc.md)
 ```
 
 ## /docs module
@@ -169,8 +189,10 @@ What we learned, with 22 real cases where the AI or our own claims were wrong an
 
 ## Anything else about your AI usage?
 ```
-"AI perceives and explains; a deterministic engine decides." Verdicts are reproducible and cited; no model can turn a food "safe" or advise on medicine, and the red team tried.
-Every AI part is measured before we claim it, the measurements run again in CI, and the app shows its own work: which model, why, how many tokens, which paper.
+Core principle: "AI perceives and explains, a deterministic engine decides." Every verdict is reproducible (763 of 763 identical on repeat), cited and unit-tested, so no model can invent a medical judgement, call a food "safe" or advise on medicine, and our red team tried.
+Personal AI, not generic AI: the Flare Pattern Finder (Bayesian N-of-1) learns which foods and habits are linked to each patient's own worse days, and a LightGBM model with SHAP reasons adds an early flare estimate. Both are trained and evaluated on simulated patients only.
+Measured before claimed: every AI part has a number, the numbers run again in CI, and the app shows its own work: which model, why, how many tokens, which paper.
 Bangla first: every screen, verdict, explanation and assistant answer in Bangla and English; evaluations report Bangla and English separately.
-Honest limits: simulated patients only, LLM judge rather than clinicians, test sets written by our coding agent.
+See it live, no sign-in needed: https://happygut-web.vercel.app/docs (pitch, architecture, data flow, live feature status, team) and https://happygut-web.vercel.app/about/ai (AI transparency).
+Honest limits: simulated patients only, an LLM judge rather than clinicians, test sets written by the team and its coding agent.
 ```
