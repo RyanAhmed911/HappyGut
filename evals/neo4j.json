@@ -1,0 +1,23 @@
+{
+  "run_at": "2026-12-14T15:00:17+00:00",
+  "git_commit": "0416095",
+  "host": "neo4j+s://<instance>.databases.neo4j.io",
+  "checked": {
+    "names": 701,
+    "dishes": 109,
+    "verdict_paths": 763
+  },
+  "mismatch_count": 0,
+  "by_check": {
+    "search_dish": 0,
+    "get_components": 0,
+    "explain_verdict_path": 0
+  },
+  "mismatches": [],
+  "median_ms": {
+    "search_dish": 197.7,
+    "get_components": 180.2,
+    "explain_verdict_path": 362.4
+  },
+  "ok": true
+}
