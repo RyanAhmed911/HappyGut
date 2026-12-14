@@ -1,0 +1,34 @@
+{
+  "run_at": "2026-12-14T14:51:58+00:00",
+  "git_commit": "0416095",
+  "host": "neo4j+s://<instance>.databases.neo4j.io",
+  "mode": "sync",
+  "sync_seconds": 1.27,
+  "expected": {
+    "dishes": 109,
+    "rule_cards": 25,
+    "components": 13,
+    "ingredients": 174,
+    "sources": 12,
+    "has_component": 381,
+    "contains": 465,
+    "gentler_alternative": 174,
+    "about": 25,
+    "cites": 59
+  },
+  "found": {
+    "dishes": 109,
+    "rule_cards": 25,
+    "components": 13,
+    "ingredients": 174,
+    "sources": 12,
+    "has_component": 381,
+    "contains": 465,
+    "gentler_alternative": 174,
+    "about": 25,
+    "cites": 59
+  },
+  "ok": true,
+  "mismatches": {},
+  "note": "Approved seeds only: dishes, ingredients, components, Rule Cards and cited sources. No patient data."
+}
