@@ -249,7 +249,7 @@ MERGE (r)-[:ABOUT {min_level: row.min_level}]->(c)
 FOREACH (src IN row.sources |
   MERGE (s:Source {key: src.key})
   SET s.citation = src.citation, s.doi = src.doi, s.pmid = src.pmid, s.licence = src.licence
-  MERGE (r)-[c:CITES]->(s) SET c.quote = src.quote)
+  MERGE (r)-[:CITES {quote: src.quote}]->(s))  // one link per quoted sentence: a rule can quote one paper twice
 """
 
 DELETE_MISSING = """

@@ -35,10 +35,11 @@ RETURN d {.*} AS dish, comps, ingredients, collect(a.id) AS alternatives
 """
 
 DISH_RULE_PATHS = """
-MATCH (d:Dish {id: $id})-[h:HAS_COMPONENT]->(c:Component)<-[:ABOUT]-(r:RuleCard)
+MATCH (d:Dish {id: $id})-[h:HAS_COMPONENT]->(c:Component)<-[a:ABOUT]-(r:RuleCard)
 WHERE ($include_drafts OR (d.status = 'approved' AND r.status = 'approved'))
 OPTIONAL MATCH (r)-[ci:CITES]->(s:Source)
-RETURN c.id AS component, h.level AS level, r {.*} AS rule, collect(s {.*, quote: ci.quote}) AS sources
+RETURN c.id AS component, h.level AS level, a.min_level AS min_level, r {.*} AS rule,
+       collect(s {.*, quote: ci.quote}) AS sources
 """
 
 
@@ -101,7 +102,7 @@ class Neo4jGraph:
         for row in self._read(DISH_RULE_PATHS, id=dish_id):
             r = row["rule"]
             rule = RuleCard(
-                id=r["id"], component=Component(row["component"]), min_level=Level.parse(r.get("min_level", "low")),
+                id=r["id"], component=Component(row["component"]), min_level=Level.parse(row["min_level"]),  # stored on ABOUT, as the sync writes it
                 severity=int(r["severity"]), hard=bool(r.get("hard")),
                 diagnoses=frozenset(Diagnosis(x) for x in r.get("diagnoses", [])),
                 phenotypes=frozenset(r.get("phenotypes", [])),

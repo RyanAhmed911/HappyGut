@@ -69,13 +69,21 @@ def test_expected_counts_follow_the_seeds():
 
 def test_each_rule_keeps_its_own_quote_on_the_citation():
     upsert = next(s for s, _ in graph_statements(G) if "MERGE (r:RuleCard" in s)
-    assert "SET c.quote = src.quote" in upsert and "SET s += src" not in upsert
+    assert "MERGE (r)-[:CITES {quote: src.quote}]->(s)" in upsert and "SET s += src" not in upsert
     rows = next(p["rows"] for s, p in graph_statements(G) if "MERGE (r:RuleCard" in s)
     quotes = {}
     for r in rows:
         for s in r["sources"]:
             quotes.setdefault(s["key"], set()).add(s["quote"])
     assert any(len(q) > 1 for q in quotes.values()), "some papers back several rules with different sentences"
+
+
+def test_a_rule_quoting_one_paper_twice_keeps_both_sentences():
+    # RC-LACTOSE-M quotes GODALA2022 twice; one CITES link per sentence, so both survive in Neo4j.
+    rows = next(p["rows"] for s, p in graph_statements(G) if "MERGE (r:RuleCard" in s)
+    twice = [r for r in rows if len({s["key"] for s in r["sources"]}) < len(r["sources"])]
+    assert twice, "the seeds have a rule that quotes one paper twice"
+    assert ns.expected_counts(G)["cites"] == sum(len(r["sources"]) for r in rows)
 
 
 def test_compare_reports_only_differences():
