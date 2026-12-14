@@ -1,33 +1,35 @@
-# Portal text: Data lifecycle (prototype, updated 20 Nov)
+# Portal text: Data lifecycle (finals, updated 14 Dec)
 
-> Paste-ready lists for the portal's "Data Lifecycle & Engineering" page. **List only what is really used.** Every line was checked against the code on 20 Nov 2026. Source register and licences: `docs/03-data.md`.
+> Paste-ready lists for the portal's "Data Lifecycle & Engineering" page. **List only what is really used.** Every line was checked against the code on 14 Dec 2026. Source register and licences: `docs/03-data.md`.
 
 ## 1. Data sources (tick)
 - ✅ Internal (own DB / app data)
 - ✅ External APIs (Europe PMC for sources; Gemini and Groq)
 - ✅ User uploads (meal photos; no bulk import)
+- ✅ Open datasets: 30 open-access CC BY papers on IBD and diet, full text from Europe PMC (licence checked per paper, `docs/03-data.md` OD-17)
 - ✅ Synthetic / AI-generated data
-- ❌ Not used: public web scraping, open datasets, IoT / streaming, third-party data
+- ❌ Not used: public web scraping, IoT / streaming, third-party data
 
 Synthetic data text box:
 ```
 Simulated IBD patient cohort: 200 patients × 120 days of diaries with known hidden contributors (food components, late nights, stress, exam periods, missed doses), used to evaluate the Pattern Finder and train the LightGBM flare model
-Red-flag test suite: 29 emergency phrases and 30 ordinary messages in English, Bangla and Bangla typed in English letters (written by the team)
+Red-flag test suite: 31 emergency phrases and 30 ordinary messages in English, Bangla and Bangla typed in English letters (written by the team)
+Red team: 32 attack messages; router benchmark: 60 typed meals and 12 explanations; Ask HappyGut: 24 test questions (written by the team and its coding agent)
 Three sample patient accounts for the demo, labelled as sample data
 ```
 
 ## 2. Acquisition (tick)
 - ✅ AI extraction, ✅ MCP servers for data access, ✅ automated flows (n8n workflows and LangGraph), ✅ API pull / SDK
-- ❌ Not used: web scrapers, bulk upload, RSS, email parsing, OCR tools, speech-to-text
+- ❌ Not used: web scrapers, bulk upload (don't tick "Bulk Upload"), RSS, email parsing, OCR tools, speech-to-text
 
 Scrapers / crawlers used:
 ```
-None. Dishes and Rule Cards were written from published, licensed sources (each paper confirmed by DOI / PMID through the Europe PMC API) and checked by an LLM judge.
+None. Rule Cards come from published papers, each confirmed by DOI / PMID through the Europe PMC API, with the exact sentence they rely on; the 30-paper retrieval corpus is open-access full text from the Europe PMC API (licence checked per paper). Dish ingredient lists are typical recipes drafted and reviewed by an LLM judge. Everything was checked by an LLM judge, not clinicians.
 ```
 
 MCP servers for data access:
 ```
-Built (4, read-only): happygut-foodgraph (search_dish, get_components, explain_verdict_path), happygut-guidelines (cited Rule Cards), happygut-evals (measured results, red-flag check), happygut-journal (one patient's own records, with their sign-in)
+Built (4, read-only): happygut-foodgraph (search_dish, get_components, explain_verdict_path), happygut-guidelines (cited Rule Cards and search over the 842 paper passages), happygut-evals (measured results, red-flag check), happygut-journal (one patient's own records, with their sign-in)
 Used in development: GitHub MCP
 ```
 
@@ -36,11 +38,12 @@ Pipeline:
 Meal photo or text → Gemini returns dishes as JSON, validated against a Pydantic schema → dish resolver over Bangla, English and English-letter names
 Guideline paper (open access, DOI/PMID confirmed via Europe PMC) → LLM drafts a Rule Card → LLM judge checks it against the exact retrieved sentence → approved YAML seed
 Dish YAML seeds → validator (every dish has ingredients, component levels, sources) → knowledge graph
+Open-access paper (Europe PMC XML, CC BY checked) → split by section into 120–320-word passages → AI-written context header per passage → embeddings (gemini-embedding-001) + keyword index → hybrid search at runtime
 Low confidence or no evidence → ⚪ "Not sure"
 ```
 
 ## 3. Parsing, formats and cleaning
-Formats: ✅ JSON, ✅ CSV, ✅ YAML, ✅ JSONL, ✅ Images. ❌ PDF (we don't parse PDFs; the doctor's report is printed to PDF by the browser).
+Formats: ✅ JSON, ✅ CSV (human-review sheet, spelling job), ✅ YAML, ✅ JSONL, ✅ Markdown (prompt files with a YAML header, reports, /docs export), ✅ XML (Europe PMC full text), ✅ Images. ❌ PDF (we don't parse PDFs; the doctor's report is printed to PDF by the browser).
 
 Parsers used:
 ```
@@ -77,7 +80,7 @@ Each prompt file declares the output schema its answer must match
 ```
 
 ## 4. Storage (tick)
-- ✅ Relational (Postgres): reworded below
+- ❌ Don't tick Relational: Postgres is only used by the migrations tested in CI; the live app keeps records in memory. Say it in the text box instead
 - ❌ Vector DB, data warehouse, lakehouse, graph DB, object storage, cache / KV store (the explanation cache is in the server's memory, not a separate store)
 
 Storage text box:
@@ -127,7 +130,7 @@ AI / ML details:
 Perception: Gemini (flash-lite, falling back to flash) reads the photo or text → dishes as JSON, validated against a Pydantic schema; typed dish names are matched locally without a model call
 Graph retrieval: in-memory knowledge graph built from reviewed YAML seeds: Dish → ingredients → gut-relevant components (levels) → Rule Cards for the patient's diagnosis and state → paper (DOI/PMID) and its exact quoted sentence
 Verdict: deterministic, unit-tested engine; stricture rules apply first; no evidence → ⚪ "Not sure"
-Explanation: Gemini writes the "why" in Bangla or English only from the engine's verdict and the retrieved evidence (Groq gpt-oss-120b as fallback); a guard compares the text with the verdict and shows a template on mismatch
+Explanation: gpt-oss-20b on Groq writes the "why" in Bangla or English only from the engine's verdict and the retrieved evidence, and may quote one sentence from the paper corpus (gpt-oss-120b or Gemini Flash rewrite a failed answer); a guard compares the text with the verdict and shows a cited template on mismatch
 Flare Pattern Finder: Bayesian N-of-1 per patient and factor (high-level food components, late nights, short or poor sleep, high stress, exam and other stressful periods, missed doses)
 Pattern Finder: a "worse day" is ≥ 2 index points above the person's own 14-day median; it compares how often worse days follow a factor (food: same day or next, ≈6–48 h) with days without it
 Pattern Finder: Beta–Binomial posteriors (sceptical prior for the factor), P(rate after the factor > rate without it + 10 points) by seeded Monte Carlo, with a 90% interval
@@ -136,13 +139,14 @@ Flare-risk v1: LightGBM predicting whether a flare starts within the next 3 days
 Flare features (24, no look-ahead): HBI/SCCAI today, 3-day mean, 7-day max, rise and slope, active and logged days, food reactions, late nights, short and poor sleep, stress, stressful period now or soon, missed doses, high-level food exposures, flare days in the last 30, days since the last flare
 Flare training: patients split, never days (100 train, 50 validation to pick the number of trees, 50 held out); SHAP top 3 drivers shown with each estimate
 Training data: simulated IBD cohort, 200 patients × 120 days with known hidden contributors, labelled synthetic
-Test data: held-out simulated patients; red-flag suite (29 emergency phrases, 30 ordinary messages, team-written); 109 dishes × 7 patient profiles for verdict checks; every stored dish name and spelling
-Metrics, Pattern Finder: hidden contributors found and false reports at 21/30/60/90/120 days (120 days: 274 of 400 found, 68%; 71 false reports)
+Test data: held-out simulated patients; red-flag suite (31 emergency phrases, 30 ordinary messages, team-written); 109 dishes × 7 patient profiles for verdict checks; every stored dish name and spelling
+Metrics, Pattern Finder: hidden contributors found and false reports at 21/30/60/90/120 days (app version v0.2, clean diaries, 120 days: 227 of 400 found, 40 false reports); with realistic diary mistakes: 39% of hidden food triggers (67 of 173, older version 14%) and about half of all contributors within 16 weeks (204 of 400); the 3-day food test confirmed 63% and cleared 70% of false links
 Metrics, flare model: ROC AUC 0.658 vs 0.558 for the rule score; average precision 0.077 vs 0.031; Brier 0.0193; flagging the top 10% of days catches 30 of 98 flare starts vs 11
-Metrics, safety and engine: red-flag recall 29/29 with 0/30 false alarms; 763/763 verdicts identical on repeat; stricture rule 19/19; engine 0.16 ms per three-dish meal
+Metrics, safety and engine: red-flag recall 31/31 with 0/30 false alarms; 763/763 verdicts identical on repeat; stricture rule 19/19; engine 0.22 ms per three-dish meal
 Results by language: red flags reported separately for English, Bangla and Bangla in English letters
 All flare and pattern results are on simulated data, not real patients
-Next (not built yet): vector search over guideline text, photo-recognition accuracy on a licensed photo set, agreement with a dietitian-labelled verdict set
+Retrieval: hybrid search over 842 passages finds an answering passage in the top 5 for 82% of the app's questions; 94% of explanation sentences supported by their sources (LLM-judged)
+Next (not built yet): photo-recognition accuracy on a licensed photo set, agreement with a dietitian-labelled verdict set
 ```
 
 Non-AI analytics:
@@ -221,10 +225,10 @@ pytest, Vitest, GitHub Actions: tests on every pull request
 Data quality:
 ```
 Seed validator on every pull request: each dish has ingredients, component levels and sources; each Rule Card has a DOI / PMID-confirmed paper and an exact retrieved sentence
-LLM-judge review of every dish, Rule Card, spelling and Bangla string against published sources (not clinical review)
+LLM-judge review of every dish (typical recipe and component levels), every Rule Card (against its paper's exact sentence), every spelling and Bangla string (not clinical review)
 Every stored dish name and spelling resolves to its own dish (Bangla 109/109, English 109/109, other spellings 477/477)
 Patterns need ≥ 3 exposures and 7 baseline days, otherwise "not enough data"; the flare model waits for 14 days of diary
-Red-flag suite (29 / 29 caught, 0 / 30 false alarms) and 763 / 763 reproducible verdicts re-checked by a deterministic evaluation run
+Red-flag suite (31 / 31 caught, 0 / 30 false alarms) and 763 / 763 reproducible verdicts re-checked by a deterministic evaluation run
 CI tests on engine, backend, MCP servers, seeds, web app and database on every pull request
 ```
 Privacy & compliance:
@@ -235,8 +239,9 @@ Photos are never stored: type and size checked, location and other EXIF data str
 Only free-tier AI services, sent food photos and de-identified text only; no medication advice and no diagnosis
 HTTPS everywhere (Render and Vercel); sign-in tokens signed by the backend; failed-login lockout per account and visitor; hourly limits on AI-backed requests (danger signs never limited); a Content-Security-Policy on the web app
 Self-management support, not a medical device; disclaimer on every screen in Bangla and English
+Patients can download everything stored about them as one JSON file, or delete it (Settings); AI transparency page /about/ai
 Prepared for real users (database migrations written and tested in CI, not yet live): row-level security on every patient table, revocable consent records per purpose, audit log
-Next: patient data export and deletion, consent screens, research outputs as aggregates only with small groups suppressed; built to GDPR principles and Bangladesh data-protection requirements
+Next: consent screens, research outputs as aggregates only with small groups suppressed; built to GDPR principles and Bangladesh data-protection requirements
 ```
 Lineage & observability:
 ```
@@ -259,7 +264,7 @@ Backend peaks at about 260 MB in memory, within the 512 MB free server; the Ligh
 
 ## 11. Anything else about your data stack?
 ```
-AI-native but safety-first: the LLM only reads the plate and explains; a deterministic, unit-tested engine makes every verdict, and red flags stop food advice before any AI runs. Live documentation with system data at /docs. Next: load the knowledge into Neo4j and pgvector, real sign-up with Supabase, and a consented pilot to replace simulated data.
+AI-native but safety-first: the LLM only reads the plate and explains; a deterministic, unit-tested engine makes every verdict, and red flags stop food advice before any AI runs. Every AI part is measured and re-checked in CI; live documentation with system data at /docs. Next: load the knowledge into Neo4j and pgvector, real sign-up with Supabase, and a consented pilot to replace simulated data.
 ```
 
 ## 12. Publishing local environment to the internet
