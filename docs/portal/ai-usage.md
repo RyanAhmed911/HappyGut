@@ -176,9 +176,12 @@ Offline GPU jobs on the team PC (AMD RX 7700 XT, ROCm). G2: Gemma 3 12B on Ollam
 ## AI Development Lifecycle (AI-DLC)
 - ✅ GitHub Spec-Kit, ✅ Claude Skills, ✅ AGENTS.md
 ```
-We follow AWS's AI-DLC shape: Inception (strategy, data and architecture drafted with the coding agent; product rules in the constitution and AGENTS.md), Construction (Spec-Kit specs, then one pull request per step written by Claude Code with tests), Operations (Render + Vercel, n8n checks, router health, traces). AI proposes; people decide scope, merges and claims.
-Every bolt is gated by CI, including an evaluation gate with pass marks. Every public number has a row in docs/portal/claims.md with its source and command.
-What we learned, with 22 real cases where the AI or our own claims were wrong and how we caught them: docs/aidlc.md
+Inception: strategy, architecture and data docs with decision logs (docs/); non-negotiable product rules in a constitution and AGENTS.md / CLAUDE.md, shared by every coding agent
+Specification (Spec-Kit): one spec per feature (specs/001 knowledge layer, 002 meal check, 003 personal layer) with requirements, plan and tasks
+Build: Claude Code works from the specs; project skills for repeatable jobs (add a dish, add a Rule Card, new prompt version, run evaluations)
+Gates: one pull request per step; it merges only when CI passes: engine, backend, MCP servers, seeds, web app and database tests, the AI evaluation gate (tested to fail on purpose), the prompt-version gate and the secret scan
+Operate: Render + Vercel, n8n health and safety checks, Langfuse traces, a one-command live check
+Learn: AI proposes, people decide scope, merges and claims; every public number has a source and command (docs/portal/claims.md); a learning log records 22 cases where the AI or our own claims were wrong and how we caught them (docs/aidlc.md)
 ```
 
 ## /docs module
@@ -186,8 +189,10 @@ What we learned, with 22 real cases where the AI or our own claims were wrong an
 
 ## Anything else about your AI usage?
 ```
-"AI perceives and explains; a deterministic engine decides." Verdicts are reproducible and cited; no model can turn a food "safe" or advise on medicine, and the red team tried.
-Every AI part is measured before we claim it, the measurements run again in CI, and the app shows its own work: which model, why, how many tokens, which paper.
+Core principle: "AI perceives and explains, a deterministic engine decides." Every verdict is reproducible (763 of 763 identical on repeat), cited and unit-tested, so no model can invent a medical judgement, call a food "safe" or advise on medicine, and our red team tried.
+Personal AI, not generic AI: the Flare Pattern Finder (Bayesian N-of-1) learns which foods and habits are linked to each patient's own worse days, and a LightGBM model with SHAP reasons adds an early flare estimate. Both are trained and evaluated on simulated patients only.
+Measured before claimed: every AI part has a number, the numbers run again in CI, and the app shows its own work: which model, why, how many tokens, which paper.
 Bangla first: every screen, verdict, explanation and assistant answer in Bangla and English; evaluations report Bangla and English separately.
-Honest limits: simulated patients only, LLM judge rather than clinicians, test sets written by our coding agent.
+See it live, no sign-in needed: https://happygut-web.vercel.app/docs (pitch, architecture, data flow, live feature status, team) and https://happygut-web.vercel.app/about/ai (AI transparency).
+Honest limits: simulated patients only, an LLM judge rather than clinicians, test sets written by the team and its coding agent.
 ```
