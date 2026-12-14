@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -874,8 +874,10 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "happygut-engine", editable = "../../engine" },
+    { name = "neo4j", marker = "extra == 'neo4j'", specifier = ">=5" },
     { name = "pyyaml", specifier = ">=6" },
 ]
+provides-extras = ["neo4j"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8" }]
