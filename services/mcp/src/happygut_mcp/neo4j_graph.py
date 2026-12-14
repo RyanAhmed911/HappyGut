@@ -50,10 +50,12 @@ class Neo4jGraph:
 
     @classmethod
     def from_env(cls, include_drafts: bool = False) -> "Neo4jGraph":
+        from happygut_pipelines.neo4j_sync import driver_config
         from neo4j import GraphDatabase
 
+        uri, extra = driver_config(os.environ["NEO4J_URI"])  # certifi roots: see driver_config
         driver = GraphDatabase.driver(
-            os.environ["NEO4J_URI"], auth=(os.environ.get("NEO4J_USERNAME", "neo4j"), os.environ["NEO4J_PASSWORD"])
+            uri, auth=(os.environ.get("NEO4J_USERNAME", "neo4j"), os.environ["NEO4J_PASSWORD"]), **extra
         )
         return cls(driver=driver, include_drafts=include_drafts)
 

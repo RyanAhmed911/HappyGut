@@ -873,6 +873,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "certifi", marker = "extra == 'neo4j'", specifier = ">=2024.2.2" },
     { name = "happygut-engine", editable = "../../engine" },
     { name = "neo4j", marker = "extra == 'neo4j'", specifier = ">=5" },
     { name = "pyyaml", specifier = ">=6" },
