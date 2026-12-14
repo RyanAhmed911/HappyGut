@@ -5,6 +5,10 @@ description = "HappyGut knowledge pipelines: seed loading and validation, knowle
 requires-python = ">=3.11"
 dependencies = ["pyyaml>=6", "happygut-engine"]
 
+[project.optional-dependencies]
+# Loading the knowledge graph into Neo4j (python -m happygut_pipelines.neo4j_sync)
+neo4j = ["neo4j>=5"]
+
 [tool.uv.sources]
 happygut-engine = { path = "../engine", editable = true }
 

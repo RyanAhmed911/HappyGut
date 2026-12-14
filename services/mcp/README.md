@@ -30,6 +30,15 @@ MCP_BEARER_TOKEN=... uv run happygut-foodgraph --http --port 8100   # Streamable
 ```
 - Backend: `HAPPYGUT_GRAPH_BACKEND=memory` (default, built from approved seeds) or `neo4j` (reads Neo4j in read transactions; needs `NEO4J_*`).
 - `HAPPYGUT_INCLUDE_DRAFTS=1` includes draft seeds for development; results show `status: draft`.
+
+### Neo4j backend (AuraDB Free)
+Put `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` in the repo-root `.env` (never commit it), then:
+```bash
+cd pipelines && uv run --extra neo4j python -m happygut_pipelines.neo4j_sync      # load approved seeds; writes evals/neo4j_sync.json
+cd ../services/mcp && uv run --extra neo4j python -m happygut_mcp.neo4j_check     # same answers as the seeds? writes evals/NEO4J.md
+HAPPYGUT_GRAPH_BACKEND=neo4j uv run --extra neo4j happygut-foodgraph               # serve the MCP tools from Neo4j
+```
+The sync is idempotent and parameterised; each Rule Card's quoted sentence lives on its `CITES` link, because several rules cite the same paper. `--dry-run` shows the expected counts without connecting; `--check` only counts.
 - Claude Code picks it up from `.mcp.json` in the repo root.
 
 ## Third-party MCP servers we use (configure locally; they need your keys)

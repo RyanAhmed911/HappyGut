@@ -5,7 +5,7 @@ Graph model (Neo4j):
     (:Dish)-[:CONTAINS]->(:Ingredient)
     (:Dish)-[:GENTLER_ALTERNATIVE]->(:Dish)
     (:RuleCard)-[:ABOUT {min_level}]->(:Component)
-    (:RuleCard)-[:CITES]->(:Source)
+    (:RuleCard)-[:CITES {quote}]->(:Source)   (the quote belongs to the rule: papers are shared)
     (:Patient)-[:REACTS_TO {p, n, ci_low, ci_high}]->(:Component)   (written by Trigger Discovery)
 
 Component levels are dish-level estimates from the seeds; ingredient-level composition is added
@@ -247,8 +247,9 @@ WITH DISTINCT r, row
 MERGE (c:Component {id: row.component})
 MERGE (r)-[:ABOUT {min_level: row.min_level}]->(c)
 FOREACH (src IN row.sources |
-  MERGE (s:Source {key: src.key}) SET s += src
-  MERGE (r)-[:CITES]->(s))
+  MERGE (s:Source {key: src.key})
+  SET s.citation = src.citation, s.doi = src.doi, s.pmid = src.pmid, s.licence = src.licence
+  MERGE (r)-[c:CITES]->(s) SET c.quote = src.quote)
 """
 
 DELETE_MISSING = """

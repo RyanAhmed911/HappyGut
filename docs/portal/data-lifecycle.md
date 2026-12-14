@@ -81,7 +81,8 @@ Each prompt file declares the output schema its answer must match
 
 ## 4. Storage (tick)
 - ❌ Don't tick Relational: Postgres is only used by the migrations tested in CI; the live app keeps records in memory. Say it in the text box instead
-- ❌ Vector DB, data warehouse, lakehouse, graph DB, object storage, cache / KV store (the explanation cache is in the server's memory, not a separate store)
+- ✅ Graph DB (Neo4j), **only after** `evals/NEO4J.md` exists and says "Neo4j gives the same answers as the seeds" (run `happygut_pipelines.neo4j_sync`, then `happygut_mcp.neo4j_check`; see `services/mcp/README.md`). Text: `Neo4j (AuraDB Free): the food knowledge graph (Dish → Ingredient → Component → Rule Card → Source, with each rule's quoted sentence on its citation) loaded from the reviewed seeds by an idempotent Cypher sync; served to AI clients by the happygut-foodgraph MCP server; a parity check confirms the same answers as the seeds for every dish name, component and verdict path. The live app keeps an in-memory twin of the same graph for speed.`
+- ❌ Vector DB, data warehouse, lakehouse, object storage, cache / KV store (the explanation cache is in the server's memory, not a separate store)
 
 Storage text box:
 ```
@@ -274,7 +275,7 @@ Backend peaks at about 260 MB in memory, within the 512 MB free server; the Ligh
 
 ## 11. Anything else about your data stack?
 ```
-AI-native but safety-first: the LLM only reads the plate and explains; a deterministic, unit-tested engine makes every verdict, and red flags stop food advice before any AI runs. Every AI part is measured and re-checked in CI; live documentation with system data at /docs. Next: load the knowledge into Neo4j and pgvector, real sign-up with Supabase, and a consented pilot to replace simulated data.
+AI-native but safety-first: the LLM only reads the plate and explains; a deterministic, unit-tested engine makes every verdict, and red flags stop food advice before any AI runs. Every AI part is measured and re-checked in CI; live documentation with system data at /docs. Next: vector search in pgvector, real sign-up with Supabase, and a consented pilot to replace simulated data.
 ```
 
 ## 12. Publishing local environment to the internet

@@ -37,8 +37,8 @@ RETURN d {.*} AS dish, comps, ingredients, collect(a.id) AS alternatives
 DISH_RULE_PATHS = """
 MATCH (d:Dish {id: $id})-[h:HAS_COMPONENT]->(c:Component)<-[:ABOUT]-(r:RuleCard)
 WHERE ($include_drafts OR (d.status = 'approved' AND r.status = 'approved'))
-OPTIONAL MATCH (r)-[:CITES]->(s:Source)
-RETURN c.id AS component, h.level AS level, r {.*} AS rule, collect(s {.*}) AS sources
+OPTIONAL MATCH (r)-[ci:CITES]->(s:Source)
+RETURN c.id AS component, h.level AS level, r {.*} AS rule, collect(s {.*, quote: ci.quote}) AS sources
 """
 
 

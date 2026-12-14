@@ -86,7 +86,7 @@ CI fails the build if retrieval drops below 78% or a back-pointing quote appears
 ## MCP usage
 
 ### Built (4 servers, read-only, official MCP Python SDK v2)
-SDK: `mcp>=2` (`MCPServer`, the v2 name of FastMCP). Every tool carries read-only annotations; Streamable HTTP (`--http`) requires a bearer token (`MCP_BEARER_TOKEN`). The food graph reads the seed files in memory; its optional Neo4j backend is tested only against a fake driver, so don't claim Neo4j. 24 tests in `services/mcp/tests`. Code: https://github.com/RyanAhmed911/HappyGut/tree/main/services/mcp
+SDK: `mcp>=2` (`MCPServer`, the v2 name of FastMCP). Every tool carries read-only annotations; Streamable HTTP (`--http`) requires a bearer token (`MCP_BEARER_TOKEN`). The food graph reads the seed files in memory by default; with `HAPPYGUT_GRAPH_BACKEND=neo4j` it reads Neo4j. Claim Neo4j only once `evals/NEO4J.md` shows the parity check passed against the real instance. 24 tests in `services/mcp/tests`. Code: https://github.com/RyanAhmed911/HappyGut/tree/main/services/mcp
 
 | Server | Transport | Tools | Purpose |
 |---|---|---|---|
