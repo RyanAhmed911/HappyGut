@@ -171,12 +171,16 @@ Today screen: upcoming stressful periods, flare-risk card, today's doses with "M
 My Gut and My patterns screens; weight-loss notice to tell the doctor (GLIM threshold)
 Browser notifications (while the app is open or installed): medicine, test and nightly-diary reminders
 Doctor's pre-visit report to take to the next visit
+Ask HappyGut: questions in Bangla or English answered from the patient's own diary, patterns and the research papers, with sources
+"How this answer was made" on every answer (steps, models, tokens), and the AI transparency page /about/ai
 ```
 
 ## 7. Pipelines and orchestration
 Orchestration:
 ```
-LangGraph: the meal-check flow (red-flag check → PII scrub → perception → engine → explanation)
+LangGraph: the meal-check flow (red-flag check → PII scrub → perception → dish resolver → engine → paper search → explanation → guard)
+Model router: each task's own model with fallbacks and escalation on a failed check
+Ask HappyGut: planner → one of 6 read-only tools → answer → answer check
 n8n (Docker, 4 workflows): health check, nightly refresh, weekly safety self-check, failure alert email
 ```
 Scheduling / triggers:
@@ -187,25 +191,30 @@ In-app reminders for medicines, tests and the nightly diary
 Streaming / real-time:
 ```
 Server-Sent Events: each meal check streams its steps and verdicts to the phone as they're computed
+Langfuse (OpenTelemetry): a live trace of each meal check's steps, timings and model calls
 ```
 
 ## 8. Outbound: APIs and distribution
 Outbound APIs:
 ```
-FastAPI REST, versioned /v1: POST /v1/meal-checks (SSE), POST /v1/meal-checks/{id}/diary, GET/PUT /v1/diary/{day}, GET /v1/insights/patterns, /v1/insights/periods, /v1/insights/flare-risk, /v1/reports/previsit, /v1/weights, /v1/medications, /v1/appointments, GET /v1/docs (live documentation data)
+FastAPI REST, versioned /v1: POST /v1/meal-checks (SSE), POST /v1/meal-checks/{id}/diary, GET/PUT /v1/diary/{day}, GET /v1/insights/patterns, /v1/insights/periods, /v1/insights/flare-risk, /v1/reports/previsit, POST /v1/ask, GET /v1/foods/search, /v1/foods/guide, /v1/foods/plan, GET /v1/me/export, DELETE /v1/me/data, /v1/weights, /v1/medications, /v1/appointments, GET /v1/health (models, routes), GET /v1/docs (live documentation data)
+Sign-in lock-outs and hourly limits on AI-backed requests; CORS limited to the web app
 The full endpoint list is generated from the running API on the /docs page
 ```
 Webhooks & exports:
 ```
 Doctor's pre-visit report: printable, or saved as PDF from the browser
 /docs: Markdown download and print to PDF
+Download my data: everything stored about the patient as one JSON file; delete my data
 n8n calls two protected job endpoints (nightly refresh, weekly safety self-check) with a bearer token, and emails an alert if a workflow fails
 MCP servers (read-only): food knowledge, cited Rule Cards and evaluation results for AI clients; a patient's own records for their AI assistant, using their own sign-in
 Evaluation results exported as JSON to the app's "How it works" page
 ```
 Embeddings / model serving:
 ```
-Ollama on the team GPU for offline jobs only: Gemma 3 12B (spelling variants), BGE-M3 (dish embeddings); the live app uses the Gemini and Groq APIs
+Paper search: gemini-embedding-001 (768 dimensions) for 842 passages and every query the app can ask, computed offline and versioned in git, so a meal check makes no embedding call; searched in memory with BM25 and fused by rank
+Live models through the Gemini and Groq APIs (Flash-Lite, gpt-oss-20b/120b, Llama Prompt Guard 2), chosen per task by the model router
+Team GPU, offline jobs only: Gemma 3 12B on Ollama (spelling variants), BGE-M3 with sentence-transformers (dish embeddings)
 LightGBM model file served inside the FastAPI backend
 ```
 
@@ -213,12 +222,13 @@ LightGBM model file served inside the FastAPI backend
 ```
 FastAPI, Pydantic v2, LangGraph, Pydantic-AI: backend and meal-check flow
 Presidio + spaCy: PII detection
-LightGBM: flare-risk model
+LightGBM (built-in TreeSHAP): flare-risk model and its reasons
+OpenTelemetry → Langfuse: tracing
 React, Vite, Tailwind, TanStack Query, Zod, Recharts, react-i18next: web app (Bangla + English)
 PostgreSQL + pg_trgm + pg_cron (Supabase migrations), PGlite for database tests
-n8n: scheduled workflows; Ollama: offline GPU jobs
-MCP Python SDK: 4 read-only MCP servers
-pytest, Vitest, GitHub Actions: tests on every pull request
+n8n: scheduled workflows; Ollama and sentence-transformers: offline GPU jobs
+MCP Python SDK v2: 4 read-only MCP servers
+pytest, Vitest, Playwright, GitHub Actions: tests, AI evaluation gate and prompt-version gate on every pull request
 ```
 
 ## 10. Quality, governance and observability
