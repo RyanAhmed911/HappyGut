@@ -155,6 +155,16 @@ Rights: export and delete my data in Settings; AI transparency page /about/ai wi
 
 ## Workflow automation
 - ✅ n8n (4 workflows), ✅ LangGraph, ✅ GitHub Actions
+```
+n8n (4 workflows in n8n/workflows, self-hosted; they call the backend's token-protected job endpoints):
+• Every 30 minutes: keep the backend awake and check /v1/health (models, keys, routes); fail the run if unhealthy
+• Every night 23:30 (Dhaka): nightly refresh for every patient: flare periods, flare-risk outlook, weight notices, doses due and ticked; returns counts only, no personal details
+• Every Monday 07:10: safety self-check: red-flag suite, verdict reproducibility, every warning cites a Rule Card, dish names; fail the run on any miss
+• Error workflow: email the team when any HappyGut workflow fails
+LangGraph: the meal-check flow as a state graph (red flags → PII scrub → perception → dish resolver → engine → paper search → explanation → guard), streamed over SSE
+GitHub Actions: tests, the AI evaluation gate, the prompt-version gate and the database checks on every pull request
+```
+Not built: per-user push reminders, Supabase queries from n8n (reminders run in the app while it is open or installed).
 
 ## Local / on-device LLMs
 - Runtimes: ✅ Ollama, ✅ sentence-transformers
