@@ -2,7 +2,7 @@
 
 For the finals on 26 Dec. Written 13 Dec. The demo itself is in [`demo-script-finals.md`](demo-script-finals.md); every number we say is in [`claims.md`](claims.md).
 
-> **14 Dec, 11:59 BST:** the portal locks, and it isn't confirmed that the repo may change after that. Everything judges should see must be merged into `main` and deployed before then. If the organisers confirm repo changes are allowed until 26 Dec, the freeze below applies; otherwise `main` is already frozen and only the live test and the day-of plan apply.
+> **14 Dec, 11:59 BST:** the portal (video, self-judgement, submission text) locks. Confirmed on 14 Dec: the repo and the live app can still change until 26 Dec, so the freeze below applies. Self-judgement ticks are fixed at the lock, so anything ticked must be merged into `main` and deployed by then.
 
 ## 24 Dec: freeze
 
