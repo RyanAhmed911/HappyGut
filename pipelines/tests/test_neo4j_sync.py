@@ -89,15 +89,15 @@ def test_host_hides_instance_id():
 
 def test_env_file_fills_only_missing_neo4j_keys(tmp_path, monkeypatch):
     env = tmp_path / ".env"
-    env.write_text('NEO4J_URI="neo4j+s://x.databases.neo4j.io"\nNEO4J_PASSWORD=from-file\nOTHER=1\n# NEO4J_USERNAME=no\n')
+    env.write_text('NEO4J_URI="bolt://localhost:7687"\nNEO4J_DATABASE=from_file\nOTHER=1\n# NEO4J_USERNAME=no\n')
     monkeypatch.delenv("NEO4J_URI", raising=False)
-    monkeypatch.setenv("NEO4J_PASSWORD", "from-env")
+    monkeypatch.setenv("NEO4J_DATABASE", "from_env")
     monkeypatch.delenv("OTHER", raising=False)
     ns.load_env(env)
     import os
-    assert os.environ["NEO4J_URI"] == "neo4j+s://x.databases.neo4j.io"
-    assert os.environ["NEO4J_PASSWORD"] == "from-env"
-    assert "OTHER" not in os.environ
+    assert os.environ["NEO4J_URI"] == "bolt://localhost:7687"
+    assert os.environ["NEO4J_DATABASE"] == "from_env", "the environment wins over the file"
+    assert "OTHER" not in os.environ, "only NEO4J_* keys are read"
 
 
 def test_dry_run_needs_no_connection(capsys):
