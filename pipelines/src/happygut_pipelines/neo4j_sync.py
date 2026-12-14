@@ -102,6 +102,26 @@ def compare(expected: dict[str, int], found: dict[str, int]) -> dict[str, dict[s
     return {k: {"expected": v, "found": found.get(k, -1)} for k, v in expected.items() if found.get(k) != v}
 
 
+def driver_config(uri: str) -> tuple[str, dict]:
+    """Check Aura's certificate against Mozilla's root list (certifi) rather than the OS store.
+
+    On Windows, Python only trusts roots already in the machine's store, and Windows adds missing roots
+    only when another program asks for them, so a valid Aura certificate can fail with "self-signed
+    certificate in certificate chain". The driver accepts custom roots only on the plain schemes, so
+    ``neo4j+s://`` becomes ``neo4j://`` with encryption on: still encrypted, still fully verified.
+    Other schemes (``neo4j+ssc``, ``bolt``, local) are left alone.
+    """
+    scheme, sep, rest = uri.partition("://")
+    if sep and scheme in ("neo4j+s", "bolt+s"):
+        try:
+            import certifi
+            from neo4j import TrustCustomCAs
+        except ImportError:
+            return uri, {}
+        return f"{scheme[:-2]}://{rest}", {"encrypted": True, "trusted_certificates": TrustCustomCAs(certifi.where())}
+    return uri, {}
+
+
 def load_env(path: Path = ROOT / ".env") -> None:
     """Fill missing NEO4J_* variables from a .env file (KEY=VALUE lines); the environment wins."""
     if not path.exists():
@@ -161,7 +181,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     database = os.environ.get("NEO4J_DATABASE") or None
-    with GraphDatabase.driver(uri, auth=(os.environ.get("NEO4J_USERNAME", "neo4j"), password)) as driver:
+    target, extra = driver_config(uri)
+    with GraphDatabase.driver(target, auth=(os.environ.get("NEO4J_USERNAME", "neo4j"), password), **extra) as driver:
         driver.verify_connectivity()
         seconds = None if args.check else sync(driver, graph, database)
         found = count(driver, database)

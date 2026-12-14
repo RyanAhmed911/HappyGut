@@ -6,7 +6,7 @@ requires-python = ">=3.11"
 dependencies = ["mcp>=2,<3", "happygut-pipelines", "happygut-engine", "uvicorn>=0.30", "httpx>=0.27"]
 
 [project.optional-dependencies]
-neo4j = ["neo4j>=5"]
+neo4j = ["neo4j>=5", "certifi>=2024.2.2"]
 
 [tool.uv.sources]
 happygut-pipelines = { path = "../../pipelines", editable = true }

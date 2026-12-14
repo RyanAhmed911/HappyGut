@@ -103,3 +103,17 @@ def test_env_file_fills_only_missing_neo4j_keys(tmp_path, monkeypatch):
 def test_dry_run_needs_no_connection(capsys):
     assert ns.main(["--dry-run"]) == 0
     assert "dishes" in capsys.readouterr().out
+
+
+def test_aura_uri_uses_certifi_roots_and_stays_encrypted():
+    import pytest
+    pytest.importorskip("neo4j")
+    pytest.importorskip("certifi")
+    uri, extra = ns.driver_config("neo4j+s://ab12cd34.databases.neo4j.io")
+    assert uri == "neo4j://ab12cd34.databases.neo4j.io"
+    assert extra["encrypted"] is True and extra["trusted_certificates"] is not None
+
+
+def test_other_schemes_are_left_alone():
+    for uri in ("bolt://localhost:7687", "neo4j+ssc://x.databases.neo4j.io", "neo4j://localhost"):
+        assert ns.driver_config(uri) == (uri, {})
