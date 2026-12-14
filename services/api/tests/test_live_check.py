@@ -10,7 +10,7 @@ from happygut_api.agents import Unavailable
 from happygut_api.demo import DemoVerifier, TestAccounts
 from happygut_api.flow import MealCheckFlow
 from happygut_api.knowledge import MemoryKnowledge
-from happygut_api.live_check import Checker, sse_events
+from happygut_api.live_check import Checker, csp_allows_connect, sse_events
 from happygut_api.main import Services, create_app
 from happygut_api.pii import Scrubber
 from happygut_api.settings import Settings
@@ -61,3 +61,12 @@ def test_docs_and_cors(checker):
     docs = checker.docs()
     assert "open" in docs.detail and not docs.ok  # models are off, so some features aren't live
     assert checker.cors().ok
+
+
+def test_the_web_security_policy_must_allow_the_api():
+    policy = "default-src 'self'; connect-src 'self' https://happygut-api.onrender.com; frame-ancestors 'none'"
+    assert csp_allows_connect(policy, "https://happygut-api.onrender.com")
+    assert csp_allows_connect(policy, "https://happygut-api.onrender.com/v1/health")
+    assert not csp_allows_connect(policy, "https://other-api.example.com")
+    assert not csp_allows_connect("default-src 'self'", "https://happygut-api.onrender.com")
+    assert csp_allows_connect("img-src 'self'", "https://happygut-api.onrender.com")  # no connect or default rule

@@ -28,7 +28,7 @@ Scope = tiers A and B in [`portal/submission-scope.md`](portal/submission-scope.
 
 ## Finals build plan (Dec 8 → Dec 14): personal food-trigger learning
 
-Selected for the finals; Congress Day is **26 Dec 2026**, and the portal locks on **14 Dec, 11:59 BST** (repo changes after that aren't confirmed). Who owns what (four people this week; Ryan is ill), what's cut, research briefs and how we keep the work credible: [`team-plan.md`](team-plan.md). Goal: show on stage how one person's pattern gets recognised from a messy diary, with measured proof. Research behind it: `reports/Personalised IBD food trigger learning.md` (outside this repo). No new features after **14 Dec**.
+Selected for the finals; Congress Day is **26 Dec 2026**, and the portal locks on **14 Dec, 11:59 BST**; the repo and the live app can still change until 26 Dec (confirmed 14 Dec). Who owns what (four people this week; Ryan is ill), what's cut, research briefs and how we keep the work credible: [`team-plan.md`](team-plan.md). Goal: show on stage how one person's pattern gets recognised from a messy diary, with measured proof. Research behind it: `reports/Personalised IBD food trigger learning.md` (outside this repo). No new features after **14 Dec**.
 
 | Day | Step | Done means | Status |
 |---|---|---|---|

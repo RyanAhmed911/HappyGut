@@ -161,7 +161,7 @@ Offline GPU jobs on the team PC (AMD RX 7700 XT, ROCm). G2: Gemma 3 12B on Ollam
 ```
 We follow AWS's AI-DLC shape: Inception (strategy, data and architecture drafted with the coding agent; product rules in the constitution and AGENTS.md), Construction (Spec-Kit specs, then one pull request per step written by Claude Code with tests), Operations (Render + Vercel, n8n checks, router health, traces). AI proposes; people decide scope, merges and claims.
 Every bolt is gated by CI, including an evaluation gate with pass marks. Every public number has a row in docs/portal/claims.md with its source and command.
-What we learned, with 20 real cases where the AI or our own claims were wrong and how we caught them: docs/aidlc.md
+What we learned, with 22 real cases where the AI or our own claims were wrong and how we caught them: docs/aidlc.md
 ```
 
 ## /docs module

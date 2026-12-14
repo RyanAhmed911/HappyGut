@@ -22,6 +22,8 @@ from importlib import resources
 from typing import Any, Literal
 
 import jwt
+
+from .limits import FailedSignIns
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, Field, model_validator
 
@@ -149,27 +151,30 @@ class DocsState:
 
 
 class DocsAdmin:
-    """Admin sign-in for the docs page: one shared password from the environment, short-lived signed tokens."""
+    """Admin sign-in for the docs page: one shared password from the environment, short-lived signed tokens.
+    Wrong passwords lock the visitor who typed them, not every admin (limits.FailedSignIns); a ceiling across all
+    visitors still slows guessing."""
 
-    WINDOW_S, MAX_FAILURES = 300, 5
+    WINDOW_S, MAX_FAILURES = 300, 5  # per visitor
+    ACCOUNT = "docs-admin"
 
     def __init__(self, password: str, secret: str = "") -> None:
         self.password = password if len(password) >= MIN_PASSWORD else ""
         self._key = (secret or secrets.token_urlsafe(32)) + ":docs-admin"
-        self._failures: list[float] = []
+        self.failures = FailedSignIns(per_visitor=self.MAX_FAILURES, per_account=50, window_s=self.WINDOW_S)
 
     @property
     def enabled(self) -> bool:
         return bool(self.password)
 
-    def locked(self) -> bool:
-        self._failures = [t for t in self._failures if time.time() - t < self.WINDOW_S]
-        return len(self._failures) >= self.MAX_FAILURES
+    def locked(self, ip: str = "unknown") -> bool:
+        return self.failures.locked(self.ACCOUNT, ip)
 
-    def login(self, password: str) -> str | None:
+    def login(self, password: str, ip: str = "unknown") -> str | None:
         if not self.enabled or not hmac.compare_digest(password.encode(), self.password.encode()):
-            self._failures.append(time.time())
+            self.failures.failed(self.ACCOUNT, ip)
             return None
+        self.failures.succeeded(self.ACCOUNT, ip)
         return jwt.encode({"sub": "docs-admin", "aud": "happygut-docs", "exp": int(time.time()) + ADMIN_TTL_S},
                           self._key, algorithm="HS256")
 

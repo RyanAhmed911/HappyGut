@@ -20,6 +20,7 @@ import json
 import sys
 import time
 from collections.abc import Callable
+from urllib.parse import urlsplit
 from dataclasses import dataclass
 
 import httpx
@@ -60,6 +61,16 @@ def sse_events(text: str) -> list[tuple[str, dict]]:
             except json.JSONDecodeError:
                 events.append((name, {"raw": data}))
     return events
+
+
+def csp_allows_connect(policy: str, url: str) -> bool:
+    """Whether a Content-Security-Policy lets the page fetch from url (connect-src, else default-src)."""
+    parts = {p.strip().split(" ")[0]: p.strip().split()[1:] for p in policy.split(";") if p.strip()}
+    sources = parts.get("connect-src", parts.get("default-src"))
+    if sources is None:
+        return True
+    origin = "{0.scheme}://{0.netloc}".format(urlsplit(url))
+    return "*" in sources or origin in sources or f"{urlsplit(url).scheme}:" in sources
 
 
 class Checker:
@@ -213,6 +224,16 @@ class Checker:
                 return Result("", True, f"built with {self.api}")
         return Result("", False, f"{self.api} not found in the app's JavaScript", "Set VITE_API_URL on Vercel to the Render URL, then redeploy.")
 
+    def web_csp(self) -> Result:
+        """The web app's Content-Security-Policy (apps/web/vercel.json) must allow connecting to this API."""
+        policy = self.c.get(f"{self.web}/", timeout=60).headers.get("content-security-policy", "")
+        if not policy:
+            return Result("", True, "no Content-Security-Policy header (vercel.json headers not deployed yet)")
+        if csp_allows_connect(policy, self.api):
+            return Result("", True, "connect-src allows this API")
+        return Result("", False, f"connect-src doesn't allow {self.api}",
+                      "Add the API's origin to connect-src in apps/web/vercel.json, then redeploy the web app.")
+
     def run(self, quick: bool) -> int:
         print(f"Live check of {self.api} and {self.web}\n")
         self.check("API health and keys", self.health)
@@ -228,6 +249,7 @@ class Checker:
         for path in WEB_PAGES:
             self.check(f"Web {path}", lambda p=path: self.web_page(p))
         self.check("Web app points at this API", self.web_api_url)
+        self.check("Web security policy allows this API", self.web_csp)
         failed = [r for r in self.results if not r.ok]
         print(f"\n{len(self.results) - len(failed)} of {len(self.results)} checks passed.")
         return 1 if failed else 0

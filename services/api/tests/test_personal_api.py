@@ -74,7 +74,7 @@ def test_sign_in_checks_the_password_and_locks_after_repeated_failures(demo):
         client.post("/v1/auth/login", json={"email": "rafi@happygut.test", "password": "guess"})
     locked = client.post("/v1/auth/login", json={"email": "rafi@happygut.test", "password": SIGN_IN["rafi"]})
     assert locked.status_code == 429 and locked.json()["detail"] == "too_many_attempts"
-    services.accounts._failures.clear()
+    services.accounts.reset()
     assert client.get("/v1/me", headers={"Authorization": "Bearer not-a-token"}).status_code == 401
 
 

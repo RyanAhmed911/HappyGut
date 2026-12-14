@@ -535,7 +535,7 @@ HappyGut's prototype combines six types of data source, each with a documented l
 - Endpoints: `POST /v1/meal-checks` (photo/text → verdict), `GET /v1/meal-checks/{id}`, `POST /v1/checkins`
 - Endpoints: `GET /v1/insights/triggers`, `GET /v1/insights/flare-risk`, `POST /v1/reports/previsit`, `GET /v1/foods/search`
 - Auth: Supabase Auth JWT (email OTP / Google), verified in FastAPI + Postgres row-level security
-- Rate limits: per-user token bucket (slowapi) + per-provider quota guard for free-tier AI APIs
+- Rate limits (as built, AR24): meal checks and Ask HappyGut per person and visitor per hour (`limits.py`), danger-sign messages never limited; the model router cools a provider after quota errors
 - OpenAPI 3.1 docs (Swagger UI / ReDoc) + generated TypeScript client
 - CORS locked to the app domain; request size limits
 

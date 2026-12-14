@@ -1,6 +1,6 @@
 # Team plan for the finals (9–14 Dec) and after
 
-> **Dates changed (13 Dec):** Congress Day (the finals) is **26 Dec 2026**. The portal (video, self-judgement, submission text) locks on **14 Dec, 11:59 BST**; whether the repo can still change after that isn't confirmed, so treat 14 Dec as the deadline for the repo too. This plan was written for an earlier 15 Dec demo date.
+> **Dates changed (13 Dec):** Congress Day (the finals) is **26 Dec 2026**. The portal (video, self-judgement, submission text) locks on **14 Dec, 11:59 BST**; the repo and the live app can still change until 26 Dec (confirmed 14 Dec). This plan was written for an earlier 15 Dec demo date.
 
 Four of us are building this week: **Raiyan, Tajvi, Zarin and Nusayba**. Ryan is ill, so his work is split between the four below. Nothing on the critical path depends on him; if he's back and well, he picks from "When Ryan is back".
 

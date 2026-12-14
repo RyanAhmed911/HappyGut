@@ -14,7 +14,7 @@ On the morning of 13 Dec we were weakest in exactly those topics: no evaluation 
 | **Guardrails** | Never attacked on purpose; no prompt-injection test in Bangla | A red-team set of 32 attacks in English, Bangla and Bangla in English letters | First run stopped 30 of 32; both misses fixed; rerun stopped 32 of 32 |
 | **Token optimization** | Claimed "by design" but never measured; one claim was false | Token counting on every model call, a token report, local reading of typed dish names, and token caching | A typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; repeated requests reuse checked answers (numbers in [Token caching](#5-token-caching-new)) |
 | **LLM usage** | Routing existed but its cost was invisible to users | Tokens per step in "How this answer was made" | Every answer shows its tokens, and when an answer was reused |
-| **AI-DLC, vibe coding** | Evidence spread over many files; nothing showed how we steered the AI | `docs/aidlc.md` with a learning log | 20 real cases where the AI, or our own claims, were wrong, and what we changed |
+| **AI-DLC, vibe coding** | Evidence spread over many files; nothing showed how we steered the AI | `docs/aidlc.md` with a learning log | 22 real cases where the AI, or our own claims, were wrong, and what we changed |
 | **Docs** | 23-line README; no data-flow diagram; assistant and RAG flows not drawn | README as the front door, a criteria-to-evidence map, as-built diagrams | One page per question a judge might ask, each with file, command and number |
 | **Self-judgement** | Ticks dated 20 Nov; one over-claim ("Graph RAG") and many under-claims | Self-judgement v2 with a tick / don't-tick list | Every ✅ has a file and a command; Graph RAG is built and measured but not ticked as live, because it is kept off |
 
@@ -173,7 +173,7 @@ This is the fix from section 3. It matters for judges because it turned an over-
 - [`README.md`](../README.md): what HappyGut is, a system diagram, the AI used (with numbers), the evaluation gate, a repo map, the docs index, run commands and honest limits.
 - [`criteria-map.md`](criteria-map.md): every judging topic → file → command → number → limits.
 - [`02-architecture.md`](02-architecture.md) §0, "As built": four diagrams (the system, where each piece of data goes and what never leaves, Ask HappyGut, paper search). The older diagrams are marked as the October target.
-- [`aidlc.md`](aidlc.md): how we build with AI in AWS's AI-DLC terms (Inception, Construction, Operations), who decides what, and a learning log of 20 real cases where the AI or our claims were wrong.
+- [`aidlc.md`](aidlc.md): how we build with AI in AWS's AI-DLC terms (Inception, Construction, Operations), who decides what, and a learning log of 22 real cases where the AI or our claims were wrong.
 - The live docs at `/docs`: six technical sections in Bangla and English (LLM use with the live routing table, RAG, evaluation, guardrails, tokens, AI-DLC), and a feature list whose status is read from the running server, including whether the answer cache is on.
 - The AI page at `/about/ai`, which has a "Tested on purpose" section (red team, tokens, caching, the gate) in Bangla and English.
 

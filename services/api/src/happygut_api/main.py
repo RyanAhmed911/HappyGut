@@ -16,9 +16,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from happygut_engine import DEFAULT_CONFIG, DEFAULT_WEIGHT_CONFIG, Diagnosis, ManualFlare, index_for, usual_bedtime
+from happygut_engine import DEFAULT_CONFIG, DEFAULT_WEIGHT_CONFIG, Diagnosis, ManualFlare, check_red_flags, index_for, usual_bedtime
 
 from . import __version__, docs, foods, i18n, jobs, tracing
+from .limits import UsageLimits, client_ip
 from .agents import (Perception, PydanticExplainer, PydanticPerceiver, RoutedExplainer, RoutedPerceiver, Unavailable,
                      build_model, single_model)
 from .auth import AuthError, SupabaseVerifier, Verifier
@@ -99,12 +100,14 @@ class Services:
     docs_state: docs.DocsState | None = None
     docs_admin: docs.DocsAdmin | None = None
     assistant: Assistant | None = None
+    usage: UsageLimits | None = None  # model-backed requests per person and visitor (limits.py)
 
     def __post_init__(self) -> None:
         self.insights = self.insights or Insights(self.store, self.knowledge, self.settings.timezone)
         cfg = self.settings
         self.docs_state = self.docs_state or docs.DocsState(cfg.docs_visible, cfg.docs_starts_at, cfg.docs_ends_at)
         self.docs_admin = self.docs_admin or docs.DocsAdmin(cfg.docs_admin_password, cfg.session_secret)
+        self.usage = self.usage or UsageLimits(cfg.usage_per_visitor_per_hour, cfg.usage_per_person_per_hour)
         self.scrubber = self.scrubber or self.flow.scrubber
         if self.flow.personal is None:
             self.flow.personal = self.insights.personal_evidence
@@ -300,13 +303,23 @@ def create_app(services: Services | None = None) -> FastAPI:
             "answer_cache": s.flow.answers.stats() if getattr(s.flow, "answers", None) is not None else None,
         }
 
+    def within_usage(s: Services, patient: Patient, request: Request, text: str | None) -> None:
+        """Meal checks and Ask HappyGut call free-tier models: a per-person, per-visitor hourly limit (limits.py).
+        A message with a danger sign is never limited: it must always reach the red-flag escalation (rule 5)."""
+        if text and check_red_flags(text).triggered:
+            return
+        wait = s.usage.take(patient.id, client_ip(request)) if s.usage else 0
+        if wait:
+            raise HTTPException(429, "too_many_requests", headers={"Retry-After": str(wait)})
+
     @app.post("/v1/auth/login")
-    async def login(body: Credentials, s: Services = Depends(svc)) -> dict:
+    async def login(body: Credentials, request: Request, s: Services = Depends(svc)) -> dict:
         if s.demo is None or s.accounts is None:
             raise HTTPException(404, "sign_in_unavailable")
-        if s.accounts.locked(body.email.strip().lower()):
+        ip = client_ip(request)
+        if s.accounts.locked(body.email, ip):
             raise HTTPException(429, "too_many_attempts")
-        persona = s.accounts.check(body.email, body.password)
+        persona = s.accounts.check(body.email, body.password, ip)
         if persona is None:
             raise HTTPException(401, "invalid_credentials")
         return {"token": s.demo.issue(persona.user_id), "expires_in": 12 * 3600}
@@ -322,9 +335,11 @@ def create_app(services: Services | None = None) -> FastAPI:
         return await profile(restored, s)
 
     @app.post("/v1/ask")
-    async def ask(body: AskIn, patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+    async def ask(body: AskIn, request: Request, patient: Patient = Depends(current_patient),
+                  s: Services = Depends(svc)) -> dict:
         """Ask HappyGut (R4): a question about her own records or the research, answered by HappyGut's own
         functions and worded by a model (assistant.py). Red flags and medicine questions never reach a model."""
+        within_usage(s, patient, request, body.question)
         lang = body.lang or patient.language
         return await s.assistant.ask(patient, body.question, lang)
 
@@ -417,6 +432,7 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @app.post("/v1/meal-checks")
     async def meal_check(
+        request: Request,
         text: str | None = Form(default=None),
         lang: Lang | None = Form(default=None),
         image: UploadFile | None = File(default=None),
@@ -428,6 +444,7 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise HTTPException(422, "text_or_image_required")
         if text is not None and len(text) > MAX_TEXT:
             raise HTTPException(422, "text_too_long")
+        within_usage(s, patient, request, text)
         clean = None
         if image is not None:
             raw = await image.read(s.settings.max_image_bytes + 1)
@@ -816,12 +833,13 @@ def create_app(services: Services | None = None) -> FastAPI:
                 **s.docs_state.content(), "live": live(s)}
 
     @app.post("/v1/docs/admin/login")
-    async def docs_login(body: docs.LoginIn, s: Services = Depends(svc)) -> dict:
+    async def docs_login(body: docs.LoginIn, request: Request, s: Services = Depends(svc)) -> dict:
         if not s.docs_admin.enabled:
             raise HTTPException(404, "docs_admin_disabled")
-        if s.docs_admin.locked():
+        ip = client_ip(request)
+        if s.docs_admin.locked(ip):
             raise HTTPException(429, "too_many_attempts")
-        token = s.docs_admin.login(body.password)
+        token = s.docs_admin.login(body.password, ip)
         if token is None:
             raise HTTPException(401, "invalid_credentials")
         return {"token": token, "expires_in": docs.ADMIN_TTL_S}

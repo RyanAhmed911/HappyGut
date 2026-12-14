@@ -8,7 +8,7 @@ Written 13 Dec from the organizers' video summary, a check of the repo on branch
 |---|---|
 | H1-1 Merge to `main` | ✅ `main` fast-forwarded to `5b83a26` (assistant, `/about/ai`, paper search). **People:** redeploy Render and set `GROQ_API_KEY` |
 | H1-2 README + criteria map | ✅ `README.md`, `docs/criteria-map.md` |
-| H1-3 AI-DLC + learning log | ✅ `docs/aidlc.md` (20 real cases) |
+| H1-3 AI-DLC + learning log | ✅ `docs/aidlc.md` (22 real cases) |
 | H1-4 Data-flow diagrams | ✅ `docs/02-architecture.md` §0 (system as built, data flow, assistant, RAG); the old diagrams are marked as the October target |
 | H1-5 CI evaluation gate | ✅ `eval_gate.py`, 7 checks, in `tests.yml`. It found 3 real safety gaps on its first run |
 | H1-6 Red team | ✅ `evals/GUARDRAILS.md`: 30/32 first run; fixed; 32/32 rerun |
@@ -62,7 +62,7 @@ Notes from the mentor:
 - AI eval was the least-used item in the projects seen so far, and it matters most.
 - Naive RAG is good. Graph RAG with variable chunking and contextual retrieval is "very very good".
 - Use the maximum number of tools that really help the project.
-- We can update the video and the self-judgement until **14 Dec, 11:59 BST**. The mentors said the repo and the app could change until **26 Dec**, but on 13 Dec the organisers said only that the portal locks on 14 Dec; repo changes after that aren't confirmed.
+- We can update the video and the self-judgement until **14 Dec, 11:59 BST**. The repo and the app can still change until **26 Dec** (the mentors said so; confirmed on 14 Dec).
 
 ---
 

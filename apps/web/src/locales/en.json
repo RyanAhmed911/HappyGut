@@ -2,6 +2,7 @@
   "app": {
     "disclaimer": "HappyGut supports self-management. It is a competition prototype, not a medical device, and doesn't diagnose, treat or replace your doctor.",
     "error": "Something went wrong. Please try again.",
+    "too_many_requests": "You've made a lot of checks and questions in the last hour. Please wait a little, then try again. Danger-sign advice always works.",
     "retry": "Try again",
     "back": "Back",
     "next": "Next",
