@@ -35,3 +35,6 @@ data/gpu_jobs/**/output.jsonl.partial
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# Supabase CLI local cache
+supabase/.temp/
