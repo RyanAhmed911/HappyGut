@@ -14,9 +14,9 @@ The portal asks for at least one login, one row per role or user type. HappyGut 
 "Sign in at the live link with any account below. Each is a different patient type with sample data. Try: Check a meal (type `kacchi biryani, borhani, firni`), fill in tonight's diary, open My patterns and My Gut, and switch on 'stricture' under Settings → Health profile to see verdicts change. Settings → Restore original records (then Yes, restore) puts an account back as it was."
 
 ## Good to know
-- Several judges can use the same account at once; they share its records. **Settings → Restore original records** resets one account. With in-memory storage a backend restart resets all three; with `STORAGE=postgres` (Supabase) the accounts are seeded once and keep what judges entered.
+- Several judges can use the same account at once; they share its records. **Settings → Restore original records** resets one account. The live app uses `STORAGE=postgres` (Supabase), so the accounts are seeded once and keep what judges entered across restarts.
 - Eight wrong passwords in five minutes lock that email for five minutes *for the person typing them*, so a stranger can't lock the judges out (100 wrong passwords from anywhere lock it for everyone, to slow guessing).
 - Use long random passwords (12 characters or more; the backend warns at start-up about shorter ones). Generate one with `python -c "import secrets;print(secrets.token_urlsafe(12))"`.
 - Meal checks and Ask HappyGut allow 60 an hour per person and device and 300 per account, so one visitor can't use up the free AI quotas. Danger-sign messages are never limited.
 - Set `SESSION_SECRET` on Render so a restart doesn't sign everyone out.
-- Render's free service sleeps after 15 idle minutes; with in-memory storage it then forgets what judges entered (with `STORAGE=postgres` it doesn't). A free uptime ping to `/v1/health` keeps it awake either way.
+- Render's free service sleeps after 15 idle minutes; records are kept in Postgres, but the first request takes about a minute. A free uptime ping to `/v1/health` keeps it awake either way.

@@ -11,7 +11,7 @@ HappyGut can't stay free: every meal check calls paid AI models, and health data
 **Today** the prototype runs on free tiers (Google AI Studio, Groq, Render, Vercel, Supabase). That works for a demo, not for patients:
 - **Limits.** The free embedding quota is 1,000 texts a day (we hit it on 11 Dec); free models are overloaded at peak times (Gemma 4 took up to 90 s per call on 11 Dec).
 - **Privacy.** On free tiers, providers may use requests to improve their products. We already remove names before any AI call, but paid tiers are the right home for health data.
-- **Reliability.** A free server sleeps after 15 idle minutes and forgets in-memory records.
+- **Reliability.** A free server sleeps after 15 idle minutes and takes about a minute to wake; a free Supabase project pauses after a week without activity. Records are kept in Postgres, so nothing is lost, but a paid tier removes the wait.
 
 **Cost per meal check on paid tiers** *(estimate)*:
 

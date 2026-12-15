@@ -80,15 +80,15 @@ Each prompt file declares the output schema its answer must match
 ```
 
 ## 4. Storage (tick)
-- ❌ Don't tick Relational: Postgres is only used by the migrations tested in CI; the live app keeps records in memory. Say it in the text box instead
-- ✅ Graph DB (Neo4j), **only after** `evals/NEO4J.md` exists and says "Neo4j gives the same answers as the seeds" (run `happygut_pipelines.neo4j_sync`, then `happygut_mcp.neo4j_check`; see `services/mcp/README.md`). Text: `Neo4j (AuraDB Free): the food knowledge graph (Dish → Ingredient → Component → Rule Card → Source, with each rule's quoted sentence on its citation) loaded from the reviewed seeds by an idempotent Cypher sync; served to AI clients by the happygut-foodgraph MCP server; a parity check confirms the same answers as the seeds for every dish name, component and verdict path. The live app keeps an in-memory twin of the same graph for speed.`
+- ✅ Relational (Postgres): the live app keeps every record in Supabase Postgres (`STORAGE=postgres` on Render since 15 Dec)
+- ✅ Graph DB (Neo4j): `evals/NEO4J.md` shows 0 mismatches against the seeds (14 Dec). Text: `Neo4j (AuraDB Free): the food knowledge graph (Dish → Ingredient → Component → Rule Card → Source, with each rule's quoted sentence on its citation) loaded from the reviewed seeds by an idempotent Cypher sync; served to AI clients by the happygut-foodgraph MCP server; a parity check confirms the same answers as the seeds for every dish name, component and verdict path. The live app keeps an in-memory twin of the same graph for speed.`
 - ❌ Vector DB, data warehouse, lakehouse, object storage, cache / KV store (the explanation cache is in the server's memory, not a separate store)
 
 Storage text box:
 ```
 Knowledge: 109 dishes and 25 Rule Cards as reviewed YAML files in git, loaded into an in-memory knowledge graph at start-up
-Prototype demo: the three sample accounts' records are kept in memory, or in Supabase Postgres with STORAGE=postgres (row-level security on every table, kept across restarts); either way one account can be reset (Restore original records)
-Supabase Postgres prepared for real users: schema, row-level security, Bangla fuzzy search (pg_trgm), consent and audit tables, monthly partitions and scheduled clean-up (pg_cron); written as migrations and tested in CI, not yet live
+Live app: every record (profiles, meal checks, diary, periods, weight, medicines, doses, appointments) in Supabase Postgres through SQLAlchemy, row-level security on every table, kept across restarts; one sample account can be reset (Restore original records)
+Schema: separate schemas for knowledge, core, events, audit and cache; meal checks and check-ins partitioned by month (pg_cron creates the next months); Bangla fuzzy search (pg_trgm); consent and audit tables ready for real users; migrations tested in CI
 Evaluation results (JSON + Markdown) and the LightGBM model file with its model card versioned in git
 No photos and no real patient data stored
 ```
@@ -251,7 +251,7 @@ Only free-tier AI services, sent food photos and de-identified text only; no med
 HTTPS everywhere (Render and Vercel); sign-in tokens signed by the backend; failed-login lockout per account and visitor; hourly limits on AI-backed requests (danger signs never limited); a Content-Security-Policy on the web app
 Self-management support, not a medical device; disclaimer on every screen in Bangla and English
 Patients can download everything stored about them as one JSON file, or delete it (Settings); AI transparency page /about/ai
-Prepared for real users (database migrations written and tested in CI, not yet live): row-level security on every patient table, revocable consent records per purpose, audit log
+Database: every record in Supabase Postgres with row-level security on every table, each query scoped to the signed-in person; tables for revocable consent records per purpose and an audit log are ready for real users
 Next: consent screens, research outputs as aggregates only with small groups suppressed; built to GDPR principles and Bangladesh data-protection requirements
 ```
 Lineage & observability:

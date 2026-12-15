@@ -92,9 +92,9 @@ Everything below works when you run the app locally (section 5). Nothing is depl
 | MCP servers | ✅ | Four, read-only: food graph, guidelines (cited Rule Cards), evals (results and a red-flag check), journal (one patient's records with their own sign-in). `services/mcp/README.md` |
 | Automated tests and CI | ✅ | About 250 tests; every pull request runs them, plus a secret scan |
 | **Deployment (public link)** | ❌ **Not done** | Needed for judges; see section 8 |
-| Supabase sign-up for real users | ❌ | The test accounts live in memory |
-| Diary saved in Postgres | ❌ | Database tables exist; diary storage on Postgres is not written |
-| Loading the knowledge into Neo4j / Supabase | ❌ | The app reads the seed files directly |
+| Every record in Supabase Postgres | ✅ | Live on Render (`STORAGE=postgres`): profiles, meal checks, diary, periods, weight, medicines, doses, appointments; row-level security on each table (AR25) |
+| Food knowledge graph in Neo4j | ✅ | AuraDB Free, read by the foodgraph MCP server; 0 mismatches against the seeds (`evals/NEO4J.md`, AR26). The app itself reads its in-memory copy for speed |
+| Supabase sign-up for real users | ❌ | Only the three test accounts can sign in |
 | Langfuse tracing | ✅ | Turns on when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set; one trace per meal check with the model calls inside; no photos or names |
 | n8n workflows | ✅ | Four, in `n8n/workflows`: keep-awake health check, nightly refresh, weekly safety self-check, failure email. Need n8n running (Docker locally; optional in production); see `n8n/README.md` |
 | Server push notifications (reminders while the app is closed) | ❌ Designed only | |
@@ -153,7 +153,7 @@ Passwords are not in the repository. Each person sets their own in `.env` (secti
 | Privacy | Presidio plus Bangladesh-specific rules, in our own backend |
 | Engine | Pure Python, no network: verdicts, red flags, clinical scores, periods, Pattern Finder (Bayesian), flare risk, patient simulator |
 | Knowledge | YAML seed files in `data/seeds/`, reviewed by an LLM judge (`data/review/llm_judge/`) |
-| Database (designed, not live yet) | Supabase Postgres migrations with row-level security, tested in CI; Neo4j planned for the food graph. The prototype keeps sample accounts in memory |
+| Database | Supabase Postgres (live, `STORAGE=postgres`) through SQLAlchemy, row-level security on every table, migrations tested in CI; the food knowledge graph also in Neo4j AuraDB for AI tools. Local runs can use the in-memory store |
 | Hosting | Backend: FastAPI in Docker on Render (free). Web app: Vercel (Hobby). Live documentation: `/docs` |
 | CI | GitHub Actions: engine, pipelines, MCP, API, web, database tests; GitGuardian secret scan |
 
@@ -423,7 +423,7 @@ The guide makes this **mandatory** (§13.2): every member has a named role, decl
 | **Personal Gut Graph** | The picture of what one person's diary links to their worse days |
 | **Hero flow** | Photo or text → verdict → logged meal → updated patterns. The product's core; protect it above everything |
 | **Tier A / B / C** | Real and working / real but minimal / designed only (never shown as working) |
-| **Demo mode** | `DEMO_MODE=true`: the backend runs with three in-memory test accounts holding sample records |
+| **Demo mode** | `DEMO_MODE=true`: the backend runs with three test accounts holding sample records, kept in Postgres with `STORAGE=postgres` (the live app) or in memory (local runs) |
 | **MCP** | Model Context Protocol: lets other AI tools (Claude, a clinician's assistant) read our food graph, Rule Cards, results and, with consent, one patient's records |
 | **PII** | Personally identifying information (names, phone numbers, ID numbers) |
 

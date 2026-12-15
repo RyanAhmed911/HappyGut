@@ -10,6 +10,7 @@ For the finals on 26 Dec. Written 13 Dec. The demo itself is in [`demo-script-fi
 - Merge or close every open PR before the freeze, so `main` is what judges see.
 - After the last merge, check that Render and Vercel both deployed the latest commit (Render: **Events**; Vercel: **Deployments**, "Production").
 - Re-read the front door once: `README.md`, [`docs/criteria-map.md`](../criteria-map.md), [`claims.md`](claims.md). Every claim needs a file, a command and a number, and none may describe something switched off.
+- **Wake the free databases.** A free Supabase project pauses after a week without activity, and a free AuraDB instance pauses when idle. Open the Supabase dashboard and restore the project if it says paused (the live app keeps every record there). Open console.neo4j.io and resume the instance, then run `uv run --extra neo4j python -m happygut_pipelines.neo4j_sync --check` in `pipelines` (read-only).
 
 ## 25 Dec: full live test
 

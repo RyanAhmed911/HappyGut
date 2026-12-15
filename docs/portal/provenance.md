@@ -45,7 +45,7 @@
 - Team GPU (AMD Radeon RX 7700 XT, Ubuntu): finite offline jobs (Ollama + PyTorch on ROCm) that exchange files with the Windows machines through git; nothing live runs on it
 - n8n: four workflows in `n8n/workflows`, run with Docker
 - MCP servers: run locally (stdio) for Claude Code / Claude Desktop, or over Streamable HTTP with a bearer token
-- Database for real users: Supabase Postgres migrations written and tested in CI (not live in the prototype)
+- Database: Supabase Postgres, live since 15 Dec (every record, row-level security, migrations tested in CI); food knowledge graph in Neo4j AuraDB, 0 mismatches against the seeds
 - CI: GitHub Actions on every pull request (engine, backend, MCP servers, seeds, web app, database) plus a secret scan; Vercel preview per pull request
 
 ## Frameworks & libraries
