@@ -319,7 +319,7 @@ The backend's Docker image (`services/api/Dockerfile`) now installs the tracing 
 
 **Vercel** (web app): root directory `apps/web`; environment variable `VITE_API_URL=https://<your-service>.onrender.com` (Production and Preview; not marked sensitive, since it is public in the built app); and a `vercel.json` that rewrites every path to `/index.html`, so links like `/care` open directly (see `TEAM-HANDOVER.md` section 8).
 
-**Keeping the backend awake:** Render's free service sleeps after 15 minutes without traffic, and a sleeping service takes about a minute to wake (and forgets anything judges entered). Add a free uptime monitor (e.g. UptimeRobot, no card) that calls `https://<your-service>.onrender.com/v1/health` every 5 minutes.
+**Keeping the backend awake:** Render's free service sleeps after 15 minutes without traffic, and a sleeping service takes about a minute to wake (with `STORAGE=postgres`, as on the live app, judges' entries are kept; with in-memory storage they are lost). Add a free uptime monitor (e.g. UptimeRobot, no card) that calls `https://<your-service>.onrender.com/v1/health` every 5 minutes.
 
 **n8n in production (optional):** run n8n with Docker on your own PC as in Step 6, with `HAPPYGUT_API_URL` set to the Render URL and the same `JOBS_TOKEN` as on Render. A second always-on Render service would exceed the free hours.
 
@@ -350,6 +350,6 @@ The backend's Docker image (`services/api/Dockerfile`) now installs the tracing 
 | n8n: "Credential not found" | Open the HTTP node and select *HappyGut jobs token* (step 6.7) |
 | Reminders don't appear | Allow notifications for the site in the browser; the app must be open or installed; dose reminders only fire within an hour of the dose time |
 | Journal MCP: "sign-in has expired" | Get a new token (step 7); tokens last 12 hours and reset on restart without `SESSION_SECRET` |
-| Weight, medicines or diary changes disappear | Expected in demo mode: records live in memory and reset when the backend restarts. Settings → "Restore original records" resets one account |
+| Weight, medicines or diary changes disappear | Expected with in-memory storage: records reset when the backend restarts. Set `STORAGE=postgres` and `SUPABASE_DB_URL` to keep them (the live app does). Settings → "Restore original records" resets one account |
 
 Questions: ask the team leader. If something here is out of date, fix it in a pull request.

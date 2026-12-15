@@ -35,7 +35,7 @@ flowchart LR
     GPU -. files in git .-> BUILD
 ```
 
-What is **not** live: pgvector, a reranker, any local model in the live app. Built and tested, switched on separately: **Postgres storage** (AR25: every record in Supabase Postgres through SQLAlchemy; the live app keeps its in-memory store until the migrations are applied and `STORAGE=postgres` is set on Render) and the **food graph in Neo4j AuraDB** (AR26: loaded from the seeds with the same answers on 701 names, 109 dishes and 763 verdict paths; read by the foodgraph MCP server, not by the app).
+What is **not** live: pgvector, a reranker, any local model in the live app. Live since 15 Dec: **Postgres storage** (AR25: every record in Supabase Postgres through SQLAlchemy, with `STORAGE=postgres` on Render; local runs can still use the in-memory store). Also running: the **food graph in Neo4j AuraDB** (AR26: loaded from the seeds with the same answers on 701 names, 109 dishes and 763 verdict paths; read by the foodgraph MCP server, not by the app).
 
 ### 0.2 Where each piece of data goes
 

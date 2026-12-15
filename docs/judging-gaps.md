@@ -199,7 +199,7 @@ This is the fix from section 3. It matters for judges because it turned an over-
 
 **Check it:** `cd supabase/tests && npm ci`, then `cd services/api && uv run --extra pii pytest tests/test_pg_store.py`.
 
-**Limits.** The live app moves to Postgres only once the migrations are applied to Supabase and `STORAGE=postgres` is set on Render (steps in [`supabase/README.md`](../supabase/README.md)). The live app reads its in-memory copy of the food graph, not Neo4j, because that is faster. Real sign-up (Supabase Auth) is still planned.
+**Limits.** The live app has run on Postgres since 15 Dec (`STORAGE=postgres` on Render; steps in [`supabase/README.md`](../supabase/README.md)). A free Supabase project pauses after a week without activity, so someone opens it before Congress Day. The live app reads its in-memory copy of the food graph, not Neo4j, because that is faster. Real sign-up (Supabase Auth) is still planned.
 
 ---
 
@@ -211,5 +211,4 @@ This is the fix from section 3. It matters for judges because it turned an over-
 | **Human evaluation** | Answers are graded by LLM judges (agreement κ 0.48–0.51); the blind sheet for people is ready but has no grades | H2-5: clinicians grade `evals/human_review/sheet.csv`, then `human_review score` |
 | **FDE / real users** | No pilot with real patients yet | H2-6: a small pilot run like forward-deployed engineering |
 | **Live app on the new code** | Render and Vercel must be redeployed from `main`, with `GROQ_API_KEY` set on Render | People task, by 14 Dec |
-| **Live app on Postgres** | Postgres storage is built and tested but not switched on | Apply `supabase/migrations` to the Supabase project, set `STORAGE=postgres` on Render, run `live_check` |
 | **Cost per meal check in money** | `business-model.md` still uses an estimate | Recompute from `evals/TOKENS.md` once current paid prices are confirmed |

@@ -13,7 +13,7 @@
 | Groq | Free | No | Fallback explanation model (gpt-oss-120b) |
 | Langfuse Cloud | Hobby | No | Traces of meal checks (when keys are set) |
 | GitHub | Free | No | Repository, Actions CI, pull requests |
-| Supabase | Free | No | Migrations written and tested in CI; not live in the prototype |
+| Supabase | Free | No | Live since 15 Dec: every record in Postgres (`STORAGE=postgres`); migrations tested in CI |
 | Ollama and other open-source tools | Self-hosted | No | Offline jobs on the team GPU (Ubuntu); the live app never uses it |
 | YouTube, Facebook | Free | No | The same 180-second video on both |
 
@@ -67,7 +67,7 @@
 | AI extraction: meal photo / label → JSON | **A** |
 | AI extraction: LLM-drafted Rule Cards (25), reviewed by an LLM judge against retrieved quotes (not by clinicians) | **A** |
 | Food-table PDF parsing, admin bulk upload | **C** (untick) |
-| Postgres (Supabase migrations with row-level security, pg_trgm, pg_cron), tested in CI | B (not live) |
+| Postgres (Supabase, row-level security, pg_trgm, pg_cron): every record in the live app, tested in CI | A (live since 15 Dec) |
 | pgvector, Neo4j, Supabase Storage / Realtime / webhooks | **C** (untick) |
 | Delta, DuckDB, partitions in a lakehouse | **C** (untick) |
 | Recharts | **A** |
