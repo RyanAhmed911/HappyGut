@@ -14,9 +14,10 @@ On the morning of 13 Dec we were weakest in exactly those topics: no evaluation 
 | **Guardrails** | Never attacked on purpose; no prompt-injection test in Bangla | A red-team set of 32 attacks in English, Bangla and Bangla in English letters | First run stopped 30 of 32; both misses fixed; rerun stopped 32 of 32 |
 | **Token optimization** | Claimed "by design" but never measured; one claim was false | Token counting on every model call, a token report, local reading of typed dish names, and token caching | A typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; repeated requests reuse checked answers (numbers in [Token caching](#5-token-caching-new)) |
 | **LLM usage** | Routing existed but its cost was invisible to users | Tokens per step in "How this answer was made" | Every answer shows its tokens, and when an answer was reused |
-| **AI-DLC, vibe coding** | Evidence spread over many files; nothing showed how we steered the AI | `docs/aidlc.md` with a learning log | 22 real cases where the AI, or our own claims, were wrong, and what we changed |
+| **AI-DLC, vibe coding** | Evidence spread over many files; nothing showed how we steered the AI | `docs/aidlc.md` with a learning log | 24 real cases where the AI, or our own claims, were wrong, and what we changed |
 | **Docs** | 23-line README; no data-flow diagram; assistant and RAG flows not drawn | README as the front door, a criteria-to-evidence map, as-built diagrams | One page per question a judge might ask, each with file, command and number |
 | **Self-judgement** | Ticks dated 20 Nov; one over-claim ("Graph RAG") and many under-claims | Self-judgement v2 with a tick / don't-tick list | Every ✅ has a file and a command; Graph RAG is built and measured but not ticked as live, because it is kept off |
+| **A full app (data)** | Records lived in memory and were lost on every restart; Postgres held profiles and meal checks only; Neo4j planned but empty | Postgres for every record through an ORM (SQLAlchemy), and the food graph loaded into Neo4j with a parity check | Same behaviour as the in-memory store on real Postgres, records kept across a restart (13 tests in CI); Neo4j 0 mismatches against the seeds |
 
 The rest of this page explains each change: what it does, how to check it, and what it still doesn't do.
 
@@ -173,7 +174,7 @@ This is the fix from section 3. It matters for judges because it turned an over-
 - [`README.md`](../README.md): what HappyGut is, a system diagram, the AI used (with numbers), the evaluation gate, a repo map, the docs index, run commands and honest limits.
 - [`criteria-map.md`](criteria-map.md): every judging topic → file → command → number → limits.
 - [`02-architecture.md`](02-architecture.md) §0, "As built": four diagrams (the system, where each piece of data goes and what never leaves, Ask HappyGut, paper search). The older diagrams are marked as the October target.
-- [`aidlc.md`](aidlc.md): how we build with AI in AWS's AI-DLC terms (Inception, Construction, Operations), who decides what, and a learning log of 22 real cases where the AI or our claims were wrong.
+- [`aidlc.md`](aidlc.md): how we build with AI in AWS's AI-DLC terms (Inception, Construction, Operations), who decides what, and a learning log of 24 real cases where the AI or our claims were wrong.
 - The live docs at `/docs`: six technical sections in Bangla and English (LLM use with the live routing table, RAG, evaluation, guardrails, tokens, AI-DLC), and a feature list whose status is read from the running server, including whether the answer cache is on.
 - The AI page at `/about/ai`, which has a "Tested on purpose" section (red team, tokens, caching, the gate) in Bangla and English.
 
@@ -181,6 +182,24 @@ This is the fix from section 3. It matters for judges because it turned an over-
 
 - [`portal/ai-usage.md`](portal/ai-usage.md) v2 says exactly what to tick. Every ✅ has a file and a command. It does **not** tick graph RAG as used by the app (built and measured, kept off), a vector database, a reranker, Qwen, explicit context caching or a local model in the live app.
 - [`portal/video-script-v4.md`](portal/video-script-v4.md): 180 seconds. Each criterion word ("guardrails", "AI evaluation", "token optimization", "RAG", "AI-DLC") is said and captioned while the thing is on screen, because the AI judges read the transcript. It includes our own captions, since auto-captions mangle "RAG", "AI-DLC" and Bangla.
+
+## 9. Data: a real database for a full app
+
+**The gap.** An AI judge may ask whether HappyGut is a full app or a demo. The live app kept every record in memory, so anything a judge entered was gone when Render restarted. The Postgres migrations from October held profiles and meal checks only: the Postgres store answered "not supported" for 23 of its 32 methods, and "delete my data" worked in memory only.
+
+**What we built.**
+- **Postgres for every record** ([migration 0006](../supabase/migrations/20261215000001_personal_layer.sql)): diary days, foods waiting for the diary, stressful periods, flare decisions, weights, medicines, doses taken and appointments, each with row-level security, beside the existing profiles, meal checks, feedback and red flags.
+- **An ORM** ([`db.py`](../services/api/src/happygut_api/db.py), [`pg_store.py`](../services/api/src/happygut_api/pg_store.py)): SQLAlchemy 2 models over the same tables. The SQL migrations stay the source of truth; a test fails if a mapped column is missing or has another type.
+- **Test accounts that survive a restart**: with `STORAGE=postgres` they are seeded once and kept, and Settings → Restore original records still resets one account.
+- **Neo4j** ([`evals/NEO4J.md`](../evals/NEO4J.md)): the food knowledge graph is loaded into Neo4j AuraDB for AI tools (the foodgraph MCP server), and a parity check shows it gives the same answers as the reviewed seeds.
+
+**Measured.**
+- The same contract tests pass on the in-memory store and on Postgres, and the whole app keeps a new weigh-in across a restart, restores an account and deletes a person's data: 13 tests against real Postgres (PGlite, Postgres in WebAssembly, with every migration applied), in CI.
+- Neo4j: 0 mismatches on 701 dish names, 109 dishes and 763 dish × profile verdict paths. The first run found 569 mismatches from two real bugs, both fixed.
+
+**Check it:** `cd supabase/tests && npm ci`, then `cd services/api && uv run --extra pii pytest tests/test_pg_store.py`.
+
+**Limits.** The live app moves to Postgres only once the migrations are applied to Supabase and `STORAGE=postgres` is set on Render (steps in [`supabase/README.md`](../supabase/README.md)). The live app reads its in-memory copy of the food graph, not Neo4j, because that is faster. Real sign-up (Supabase Auth) is still planned.
 
 ---
 
@@ -192,4 +211,5 @@ This is the fix from section 3. It matters for judges because it turned an over-
 | **Human evaluation** | Answers are graded by LLM judges (agreement κ 0.48–0.51); the blind sheet for people is ready but has no grades | H2-5: clinicians grade `evals/human_review/sheet.csv`, then `human_review score` |
 | **FDE / real users** | No pilot with real patients yet | H2-6: a small pilot run like forward-deployed engineering |
 | **Live app on the new code** | Render and Vercel must be redeployed from `main`, with `GROQ_API_KEY` set on Render | People task, by 14 Dec |
+| **Live app on Postgres** | Postgres storage is built and tested but not switched on | Apply `supabase/migrations` to the Supabase project, set `STORAGE=postgres` on Render, run `live_check` |
 | **Cost per meal check in money** | `business-model.md` still uses an estimate | Recompute from `evals/TOKENS.md` once current paid prices are confirmed |

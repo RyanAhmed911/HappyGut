@@ -87,7 +87,7 @@ Each prompt file declares the output schema its answer must match
 Storage text box:
 ```
 Knowledge: 109 dishes and 25 Rule Cards as reviewed YAML files in git, loaded into an in-memory knowledge graph at start-up
-Prototype demo: the three sample accounts' records are kept in memory and can be reset (Restore original records)
+Prototype demo: the three sample accounts' records are kept in memory, or in Supabase Postgres with STORAGE=postgres (row-level security on every table, kept across restarts); either way one account can be reset (Restore original records)
 Supabase Postgres prepared for real users: schema, row-level security, Bangla fuzzy search (pg_trgm), consent and audit tables, monthly partitions and scheduled clean-up (pg_cron); written as migrations and tested in CI, not yet live
 Evaluation results (JSON + Markdown) and the LightGBM model file with its model card versioned in git
 No photos and no real patient data stored

@@ -14,7 +14,7 @@ Every feature in the app and behind it, in the order of the app's menu. For each
 | `rafi@happygut.test` | Ulcerative colitis, in a flare | Stricter verdicts, flare view, weight-loss warning |
 | `ayesha@happygut.test` | Crohn's with a stricture, no diary yet | The first day, the stricture rule |
 
-All three hold simulated data. Restarting the backend resets them; **Settings → Restore original records** resets one.
+All three hold simulated data. **Settings → Restore original records** resets one. With the default in-memory storage a backend restart resets all three; with `STORAGE=postgres` they live in Supabase Postgres and keep what was entered across restarts (AR25).
 
 ---
 

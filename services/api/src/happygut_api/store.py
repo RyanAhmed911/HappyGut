@@ -1,13 +1,11 @@
-"""Patient profiles, meal checks, feedback and red-flag events.
+"""Where the app keeps a person's records: the ``Store`` protocol, the in-memory ``MemoryStore`` (tests, local demos)
+and ``PostgresStore`` (``pg_store.py``: Supabase Postgres through SQLAlchemy, decision AR25).
 
-``PostgresStore`` talks to Supabase Postgres through the session pooler as the backend
-(service) user: the ``core`` and ``events`` schemas are not exposed through the Data API.
-Every query is scoped by patient ID, which comes from the verified JWT.
+Every method is scoped by a patient id that comes from the verified sign-in, never from the request.
 """
 
 from __future__ import annotations
 
-import json
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -95,6 +93,7 @@ class Store(Protocol):
                              diagnosis: Diagnosis | None = None, phenotypes: frozenset[str] | None = None) -> Patient | None: ...
     async def list_meal_checks(self, patient_id: str, limit: int = 30) -> list[MealCheckRecord]: ...
     async def save_diary(self, patient_id: str, entry: DiaryEntry) -> None: ...
+    async def save_diaries(self, patient_id: str, entries: list[DiaryEntry]) -> None: ...  # many days at once
     async def get_diary(self, patient_id: str, day: date) -> DiaryEntry | None: ...
     async def list_diary(self, patient_id: str) -> list[DiaryEntry]: ...
     async def pending_foods(self, patient_id: str, day: date) -> list[DiaryFood]: ...
@@ -108,6 +107,7 @@ class Store(Protocol):
     async def data_version(self, patient_id: str) -> int: ...
     async def list_weights(self, patient_id: str) -> list[tuple[date, float]]: ...
     async def save_weight(self, patient_id: str, day: date, kg: float) -> None: ...
+    async def save_weights(self, patient_id: str, weigh_ins: list[tuple[date, float]]) -> None: ...  # many at once
     async def delete_weight(self, patient_id: str, day: date) -> bool: ...
     async def list_medications(self, patient_id: str) -> list[MedicationOut]: ...
     async def save_medication(self, patient_id: str, med: MedicationOut) -> None: ...
@@ -117,10 +117,17 @@ class Store(Protocol):
     async def list_appointments(self, patient_id: str) -> list[AppointmentOut]: ...
     async def add_appointment(self, patient_id: str, appointment: AppointmentOut) -> None: ...
     async def delete_appointment(self, patient_id: str, appointment_id: str) -> bool: ...
+    # Accounts and housekeeping
+    async def add_patient(self, user_id: str, patient: Patient) -> None: ...
+    async def reset_patient(self, patient_id: str, keep_account: bool = True) -> None: ...
+    async def retime_meal_check(self, meal_check_id: str, created_at: datetime, input_type: str) -> None: ...
+    async def usage(self) -> dict[str, int] | None: ...
 
 
 class MemoryStore:
-    """For tests and local demos."""
+    """For tests and local demos. Everything is lost when the process stops (``persistent`` is False)."""
+
+    persistent = False
 
     def __init__(self):
         self.patients: dict[str, Patient] = {}  # by user id
@@ -152,6 +159,26 @@ class MemoryStore:
         self.feedback = [f for f in self.feedback if f[0] != patient_id]
         self.red_flags = [f for f in self.red_flags if f[0] != patient_id]
         self._bump(patient_id)  # never reuse a version number: caches keyed on it must miss
+
+    async def add_patient(self, user_id: str, patient: Patient) -> None:
+        self.patients[user_id] = patient
+        self._bump(patient.id)
+
+    async def reset_patient(self, patient_id: str, keep_account: bool = True) -> None:
+        """Delete one patient's records; with keep_account the profile stays so they can sign in again."""
+        users = [(u, p) for u, p in self.patients.items() if p.id == patient_id]
+        self.clear_patient(patient_id)
+        if keep_account:
+            self.patients.update(users)
+
+    async def retime_meal_check(self, meal_check_id: str, created_at: datetime, input_type: str) -> None:
+        record = self.meal_checks[meal_check_id]
+        record.created_at, record.input_type = created_at, input_type
+
+    async def usage(self) -> dict[str, int] | None:
+        from .docs import usage
+
+        return usage(self)
 
     async def patient_for_user(self, user_id: str) -> Patient | None:
         return self.patients.get(user_id)
@@ -199,6 +226,11 @@ class MemoryStore:
         self.diary.setdefault(patient_id, {})[entry.day] = entry
         self._bump(patient_id)
 
+    async def save_diaries(self, patient_id: str, entries: list[DiaryEntry]) -> None:
+        for entry in entries:
+            self.diary.setdefault(patient_id, {})[entry.day] = entry
+        self._bump(patient_id)
+
     async def get_diary(self, patient_id: str, day: date) -> DiaryEntry | None:
         return self.diary.get(patient_id, {}).get(day)
 
@@ -244,6 +276,10 @@ class MemoryStore:
     async def save_weight(self, patient_id: str, day: date, kg: float) -> None:
         self.weights.setdefault(patient_id, {})[day] = kg  # one weigh-in per day; a second one replaces it
 
+    async def save_weights(self, patient_id: str, weigh_ins: list[tuple[date, float]]) -> None:
+        for day, kg in weigh_ins:
+            await self.save_weight(patient_id, day, kg)
+
     async def delete_weight(self, patient_id: str, day: date) -> bool:
         return self.weights.get(patient_id, {}).pop(day, None) is not None
 
@@ -279,170 +315,5 @@ class MemoryStore:
         return len(kept) != len(items)
 
 
-class PostgresStore:
-    def __init__(self, dsn: str):
-        self.dsn = dsn
-
-    async def _conn(self):
-        import psycopg
-
-        # prepare_threshold=None: the Supabase pooler doesn't support prepared statements in transaction mode.
-        return await psycopg.AsyncConnection.connect(self.dsn, autocommit=True, prepare_threshold=None)
-
-    async def patient_for_user(self, user_id: str) -> Patient | None:
-        async with await self._conn() as conn:
-            cur = await conn.execute(
-                "select id, diagnosis, state, phenotypes, language, is_synthetic from core.patients where user_id = %s",
-                (user_id,),
-            )
-            row = await cur.fetchone()
-        if row is None:
-            return None
-        return Patient(str(row[0]), Diagnosis(row[1]), DiseaseState(row[2]), frozenset(row[3] or ()), row[4], bool(row[5]))
-
-    async def personal_evidence(self, patient_id: str) -> dict[Component, PersonalEvidence]:
-        # The Personal Gut Graph is built in spec 003; until then there is no learned evidence.
-        return {}
-
-    async def save_meal_check(self, r: MealCheckRecord) -> None:
-        async with await self._conn() as conn:
-            await conn.execute(
-                """insert into events.meal_checks
-                   (id, patient_id, created_at, input_type, input_text, dishes, verdict, risk, confidence,
-                    evidence_ids, explanation, engine_version, model_versions, prompt_versions, is_synthetic)
-                   values (%s, %s, %s, %s, %s, %s::jsonb, %s, %s, %s, %s, %s::jsonb, %s, %s::jsonb, %s::jsonb, %s)""",
-                (r.id, r.patient_id, r.created_at, r.input_type, r.input_text, json.dumps(r.dishes, ensure_ascii=False),
-                 r.verdict, r.risk, r.confidence, r.evidence_ids, json.dumps(r.explanation, ensure_ascii=False),
-                 r.engine_version, json.dumps(r.model_versions), json.dumps(r.prompt_versions), r.is_synthetic),
-            )
-
-    async def get_meal_check(self, patient_id: str, meal_check_id: str) -> MealCheckRecord | None:
-        async with await self._conn() as conn:
-            cur = await conn.execute(
-                """select id, created_at, input_type, input_text, dishes, verdict, risk, confidence, evidence_ids,
-                          explanation, engine_version, model_versions, prompt_versions, is_synthetic
-                   from events.meal_checks where id = %s and patient_id = %s""",
-                (meal_check_id, patient_id),
-            )
-            row = await cur.fetchone()
-        if row is None:
-            return None
-        return MealCheckRecord(
-            patient_id=patient_id, input_type=row[2], input_text=row[3], dishes=row[4], verdict=row[5],
-            risk=float(row[6] or 0), confidence=float(row[7] or 0), evidence_ids=list(row[8]), explanation=row[9] or {},
-            engine_version=row[10], model_versions=row[11], prompt_versions=row[12], is_synthetic=row[13],
-            id=str(row[0]), created_at=row[1],
-        )
-
-    async def save_feedback(self, patient_id: str, meal_check_id: str, answer: str) -> bool:
-        async with await self._conn() as conn:
-            cur = await conn.execute(
-                """insert into events.verdict_feedback (meal_check_id, meal_check_created_at, patient_id, answer)
-                   select id, created_at, patient_id, %s from events.meal_checks where id = %s and patient_id = %s""",
-                (answer, meal_check_id, patient_id),
-            )
-            return cur.rowcount == 1
-
-    async def save_red_flag(self, patient_id: str, categories: list[str]) -> None:
-        async with await self._conn() as conn:
-            await conn.execute(
-                "insert into events.red_flag_events (patient_id, categories) values (%s, %s)", (patient_id, categories)
-            )
-
-    # Spec 003 storage (diary, stressful periods, period decisions) needs a migration that isn't
-    # written yet. Until then these features run on the in-memory store (demo mode).
-    async def update_patient(self, patient_id: str, language: str | None, reminder_time: str | None,
-                             diagnosis: Diagnosis | None = None, phenotypes: frozenset[str] | None = None) -> Patient | None:
-        async with await self._conn() as conn:
-            if language:
-                await conn.execute("update core.patients set language = %s where id = %s", (language, patient_id))
-            if diagnosis:
-                await conn.execute("update core.patients set diagnosis = %s where id = %s", (diagnosis.value, patient_id))
-            if phenotypes is not None:
-                await conn.execute("update core.patients set phenotypes = %s where id = %s", (sorted(phenotypes), patient_id))
-            cur = await conn.execute(
-                "select id, diagnosis, state, phenotypes, language, is_synthetic from core.patients where id = %s", (patient_id,))
-            row = await cur.fetchone()
-        if row is None:
-            return None
-        return Patient(str(row[0]), Diagnosis(row[1]), DiseaseState(row[2]), frozenset(row[3] or ()), row[4], bool(row[5]),
-                       reminder_time=reminder_time or "22:30")
-
-    async def list_meal_checks(self, patient_id: str, limit: int = 30) -> list[MealCheckRecord]:
-        async with await self._conn() as conn:
-            cur = await conn.execute(
-                "select id from events.meal_checks where patient_id = %s order by created_at desc limit %s", (patient_id, limit))
-            ids = [str(r[0]) for r in await cur.fetchall()]
-        return [r for r in [await self.get_meal_check(patient_id, i) for i in ids] if r is not None]
-
-    async def save_diary(self, patient_id: str, entry: DiaryEntry) -> None:
-        raise NotSupported("diary")
-
-    async def get_diary(self, patient_id: str, day: date) -> DiaryEntry | None:
-        raise NotSupported("diary")
-
-    async def list_diary(self, patient_id: str) -> list[DiaryEntry]:
-        raise NotSupported("diary")
-
-    async def pending_foods(self, patient_id: str, day: date) -> list[DiaryFood]:
-        raise NotSupported("diary")
-
-    async def add_pending_foods(self, patient_id: str, day: date, foods: list[DiaryFood]) -> None:
-        raise NotSupported("diary")
-
-    async def clear_pending_foods(self, patient_id: str, day: date) -> None:
-        raise NotSupported("diary")
-
-    async def list_stress_periods(self, patient_id: str) -> list[StressPeriodOut]:
-        raise NotSupported("stress_periods")
-
-    async def add_stress_period(self, patient_id: str, period: StressPeriodOut) -> None:
-        raise NotSupported("stress_periods")
-
-    async def delete_stress_period(self, patient_id: str, period_id: str) -> bool:
-        raise NotSupported("stress_periods")
-
-    async def period_decisions(self, patient_id: str) -> PeriodDecisions:
-        raise NotSupported("periods")
-
-    async def save_period_decisions(self, patient_id: str, decisions: PeriodDecisions) -> None:
-        raise NotSupported("periods")
-
-    async def data_version(self, patient_id: str) -> int:
-        return 0
-
-    async def all_patients(self) -> list[Patient]:
-        raise NotSupported("jobs")
-
-    async def list_weights(self, patient_id: str) -> list[tuple[date, float]]:
-        raise NotSupported("weights")
-
-    async def save_weight(self, patient_id: str, day: date, kg: float) -> None:
-        raise NotSupported("weights")
-
-    async def delete_weight(self, patient_id: str, day: date) -> bool:
-        raise NotSupported("weights")
-
-    async def list_medications(self, patient_id: str) -> list[MedicationOut]:
-        raise NotSupported("medications")
-
-    async def save_medication(self, patient_id: str, med: MedicationOut) -> None:
-        raise NotSupported("medications")
-
-    async def delete_medication(self, patient_id: str, medication_id: str) -> bool:
-        raise NotSupported("medications")
-
-    async def doses_taken(self, patient_id: str, day: date) -> set[tuple[str, str]]:
-        raise NotSupported("medications")
-
-    async def set_dose(self, patient_id: str, day: date, medication_id: str, time: str, taken: bool) -> None:
-        raise NotSupported("medications")
-
-    async def list_appointments(self, patient_id: str) -> list[AppointmentOut]:
-        raise NotSupported("appointments")
-
-    async def add_appointment(self, patient_id: str, appointment: AppointmentOut) -> None:
-        raise NotSupported("appointments")
-
-    async def delete_appointment(self, patient_id: str, appointment_id: str) -> bool:
-        raise NotSupported("appointments")
+# Postgres storage lives in its own module (SQLAlchemy models in db.py); re-exported here for existing imports.
+from .pg_store import PostgresStore  # noqa: E402, F401

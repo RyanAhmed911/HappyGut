@@ -37,7 +37,8 @@ test('all migrations apply and create the expected tables', async () => {
       and table_name not like '%\\_20%' and table_name not like '%\\_default'`)
   const tables = rows.map((r) => r.t)
   for (const t of ['knowledge.dishes', 'knowledge.dish_names', 'knowledge.rule_cards', 'knowledge.chunks',
-    'knowledge.sources', 'core.patients', 'core.medications', 'events.verdict_feedback',
+    'knowledge.sources', 'core.patients', 'core.medicines', 'core.diary_days', 'core.pending_foods',
+    'core.stress_periods', 'core.period_decisions', 'core.weights', 'core.doses_taken', 'core.appointments', 'events.verdict_feedback',
     'events.red_flag_events', 'audit.consents', 'audit.access_log', 'audit.model_runs', 'cache.llm_cache']) {
     assert.ok(tables.includes(t), `missing ${t}`)
   }
@@ -144,4 +145,33 @@ test('hybrid_search fuses vector and keyword ranks with RRF', async () => {
 
 test('hybrid_search is backend-only', async () => {
   await assert.rejects(asUser(db, ALICE, () => db.query('select * from knowledge.hybrid_search($1, $2)', [vec(1), 'x'])))
+})
+
+test("a patient can't read another patient's diary, weights or medicines", async () => {
+  await db.exec(`
+    insert into core.diary_days (patient_id, day, entry, completed_at) values
+      ('aaaaaaaa-0000-0000-0000-000000000001', '2026-12-01', '{"pain": 1}', now()),
+      ('bbbbbbbb-0000-0000-0000-000000000002', '2026-12-01', '{"pain": 3}', now());
+    insert into core.weights (patient_id, day, kg) values ('bbbbbbbb-0000-0000-0000-000000000002', '2026-12-01', 61.5);
+    insert into core.medicines (patient_id, id, position, name, times, start_day) values
+      ('bbbbbbbb-0000-0000-0000-000000000002', 'm1', 0, 'Mesalazine', '{08:00}', '2026-11-01');`)
+  const seen = await asUser(db, ALICE, async () => ({
+    diary: (await db.query('select entry from core.diary_days')).rows,
+    weights: (await db.query('select kg from core.weights')).rows,
+    medicines: (await db.query('select name from core.medicines')).rows,
+  }))
+  assert.deepEqual(seen, { diary: [{ entry: { pain: 1 } }], weights: [], medicines: [] })
+})
+
+test('a test account needs an account key when it has no Supabase user, and dose rows follow their medicine', async () => {
+  await db.exec(`insert into core.patients (id, account_key, public_id, diagnosis, is_synthetic)
+    values ('cccccccc-0000-0000-0000-000000000003', 'account-nusrat', 'patient-nusrat', 'CD', true)`)
+  await assert.rejects(db.exec(`insert into core.patients (diagnosis) values ('CD')`), /patients_have_a_login/)
+  await db.exec(`
+    insert into core.medicines (patient_id, id, position, name, times, start_day)
+      values ('cccccccc-0000-0000-0000-000000000003', 'm1', 0, 'Azathioprine', '{20:00}', '2026-11-01');
+    insert into core.doses_taken values ('cccccccc-0000-0000-0000-000000000003', '2026-12-01', 'm1', '20:00');
+    delete from core.medicines where patient_id = 'cccccccc-0000-0000-0000-000000000003';`)
+  const { rows } = await db.query(`select count(*)::int as n from core.doses_taken where patient_id = 'cccccccc-0000-0000-0000-000000000003'`)
+  assert.equal(rows[0].n, 0)
 })
