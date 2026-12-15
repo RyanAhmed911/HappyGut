@@ -307,7 +307,7 @@ export const SECTIONS: DocSection[] = [
       "Ask HappyGut: a planner model picks one of 6 read-only tools (day, patterns, food, papers, overview, food test), a writer words the answer from the tool's facts, and a check sends a weak answer to a stronger model or a template.",
       "Paper search: 842 passages from 30 CC BY papers, searched locally with BM25 + embeddings (contextual hybrid RAG).",
       "Knowledge: 109 dishes and 25 Rule Cards as reviewed YAML files, loaded into an in-memory graph.",
-      "Storage: the prototype keeps the sample accounts in memory; Supabase Postgres migrations (row-level security, consent, audit) are written and tested for real users.",
+      "Storage: every record (profile, meal checks, diary, periods, weight, medicines, doses, appointments) can live in Supabase Postgres through SQLAlchemy, with row-level security on each table and the same behaviour as the in-memory store, tested in CI; the live app switches to it with one setting. The food knowledge graph is also in Neo4j for AI tools, with the same answers as the seeds.",
       "Around it: n8n for scheduled jobs, Langfuse for traces, and four read-only MCP servers for AI clients.",
     ],
     [
@@ -316,7 +316,7 @@ export const SECTIONS: DocSection[] = [
       "Ask HappyGut: একটি পরিকল্পক মডেল ৬টি শুধু-পড়ার টুলের একটি বাছাই করে (দিন, প্যাটার্ন, খাবার, গবেষণাপত্র, সারসংক্ষেপ, খাবার-পরীক্ষা), একটি লেখক মডেল টুলের তথ্য থেকে উত্তর লেখে, আর একটি যাচাই দুর্বল উত্তর শক্তিশালী মডেল বা নির্দিষ্ট ছকে পাঠায়।",
       "গবেষণাপত্র খোঁজা: ৩০টি CC BY গবেষণাপত্রের ৮৪২টি অংশ, এই সার্ভারেই BM25 + এমবেডিং দিয়ে খোঁজা (কনটেক্সচুয়াল হাইব্রিড RAG)।",
       "জ্ঞানভান্ডার: যাচাই করা YAML ফাইলে ১০৯টি খাবার ও ২৫টি নিয়ম-কার্ড, মেমরিতে একটি গ্রাফে লোড হয়।",
-      "সংরক্ষণ: প্রোটোটাইপ নমুনা অ্যাকাউন্টগুলো মেমরিতে রাখে; আসল ব্যবহারকারীদের জন্য Supabase Postgres-এর মাইগ্রেশন (রো-লেভেল সিকিউরিটি, সম্মতি, অডিট) লেখা ও পরীক্ষা করা আছে।",
+      "সংরক্ষণ: প্রতিটি রেকর্ড (প্রোফাইল, খাবার যাচাই, ডায়েরি, পর্ব, ওজন, ওষুধ, ডোজ, অ্যাপয়েন্টমেন্ট) SQLAlchemy দিয়ে Supabase Postgres-এ রাখা যায়, প্রতিটি টেবিলে রো-লেভেল সিকিউরিটিসহ, মেমরির স্টোরের মতোই আচরণ, CI-তে পরীক্ষিত; একটি সেটিং বদলালেই লাইভ অ্যাপ এতে চলে। খাবারের জ্ঞান-গ্রাফ এআই টুলের জন্য Neo4j-এও আছে, বীজ ফাইলের মতোই উত্তর দেয়।",
       "চারপাশে: নির্ধারিত কাজের জন্য n8n, ট্রেসের জন্য Langfuse, আর এআই ক্লায়েন্টদের জন্য চারটি শুধু-পড়ার MCP সার্ভার।",
     ],
   ),
@@ -340,14 +340,14 @@ export const SECTIONS: DocSection[] = [
       "Frontend: React 19, Vite, Tailwind CSS, TanStack Query, Zod, react-i18next, Recharts, installable PWA.",
       "Backend: Python 3.11, FastAPI, Pydantic v2, LangGraph, Pydantic-AI, Server-Sent Events.",
       "AI: Gemini Flash-Lite / Flash and gemini-embedding-001 (Google AI Studio free tier), gpt-oss-20b / 120b and Llama Prompt Guard 2 on Groq, a model router with fallbacks and escalation, BM25 + embedding retrieval, LightGBM with SHAP, Microsoft Presidio + spaCy.",
-      "Data: YAML knowledge seeds, in-memory graph; Supabase Postgres with pg_trgm and pg_cron prepared; offline Ollama jobs (Gemma 3 12B) and BGE-M3 embeddings.",
+      "Data: YAML knowledge seeds, in-memory graph (also loaded into Neo4j AuraDB for the MCP server); Supabase Postgres through SQLAlchemy 2 for every record; offline Ollama jobs (Gemma 3 12B) and BGE-M3 embeddings.",
       "Infra and tools: Vercel, Render, n8n, Langfuse, MCP Python SDK, GitHub Actions, Playwright, Claude Code.",
     ],
     [
       "ফ্রন্টএন্ড: React 19, Vite, Tailwind CSS, TanStack Query, Zod, react-i18next, Recharts, ইনস্টলযোগ্য PWA।",
       "ব্যাকএন্ড: Python 3.11, FastAPI, Pydantic v2, LangGraph, Pydantic-AI, Server-Sent Events।",
       "এআই: Gemini Flash-Lite / Flash ও gemini-embedding-001 (Google AI Studio-র বিনামূল্যের স্তর), Groq-এ gpt-oss-20b / 120b ও Llama Prompt Guard 2, বিকল্প ও উন্নীতকরণসহ মডেল রাউটার, BM25 + এমবেডিং খোঁজ, SHAP-সহ LightGBM, Microsoft Presidio + spaCy।",
-      "তথ্য: YAML জ্ঞানভান্ডার, মেমরিতে গ্রাফ; pg_trgm ও pg_cron-সহ Supabase Postgres প্রস্তুত; অফলাইন Ollama কাজ (Gemma 3 12B) ও BGE-M3 এমবেডিং।",
+      "তথ্য: YAML জ্ঞানভান্ডার, মেমরিতে গ্রাফ (MCP সার্ভারের জন্য Neo4j AuraDB-তেও লোড করা); প্রতিটি রেকর্ডের জন্য SQLAlchemy 2 দিয়ে Supabase Postgres; অফলাইন Ollama কাজ (Gemma 3 12B) ও BGE-M3 এমবেডিং।",
       "ইনফ্রা ও টুল: Vercel, Render, n8n, Langfuse, MCP Python SDK, GitHub Actions, Playwright, Claude Code।",
     ],
   ),
@@ -559,14 +559,14 @@ export const SECTIONS: DocSection[] = [
       "Inception: strategy, data and architecture drafted with the coding agent; decisions logged; versioned build prompts in prompts/build/.",
       "Construction: Spec-Kit specs before code (specs/001–003); rules every coding agent follows (AGENTS.md, CLAUDE.md, a constitution); project skills for repeatable jobs; Claude Code wrote most of the code, tests and evaluations.",
       "Operations: one pull request per step, merged only when CI and the evaluation gate pass; Render and Vercel; n8n jobs; route health at /v1/health.",
-      "Learning log: 22 real cases where the AI or our own claims were wrong, how we caught each and what changed, e.g. Flash-Lite passed our source check 1 of 12 times, so explanations moved to gpt-oss-20b.",
+      "Learning log: 24 real cases where the AI or our own claims were wrong, how we caught each and what changed, e.g. Flash-Lite passed our source check 1 of 12 times, so explanations moved to gpt-oss-20b.",
       "Humans decide: every claim needs a file, a command and a number (docs/criteria-map.md); the team reviews and merges every change.",
     ],
     [
       "শুরু: কোডিং এজেন্টের সঙ্গে কৌশল, তথ্য ও কাঠামোর খসড়া; সিদ্ধান্ত লিখে রাখা; prompts/build/-এ সংস্করণসহ তৈরির প্রম্পট।",
       "নির্মাণ: কোডের আগে Spec-Kit স্পেক (specs/001–003); প্রতিটি কোডিং এজেন্টের মানার নিয়ম (AGENTS.md, CLAUDE.md, একটি সংবিধান); বারবার করার কাজের জন্য প্রকল্পের স্কিল; বেশির ভাগ কোড, পরীক্ষা ও মূল্যায়ন লিখেছে Claude Code।",
       "পরিচালনা: প্রতি ধাপে একটি পুল রিকোয়েস্ট, CI আর মূল্যায়ন-গেট পাস করলে তবেই যুক্ত; Render ও Vercel; n8n-এর কাজ; /v1/health-এ রুটের অবস্থা।",
-      "শেখার খাতা: ২২টি আসল ঘটনা যেখানে এআই বা আমাদের নিজেদের দাবি ভুল ছিল, কীভাবে ধরা পড়ল আর কী বদলাল; যেমন Flash-Lite আমাদের সূত্র-যাচাইয়ে ১২ বারে ১ বার পাস করেছিল, তাই ব্যাখ্যা gpt-oss-20b-তে সরানো হয়।",
+      "শেখার খাতা: ২৪টি আসল ঘটনা যেখানে এআই বা আমাদের নিজেদের দাবি ভুল ছিল, কীভাবে ধরা পড়ল আর কী বদলাল; যেমন Flash-Lite আমাদের সূত্র-যাচাইয়ে ১২ বারে ১ বার পাস করেছিল, তাই ব্যাখ্যা gpt-oss-20b-তে সরানো হয়।",
       "সিদ্ধান্ত মানুষের: প্রতিটি দাবির জন্য একটি ফাইল, একটি কমান্ড আর একটি সংখ্যা লাগে (docs/criteria-map.md); দল প্রতিটি পরিবর্তন দেখে তবেই যুক্ত করে।",
     ],
   ),
@@ -655,6 +655,13 @@ export const SECTIONS: DocSection[] = [
 ];
 
 export const CHANGELOG: { date: string; text: T }[] = [
+  {
+    date: "2026-12-15",
+    text: {
+      en: "Postgres storage for every record through SQLAlchemy (row-level security, records kept across restarts, tested on real Postgres in CI); food knowledge graph loaded into Neo4j and proved equal to the seeds; security limits and web security headers",
+      bn: "SQLAlchemy দিয়ে প্রতিটি রেকর্ডের জন্য Postgres সংরক্ষণ (রো-লেভেল সিকিউরিটি, রিস্টার্টের পরেও রেকর্ড থাকে, CI-তে আসল Postgres-এ পরীক্ষিত); খাবারের জ্ঞান-গ্রাফ Neo4j-এ লোড ও বীজ ফাইলের সমান প্রমাণিত; নিরাপত্তা-সীমা ও ওয়েব নিরাপত্তা হেডার",
+    },
+  },
   {
     date: "2026-12-13",
     text: {
@@ -747,7 +754,8 @@ export const FEATURE_LABELS: Record<string, T> = {
   scheduled_jobs: { en: "Scheduled jobs (n8n)", bn: "নির্ধারিত কাজ (n8n)" },
   mcp_servers: { en: "Four read-only MCP servers", bn: "চারটি শুধু-পড়ার MCP সার্ভার" },
   real_signup: { en: "Real sign-up and storage (Supabase)", bn: "আসল সাইন-আপ ও সংরক্ষণ (Supabase)" },
-  neo4j_pgvector: { en: "Knowledge in Neo4j and pgvector", bn: "Neo4j ও pgvector-এ জ্ঞানভান্ডার" },
+  postgres_store: { en: "Records kept in Postgres (Supabase), across restarts", bn: "রেকর্ড Postgres-এ (Supabase), রিস্টার্টের পরেও থাকে" },
+  neo4j_graph: { en: "Food knowledge graph in Neo4j (for AI tools via MCP; same answers as the seeds)", bn: "Neo4j-এ খাবারের জ্ঞান-গ্রাফ (MCP দিয়ে এআই টুলের জন্য; বীজ ফাইলের মতোই উত্তর)" },
   clinic_pilot: { en: "Dhaka clinic pilot", bn: "ঢাকার ক্লিনিকে পাইলট" },
   research_aggregates: { en: "Research aggregates (consented)", bn: "গবেষণার সামষ্টিক তথ্য (সম্মতিসহ)" },
   model_router: { en: "Model router (per-task models, fallbacks, escalation)", bn: "মডেল রাউটার (কাজভিত্তিক মডেল, বিকল্প, উন্নীতকরণ)" },

@@ -246,7 +246,8 @@ def usage(store: Any) -> dict[str, int] | None:
 
 
 def features(models: dict[str, bool], tracing_on: bool, jobs_on: bool, flare_model: bool, *, routed: bool = False,
-             passages: bool = False, assistant_models: bool = False, screen: bool = False, cache: bool = False) -> list[dict[str, str]]:
+             passages: bool = False, assistant_models: bool = False, screen: bool = False, cache: bool = False,
+             postgres: bool = False) -> list[dict[str, str]]:
     """Feature matrix with a status computed from the running system, not typed by hand.
 
     "built" = in the repository and run by CI or offline, not served by this server; "planned" = not built yet."""
@@ -263,7 +264,8 @@ def features(models: dict[str, bool], tracing_on: bool, jobs_on: bool, flare_mod
         ("prompt_guard", live if screen else off), ("export_delete", live), ("ai_transparency", live),
         ("eval_gate", "built"), ("prompt_gate", "built"), ("red_team", "built"), ("mcp_servers", "built"),
         ("graph_guided_rag", "built"), ("response_cache", live if cache else off), ("human_review", "planned"),
-        ("real_signup", "planned"), ("neo4j_pgvector", "planned"), ("clinic_pilot", "planned"), ("research_aggregates", "planned"),
+        ("postgres_store", live if postgres else "built"), ("neo4j_graph", "built"),
+        ("real_signup", "planned"), ("clinic_pilot", "planned"), ("research_aggregates", "planned"),
     ]
     return [{"id": key, "status": status} for key, status in rows]
 

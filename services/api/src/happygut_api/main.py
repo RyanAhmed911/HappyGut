@@ -125,11 +125,20 @@ class AskIn(BaseModel):
     lang: Literal["bn", "en"] | None = None
 
 
+def make_store(settings: Settings) -> Store:
+    """Memory or Postgres, per settings.storage (AR25)."""
+    if settings.storage == "postgres" or (settings.storage == "auto" and settings.supabase_db_url and not settings.demo_mode):
+        if not settings.supabase_db_url:
+            raise RuntimeError("STORAGE=postgres needs SUPABASE_DB_URL (apply supabase/migrations first)")
+        return PostgresStore(settings.supabase_db_url)
+    return MemoryStore()
+
+
 def build_services(settings: Settings) -> Services:
     knowledge = MemoryKnowledge.from_seeds(settings.seeds_dir, include_drafts=settings.include_draft_seeds)
     demo = DemoVerifier(settings.session_secret) if settings.demo_mode else None
     accounts = TestAccounts({p.key: getattr(settings, f"test_password_{p.key}", "") for p in PERSONAS}) if settings.demo_mode else None
-    store: Store = MemoryStore() if settings.demo_mode or not settings.supabase_db_url else PostgresStore(settings.supabase_db_url)
+    store = make_store(settings)
     if settings.router and (settings.gemini_api_key or settings.groq_api_key):
         return _routed_services(settings, knowledge, store, demo, accounts)
     models = {"perception": True, "explanation": True}
@@ -236,7 +245,7 @@ def create_app(services: Services | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         s = holder["s"] = services or build_services(get_settings())
         log.info("knowledge loaded: %s (reviewed only: %s)", s.knowledge.counts(), s.knowledge.reviewed_only)
-        if s.demo is not None and isinstance(s.store, MemoryStore) and isinstance(s.knowledge, MemoryKnowledge):
+        if s.demo is not None and isinstance(s.knowledge, MemoryKnowledge):  # memory or Postgres (AR25)
             await seed_demo(s.store, s.knowledge, s.insights, s.flow)
             log.info("test accounts ready: %s", ", ".join(p.email for p in PERSONAS))
             for email, password in (s.accounts.generated if s.accounts else {}).items():
@@ -328,7 +337,7 @@ def create_app(services: Services | None = None) -> FastAPI:
     async def restore_account(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
         """Put a test account's sample records back as they were (any judge may have changed them)."""
         persona = next((p for p in PERSONAS if p.patient_id == patient.id), None)
-        if persona is None or not isinstance(s.store, MemoryStore) or not isinstance(s.knowledge, MemoryKnowledge):
+        if persona is None or not isinstance(s.knowledge, MemoryKnowledge):
             raise HTTPException(404, "not_a_test_account")
         restored = await seed_persona(persona, s.store, s.knowledge, s.insights, s.flow)
         restored = await s.store.update_patient(restored.id, patient.language, None) or restored
@@ -373,13 +382,9 @@ def create_app(services: Services | None = None) -> FastAPI:
     @app.delete("/v1/me/data", status_code=204)
     async def delete_data(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> None:
         """Delete this person's records: diary, meal checks, medicines, appointments, weights, periods.
-        The account stays so they can sign in again. Only the demo store supports it so far."""
-        if not isinstance(s.store, MemoryStore):
-            raise HTTPException(501, "not_supported_yet")
-        users = [u for u, p in s.store.patients.items() if p.id == patient.id]
-        s.store.clear_patient(patient.id)
-        for u in users:
-            s.store.patients[u] = patient
+        The account stays so they can sign in again (both storage backends)."""
+        await s.store.reset_patient(patient.id, keep_account=True)
+        s.insights.forget(patient.id)
 
     @app.get("/v1/me")
     async def me(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
@@ -794,7 +799,7 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise HTTPException(401, "invalid_admin_token")
         return s
 
-    def live(s: Services) -> dict:
+    async def live(s: Services) -> dict:
         now = docs.now_utc()
         card = docs.flare_model_card()
         models = s.models or {"perception": True, "explanation": True}
@@ -809,10 +814,11 @@ def create_app(services: Services | None = None) -> FastAPI:
             "models": models, "model_names": s.model_names or {}, "tracing": tracing.enabled(),
             "storage": type(s.store).__name__, "demo_mode": s.demo is not None,
             "accounts": [{"email": p.email, "role": p.role} for p in PERSONAS] if s.accounts else [],
-            "usage": docs.usage(s.store), "flare_model": card,
+            "usage": await s.store.usage(), "flare_model": card,
             "features": docs.features(models, tracing.enabled(), bool(s.settings.jobs_token), card is not None,
                                       routed=bool(routes), passages=index is not None, assistant_models=assistant_models,
-                                      screen=s.flow.screener is not None, cache=s.flow.cache is not None),
+                                      screen=s.flow.screener is not None, cache=s.flow.cache is not None,
+                                      postgres=getattr(s.store, "persistent", False)),
             "endpoints": docs.endpoints(app.routes),
             "routes": routes, "passage_index": index,
             "explanation_cache": s.flow.cache.stats() if s.flow.cache else None,
@@ -830,7 +836,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         if not available and not preview:
             raise HTTPException(403, "docs_unavailable")
         return {"available": available, "reason": reason, "preview": preview and not available, **s.docs_state.window(),
-                **s.docs_state.content(), "live": live(s)}
+                **s.docs_state.content(), "live": await live(s)}
 
     @app.post("/v1/docs/admin/login")
     async def docs_login(body: docs.LoginIn, request: Request, s: Services = Depends(svc)) -> dict:

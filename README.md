@@ -39,6 +39,7 @@ Every answer has a "How this answer was made" panel showing which steps used AI,
 | **Pattern Finder** | Bayesian N-of-1 over food components, sleep, stress and missed doses | With realistic diary mistakes, finds 39% of hidden food triggers after 120 days (older version 14%), on 200 simulated patients ([MISTAKES](evals/MISTAKES.md)) |
 | **Flare-risk model** | LightGBM with SHAP drivers | ROC AUC 0.658 vs 0.558 for rules, held-out simulated patients ([FLARE_MODEL](evals/FLARE_MODEL.md)) |
 | **MCP servers** | 4 read-only servers: food graph, guidelines, evaluations, a patient's own journal | 25 tests ([services/mcp](services/mcp)) |
+| **Data** | Every record in Supabase Postgres through SQLAlchemy (row-level security on each table); the food knowledge graph also in Neo4j for AI tools | Same behaviour as the in-memory store, records kept across a restart (13 tests on real Postgres); Neo4j gives the same answers as the seeds, 0 mismatches ([NEO4J](evals/NEO4J.md)) |
 
 **CI evaluation gate.** Every push runs the AI checks that need no API key, with pass marks: red-flag recall, safety by rules, the guard, verdict determinism and citations, dish names, retrieval quality, and the Pattern Finder. A drop fails the build ([`eval_gate.py`](services/api/src/happygut_api/eval_gate.py)), and CI proves the gate notices by breaking each safety layer on purpose. A second gate pins every runtime prompt: a new version needs a recorded evaluation score above its pass mark ([`prompt_gate.py`](services/api/src/happygut_api/prompt_gate.py)).
 
@@ -59,7 +60,7 @@ With a coding agent (Claude Code) inside an AI-DLC loop: specs (GitHub Spec-Kit)
 | [`evals/`](evals) | Evaluation reports, test sets and results |
 | [`prompts/`](prompts) | Runtime prompts (versioned) and the build prompts we gave the coding agent |
 | [`specs/`](specs) | Spec-Kit feature specs |
-| [`supabase/`](supabase) | Database migrations with row-level security, tested in CI (not live yet) |
+| [`supabase/`](supabase) | Postgres migrations with row-level security for every table the app uses, tested in CI; the backend's Postgres store (SQLAlchemy) runs on them with `STORAGE=postgres` |
 | [`n8n/`](n8n) | Health check, nightly refresh, weekly safety self-check, failure alert |
 
 ## Docs

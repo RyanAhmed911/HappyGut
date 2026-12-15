@@ -13,7 +13,7 @@ Last checked against `main`: 13 Dec 2026.
 | Specs before code | `specs/001–003` (spec, plan, tasks), GitHub Spec-Kit, `.claude/skills/speckit-*` | — |
 | Bolts: one step, one PR, CI must pass | `.github/workflows/tests.yml` | 150 commits, 32 merges since 24 Sep |
 | Operations | Render + Vercel, `n8n/workflows/` (4), `/v1/health` (routes, model cooldowns), Langfuse traces | — |
-| What we learned | `docs/aidlc.md` §5: 22 real cases where the AI or our claims were wrong, how we caught each, what changed | — |
+| What we learned | `docs/aidlc.md` §5: 24 real cases where the AI or our claims were wrong, how we caught each, what changed | — |
 
 ## Vibe coding
 
@@ -104,6 +104,14 @@ The live routing table is at `/v1/health` and on `/about/ai`. Decisions: `docs/0
 | Sentence-level quoting with a check that the sentence stands alone | `passages.py` `_POINTS_BACK` | Built, in the CI gate |
 | Graph-guided passage retrieval (the food graph choosing which papers to search) | `pipelines/src/happygut_pipelines/graph_rag.py`, `evals/RAG.md` | Built and fully judged, **kept off**: no clear gain over the app's search (found 79% vs 82% on 56 app questions; Bangla free questions 6/6 vs 5/6). See the Evaluation table |
 | Vector database, reranker | — | Not used (in-memory index; corpus is small) |
+
+## Data and storage
+
+| What | Where | Status / number |
+|---|---|---|
+| **Postgres (Supabase) as the system of record**: profiles, meal checks, diary, periods, weight, medicines, doses, appointments, each with row-level security | `supabase/migrations/` (0006 adds the personal layer), `pg_store.py`, AR25 | Built and tested; the live app switches to it with `STORAGE=postgres` once the migrations are applied |
+| **ORM**: SQLAlchemy 2 models mirror the SQL migrations; a test fails if a mapped column is missing or has another type | `db.py`, `tests/test_pg_store.py` | The same contract tests pass on the in-memory and the Postgres store; the whole app keeps what is entered across a restart (13 tests on PGlite, in CI) |
+| **Neo4j** holds the same food knowledge graph for AI tools (foodgraph MCP server) | `neo4j_sync.py`, `neo4j_check.py`, `evals/NEO4J.md`, AR26 | Parity with the seeds: 0 mismatches on 701 names, 109 dishes and 763 verdict paths |
 
 ## MCP
 

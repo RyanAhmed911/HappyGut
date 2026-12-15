@@ -18,8 +18,16 @@ jobs:
       - name: MCP servers (in-process MCP client)
         working-directory: services/mcp
         run: uv run --group dev pytest -q
-      - name: Backend API (meal-check flow, guard, PII incl. Presidio, auth)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: PGlite for the Postgres store tests (Postgres in WebAssembly, every migration applied)
+        working-directory: supabase/tests
+        run: npm ci
+      - name: Backend API (meal-check flow, guard, PII incl. Presidio, auth, Postgres store)
         working-directory: services/api
+        env:
+          HAPPYGUT_REQUIRE_PG: "1"  # the Postgres store tests must run here, not skip
         run: uv run --group dev --extra pii pytest -q
       - name: Evaluation gate (AI quality with pass marks, no API keys; table in the job summary)
         working-directory: services/api

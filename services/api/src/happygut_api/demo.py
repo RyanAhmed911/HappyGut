@@ -44,7 +44,7 @@ from .diary import DiaryFood, DiaryIn, Sleep, Stool, StressPeriodOut, build_entr
 from .flow import MealCheckFlow
 from .insights import Insights, Simulation
 from .knowledge import MemoryKnowledge
-from .store import MemoryStore, Patient
+from .store import Patient, Store
 
 DAYS = 120
 
@@ -267,24 +267,34 @@ def _entry(sim: SimDay, knowledge: MemoryKnowledge) -> DiaryIn:
     )
 
 
-async def seed_persona(persona: Persona, store: MemoryStore, knowledge: MemoryKnowledge, insights: Insights,
-                       flow: MealCheckFlow) -> Patient:
-    """(Re)create one test account's sample patient in the in-memory store."""
-    store.clear_patient(persona.patient_id)
-    insights.forget(persona.patient_id)
+def attach_simulation(persona: Persona, knowledge: MemoryKnowledge, insights: Insights):
+    """Give Insights a sample account's hidden truth (story reveal, simulated food test). Built from fixed settings
+    and seeds, so it is the same whether the records were just seeded or kept in Postgres since an earlier start."""
     insights.simulations.pop(persona.patient_id, None)
+    menu = build_menu(knowledge)
+    if not menu or persona.history is None:
+        return None
+    config, upcoming = _config(persona.history, menu)
+    insights.simulations[persona.patient_id] = Simulation(config, menu, dict(TRUTHS.get(persona.history, {})),
+                                                          tuple(config.belief_foods))
+    return menu, config, upcoming
+
+
+async def seed_persona(persona: Persona, store: Store, knowledge: MemoryKnowledge, insights: Insights,
+                       flow: MealCheckFlow) -> Patient:
+    """(Re)create one test account's sample patient and records, in memory or in Postgres."""
+    await store.reset_patient(persona.patient_id, keep_account=False)
+    insights.forget(persona.patient_id)
     patient = Patient(persona.patient_id, persona.diagnosis, DiseaseState.REMISSION, persona.phenotypes, "bn", is_synthetic=True,
                       display_name=persona.name)
-    store.patients[persona.user_id] = patient
-    menu = build_menu(knowledge)
+    await store.add_patient(persona.user_id, patient)
     today = insights.today()
     first = today - timedelta(days=DAYS)  # offset 0; offset DAYS-1 is yesterday
-    if not menu or persona.history is None:
+    attached = attach_simulation(persona, knowledge, insights)
+    if attached is None:
         return patient
-    config, upcoming = _config(persona.history, menu)
+    menu, config, upcoming = attached
     sims = simulate(config, menu)
-    insights.simulations[patient.id] = Simulation(config, menu, dict(TRUTHS.get(persona.history, {})),
-                                                  tuple(config.belief_foods))
 
     bedtimes: list[str] = []
     for sim in sims:
@@ -333,15 +343,15 @@ async def seed_persona(persona: Persona, store: MemoryStore, knowledge: MemoryKn
                     meal_check_id = event.data["meal_check_id"]
             if meal_check_id is None:
                 continue
-            store.meal_checks[meal_check_id].created_at = datetime.combine(day, clock(hour, 20), tzinfo=insights.tz)
-            store.meal_checks[meal_check_id].input_type = "photo" if meal == "evening" else "text"
+            await store.retime_meal_check(meal_check_id, datetime.combine(day, clock(hour, 20), tzinfo=insights.tz),
+                                          "photo" if meal == "evening" else "text")
             for f in foods:
                 f.source, f.meal_check_id = "meal_check", meal_check_id
     await insights.personal_evidence(patient)  # warm the cache
     return patient
 
 
-async def _seed_weights(persona: Persona, store: MemoryStore, sims: list[SimDay], config: SimConfig, first: date) -> None:
+async def _seed_weights(persona: Persona, store: Store, sims: list[SimDay], config: SimConfig, first: date) -> None:
     """Weekly sample weigh-ins that follow the simulated history (lower in flares, recovering after)."""
     if persona.history not in WEIGHT_PROFILES:
         return
@@ -360,7 +370,7 @@ async def _seed_weights(persona: Persona, store: MemoryStore, sims: list[SimDay]
             await store.save_weight(persona.patient_id, first + timedelta(days=sim.offset), round(weight + rng.gauss(0, 0.2), 1))
 
 
-async def _seed_care(persona: Persona, store: MemoryStore, today: date) -> None:
+async def _seed_care(persona: Persona, store: Store, today: date) -> None:
     """Sample medicines and tests; the last two days' doses ticked where that day's diary says "taken"."""
     for i, (name, times, every, started) in enumerate(SAMPLE_MEDICINES.get(persona.history or "", [])):
         await store.save_medication(persona.patient_id, MedicationOut(
@@ -377,7 +387,11 @@ async def _seed_care(persona: Persona, store: MemoryStore, today: date) -> None:
                 await store.set_dose(persona.patient_id, day, dose["medication_id"], dose["time"], True)
 
 
-async def seed_demo(store: MemoryStore, knowledge: MemoryKnowledge, insights: Insights, flow: MealCheckFlow) -> None:
-    """Create every test account's sample patient. Called once at start-up."""
+async def seed_demo(store: Store, knowledge: MemoryKnowledge, insights: Insights, flow: MealCheckFlow) -> None:
+    """Create every test account's sample patient. Called once at start-up. In Postgres an account seeded at an
+    earlier start keeps its records (what judges entered survives a restart); only its hidden truth is rebuilt."""
     for persona in PERSONAS:
+        if getattr(store, "persistent", False) and await store.patient_for_user(persona.user_id) is not None:
+            attach_simulation(persona, knowledge, insights)
+            continue
         await seed_persona(persona, store, knowledge, insights, flow)

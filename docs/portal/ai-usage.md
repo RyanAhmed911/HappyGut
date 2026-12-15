@@ -181,7 +181,7 @@ Specification (Spec-Kit): one spec per feature (specs/001 knowledge layer, 002 m
 Build: Claude Code works from the specs; project skills for repeatable jobs (add a dish, add a Rule Card, new prompt version, run evaluations)
 Gates: one pull request per step; it merges only when CI passes: engine, backend, MCP servers, seeds, web app and database tests, the AI evaluation gate (tested to fail on purpose), the prompt-version gate and the secret scan
 Operate: Render + Vercel, n8n health and safety checks, Langfuse traces, a one-command live check
-Learn: AI proposes, people decide scope, merges and claims; every public number has a source and command (docs/portal/claims.md); a learning log records 22 cases where the AI or our own claims were wrong and how we caught them (docs/aidlc.md)
+Learn: AI proposes, people decide scope, merges and claims; every public number has a source and command (docs/portal/claims.md); a learning log records 24 cases where the AI or our own claims were wrong and how we caught them (docs/aidlc.md)
 ```
 
 ## /docs module

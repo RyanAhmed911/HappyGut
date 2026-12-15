@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -18,6 +19,9 @@ class Settings(BaseSettings):
     # Supabase
     supabase_url: str = ""
     supabase_db_url: str = ""  # session pooler connection string (service access, backend only)
+    # Where records live (AR25): "auto" = Postgres when SUPABASE_DB_URL is set and demo mode is off, else memory;
+    # "postgres" = Postgres even in demo mode (test accounts keep what judges enter across restarts); "memory" = never.
+    storage: Literal["auto", "memory", "postgres"] = "auto"
     jwt_audience: str = "authenticated"
 
     # Models (Google AI Studio and Groq free tiers). Exact model versions are stored with every meal check.
