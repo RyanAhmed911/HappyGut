@@ -16,7 +16,7 @@ import socket
 import subprocess
 import time
 import uuid
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import psycopg
 import pytest
@@ -231,6 +231,25 @@ def test_meal_checks_feedback_red_flags_and_reset(any_store):
         assert (await any_store.all_patients()) and p.id in {x.id for x in await any_store.all_patients()}
         usage = await any_store.usage()
         assert usage["accounts"] >= 2 and set(usage) >= {"meal_checks", "diary_days", "weigh_ins", "medicines"}
+    run(go())
+
+
+def test_batch_saves_match_one_by_one(any_store):
+    """Seeding saves a sample history in batches (one transaction in Postgres); the result is the same."""
+    async def go():
+        p = await new_patient(any_store)
+        days = [date(2026, 11, 1) + timedelta(days=i) for i in range(40)]
+        entries = [diary_entry(d, pain=i % 4) for i, d in enumerate(days)]
+        again = diary_entry(days[0], pain=3)
+        v0 = await any_store.data_version(p.id)
+        await any_store.save_diaries(p.id, [*entries, again])  # a repeated day: the later entry wins
+        await any_store.save_diaries(p.id, [])  # nothing to do
+        assert await any_store.data_version(p.id) > v0
+        stored = await any_store.list_diary(p.id)
+        assert [e.day for e in stored] == days and stored[0] == again and stored[1:] == entries[1:]
+        await any_store.save_weights(p.id, [(days[0], 60.04), (days[7], 59.6), (days[0], 60.2)])
+        await any_store.save_weights(p.id, [])
+        assert await any_store.list_weights(p.id) == [(days[0], 60.2), (days[7], 59.6)]
     run(go())
 
 

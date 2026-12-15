@@ -203,10 +203,18 @@ class PostgresStore:
     # ------------------------------------------------------------------ diary
 
     async def save_diary(self, patient_id: str, entry: DiaryEntry) -> None:
+        await self.save_diaries(patient_id, [entry])
+
+    async def save_diaries(self, patient_id: str, entries: list[DiaryEntry]) -> None:
+        """Save (or replace) many diary days in one transaction and one statement: a sample history is ~120 days,
+        and one round trip per day would make seeding slow over the network."""
+        if not entries:
+            return
         pid = patient_uuid(patient_id)
-        values = dict(patient_id=pid, day=entry.day, entry=entry.model_dump(mode="json"),
-                      completed_at=entry.completed_at, is_synthetic=entry.is_synthetic)
-        stmt = insert(DiaryDayRow).values(**values)
+        latest = {e.day: e for e in entries}  # the last entry for a day wins, as with one-by-one saves
+        rows = [dict(patient_id=pid, day=e.day, entry=e.model_dump(mode="json"), completed_at=e.completed_at,
+                     is_synthetic=e.is_synthetic) for e in latest.values()]
+        stmt = insert(DiaryDayRow).values(rows)
         stmt = stmt.on_conflict_do_update(index_elements=[DiaryDayRow.patient_id, DiaryDayRow.day], set_={
             "entry": stmt.excluded.entry, "completed_at": stmt.excluded.completed_at,
             "is_synthetic": stmt.excluded.is_synthetic})
@@ -319,10 +327,18 @@ class PostgresStore:
         return await self._run(lambda s: [(r.day, float(r.kg)) for r in s.scalars(stmt)])
 
     async def save_weight(self, patient_id: str, day: date, kg: float) -> None:
+        await self.save_weights(patient_id, [(day, kg)])
+
+    async def save_weights(self, patient_id: str, weigh_ins: list[tuple[date, float]]) -> None:
+        """Save many weigh-ins in one statement; one per day, a later one for the same day replaces it."""
+        if not weigh_ins:
+            return
         pid = patient_uuid(patient_id)
-        stmt = insert(WeightRow).values(patient_id=pid, day=day, kg=Decimal(str(round(kg, 1))))
+        latest = dict(weigh_ins)
+        stmt = insert(WeightRow).values([dict(patient_id=pid, day=d, kg=Decimal(str(round(kg, 1))))
+                                         for d, kg in latest.items()])
         stmt = stmt.on_conflict_do_update(index_elements=[WeightRow.patient_id, WeightRow.day],
-                                          set_={"kg": stmt.excluded.kg})  # one weigh-in per day
+                                          set_={"kg": stmt.excluded.kg})
         await self._run(lambda s: s.execute(stmt))
 
     async def delete_weight(self, patient_id: str, day: date) -> bool:

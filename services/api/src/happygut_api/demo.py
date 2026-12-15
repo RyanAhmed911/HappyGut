@@ -40,7 +40,7 @@ from .agents import AgentRun, PerceivedItem, Perception
 from .auth import AuthError
 from .limits import FailedSignIns
 from .care import AppointmentOut, MedicationOut, doses_for
-from .diary import DiaryFood, DiaryIn, Sleep, Stool, StressPeriodOut, build_entry
+from .diary import DiaryEntry, DiaryFood, DiaryIn, Sleep, Stool, StressPeriodOut, build_entry
 from .flow import MealCheckFlow
 from .insights import Insights, Simulation
 from .knowledge import MemoryKnowledge
@@ -297,14 +297,15 @@ async def seed_persona(persona: Persona, store: Store, knowledge: MemoryKnowledg
     sims = simulate(config, menu)
 
     bedtimes: list[str] = []
+    entries: list[DiaryEntry] = []
     for sim in sims:
         if not sim.logged:
             continue
         day = first + timedelta(days=sim.offset)
         completed = datetime.combine(day, clock(22, 40), tzinfo=insights.tz)
-        entry = build_entry(_entry(sim, knowledge), day, patient.diagnosis, completed, day, bedtimes, True, "")
-        await store.save_diary(patient.id, entry)
+        entries.append(build_entry(_entry(sim, knowledge), day, patient.diagnosis, completed, day, bedtimes, True, ""))
         bedtimes.append(sim.bedtime)
+    await store.save_diaries(patient.id, entries)  # one batch: a single transaction in Postgres
 
     for p in config.stress_periods:
         await store.add_stress_period(patient.id, StressPeriodOut(
@@ -358,6 +359,7 @@ async def _seed_weights(persona: Persona, store: Store, sims: list[SimDay], conf
     usual, flare_rate, period_rate = WEIGHT_PROFILES[persona.history]
     rng = random.Random(f"{persona.key}-weight")
     weight = usual
+    weigh_ins: list[tuple[date, float]] = []
     for sim in sims:
         stressed = any(p.start <= sim.offset <= p.end for p in config.stress_periods)
         if sim.in_flare:
@@ -367,7 +369,8 @@ async def _seed_weights(persona: Persona, store: Store, sims: list[SimDay], conf
         else:
             weight += (usual - weight) * 0.06
         if (DAYS - sim.offset) % WEIGH_IN_EVERY == 2:  # the last weigh-in is two days ago
-            await store.save_weight(persona.patient_id, first + timedelta(days=sim.offset), round(weight + rng.gauss(0, 0.2), 1))
+            weigh_ins.append((first + timedelta(days=sim.offset), round(weight + rng.gauss(0, 0.2), 1)))
+    await store.save_weights(persona.patient_id, weigh_ins)  # one batch
 
 
 async def _seed_care(persona: Persona, store: Store, today: date) -> None:
