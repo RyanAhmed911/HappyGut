@@ -1,0 +1,80 @@
+name: keep-alive
+
+# Free tiers pause when idle: Supabase after about 7 days without database activity, Neo4j AuraDB Free after a
+# few idle days. This runs every 6 hours so both see activity until Congress Day (26 Dec), and a red run is an
+# early warning that something is down. It writes nothing anywhere.
+#
+# Render's own 15-minute sleep is NOT covered here (GitHub can run scheduled jobs an hour or more late):
+# keep the UptimeRobot ping on /v1/health every 5 minutes for that.
+#
+# Neo4j step needs repository secrets NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD (Settings → Secrets and
+# variables → Actions); without them it is skipped. Optional repository variable API_URL overrides the backend.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"  # every 6 hours, at minute 17 (scheduled runs only start from the default branch)
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  supabase-via-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      API: ${{ vars.API_URL || 'https://happygut-api.onrender.com' }}
+    steps:
+      - name: Wake the backend (Render free tier can take about a minute)
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 90 "$API/v1/health" -o health.json; then break; fi
+            echo "Backend not answering yet (attempt $i); retrying in 20 s"; sleep 20
+          done
+          test -s health.json || { echo "::error::Backend did not answer /v1/health"; exit 1; }
+          python3 -c "import json; h=json.load(open('health.json')); print('storage:', h.get('storage'))"
+      - name: Touch the database (/v1/docs counts rows in Supabase Postgres)
+        run: |
+          curl -fsS --max-time 90 "$API/v1/docs" -o docs.json || { echo "::error::/v1/docs failed (is the docs window closed?)"; exit 1; }
+          python3 - <<'EOF'
+          import json
+          h = json.load(open("health.json")); d = json.load(open("docs.json"))
+          usage = (d.get("live") or {}).get("usage") or {}
+          print("storage:", h.get("storage"), "| rows:", usage)
+          if h.get("storage") != "PostgresStore":
+              print("::warning::The backend is not on Postgres, so this run did not touch Supabase")
+          elif not usage.get("accounts"):
+              raise SystemExit("::error::Postgres answered with no accounts")
+          EOF
+
+  neo4j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEO4J_URI: ${{ secrets.NEO4J_URI }}
+      NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
+      NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+    steps:
+      - name: Skip when the Neo4j secrets are not set
+        id: gate
+        run: |
+          if [ -z "$NEO4J_URI" ] || [ -z "$NEO4J_PASSWORD" ]; then
+            echo "::notice::NEO4J_URI / NEO4J_PASSWORD secrets not set; skipping the Neo4j check"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.run == 'true'
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Read-only Neo4j check (counts what Aura holds; writes nothing)
+        if: steps.gate.outputs.run == 'true'
+        working-directory: pipelines
+        run: uv run --extra neo4j python -m happygut_pipelines.neo4j_sync --check --report "$RUNNER_TEMP/neo4j_check.json"
