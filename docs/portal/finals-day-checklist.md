@@ -10,6 +10,7 @@ For the finals on 26 Dec. Written 13 Dec. The demo itself is in [`demo-script-fi
 - Merge or close every open PR before the freeze, so `main` is what judges see.
 - After the last merge, check that Render and Vercel both deployed the latest commit (Render: **Events**; Vercel: **Deployments**, "Production").
 - Re-read the front door once: `README.md`, [`docs/criteria-map.md`](../criteria-map.md), [`claims.md`](claims.md). Every claim needs a file, a command and a number, and none may describe something switched off.
+- **Keep-alive workflow** ([`.github/workflows/keepalive.yml`](../../.github/workflows/keepalive.yml)): every 6 hours GitHub calls `/v1/docs` (which counts rows in Supabase) and runs the read-only Neo4j check, so neither free tier pauses. Check the **Actions** tab for green runs; a red run means something is down. It needs repository secrets `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` for the Neo4j part. Render still needs the 5-minute UptimeRobot ping.
 - **Wake the free databases.** A free Supabase project pauses after a week without activity, and a free AuraDB instance pauses when idle. Open the Supabase dashboard and restore the project if it says paused (the live app keeps every record there). Open console.neo4j.io and resume the instance, then run `uv run --extra neo4j python -m happygut_pipelines.neo4j_sync --check` in `pipelines` (read-only).
 
 ## 25 Dec: full live test
