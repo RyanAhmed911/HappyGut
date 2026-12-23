@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 import { num } from "@/lib/format";
 import type { Citation, DishVerdict, ExplanationEvent, RedFlag, VerdictCode, VerdictEvent } from "@/lib/schemas";
 import { HowMade } from "./how-made";
+import { type ConfirmTarget, DishIngredients } from "./ingredients";
 import { useLang } from "./shell";
 import { Badge, Button, type Tone } from "./ui";
 
@@ -156,7 +157,7 @@ function CitationRow({ c }: { c: Citation }) {
     <li className="rounded-xl bg-paper p-3">
       <p className="flex items-center gap-1.5 text-xs font-bold text-ink-soft">
         <FlaskConical className="h-3.5 w-3.5" />
-        {t("check.cite_composition")}
+        {t(c.estimated ? "check.cite_estimate" : "check.cite_composition")}
       </p>
       <div className="mt-1.5 flex flex-wrap gap-1.5">
         {c.components?.length ? (
@@ -173,7 +174,7 @@ function CitationRow({ c }: { c: Citation }) {
   );
 }
 
-export function DishCard({ dish, explanation }: { dish: DishVerdict; explanation?: ExplanationEvent["dishes"][number] }) {
+export function DishCard({ dish, index, explanation, confirm }: { dish: DishVerdict; index: number; explanation?: ExplanationEvent["dishes"][number]; confirm?: ConfirmTarget }) {
   const { t } = useTranslation();
   const lang = useLang();
   const [open, setOpen] = useState(false);
@@ -189,6 +190,8 @@ export function DishCard({ dish, explanation }: { dish: DishVerdict; explanation
       </div>
 
       {explanation ? <p className="mt-3 text-[15px] text-ink-soft">{explanation.text}</p> : <div className="skeleton mt-3 h-12" />}
+
+      {dish.estimate && <DishIngredients index={index} name={dish.name} estimate={dish.estimate} target={confirm} />}
 
       <EvidenceBar dish={dish} />
 
@@ -220,7 +223,7 @@ export function DishCard({ dish, explanation }: { dish: DishVerdict; explanation
   );
 }
 
-export function MealResult({ verdict, explanation }: { verdict: VerdictEvent; explanation?: ExplanationEvent }) {
+export function MealResult({ verdict, explanation, confirm }: { verdict: VerdictEvent; explanation?: ExplanationEvent; confirm?: ConfirmTarget }) {
   const { t } = useTranslation();
   const question = verdict.clarifying_question ?? explanation?.clarifying_question;
   return (
@@ -236,7 +239,7 @@ export function MealResult({ verdict, explanation }: { verdict: VerdictEvent; ex
         </div>
       )}
       {verdict.dishes.map((dish, i) => (
-        <DishCard key={`${dish.name}-${i}`} dish={dish} explanation={explanation?.dishes[i]} />
+        <DishCard key={`${dish.name}-${i}`} dish={dish} index={i} explanation={explanation?.dishes[i]} confirm={confirm} />
       ))}
       {explanation?.trace && <HowMade trace={explanation.trace} />}
       <p className="px-2 text-center text-xs text-ink-faint">{t("check.engine_note", { version: verdict.engine_version })}</p>

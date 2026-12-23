@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 
 from happygut_engine import DEFAULT_CONFIG, DEFAULT_WEIGHT_CONFIG, Diagnosis, ManualFlare, check_red_flags, index_for, usual_bedtime
 
-from . import __version__, docs, foods, i18n, jobs, tracing
+from . import __version__, docs, estimates, foods, i18n, jobs, tracing
 from .limits import UsageLimits, client_ip
 from .agents import (Perception, PydanticExplainer, PydanticPerceiver, RoutedExplainer, RoutedPerceiver, Unavailable,
                      build_model, single_model)
@@ -165,7 +165,7 @@ def build_services(settings: Settings) -> Services:
         explainer, models["explanation"] = Unavailable(), False
     scrubber = build_scrubber(settings.pii_presidio, settings.pii_bengali_ner_model, knowledge.all_names())
     flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, passages=load_passages(settings),
-                         answers=_answer_cache(settings))
+                         answers=_answer_cache(settings), estimate=settings.ingredient_estimates)
     verifier: Verifier = demo if demo else SupabaseVerifier(settings.supabase_url, settings.jwt_audience)
     names = {"perception": perception_names if models["perception"] else [],
              "explanation": explanation_names if models["explanation"] else []}
@@ -226,9 +226,12 @@ def _routed_services(settings: Settings, knowledge: MemoryKnowledge, store: Stor
         if injection and settings.groq_api_key else None
     log.info("model routes: %s; injection screen: %s", router.describe(), injection or "off")
     scrubber = build_scrubber(settings.pii_presidio, settings.pii_bengali_ner_model, knowledge.all_names())
+    breaker = estimates.RoutedBreakdown(router, load_prompt(settings.prompts_dir, "dish-ingredients"), knowledge.ingredients,
+                                        settings.model_timeout_s) if settings.ingredient_estimates else None
     cache = ExplanationCache(settings.explanation_cache_size) if settings.explanation_cache_size > 0 else None
     flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, screener=screener,
-                         passages=load_passages(settings), cache=cache, answers=_answer_cache(settings))
+                         passages=load_passages(settings), cache=cache, answers=_answer_cache(settings),
+                         breaker=breaker, estimate=settings.ingredient_estimates)
     verifier: Verifier = demo if demo else SupabaseVerifier(settings.supabase_url, settings.jwt_audience)
     table = router.describe()
     model_names = {"perception": list(dict.fromkeys([table["perceive_photo"]["first"], *table["perceive_photo"]["fallbacks"]])),
@@ -478,6 +481,28 @@ def create_app(services: Services | None = None) -> FastAPI:
         if record is None:
             raise HTTPException(404, "not_found")
         return record.public()
+
+    @app.get("/v1/ingredients")
+    async def ingredient_catalogue(_: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        """The ingredients and cooking methods HappyGut knows, for confirming a dish it has no recipe for."""
+        return estimates.catalogue(s.flow.table) if s.flow.table is not None else {"ingredients": [], "preparations": []}
+
+    @app.post("/v1/meal-checks/{meal_check_id}/ingredients")
+    async def confirm_ingredients(meal_check_id: uuid.UUID, body: estimates.Confirmation, request: Request,
+                                  patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        """The person confirmed what is in a dish we have no recipe for: judge the saved meal again with it."""
+        record = await s.store.get_meal_check(patient.id, str(meal_check_id))
+        if record is None:
+            raise HTTPException(404, "not_found")
+        within_usage(s, patient, request, None)
+        try:
+            patient = replace(patient, state=await s.insights.effective_state(patient))
+        except NotSupported:
+            pass
+        try:
+            return await s.flow.confirm(patient, record, body.lang or patient.language, body)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
 
     @app.post("/v1/meal-checks/{meal_check_id}/feedback", status_code=201)
     async def feedback(meal_check_id: uuid.UUID, body: Feedback, patient: Patient = Depends(current_patient),
@@ -779,6 +804,10 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise HTTPException(501, "selfcheck_needs_seed_knowledge")
         return jobs.selfcheck(s.knowledge)
 
+    @app.get("/v1/jobs/unknown-dishes")
+    async def job_unknown_dishes(s: Services = Depends(job_auth)) -> dict:
+        return await jobs.unknown_dishes(s.store)
+
     @app.get("/v1/insights/flare-risk")
     async def risk(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
         return await s.insights.flare_risk(patient)
@@ -818,7 +847,8 @@ def create_app(services: Services | None = None) -> FastAPI:
             "features": docs.features(models, tracing.enabled(), bool(s.settings.jobs_token), card is not None,
                                       routed=bool(routes), passages=index is not None, assistant_models=assistant_models,
                                       screen=s.flow.screener is not None, cache=s.flow.cache is not None,
-                                      postgres=getattr(s.store, "persistent", False)),
+                                      postgres=getattr(s.store, "persistent", False),
+                                      estimates=s.flow.table is not None),
             "endpoints": docs.endpoints(app.routes),
             "routes": routes, "passage_index": index,
             "explanation_cache": s.flow.cache.stats() if s.flow.cache else None,

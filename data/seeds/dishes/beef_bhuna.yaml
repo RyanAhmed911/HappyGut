@@ -1,7 +1,7 @@
 id: dish.beef_bhuna
 name_en: "Beef bhuna"
 name_bn: "গরুর মাংস ভুনা"
-aliases: ["beef bhuna", "gorur mangsho bhuna", "gorur mangsho", "গরুর ভুনা", "gorur bhuna"]
+aliases: ["beef bhuna", "gorur mangsho bhuna", "gorur mangsho", "গরুর ভুনা", "gorur bhuna", "গরুর মাংস", "beef curry"]
 cuisine: Bangladeshi
 category: curry
 preparation: ["slow-fried", "spicy"]

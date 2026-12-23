@@ -162,6 +162,15 @@ class PostgresStore:
             prompt_versions=r.prompt_versions, is_synthetic=r.is_synthetic)
         await self._run(lambda s: s.add(row))
 
+    async def update_meal_check(self, r: MealCheckRecord) -> None:
+        """A meal judged again after the person confirmed a dish's ingredients. Its id, time and input stay."""
+        values = dict(dishes=r.dishes, verdict=r.verdict, risk=Decimal(str(round(r.risk, 4))),
+                      confidence=Decimal(str(round(r.confidence, 4))), evidence_ids=list(r.evidence_ids),
+                      explanation=r.explanation, engine_version=r.engine_version, model_versions=r.model_versions,
+                      prompt_versions=r.prompt_versions)
+        await self._run(lambda s: s.execute(update(MealCheckRow).where(
+            MealCheckRow.id == uuid.UUID(r.id), MealCheckRow.patient_id == patient_uuid(r.patient_id)).values(**values)))
+
     async def get_meal_check(self, patient_id: str, meal_check_id: str) -> MealCheckRecord | None:
         pid, mid = patient_uuid(patient_id), _uuid(meal_check_id)
         if mid is None:

@@ -33,6 +33,15 @@ For each dish the judge:
 3. Checks that each gentler alternative is lower in the components that make the dish risky.
 4. Records the source as `llm-judge:typical-recipe` (a model judgement, no external text copied) unless a licensed composition source was actually consulted.
 
+## Ingredients (`data/seeds/ingredients/ingredients.yaml`)
+Used for dishes we have no recipe for, and to tell look-alike names apart. For each ingredient the judge:
+1. Estimates the levels for a main and a small amount in a typical portion, on the same scale as the dishes.
+2. Compares FODMAP levels with `data/seeds/composition/fodmap_reference.yaml` where it has a measured value.
+3. Keeps nuts and seeds at least "low" in skins, seeds and nuts in any amount (strictures).
+4. Checks the Bangla name.
+
+After any change, run `cd services/api && uv run python -m happygut_api.evaluate_ingredients --rescore` (no model calls): no likely trigger may come out "Likely OK".
+
 ## Spellings (`data/review/g2-aliases.csv`)
 The local model suggests extra spellings. The judge accepts a spelling only if people plausibly write **this exact dish** that way, and rejects words that mean something else (`gur mangsho bhuna`: *gur* is jaggery; `কলা ভুনা`: *কলা* is banana), names that fit more than one dish, and doubled-letter variants (fuzzy search already tolerates small typos). Every row gets a decision, `reviewer: llm-judge` and a reason; then:
 ```bash
@@ -42,10 +51,11 @@ cd pipelines && uv run python -m happygut_pipelines.aliases apply
 ## Bangla interface text
 `apps/web/src/locales/bn.json` and `services/api/src/happygut_api/locales/bn.json`: same meaning as the English, natural phrasing, the same placeholders, none of the banned words. Automated tests check keys, placeholders and banned words; the judge checks meaning and tone.
 
-## Current state (2026-11-19)
+## Current state (2026-12-23)
 | What | Result | Report |
 |---|---|---|
 | Rule Cards | 25 approved (7 with edits), each with an exact retrieved quote | [`rule_cards.md`](../data/review/llm_judge/rule_cards.md), [`evidence.json`](../data/review/llm_judge/evidence.json) |
 | Dishes | 109 approved (61 on 15 Nov, 3 with edits; 48 added on 19 Nov) | [`dishes.md`](../data/review/llm_judge/dishes.md) |
+| Ingredients | 120 approved, tested on the 109 dishes (23 Dec) | [`ingredients.md`](../data/review/llm_judge/ingredients.md) |
 | Spellings | 50 accepted, 87 rejected | [`g2-aliases.csv`](../data/review/g2-aliases.csv) |
 | Bangla text | reviewed | [`bangla.md`](../data/review/llm_judge/bangla.md) |

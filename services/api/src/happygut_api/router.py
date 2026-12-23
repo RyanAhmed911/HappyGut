@@ -35,7 +35,8 @@ TEXT_BN = "perceive_text_bn"
 EXPLAIN = "explain"
 ASK_PLAN = "ask_plan"  # Ask HappyGut: which tool answers the question (assistant.py)
 ASK_ANSWER = "ask_answer"  # Ask HappyGut: the answer, worded from the tool's facts
-TASKS = (PHOTO, TEXT_EN, TEXT_BN, EXPLAIN, ASK_PLAN, ASK_ANSWER)
+INGREDIENTS = "dish_ingredients"  # what a dish we have no recipe for is usually made of (estimates.py)
+TASKS = (PHOTO, TEXT_EN, TEXT_BN, EXPLAIN, ASK_PLAN, ASK_ANSWER, INGREDIENTS)
 
 PACIFIC = ZoneInfo("America/Los_Angeles")  # Google's daily quotas reset at midnight Pacific time
 _BANGLA = re.compile(r"[ঀ-৿]")

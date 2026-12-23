@@ -1,4 +1,4 @@
-import { Ban, BookOpen, Coins, Cpu, Download, Eye, FileText, Globe, Languages, Lock, MessageCircleQuestion, PenLine, ScanSearch, ShieldAlert, ShieldCheck, TrendingUp } from "lucide-react";
+import { Ban, BookOpen, Coins, Cpu, Download, Eye, FileText, Globe, Languages, ListChecks, Lock, MessageCircleQuestion, PenLine, ScanSearch, ShieldAlert, ShieldCheck, TrendingUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -35,6 +35,9 @@ export function AboutAi() {
     { key: "read_text", icon: ScanSearch, model: r.read_text_en,
       values: { en: pc(read.en.exact), bn: pc(read.bn.exact), meals: n(read.en.meals), backup: modelName(r.explain), backup2: modelName(r.backup) } },
     { key: "read_photo", icon: Eye, model: r.read_photo, values: { hard: modelName(r.read_photo_hard), backup: modelName(r.backup) } },
+    { key: "ingredients", icon: ListChecks, model: r.ingredients,
+      values: { dishes: n(card.ingredients.dishes), triggers: n(card.ingredients.triggers), ok: n(card.ingredients.shown_ok),
+                same: pc(card.ingredients.same), stricter: pc(card.ingredients.stricter), backup: modelName(r.ingredients_backup) } },
     { key: "explain", icon: PenLine, model: r.explain,
       values: { en: pc(write.en.passed), bn: pc(write.bn.passed), meals: n(write.en.meals), faith: pc(p.faithful_with_papers), stronger: modelName(r.explain_stronger) } },
     { key: "screen", icon: ShieldCheck, model: r.screen },

@@ -89,7 +89,7 @@ Owners: fill in at the team meeting. Two areas (Tokens, AI-DLC) are shorter and 
 - **Offline evaluations** in `evals/`: router, RAG ablation, faithfulness, assistant, tokens, cache, Pattern Finder, flare model.
 - **Human review kit** (`evals/HUMAN_REVIEW.md`): 58 items with the AI's grades hidden. **Not graded yet.**
 
-**Numbers.** S12: 7 checks. S13: 4 of 4 sabotages caught. S14: 23/23 prompt checks, 6 prompts.
+**Numbers.** S12: 7 checks. S13: 4 of 4 sabotages caught. S14: 29/29 prompt checks, 7 prompts. A17: 0 of 133 likely triggers shown as "Likely OK" for estimated dishes.
 
 **Questions.**
 - *How do you know the gate works?* We break the app on purpose in CI and the gate fails (S13).

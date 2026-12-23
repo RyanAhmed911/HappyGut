@@ -260,6 +260,7 @@ const ROUTE_LABELS: Record<string, L> = {
   perceive_photo: { en: "Read a photo", bn: "ছবি পড়া" },
   perceive_text_en: { en: "Read a typed meal (English)", bn: "লেখা খাবার পড়া (ইংরেজি)" },
   perceive_text_bn: { en: "Read a typed meal (Bangla)", bn: "লেখা খাবার পড়া (বাংলা)" },
+  dish_ingredients: { en: "List a new dish's usual ingredients", bn: "নতুন খাবারের সাধারণ উপকরণ লেখা" },
   explain: { en: "Write the explanation", bn: "ব্যাখ্যা লেখা" },
   ask_plan: { en: "Ask HappyGut: choose the tool", bn: "Ask HappyGut: টুল বাছাই" },
   ask_answer: { en: "Ask HappyGut: write the answer", bn: "Ask HappyGut: উত্তর লেখা" },

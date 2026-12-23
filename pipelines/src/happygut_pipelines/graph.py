@@ -18,6 +18,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 
@@ -37,14 +38,15 @@ def _slug(text: str) -> str:
 
 # ---------------------------------------------------------------- name matching (pg_trgm-style)
 
-def _trigrams(text: str) -> set[str]:
+@lru_cache(maxsize=20_000)
+def _trigrams(text: str) -> frozenset[str]:
     grams: set[str] = set()
     for word in normalise_name(text).split(" "):
         if not word:
             continue
         padded = f"  {word} "
         grams.update(padded[i : i + 3] for i in range(len(padded) - 2))
-    return grams
+    return frozenset(grams)
 
 
 def similarity(a: str, b: str) -> float:

@@ -1,0 +1,7420 @@
+{
+ "date": "2026-12-23",
+ "prompt": "dish-ingredients@v1",
+ "note": "Lists written by the models from dish names only; the dishes and profiles are ours, no patient data.",
+ "results": [
+  {
+   "model": "gemini-flash-lite-latest",
+   "prompt": "dish-ingredients@v1",
+   "lists": {
+    "Mashed potato bhorta": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Apple": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "apple",
+       "name": "Apple or pear",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Peanuts": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "peanuts",
+       "name": "Peanuts or peanut butter",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Ripe banana": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "banana",
+       "name": "Banana",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Beef bhuna": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "beef",
+       "name": "Beef",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Beef burger": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "minced_meat",
+       "name": "Minced meat",
+       "main": true
+      },
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "mayonnaise",
+       "name": "Mayonnaise or creamy dressing",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Beef tehari": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "beef",
+       "name": "Beef",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Fried eggplant": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "eggplant",
+       "name": "Aubergine (eggplant)",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Roasted eggplant mash": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "eggplant",
+       "name": "Aubergine (eggplant)",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Beguni (eggplant fritter)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "eggplant",
+       "name": "Aubergine (eggplant)",
+       "main": true
+      },
+      {
+       "id": "gram_flour",
+       "name": "Gram flour",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Chocolate": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chocolate",
+       "name": "Chocolate or cocoa",
+       "main": true
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Chana dal": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Chotpoti": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chickpeas",
+       "name": "Chickpeas",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Chowmein": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "pasta",
+       "name": "Pasta or wheat noodles",
+       "main": true
+      },
+      {
+       "id": "cabbage",
+       "name": "Cabbage",
+       "main": false
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": false
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      },
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Egg curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Boiled egg": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Yogurt with flattened rice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      },
+      {
+       "id": "banana",
+       "name": "Banana",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Milk tea": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "tea",
+       "name": "Tea",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Energy drink": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "cola",
+       "name": "Cola or energy drink",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Falooda": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "ice_cream",
+       "name": "Ice cream",
+       "main": true
+      },
+      {
+       "id": "pasta",
+       "name": "Pasta or wheat noodles",
+       "main": false
+      },
+      {
+       "id": "seeds",
+       "name": "Seeds",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Chicken corn soup": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "sweetcorn",
+       "name": "Sweetcorn",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      },
+      {
+       "id": "cornflour",
+       "name": "Cornflour or starch",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Chicken nuggets": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "breadcrumbs",
+       "name": "Breadcrumbs",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Chicken rezala": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Wedding-style chicken roast": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Chicken roll": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "cabbage",
+       "name": "Cabbage",
+       "main": true
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": false
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Chicken stew": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Chicken tikka": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Chili chicken": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "bell_pepper",
+       "name": "Sweet pepper (capsicum)",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      },
+      {
+       "id": "ketchup",
+       "name": "Ketchup or barbecue sauce",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "cornflour",
+       "name": "Cornflour or starch",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Prawn malai curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "prawn",
+       "name": "Prawns or shrimp",
+       "main": true
+      },
+      {
+       "id": "coconut_milk",
+       "name": "Coconut milk",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Chitoi pitha (rice cake)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Firni": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": false
+      },
+      {
+       "id": "dried_fruit",
+       "name": "Dates, raisins or dried fruit",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "French fries": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Fried chicken": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Chinese-style fried rice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": false
+      },
+      {
+       "id": "prawn",
+       "name": "Prawns or shrimp",
+       "main": false
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": false
+      },
+      {
+       "id": "green_peas",
+       "name": "Green peas",
+       "main": false
+      },
+      {
+       "id": "spring_onion",
+       "name": "Spring onion or chives",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Fuchka": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "semolina",
+       "name": "Semolina",
+       "main": true
+      },
+      {
+       "id": "chickpeas",
+       "name": "Chickpeas",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Grilled chicken": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Guava": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "guava",
+       "name": "Guava",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Haleem": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "barley",
+       "name": "Barley or rye",
+       "main": true
+      },
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "beef",
+       "name": "Beef",
+       "main": true
+      },
+      {
+       "id": "chickpeas",
+       "name": "Chickpeas",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": true
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Hot dog": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "sausage",
+       "name": "Sausage or salami",
+       "main": true
+      },
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "ketchup",
+       "name": "Ketchup or barbecue sauce",
+       "main": false
+      },
+      {
+       "id": "mustard",
+       "name": "Mustard",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Ice cream": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "cream",
+       "name": "Cream",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Fried hilsa": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Instant noodles": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "pasta",
+       "name": "Pasta or wheat noodles",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Jhalmuri": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      },
+      {
+       "id": "fried_snacks",
+       "name": "Fries, crisps or chanachur",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "mustard",
+       "name": "Mustard",
+       "main": false
+      },
+      {
+       "id": "peanuts",
+       "name": "Peanuts or peanut butter",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Jilapi": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "gram_flour",
+       "name": "Gram flour",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Kacchi biryani": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "mutton",
+       "name": "Mutton or lamb",
+       "main": true
+      },
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Kala bhuna (Chittagong beef)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "beef",
+       "name": "Beef",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Dates": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "dried_fruit",
+       "name": "Dates, raisins or dried fruit",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Lassi": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Bottle gourd curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "soft_gourds",
+       "name": "Bottle gourd, courgette or papaya",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Luchi": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Mango": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "mango",
+       "name": "Mango",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Mango juice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "mango",
+       "name": "Mango",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Red lentil dal": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Milk coffee": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "coffee",
+       "name": "Coffee",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Milkshake": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "ice_cream",
+       "name": "Ice cream",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Sweet yogurt": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Mixed vegetable curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "mixed_vegetables",
+       "name": "Mixed vegetables",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Momo": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "minced_meat",
+       "name": "Minced meat",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Chicken polao": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Mughlai paratha": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "minced_meat",
+       "name": "Minced meat",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Chicken curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Light chicken curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Puffed rice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Mutton rezala": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "mutton",
+       "name": "Mutton or lamb",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Naan": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Nehari": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "trotters",
+       "name": "Trotters or bone marrow",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Omelette": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Panta bhat (fermented rice)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Ripe papaya": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "melon",
+       "name": "Melon or ripe papaya",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Paratha": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wholemeal_flour",
+       "name": "Whole-wheat flour",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Roshogolla": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "additives",
+       "name": "Emulsifiers or stabilisers",
+       "main": true
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Rohu fish curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Rohu kalia": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": true
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": true
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Light rohu fish curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Whole-wheat flatbread": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wholemeal_flour",
+       "name": "Whole-wheat flour",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Salad": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": true
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Samosa": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "green_peas",
+       "name": "Green peas",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Sandwich": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      },
+      {
+       "id": "mayonnaise",
+       "name": "Mayonnaise or creamy dressing",
+       "main": false
+      },
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Seekh kebab": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "minced_meat",
+       "name": "Minced meat",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Stir-fried leafy greens": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "leafy_greens",
+       "name": "Leafy greens",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Shawarma": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "mayonnaise",
+       "name": "Mayonnaise or creamy dressing",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Sheer khurma": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "dried_fruit",
+       "name": "Dates, raisins or dried fruit",
+       "main": true
+      },
+      {
+       "id": "pasta",
+       "name": "Pasta or wheat noodles",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": false
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Hilsa in mustard sauce": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "mustard",
+       "name": "Mustard",
+       "main": true
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Dried fish mash": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "dried_fish",
+       "name": "Dried fish",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": true
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Singara": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "peanuts",
+       "name": "Peanuts or peanut butter",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Soft drink": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "cola",
+       "name": "Cola or energy drink",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Thai soup": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "prawn",
+       "name": "Prawns or shrimp",
+       "main": true
+      },
+      {
+       "id": "mushroom",
+       "name": "Mushrooms",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      },
+      {
+       "id": "stock",
+       "name": "Stock or bouillon",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Watermelon": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "watermelon",
+       "name": "Watermelon",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "White bread": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Bhapa pitha": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "coconut",
+       "name": "Coconut",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Bhuna khichuri": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "mixed_vegetables",
+       "name": "Mixed vegetables",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": true
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Roasted corn": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "sweetcorn",
+       "name": "Sweetcorn",
+       "main": true
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Biscuits": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": true
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Black coffee": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "coffee",
+       "name": "Coffee",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Borhani": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Cake": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": true
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Chanachur": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "gram_flour",
+       "name": "Gram flour",
+       "main": true
+      },
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "peanuts",
+       "name": "Peanuts or peanut butter",
+       "main": true
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": true
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Chicken biryani": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": true
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Chicken burger": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "processed_chicken",
+       "name": "Processed chicken",
+       "main": true
+      },
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": true
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "mayonnaise",
+       "name": "Mayonnaise or creamy dressing",
+       "main": false
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Pasta": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "pasta",
+       "name": "Pasta or wheat noodles",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Soft rice-lentil porridge": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Payesh (rice pudding)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": false
+      },
+      {
+       "id": "dried_fruit",
+       "name": "Dates, raisins or dried fruit",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Cooked green papaya": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "soft_gourds",
+       "name": "Bottle gourd, courgette or papaya",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Piyaju (lentil-onion fritter)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Pizza": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "hard_cheese",
+       "name": "Cheese",
+       "main": true
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Plain rice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Potato chips": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Caramel pudding": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Black tea": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "tea",
+       "name": "Tea",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    }
+   },
+   "errors": [],
+   "ms_per_call": 3151,
+   "score": {
+    "dishes": 109,
+    "no_list": [],
+    "with_unknown_ingredient": 0,
+    "assessments": 763,
+    "same": 508,
+    "stricter": 217,
+    "milder": 17,
+    "not_sure": 21,
+    "triggers": 133,
+    "trigger_shown_as_ok": []
+   }
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "dish-ingredients@v1",
+   "lists": {
+    "Mashed potato bhorta": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Apple": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "apple",
+       "name": "Apple or pear",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Peanuts": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "peanuts",
+       "name": "Peanuts or peanut butter",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Ripe banana": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "banana",
+       "name": "Banana",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Beef bhuna": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "beef",
+       "name": "Beef",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Beef burger": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "beef",
+       "name": "Beef",
+       "main": true
+      },
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": false
+      },
+      {
+       "id": "hard_cheese",
+       "name": "Cheese",
+       "main": false
+      },
+      {
+       "id": "ketchup",
+       "name": "Ketchup or barbecue sauce",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Beef tehari": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "beef",
+       "name": "Beef",
+       "main": true
+      },
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": false
+      },
+      {
+       "id": "green_peas",
+       "name": "Green peas",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Fried eggplant": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "eggplant",
+       "name": "Aubergine (eggplant)",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Roasted eggplant mash": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "eggplant",
+       "name": "Aubergine (eggplant)",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Beguni (eggplant fritter)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "eggplant",
+       "name": "Aubergine (eggplant)",
+       "main": true
+      },
+      {
+       "id": "gram_flour",
+       "name": "Gram flour",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Bhapa pitha": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      },
+      {
+       "id": "coconut",
+       "name": "Coconut",
+       "main": true
+      },
+      {
+       "id": null,
+       "name": "jaggery",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Bhuna khichuri": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "green_peas",
+       "name": "Green peas",
+       "main": false
+      },
+      {
+       "id": "mixed_vegetables",
+       "name": "Mixed vegetables",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Roasted corn": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "sweetcorn",
+       "name": "Sweetcorn",
+       "main": true
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Biscuits": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Black coffee": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "coffee",
+       "name": "Coffee",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Borhani": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Cake": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Chanachur": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "dried_peas",
+       "name": "Dried peas",
+       "main": true
+      },
+      {
+       "id": "peanuts",
+       "name": "Peanuts or peanut butter",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Chicken biryani": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Chicken burger": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "hard_cheese",
+       "name": "Cheese",
+       "main": false
+      },
+      {
+       "id": "mayonnaise",
+       "name": "Mayonnaise or creamy dressing",
+       "main": false
+      },
+      {
+       "id": "ketchup",
+       "name": "Ketchup or barbecue sauce",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Chicken corn soup": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "sweetcorn",
+       "name": "Sweetcorn",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "stock",
+       "name": "Stock or bouillon",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Chicken nuggets": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "breadcrumbs",
+       "name": "Breadcrumbs",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      },
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Chicken rezala": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "cream",
+       "name": "Cream",
+       "main": false
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Wedding-style chicken roast": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Chicken roll": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "cabbage",
+       "name": "Cabbage",
+       "main": false
+      },
+      {
+       "id": "mayonnaise",
+       "name": "Mayonnaise or creamy dressing",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Chicken stew": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Chicken tikka": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Chili chicken": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "cornflour",
+       "name": "Cornflour or starch",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      },
+      {
+       "id": "spring_onion",
+       "name": "Spring onion or chives",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Prawn malai curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "prawn",
+       "name": "Prawns or shrimp",
+       "main": true
+      },
+      {
+       "id": "coconut_milk",
+       "name": "Coconut milk",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Chitoi pitha (rice cake)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      },
+      {
+       "id": "coconut",
+       "name": "Coconut",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Chocolate": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chocolate",
+       "name": "Chocolate or cocoa",
+       "main": true
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Chana dal": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chickpeas",
+       "name": "Chickpeas",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Chotpoti": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "green_peas",
+       "name": "Green peas",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Chowmein": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "pasta",
+       "name": "Pasta or wheat noodles",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "cabbage",
+       "name": "Cabbage",
+       "main": false
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": false
+      },
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Egg curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Boiled egg": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Yogurt with flattened rice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      }
+     ],
+     "preparation": "other"
+    },
+    "Milk tea": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "tea",
+       "name": "Tea",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Energy drink": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "other"
+    },
+    "Falooda": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "ice_cream",
+       "name": "Ice cream",
+       "main": false
+      },
+      {
+       "id": "pasta",
+       "name": "Pasta or wheat noodles",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Firni": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "French fries": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Fried chicken": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "breadcrumbs",
+       "name": "Breadcrumbs",
+       "main": false
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Chinese-style fried rice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "spring_onion",
+       "name": "Spring onion or chives",
+       "main": false
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": false
+      },
+      {
+       "id": "green_peas",
+       "name": "Green peas",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Fuchka": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": false
+      },
+      {
+       "id": "chickpeas",
+       "name": "Chickpeas",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Grilled chicken": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Guava": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "guava",
+       "name": "Guava",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Haleem": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "minced_meat",
+       "name": "Minced meat",
+       "main": true
+      },
+      {
+       "id": "wholemeal_flour",
+       "name": "Whole-wheat flour",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Hot dog": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "sausage",
+       "name": "Sausage or salami",
+       "main": true
+      },
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "mustard",
+       "name": "Mustard",
+       "main": false
+      },
+      {
+       "id": "ketchup",
+       "name": "Ketchup or barbecue sauce",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Ice cream": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "cream",
+       "name": "Cream",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Fried hilsa": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Instant noodles": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "pasta",
+       "name": "Pasta or wheat noodles",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Jhalmuri": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      },
+      {
+       "id": "peanuts",
+       "name": "Peanuts or peanut butter",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Jilapi": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Kacchi biryani": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "mutton",
+       "name": "Mutton or lamb",
+       "main": true
+      },
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Kala bhuna (Chittagong beef)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "beef",
+       "name": "Beef",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Dates": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "dried_fruit",
+       "name": "Dates, raisins or dried fruit",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Lassi": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Bottle gourd curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "soft_gourds",
+       "name": "Bottle gourd, courgette or papaya",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Luchi": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Mango": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "mango",
+       "name": "Mango",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Mango juice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "mango",
+       "name": "Mango",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Red lentil dal": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Milk coffee": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "coffee",
+       "name": "Coffee",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Milkshake": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "ice_cream",
+       "name": "Ice cream",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Sweet yogurt": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Mixed vegetable curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "cauliflower",
+       "name": "Cauliflower",
+       "main": true
+      },
+      {
+       "id": "green_peas",
+       "name": "Green peas",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Momo": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Chicken polao": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Mughlai paratha": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "minced_meat",
+       "name": "Minced meat",
+       "main": true
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Chicken curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Light chicken curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Puffed rice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice_products",
+       "name": "Puffed or flattened rice, rice flour",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "peanuts",
+       "name": "Peanuts or peanut butter",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Mutton rezala": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "mutton",
+       "name": "Mutton or lamb",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": false
+      },
+      {
+       "id": "mustard",
+       "name": "Mustard",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Naan": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Nehari": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "beef",
+       "name": "Beef",
+       "main": true
+      },
+      {
+       "id": "trotters",
+       "name": "Trotters or bone marrow",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Omelette": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      },
+      {
+       "id": "hard_cheese",
+       "name": "Cheese",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Panta bhat (fermented rice)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Ripe papaya": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "melon",
+       "name": "Melon or ripe papaya",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Paratha": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wholemeal_flour",
+       "name": "Whole-wheat flour",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Pasta": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "pasta",
+       "name": "Pasta or wheat noodles",
+       "main": true
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "hard_cheese",
+       "name": "Cheese",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Soft rice-lentil porridge": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Payesh (rice pudding)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Cooked green papaya": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "melon",
+       "name": "Melon or ripe papaya",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Piyaju (lentil-onion fritter)": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "red_lentils",
+       "name": "Lentils (dal)",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "gram_flour",
+       "name": "Gram flour",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Pizza": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": true
+      },
+      {
+       "id": "hard_cheese",
+       "name": "Cheese",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Plain rice": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "rice",
+       "name": "Rice",
+       "main": true
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Potato chips": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Caramel pudding": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      },
+      {
+       "id": "egg",
+       "name": "Egg",
+       "main": true
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      }
+     ],
+     "preparation": "baked"
+    },
+    "Black tea": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "tea",
+       "name": "Tea",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Roshogolla": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "soft_cheese",
+       "name": "Paneer, ricotta or cream cheese",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Rohu fish curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": true
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Rohu kalia": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Light rohu fish curry": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": true
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Whole-wheat flatbread": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wholemeal_flour",
+       "name": "Whole-wheat flour",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Salad": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": true
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": true
+      },
+      {
+       "id": "carrot",
+       "name": "Carrot",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Samosa": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "wheat_flour",
+       "name": "White flour",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "green_peas",
+       "name": "Green peas",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Sandwich": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "butter",
+       "name": "Butter or margarine",
+       "main": false
+      },
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": true
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": true
+      },
+      {
+       "id": "hard_cheese",
+       "name": "Cheese",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Seekh kebab": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "minced_meat",
+       "name": "Minced meat",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Stir-fried leafy greens": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "leafy_greens",
+       "name": "Leafy greens",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      }
+     ],
+     "preparation": "pan_fried"
+    },
+    "Shawarma": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "chicken",
+       "name": "Chicken",
+       "main": true
+      },
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "tomato",
+       "name": "Tomato",
+       "main": false
+      },
+      {
+       "id": "cucumber",
+       "name": "Cucumber or lettuce",
+       "main": false
+      },
+      {
+       "id": "yogurt",
+       "name": "Yogurt",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "grilled"
+    },
+    "Sheer khurma": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "milk",
+       "name": "Milk",
+       "main": true
+      },
+      {
+       "id": "semolina",
+       "name": "Semolina",
+       "main": true
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      },
+      {
+       "id": "ghee",
+       "name": "Ghee",
+       "main": false
+      },
+      {
+       "id": "nuts",
+       "name": "Nuts",
+       "main": false
+      },
+      {
+       "id": "dried_fruit",
+       "name": "Dates, raisins or dried fruit",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      }
+     ],
+     "preparation": "boiled"
+    },
+    "Hilsa in mustard sauce": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "white_fish",
+       "name": "Fish",
+       "main": true
+      },
+      {
+       "id": "mustard",
+       "name": "Mustard",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "spices",
+       "name": "Ground spices",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "curry"
+    },
+    "Dried fish mash": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "dried_fish",
+       "name": "Dried fish",
+       "main": true
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "other"
+    },
+    "Singara": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "pastry",
+       "name": "Pastry, paratha or croissant",
+       "main": true
+      },
+      {
+       "id": "potato",
+       "name": "Potato",
+       "main": true
+      },
+      {
+       "id": "green_peas",
+       "name": "Green peas",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "oil",
+       "name": "Oil",
+       "main": false
+      },
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": false
+      }
+     ],
+     "preparation": "deep_fried"
+    },
+    "Soft drink": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "salt",
+       "name": "Salt, sugar, vinegar or water",
+       "main": true
+      },
+      {
+       "id": null,
+       "name": "Flavoring",
+       "main": false
+      }
+     ],
+     "preparation": "raw"
+    },
+    "Thai soup": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "stock",
+       "name": "Stock or bouillon",
+       "main": true
+      },
+      {
+       "id": "prawn",
+       "name": "Prawns or shrimp",
+       "main": true
+      },
+      {
+       "id": "mushroom",
+       "name": "Mushrooms",
+       "main": false
+      },
+      {
+       "id": "chilli",
+       "name": "Chilli",
+       "main": false
+      },
+      {
+       "id": "herbs",
+       "name": "Herbs, ginger, pepper or lemon",
+       "main": false
+      },
+      {
+       "id": "soy_sauce",
+       "name": "Soy, fish or oyster sauce",
+       "main": false
+      },
+      {
+       "id": "garlic",
+       "name": "Garlic",
+       "main": false
+      },
+      {
+       "id": "onion",
+       "name": "Onion",
+       "main": false
+      }
+     ],
+     "preparation": "stewed"
+    },
+    "Watermelon": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "watermelon",
+       "name": "Watermelon",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    },
+    "White bread": {
+     "confirmed": false,
+     "ingredients": [
+      {
+       "id": "bread",
+       "name": "White bread, bun or wrap",
+       "main": true
+      }
+     ],
+     "preparation": "raw"
+    }
+   },
+   "errors": [],
+   "ms_per_call": 17741,
+   "score": {
+    "dishes": 109,
+    "no_list": [],
+    "with_unknown_ingredient": 2,
+    "assessments": 763,
+    "same": 441,
+    "stricter": 191,
+    "milder": 36,
+    "not_sure": 95,
+    "triggers": 133,
+    "trigger_shown_as_ok": []
+   }
+  }
+ ]
+}

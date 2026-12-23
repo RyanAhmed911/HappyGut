@@ -1,4 +1,4 @@
-# The 18 hardest questions, with answers
+# The 19 hardest questions, with answers
 
 For the finals Q&A (26 Dec). Owner: Nusayba; drafted 11 Dec. Each answer is short enough to say in about 20 seconds, then points to a row in [`claims.md`](claims.md) or a file a judge can open. If an answer needs a number, it uses only numbers from the claims list.
 
@@ -55,6 +55,9 @@ Most of the work needs no model: the engine decides, and 13 of 30 typed meals we
 
 **18. How do you stop a bad prompt change reaching users?**
 Two gates in CI. The evaluation gate fails the build if red flags, safety rules, the guard, verdicts, dish names, retrieval or the Pattern Finder drop below their marks, and CI proves it notices by breaking each layer on purpose (S12, S13). The prompt gate pins every prompt by its contents, so a new version can't merge without a recorded score above its pass mark (S14).
+
+**19. What if I eat something that isn't in your 109 dishes?**
+Try it with a steak. An AI lists what is usually in it, you correct the list, and our rule engine gives an estimate from a reviewed table of 120 ingredients. If anything is unknown to us, it never says "Likely OK". We tested it by treating our own 109 dishes as unknown: none of the 133 likely triggers came out as "Likely OK". It leans strict: 28% of verdicts were stricter than our reviewed ones (A17).
 
 ## If asked for a source on the spot
 

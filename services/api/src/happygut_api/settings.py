@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     text_model_bn: str = "gemini-flash-lite-latest"  # typed meals in Bangla script
     text_fallback_model: str = "openai/gpt-oss-20b"  # Groq: another provider, so a Google outage doesn't stop typed meals
     strong_text_model: str = "openai/gpt-oss-120b"  # Groq: for a typed meal no fast model could read
+    ingredients_model: str = "gemini-flash-lite-latest"  # the usual ingredients of a dish we have no recipe for
     backup_model: str = "gemma-4-31b-it"  # Google AI Studio, separate and larger free quota; reads photos too
     injection_model: str = "meta-llama/llama-prompt-guard-2-86m"  # Groq classifier; empty = no injection screen
     injection_threshold: float = 0.9
@@ -62,6 +63,9 @@ class Settings(BaseSettings):
     prompts_dir: Path = REPO_ROOT / "prompts" / "runtime"
     # Development only: load draft seeds too. Verdicts are then labelled as based on unreviewed knowledge.
     include_draft_seeds: bool = False
+    # Dishes we have no recipe for: offer their usual ingredients to confirm, and judge the confirmed list (estimates.py).
+    # False = they stay "Not sure", as before.
+    ingredient_estimates: bool = True
     # Exact sentences from open-access papers in the explanation (R2, data/seeds/corpus). False = Rule Cards only.
     rag: bool = True
 

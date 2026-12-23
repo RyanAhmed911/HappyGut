@@ -13,6 +13,8 @@
     "explain": "openai/gpt-oss-20b",
     "explain_stronger": "openai/gpt-oss-120b",
     "backup": "gemma-4-31b-it",
+    "ingredients": "gemini-flash-lite-latest",
+    "ingredients_backup": "openai/gpt-oss-120b",
     "screen": "meta-llama/llama-prompt-guard-2-86m",
     "embeddings": "gemini-embedding-001"
   },
@@ -126,6 +128,14 @@
         "meals": 6
       }
     }
+  },
+  "ingredients": {
+    "dishes": 109,
+    "same": 0.666,
+    "stricter": 0.284,
+    "milder": 0.022,
+    "triggers": 133,
+    "shown_ok": 0
   },
   "papers": {
     "papers": 30,

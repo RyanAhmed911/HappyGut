@@ -16,6 +16,7 @@ import socket
 import subprocess
 import time
 import uuid
+from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 
 import psycopg
@@ -218,6 +219,12 @@ def test_meal_checks_feedback_red_flags_and_reset(any_store):
         await any_store.retime_meal_check(record.id, earlier, "photo")
         moved = (await any_store.list_meal_checks(p.id))[0]
         assert (moved.created_at, moved.input_type) == (earlier, "photo")
+        again = replace(moved, verdict="caution", risk=0.5, dishes=[{"dish_id": None, "estimate": {"confirmed": True}}],
+                        explanation={"summary": "Judged again."})
+        await any_store.update_meal_check(again)  # confirmed ingredients: the same check, judged again
+        assert (await any_store.get_meal_check(p.id, record.id)).public() == again.public()
+        await any_store.update_meal_check(replace(again, patient_id=p.id, verdict="likely_trigger"))
+        assert [m.verdict for m in await any_store.list_meal_checks(p.id)] == ["likely_trigger"]
         assert await any_store.save_feedback(p.id, record.id, "right")
         assert not await any_store.save_feedback(other.id, record.id, "wrong")
         await any_store.save_red_flag(p.id, ["heavy_bleeding"])

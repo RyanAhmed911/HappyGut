@@ -12,4 +12,14 @@ Versioned prompts used to **design and build** HappyGut (build provenance), and 
 | P-006 | [`build/006-step0-foundation.md`](build/006-step0-foundation.md) | Project setup | Free-only audit, architecture, Spec-Kit, skeleton, gateway |
 | P-007 | [`build/007-engine-and-seeds.md`](build/007-engine-and-seeds.md) | Implementation | Verdict engine, red-flag sentinel, Trigger Discovery, knowledge seed drafts |
 
-Build-phase prompts (Spec-Kit specs, Lovable UI, /docs module, MCP servers) are added as they're used. Runtime prompts live in `runtime/`.
+Build-phase prompts (Spec-Kit specs, Lovable UI, /docs module, MCP servers) are added as they're used. Runtime prompts live in `runtime/`:
+
+| Prompt | Job |
+|---|---|
+| `meal-perception` | Reads the dishes in a photo or a typed meal |
+| `dish-ingredients` | Lists the usual ingredients of a dish we have no recipe for; the person confirms them |
+| `meal-explanation` | Words the explanation from the evidence only |
+| `ask-plan`, `ask-answer` | Ask HappyGut: picks a tool, then writes the answer |
+| `g1-context-header`, `g2-dish-aliases` | Offline jobs: headers for paper passages, dish spellings |
+
+Each version is pinned and evaluated in [`evals/prompts.json`](../evals/prompts.json).

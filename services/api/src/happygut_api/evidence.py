@@ -30,6 +30,8 @@ class DishContext:
     alternative_name: str | None = None
     evidence: list[dict] = field(default_factory=list)
     portion: str | None = None  # as perceived: small | medium | large
+    estimate: dict | None = None  # a dish we have no recipe for: its proposed or confirmed ingredients (estimates.py)
+    estimate_names: str = ""  # the confirmed ingredients, in the patient's language
 
     @property
     def dish_id(self) -> str:
@@ -40,7 +42,12 @@ class DishContext:
         return {e["id"] for e in self.evidence}
 
     @property
+    def estimated(self) -> bool:
+        return bool(self.estimate and self.estimate["confirmed"])
+
+    @property
     def explainable(self) -> bool:
+        """Explained by a model. An estimate isn't: its fixed text must say exactly what it is based on."""
         return self.resolved and self.verdict.verdict in EXPLAINED
 
 
@@ -50,14 +57,16 @@ def _level_word(level: Level | None) -> str:
 
 def build_evidence(ctx: DishContext, knowledge: Knowledge, lang: str) -> list[dict]:
     v = ctx.verdict
-    if not ctx.resolved:
+    if not ctx.resolved and not ctx.estimated:
         return []
     notable = [a for a in v.components if a.level is not None and a.level >= Level.MEDIUM]
     composition = ", ".join(f"{i18n.t(lang, 'component.' + a.component.value)} ({_level_word(a.level)})" for a in notable)
     items: list[dict] = [{
         "id": f"dish:{v.dish_id}",
         "type": "composition",
-        "text": f"Typical recipe of {ctx.name}: {composition or 'no component at medium or high level'}.",
+        "text": (f"Estimated from the ingredients confirmed for {ctx.name} ({ctx.estimate_names})" if ctx.estimated
+                 else f"Typical recipe of {ctx.name}") + f": {composition or 'no component at medium or high level'}.",
+        **({"estimated": True} if ctx.estimated else {}),
         "components": [{"component": a.component.value, "level": _level_word(a.level)} for a in notable],
     }]
     seen: set[str] = set()
@@ -104,7 +113,7 @@ def paper_evidence(ctx: DishContext, profile: Profile, passages, shown: set[str]
     state, stricture), never from what the person typed. ``shown`` holds papers already quoted for this meal,
     so two dishes don't repeat one quote."""
     v = ctx.verdict
-    if passages is None or not ctx.resolved or v.verdict not in (Verdict.CAUTION, Verdict.LIKELY_TRIGGER):
+    if passages is None or not (ctx.resolved or ctx.estimated) or v.verdict not in (Verdict.CAUTION, Verdict.LIKELY_TRIGGER):
         return None
     concerns = [a for a in v.components if a.level is not None and a.level >= Level.MEDIUM
                 and (a.rule_ids or (a.personal is not None and not a.tolerated and a.personal_score > 0))]

@@ -10,6 +10,7 @@ HappyGut is an AI-native chronic-care companion for people with Inflammatory Bow
 - `docs/portal/submission-scope.md`: what is tier A / B / C for the preliminary prototype
 - `docs/00-roadmap.md`: current step
 - `specs/003-personal-layer/spec.md`: nightly diary, sleep and stress tracking, Flare Pattern Finder, remission / flare periods
+- `specs/004-unknown-dishes/spec.md`: dishes we have no recipe for (AI lists ingredients, the person confirms, the engine estimates)
 
 ## Hero flow (protect this above everything else)
 Snap a Bangladeshi dish or label, or type Bangla/English → **personal verdict** (🟢 Likely OK for you / 🟡 Caution / 🔴 Likely trigger for you / ⚪ Not sure) with *why*, citations and an alternative → log meal → Personal Gut Graph updates.
@@ -31,7 +32,7 @@ Every night the **nightly diary** collects the day's foods, food reactions, stoo
 ## Conventions
 - Python 3.11, FastAPI, Pydantic v2, pytest. TypeScript strict, React + Vite, Zod.
 - Long prompts live in `prompts/runtime/` as versioned files; don't inline them in code.
-- Knowledge seeds: dishes in `data/seeds/dishes/*.yaml`, Rule Cards in `data/seeds/rule_cards/*.yaml` (formats in `.claude/skills/add-dish` and `.claude/skills/add-rule-card`).
+- Knowledge seeds: dishes in `data/seeds/dishes/*.yaml`, Rule Cards in `data/seeds/rule_cards/*.yaml`, single ingredients in `data/seeds/ingredients/ingredients.yaml` (formats in `.claude/skills/add-dish` and `.claude/skills/add-rule-card`).
 - Spec-Kit per feature: specs in `specs/NNN-name/`.
 - Review is done by an **LLM judge**, not by clinical experts (rubric: `docs/seed-review.md`; verdicts: `data/review/llm_judge/`). A Rule Card needs a paper confirmed by DOI / PMID and an exact retrieved sentence that supports it. Never invent a quote or an identifier, and never describe the review as clinical.
 - One PR per step; it merges when CI passes. Record decisions in the relevant `docs/` decision log.

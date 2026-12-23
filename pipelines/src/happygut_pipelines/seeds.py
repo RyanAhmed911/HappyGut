@@ -181,7 +181,9 @@ def validate(seeds: Path = DEFAULT_SEEDS) -> list[str]:
             supported = [s for s in raw.get("sources") or [] if s.get("quote") and s.get("licence")]
             if not supported:
                 errors.append(f"{rid}: approved rule needs a source with an exact quote and a licence")
-    return errors
+    from .ingredients import validate as validate_ingredients  # it uses this module's loaders
+
+    return errors + validate_ingredients(seeds, set(ids))
 
 
 def review_status(seeds: Path = DEFAULT_SEEDS) -> dict[str, dict[str, int]]:

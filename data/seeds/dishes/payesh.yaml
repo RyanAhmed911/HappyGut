@@ -1,7 +1,7 @@
 id: dish.payesh
 name_en: "Payesh (rice pudding)"
 name_bn: "পায়েস"
-aliases: ["payesh", "payes", "kheer"]
+aliases: ["payesh", "payes", "kheer", "rice pudding"]
 cuisine: Bangladeshi
 category: dairy
 preparation: ["slow-cooked milk"]

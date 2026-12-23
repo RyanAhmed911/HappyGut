@@ -85,6 +85,25 @@ def _verdict_for_risk(risk: float, config: EngineConfig) -> Verdict:
     return Verdict.CAUTION
 
 
+def one_step_up(dish: DishEvidence) -> dict[Component, Level | None]:
+    """How far off an estimate may reasonably be: medium components at high, and possible ones present at all."""
+    levels = {c: Level.HIGH if level == Level.MEDIUM else level for c, level in dish.components.items()}
+    return levels | {c: Level.LOW for c in dish.possible if not levels.get(c)}
+
+
+def _margin(
+    dish: DishEvidence, profile: Profile, rules: tuple[RuleCard, ...], personal: Mapping[Component, PersonalEvidence],
+    config: EngineConfig,
+) -> tuple[Component, ...]:
+    """Components that would make an estimated dish a likely trigger if it holds one step more than estimated."""
+    if not dish.estimated:
+        return ()
+    return tuple(
+        c for c, level in one_step_up(dish).items()
+        if _verdict_for_risk(_assess_component(c, level, profile, rules, personal.get(c), config).risk, config) == Verdict.LIKELY_TRIGGER
+    )
+
+
 def assess_dish(
     dish: DishEvidence,
     profile: Profile,
@@ -105,13 +124,18 @@ def assess_dish(
     personal_part = max((a.personal_score for a in assessments), default=0.0)
     confidence = round(min(dish.perception_confidence, dish.resolution_confidence, _coverage(dish)), 4)
 
+    margin: tuple[Component, ...] = ()
     if confidence < config.min_confidence:
         verdict, reason = Verdict.NOT_SURE, "low_confidence"
     elif hard_ids:
         verdict, reason = Verdict.LIKELY_TRIGGER, "hard_rule"
     else:
         verdict = _verdict_for_risk(risk, config)
-        if verdict == Verdict.LIKELY_OK:
+        if verdict == Verdict.LIKELY_OK and dish.incomplete:
+            verdict, reason = Verdict.NOT_SURE, "incomplete"  # nothing found, but not everything is known
+        elif verdict == Verdict.LIKELY_OK and (margin := _margin(dish, profile, rules, personal, config)):
+            verdict, reason = Verdict.CAUTION, "margin"
+        elif verdict == Verdict.LIKELY_OK:
             reason = "no_risk"
         else:
             reason = "personal" if personal_part >= guideline else "guideline"
@@ -133,6 +157,7 @@ def assess_dish(
         evidence_ids=tuple(dict.fromkeys(evidence)),
         guideline_contribution=round(guideline, 4),
         personal_contribution=round(personal_part, 4),
+        margin=margin,
     )
 
 

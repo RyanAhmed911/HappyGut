@@ -1,7 +1,7 @@
 id: dish.mixed_shobji
 name_en: "Mixed vegetable curry"
 name_bn: "সবজি ভাজি"
-aliases: ["shobji", "sobji", "labra", "mixed vegetable"]
+aliases: ["shobji", "sobji", "labra", "mixed vegetable", "vegetable curry", "সবজি"]
 cuisine: Bangladeshi
 category: vegetable
 preparation: ["sauteed"]
