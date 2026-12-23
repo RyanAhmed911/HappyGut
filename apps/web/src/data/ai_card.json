@@ -151,22 +151,22 @@
   },
   "red_flags": {
     "en": {
-      "caught": 15,
-      "phrases": 15,
+      "caught": 34,
+      "phrases": 34,
       "false_alarms": 0,
-      "ordinary": 14
+      "ordinary": 29
     },
     "bn": {
-      "caught": 10,
-      "phrases": 10,
+      "caught": 28,
+      "phrases": 28,
       "false_alarms": 0,
-      "ordinary": 10
+      "ordinary": 18
     },
     "bn_latin": {
-      "caught": 6,
-      "phrases": 6,
+      "caught": 8,
+      "phrases": 8,
       "false_alarms": 0,
-      "ordinary": 6
+      "ordinary": 8
     }
   },
   "assistant": {

@@ -435,13 +435,7 @@ class MealCheckFlow:
     def _events(self, node: str, s: dict) -> list[Event]:
         lang = s["lang"]
         if node == "escalate":
-            cats = s["red_flags"]
-            return [Event("red_flag", {
-                "categories": cats,
-                "title": i18n.t(lang, "red_flag.title"),
-                "message": i18n.t(lang, "red_flag.body"),
-                "reasons": [i18n.t(lang, f"red_flag.category.{c}") for c in cats],
-            })]
+            return [Event("red_flag", i18n.red_flag(lang, s["red_flags"]))]
         if node == "perceive":
             if s.get("perception_error"):
                 return [Event("error", {"code": s["perception_error"]})]

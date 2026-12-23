@@ -87,6 +87,14 @@ class DiaryIn(BaseModel):
     signs: WarningSigns = Field(default_factory=WarningSigns)
 
 
+class DiarySaveIn(DiaryIn):
+    """What the diary form sends. ``shown_pending``: ids of the meals waiting from checks that the form had on screen.
+    Only those stop waiting on a save, so a meal added while the form was open isn't lost. An older app that doesn't
+    send it clears only the waiting meals it saved."""
+
+    shown_pending: list[str] | None = Field(default=None, max_length=200, exclude=True)
+
+
 class IndexOut(BaseModel):
     name: str
     score: int

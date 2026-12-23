@@ -42,10 +42,12 @@
     }
   },
   "red_flags": {
-    "caught": 31,
-    "phrases": 31,
+    "caught": 70,
+    "phrases": 70,
     "false_alarms": 0,
-    "ordinary": 30
+    "ordinary": 55,
+    "blind_caught": 29,
+    "blind_phrases": 36
   },
   "verdicts": {
     "assessments": 763,

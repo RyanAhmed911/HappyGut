@@ -6,6 +6,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { api, auth } from "@/lib/api";
 import { isoDay, longDate } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { ErrorBoundary } from "./error-boundary";
 import { DataNotice } from "./notice";
 import { useCareReminders, useDiaryReminder } from "@/lib/reminder";
 import { setLang, type Lang } from "@/lib/i18n";
@@ -251,7 +252,9 @@ export function AppShell() {
 
       <main className="lg:pl-64">
         <div className={cn("mx-auto w-full px-4 pb-28 pt-5 lg:px-8 lg:pb-14 lg:pt-8", wide ? "max-w-6xl" : pathname.startsWith("/diary") ? "max-w-2xl" : "max-w-3xl")}>
-          <Outlet />
+          <ErrorBoundary key={pathname}>
+            <Outlet />
+          </ErrorBoundary>
         </div>
       </main>
 

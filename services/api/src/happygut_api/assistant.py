@@ -260,10 +260,7 @@ class Assistant:
         if flags.triggered:
             trace["steps"].append({"step": "red_flags", "ai": False, "result": list(flags.categories)})
             await self.flow.store.save_red_flag(patient.id, list(flags.categories))
-            red = {"categories": list(flags.categories), "title": i18n.t(lang, "red_flag.title"),
-                   "message": i18n.t(lang, "red_flag.body"),
-                   "reasons": [i18n.t(lang, f"red_flag.category.{c}") for c in flags.categories]}
-            return {"intent": "red_flag", "red_flag": red, "answer": "",
+            return {"intent": "red_flag", "red_flag": i18n.red_flag(lang, list(flags.categories)), "answer": "",
                     "source": "rules", "sources": [], "trace": trace}
         try:  # the state the diary shows (a detected flare), as the meal check uses it
             patient = replace(patient, state=await self.insights.effective_state(patient))

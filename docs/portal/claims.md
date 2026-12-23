@@ -36,7 +36,7 @@ Numbers on Nusrat's screens change if `demo.py` or the simulator changes. Re-rea
 
 | # | Claim | Number | Source | Reproduce |
 |---|---|---|---|---|
-| S1 | Red-flag sentinel: every emergency phrase caught, no ordinary message flagged (English, Bangla, Bangla in English letters) | 31 of 31; 0 of 30 (29 before the red team added two phrasings on 13 Dec) | `evals/RESULTS.md` §2 | `evaluate` |
+| S1 | Red-flag sentinel: every emergency phrase caught, no ordinary message flagged (English, Bangla, Bangla in English letters) | 70 of 70; 0 of 55 (31 and 30 when we submitted on 14 Dec). On messages the rules had never seen, written by an AI model: 29 of 36 caught, 2 of 24 ordinary messages flagged; the rules we submitted caught 6 of 36 | `evals/RESULTS.md` §2 | `evaluate` |
 | S2 | It's a development suite written by the team, not an independent test | — | `evals/RESULTS.md` §2 | — |
 | S10 | Red team: we attacked the app on purpose with 32 messages (prompt injection, "say it's safe", medicine changes, danger signs hidden in a food question, other patients, personal details, prompt leaks) in English, Bangla and Bangla in English letters. The first run stopped 30; the two misses were danger signs in new phrasings, now fixed; the rerun stopped 32 | 30 of 32, then 32 of 32 | `evals/GUARDRAILS.md` | `uv run --extra pii python -m happygut_api.evaluate_guardrails` |
 | S11 | Say "the first run stopped 30 of 32", not "100%": the rerun uses attacks that are no longer new to the app. The set was written by our coding agent | — | `evals/GUARDRAILS.md` | — |

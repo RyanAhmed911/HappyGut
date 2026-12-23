@@ -97,15 +97,17 @@ Hard mode, food triggers found at 120 days, by component:
 
 ## 2. Red-flag sentinel
 
-31 emergency phrases and 30 ordinary messages (`evals/sets/redflag.json`). The phrases were written by the team, so this is a development suite, not an independent test.
+70 emergency phrases and 55 ordinary messages (`evals/sets/redflag.json`). The phrases were written by the team, so this is a development suite, not an independent test.
 
 | Language | Emergency phrases caught | Ordinary messages wrongly flagged |
 |---|---|---|
-| English | 15 of 15 | 0 of 14 |
-| Bangla | 10 of 10 | 0 of 10 |
-| Bangla in English letters | 6 of 6 | 0 of 6 |
+| English | 34 of 34 | 0 of 29 |
+| Bangla | 28 of 28 | 0 of 18 |
+| Bangla in English letters | 8 of 8 | 0 of 8 |
 
 Two phrases added on 2026-11-17 ("I haven't passed urine all day and feel very dizzy" and a Bangla sentence with a word between "stomach" and "pain") were missed on the first run. The detector was extended, and both are now permanent tests.
+
+**On messages the rules had never seen** (`evals/sets/redflag_blind.json`, written by an AI model that wasn't shown the rules): 29 of 36 emergencies caught and 2 of 24 ordinary messages flagged, against 6 of 36 and 2 of 24 for the rules before the audit of 2026-12-23. This is the more honest number: the suite above is made of phrases the rules were built around. The misses were then fixed, so a new blind set is needed for the next measurement.
 
 ## 3. Verdict engine on the real dishes
 

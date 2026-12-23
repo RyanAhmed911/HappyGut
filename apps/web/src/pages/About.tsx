@@ -176,7 +176,7 @@ export function About() {
         <Stat
           value={t("about.r_redflag_value", { caught: n(e.red_flags.caught), phrases: n(e.red_flags.phrases) })}
           label={t("about.r_redflag_label")}
-          note={t("about.r_redflag_note", { false: n(e.red_flags.false_alarms), ordinary: n(e.red_flags.ordinary) })}
+          note={t("about.r_redflag_note", { false: n(e.red_flags.false_alarms), ordinary: n(e.red_flags.ordinary), blind: n(e.red_flags.blind_caught), of: n(e.red_flags.blind_phrases) })}
         />
         <Stat
           value={t("about.r_verdict_value", { identical: n(e.verdicts.identical), n: n(e.verdicts.assessments) })}

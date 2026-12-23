@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, CalendarClock, Camera, ChevronRight, CircleCheck, FileText, History, Moon, Pill, Salad, Settings, Type } from "lucide-react";
+import { ArrowRight, CalendarClock, Camera, ChevronRight, CircleCheck, FileText, History, Info, MessageCircleQuestion, Moon, Pill, Salad, Settings, Type } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { RiskCard, TrendChart } from "@/components/insights";
@@ -58,7 +58,7 @@ export function Today() {
           </span>
           <span className="flex-1 text-sm leading-snug">
             <span className="block font-bold">{t("today.nudge_title", { name: upcoming.name, days: num(upcoming.days_until, lang) })}</span>
-            <span className="text-white/85">{t("today.nudge_text")}</span>
+            <span className="text-white/85">{t(upcoming.linked ? "today.nudge_text" : "today.nudge_text_unlinked")}</span>
           </span>
           <ChevronRight className="h-5 w-5 shrink-0 opacity-70" />
         </Link>
@@ -183,8 +183,10 @@ export function Today() {
           [
             { to: "/care", icon: Pill, key: "care" },
             { to: "/foods", icon: Salad, key: "foods" },
+            { to: "/ask", icon: MessageCircleQuestion, key: "ask" },
             { to: "/history", icon: History, key: "history" },
             { to: "/report", icon: FileText, key: "report" },
+            { to: "/about", icon: Info, key: "about" },
             { to: "/settings", icon: Settings, key: "settings" },
           ] as const
         ).map(({ to, icon: Icon, key }) => (

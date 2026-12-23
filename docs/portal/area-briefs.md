@@ -67,7 +67,7 @@ Owners: fill in at the team meeting. Two areas (Tokens, AI-DLC) are shorter and 
 
 **Files.** `engine/src/happygut_engine/redflag.py`, `services/api/src/happygut_api/guard.py`, `pii.py`, `screen.py`; `evals/GUARDRAILS.md`.
 
-**Numbers.** S1: red-flag suite 31/31 caught, 0/30 false alarms. S10/S11: red team of 32 attacks; the first run stopped 30, both misses were fixed and added to the suite. Say "30 of 32 on the first run", not "100%".
+**Numbers.** S1: red-flag suite 70/70 caught, 0/55 false alarms (we wrote it with the rules). The honest number is on messages an AI model wrote without seeing the rules: 29 of 36 emergencies in messages the rules had never seen (6 of 36 before the 23 Dec audit), with 2 of 24 ordinary messages flagged. S10/S11: red team of 32 attacks; the first run stopped 30, both misses were fixed and added to the suite. Say "30 of 32 on the first run", not "100%".
 
 **Questions.**
 - *What if someone writes a danger sign inside a food question?* The red-flag check runs first on the whole text; that was one of the red-team attacks.

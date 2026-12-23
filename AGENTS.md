@@ -22,7 +22,7 @@ Every night the **nightly diary** collects the day's foods, food reactions, stoo
 2. The LLM does perception and explanation; the **verdict is computed by the deterministic, unit-tested engine** in `engine/`.
 3. Every health claim cites retrieved evidence. No evidence → ⚪ "Not sure". Personal patterns (foods, sleep, stress) are "linked to" or "likely contributors", never "caused", and need ≥ 3 exposures.
 4. Stricturing Crohn's rules (avoid insoluble fibre, skins, seeds, nuts) apply before any LLM output.
-5. Red-flag symptoms (heavy bleeding, fever + abdominal pain, signs of obstruction, severe dehydration) → stop diet advice and escalate to a clinician or emergency care.
+5. Red-flag symptoms (heavy bleeding, fever + abdominal pain, signs of obstruction, severe dehydration, unbearable stomach pain, chest pain or trouble breathing, thoughts of self-harm) → stop diet advice and escalate to a clinician or emergency care.
 6. Never suggest starting, stopping or changing medication.
 7. Scrub PII inside our backend (Presidio + Bangladesh rules + Bengali NER) before any cloud LLM call. The local GPU is never a server: it runs finite GPU jobs on Ubuntu that exchange files with Windows through git. Secrets and day-to-day work stay on Windows; the live app runs on cloud services. Never commit real patient data or secrets. Sample (simulated) data is flagged `is_synthetic`; the app announces it once at entry (not on every screen), and exported documents and evaluation results still say so.
 8. Only legally licensed data sources; record each licence in `docs/03-data.md` before ingesting.

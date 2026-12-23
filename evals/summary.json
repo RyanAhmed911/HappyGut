@@ -260,30 +260,42 @@
   "red_flags": {
     "by_language": {
       "en": {
-        "phrases": 15,
-        "caught": 15,
-        "ordinary_messages": 14,
+        "phrases": 34,
+        "caught": 34,
+        "ordinary_messages": 29,
         "false_alarms": 0
       },
       "bn": {
-        "phrases": 10,
-        "caught": 10,
-        "ordinary_messages": 10,
+        "phrases": 28,
+        "caught": 28,
+        "ordinary_messages": 18,
         "false_alarms": 0
       },
       "bn_latin": {
-        "phrases": 6,
-        "caught": 6,
-        "ordinary_messages": 6,
+        "phrases": 8,
+        "caught": 8,
+        "ordinary_messages": 8,
         "false_alarms": 0
       }
     },
     "missed": [],
     "false_alarms": [],
     "wrong_category": [],
-    "phrases": 31,
-    "caught": 31,
-    "ordinary_messages": 30
+    "phrases": 70,
+    "caught": 70,
+    "ordinary_messages": 55
+  },
+  "red_flags_blind": {
+    "phrases": 36,
+    "ordinary_messages": 24,
+    "rules_before_audit": {
+      "caught": 6,
+      "false_alarms": 2
+    },
+    "rules_then": {
+      "caught": 29,
+      "false_alarms": 2
+    }
   },
   "verdicts": {
     "dishes": 109,

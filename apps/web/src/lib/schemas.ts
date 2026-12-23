@@ -543,7 +543,7 @@ export const Risk = z.object({
   enough_data: z.boolean(),
   drivers: z.array(RiskDriver),
   upcoming_periods: z.array(
-    z.object({ id: z.string(), type: z.string(), name: z.string(), start: z.string(), end: z.string(), days_until: z.number() }),
+    z.object({ id: z.string(), type: z.string(), name: z.string(), start: z.string(), end: z.string(), days_until: z.number(), linked: z.boolean().default(false) }),
   ),
   /** The machine-learning estimate (v1), shown next to the rule-based score; null when the model isn't installed. */
   model: z

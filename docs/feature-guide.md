@@ -14,7 +14,7 @@ Every feature in the app and behind it, in the order of the app's menu. For each
 | `rafi@happygut.test` | Ulcerative colitis, in a flare | Stricter verdicts, flare view, weight-loss warning |
 | `ayesha@happygut.test` | Crohn's with a stricture, no diary yet | The first day, the stricture rule |
 
-All three hold simulated data. **Settings → Restore original records** resets one. The live app runs with `STORAGE=postgres`, so they live in Supabase Postgres and keep what was entered across restarts (AR25); a local run with in-memory storage resets all three on restart.
+All three hold simulated data. **Settings → Restore original records** resets one. The live app runs with `STORAGE=postgres`, so they live in Supabase Postgres and keep what was entered across restarts (AR25), and the sample history moves forward daily so it always ends yesterday (AR29); a local run with in-memory storage resets all three on restart.
 
 ---
 

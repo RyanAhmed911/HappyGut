@@ -14,12 +14,12 @@ from __future__ import annotations
 
 import asyncio
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from datetime import date, datetime
 from decimal import Decimal
 from typing import Any, TypeVar
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, func, select, tuple_, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
@@ -30,6 +30,7 @@ from .care import AppointmentOut, MedicationOut
 from .db import (AppointmentRow, DiaryDayRow, DoseTakenRow, FeedbackRow, MealCheckRow, MedicineRow, PatientRow,
                  PendingFoodsRow, PeriodDecisionsRow, RedFlagRow, StressPeriodRow, WeightRow, make_engine)
 from .diary import DiaryEntry, DiaryFood, StressPeriodOut
+from .sample_dates import SampleMove
 from .store import MealCheckRecord, Patient, PeriodDecisions
 
 T = TypeVar("T")
@@ -192,6 +193,45 @@ class PostgresStore:
         await self._run(lambda s: s.execute(update(MealCheckRow).where(MealCheckRow.id == mid)
                                             .values(created_at=created_at, input_type=input_type)))
 
+    async def apply_sample_move(self, patient_id: str, move: SampleMove) -> None:
+        """Bring a sample account's records forward (sample_dates.py), all in one transaction. A record a person wrote
+        in the meantime wins: rows are only removed if they are still the sample's, and inserts never overwrite."""
+        pid = patient_uuid(patient_id)
+
+        def insert_new(s: Session, table: type[Any], rows: list[dict]) -> None:
+            if rows:
+                s.execute(insert(table).values(rows).on_conflict_do_nothing())
+
+        def q(s: Session) -> None:
+            if move.old_days:
+                s.execute(delete(DiaryDayRow).where(DiaryDayRow.patient_id == pid, tuple_(
+                    DiaryDayRow.day, DiaryDayRow.completed_at).in_(move.old_days)))
+            insert_new(s, DiaryDayRow, [dict(patient_id=pid, day=e.day, entry=e.model_dump(mode="json"),
+                                             completed_at=e.completed_at, is_synthetic=e.is_synthetic) for e in move.entries])
+            for p in move.periods:
+                s.execute(update(StressPeriodRow).where(StressPeriodRow.patient_id == pid, StressPeriodRow.id == p.id)
+                          .values(start_day=p.start, end_day=p.end))
+            for m in move.medicines:
+                s.execute(update(MedicineRow).where(MedicineRow.patient_id == pid, MedicineRow.id == m.id)
+                          .values(start_day=m.start))
+            for a in move.appointments:
+                s.execute(update(AppointmentRow).where(AppointmentRow.patient_id == pid, AppointmentRow.id == a.id)
+                          .values(day=a.date))
+            if move.old_weights:
+                s.execute(delete(WeightRow).where(WeightRow.patient_id == pid, WeightRow.day.in_(move.old_weights)))
+            insert_new(s, WeightRow, [dict(patient_id=pid, day=d, kg=Decimal(str(kg))) for d, kg in move.weights])
+            insert_new(s, DoseTakenRow, [dict(patient_id=pid, day=d, medicine_id=m, time=t) for d, m, t in move.doses])
+            # Feedback points at a check by id and time, so a check someone answered keeps its time.
+            answered = set(s.scalars(select(FeedbackRow.meal_check_id).where(FeedbackRow.patient_id == pid)))
+            for check_id, at in move.checks:
+                if uuid.UUID(check_id) not in answered:
+                    s.execute(update(MealCheckRow).where(MealCheckRow.id == uuid.UUID(check_id), MealCheckRow.patient_id == pid)
+                              .values(created_at=at))
+            s.execute(update(PeriodDecisionsRow).where(PeriodDecisionsRow.patient_id == pid)
+                      .values(confirmed=sorted(move.decisions.confirmed), rejected=sorted(move.decisions.rejected)))
+            self._bump(s, pid)
+        await self._run(q)
+
     async def save_feedback(self, patient_id: str, meal_check_id: str, answer: str) -> bool:
         pid, mid = patient_uuid(patient_id), _uuid(meal_check_id)
         if mid is None:
@@ -266,10 +306,20 @@ class PostgresStore:
                 row.foods = [*row.foods, *new]
         await self._run(q)
 
-    async def clear_pending_foods(self, patient_id: str, day: date) -> None:
+    async def clear_pending_foods(self, patient_id: str, day: date, ids: Collection[str]) -> None:
+        """Drop these waiting foods; any other (added while the form was open) keeps waiting."""
         pid = patient_uuid(patient_id)
-        await self._run(lambda s: s.execute(delete(PendingFoodsRow).where(PendingFoodsRow.patient_id == pid,
-                                                                           PendingFoodsRow.day == day)))
+
+        def q(s: Session) -> None:
+            row = s.get(PendingFoodsRow, (pid, day), with_for_update=True)
+            if row is None:
+                return
+            left = [f for f in row.foods if f.get("id") not in ids]
+            if left:
+                row.foods = left
+            else:
+                s.delete(row)
+        await self._run(q)
 
     # ------------------------------------------------------------------ stressful periods and flare decisions
 

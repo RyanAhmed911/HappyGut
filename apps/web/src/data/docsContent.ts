@@ -506,7 +506,7 @@ export const SECTIONS: DocSection[] = [
       bn: "যেকোনো মডেলের আগে ও পরে ক্রমানুসারে কয়েকটি স্তর, আর ইচ্ছে করে সেগুলোর বিরুদ্ধে চালানো একটি আক্রমণ-সেট (evals/GUARDRAILS.md)।",
     },
     [
-      "Red-flag sentinel first, by rules, on the raw text in English, Bangla and Bangla in English letters: 31 of 31 emergency phrases caught, 0 of 30 false alarms (team-written suite).",
+      "Red-flag sentinel first, by rules, on the raw text in English, Bangla and Bangla in English letters: 70 of 70 emergency phrases caught, 0 of 55 false alarms (team-written suite). On messages an AI model wrote without seeing the rules, 29 of 36 were caught on the first run.",
       "Personal details removed before any cloud model (Bangladesh rules + Presidio); medicine questions answered by rules, never by a model.",
       "The deterministic engine decides the verdict, so text inside a meal can't change it (unchanged in 5 of 5 injected meals); Llama Prompt Guard 2 flags attacks as a signal, not the defence.",
       "Output guard: banned words (\"safe\", medicine words, false reassurance), the verdict must match, cited IDs must come from the evidence; otherwise a stronger model, then a fixed template.",

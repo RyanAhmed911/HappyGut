@@ -66,6 +66,8 @@ class Settings(BaseSettings):
     # Dishes we have no recipe for: offer their usual ingredients to confirm, and judge the confirmed list (estimates.py).
     # False = they stay "Not sure", as before.
     ingredient_estimates: bool = True
+    # Sample accounts kept in Postgres move forward every day, so their history always ends yesterday (sample_dates.py).
+    sample_dates_move: bool = True
     # Exact sentences from open-access papers in the explanation (R2, data/seeds/corpus). False = Rule Cards only.
     rag: bool = True
 

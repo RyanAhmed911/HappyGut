@@ -87,7 +87,7 @@ export const api = {
   addToDiary: (id: string, time: string) => json(S.DiaryAdded, `/v1/meal-checks/${id}/diary`, send("POST", { time })),
 
   diary: (date: string) => json(S.DiaryDay, `/v1/diary/${date}`),
-  saveDiary: (date: string, body: S.DiaryBody, lang: string) => json(S.DiarySaved, `/v1/diary/${date}?lang=${lang}`, send("PUT", body)),
+  saveDiary: (date: string, body: S.DiaryBody & { shown_pending: string[] }, lang: string) => json(S.DiarySaved, `/v1/diary/${date}?lang=${lang}`, send("PUT", body)),
   days: (limit = 180) => json(S.Days, `/v1/diary/days?limit=${limit}`),
 
   stressPeriods: async () => (await json(S.StressPeriodList, "/v1/stress-periods")).items,

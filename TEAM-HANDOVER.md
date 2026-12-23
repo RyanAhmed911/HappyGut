@@ -75,7 +75,7 @@ Everything below works when you run the app locally (section 5). Nothing is depl
 |---|---|---|
 | Meal check (typed, Bangla or English) | ✅ Works | |
 | Meal check (photo) | ✅ Works with a Gemini key | Confirmed on 15 Nov with real keys |
-| Red-flag check and escalation screen | ✅ | 29 of 29 test phrases caught |
+| Red-flag check and escalation screen | ✅ | 70 of 70 phrases in our own test set; 29 of 36 in messages it had never seen |
 | Stricture safety rules | ✅ | Applied before any AI output |
 | Nightly diary, sleep, stress, stressful periods | ✅ | |
 | Flare Pattern Finder, remission / flare periods, flare-risk outlook | ✅ | |
@@ -327,7 +327,7 @@ The guide forbids "fabricated demos" and "fake or simulated results" (§20.4) bu
 | What | Result |
 |---|---|
 | Pattern Finder on 200 **simulated** patients with hidden triggers, 120 days of diary | Found 274 of 400 (68%); 70% for food triggers; 71 false reports |
-| Red-flag check, Bangla and English | 29 of 29 emergency phrases caught; 0 of 30 ordinary messages flagged |
+| Red-flag check, Bangla and English | 70 of 70 phrases in our own test set; 29 of 36 in messages it had never seen |
 | Verdict engine, 109 dishes × 7 patient profiles | 763 of 763 identical when repeated; every warning cites a rule; stricture rule 19 of 19 |
 | Not measured yet | Photo recognition accuracy, agreement with a dietitian, anything on real patients |
 

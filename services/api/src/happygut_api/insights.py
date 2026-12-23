@@ -40,6 +40,7 @@ from happygut_engine.story import story as story_steps
 from happygut_engine.flare_risk import DEFAULT_RISK_CONFIG
 from happygut_engine.patterns import LIKELY, PATTERNS_V02, POSSIBLE, dose_cutoffs
 from happygut_engine.periods import DEFAULT_PERIOD_CONFIG, FLARE, REMISSION, Period
+from happygut_engine.verdict import assess_dish
 from happygut_engine.weight import DEFAULT_WEIGHT_CONFIG, WeightEntry, weight_trend
 from happygut_engine.weight import SOURCE as WEIGHT_SOURCE
 
@@ -381,7 +382,10 @@ class Insights:
         upcoming = [p for p in b.stress_periods if today < p.start <= today + timedelta(days=horizon)]
         enough = len(b.records) >= MIN_DAYS_FOR_PATTERNS
         as_of = max(b.records[-1].day, today - timedelta(days=1)) if b.records else today
-        out = flare_risk(b.records, self._patterns(b, "all") if enough else [], [p.type for p in upcoming], as_of,
+        patterns = self._patterns(b, "all") if enough else []
+        # The app may only say "your symptoms get worse in periods like this" when the diary shows it.
+        linked = {p.factor for p in patterns if p.label in (LIKELY, POSSIBLE)}
+        out = flare_risk(b.records, patterns, [p.type for p in upcoming], as_of,
                          pattern_config=PATTERN_CONFIG)
         return {
             "model": self._flare_model(b, as_of, bool(upcoming)),
@@ -390,7 +394,8 @@ class Insights:
             "drivers": [{"code": d.code, "points": d.points, "factor": d.factor, "count": d.count, "value": d.value}
                         for d in out.drivers],
             "upcoming_periods": [{"id": p.id, "type": p.type, "name": p.name, "start": p.start.isoformat(),
-                                  "end": p.end.isoformat(), "days_until": (p.start - today).days} for p in upcoming],
+                                  "end": p.end.isoformat(), "days_until": (p.start - today).days,
+                                  "linked": f"period:{p.type}" in linked} for p in upcoming],
             "is_synthetic": patient.is_synthetic,
         }
 
@@ -640,7 +645,7 @@ class Insights:
             return {**base, "available": False, "reason": "in_flare"}
         if "stricturing" in patient.phenotypes and comp in STRICTURE_COMPONENTS:
             return {**base, "available": False, "reason": "stricture"}
-        dishes = self._own_dishes(b)
+        dishes = self._own_dishes(b, patient)
         hold = [Component(p.factor.split(":", 1)[1]) for p in foods]
         plan = ft.make_plan(b.records, dishes, comp, chosen.basis or "one_dish", hold)
         if plan is None:
@@ -666,7 +671,10 @@ class Insights:
             out["simulated"] = b.cache[key]
         return out
 
-    def _own_dishes(self, b: Bundle) -> list[ft.Dish]:
+    def _own_dishes(self, b: Bundle, patient: Patient) -> list[ft.Dish]:
+        """The dishes this person logs, without any that a hard rule forbids them (strictures: insoluble fibre, skins,
+        seeds, nuts). The test must never plan a dish the meal check would mark "Likely trigger" by rule."""
+        rules = tuple(self.knowledge.rules())
         seen: dict[str, list] = {}
         for e in b.entries:
             for f in e.foods:
@@ -677,8 +685,11 @@ class Insights:
         out = []
         for dish_id, (meals, n) in seen.items():
             try:
-                comps = self.knowledge.evidence(dish_id, 1.0, 1.0).components
+                dish = self.knowledge.evidence(dish_id, 1.0, 1.0)
             except KeyError:
                 continue
+            if assess_dish(dish, patient.profile, rules, {}).hard_rule_ids:
+                continue
+            comps = dish.components
             out.append(ft.Dish(dish_id, frozenset(meals), {c: lvl for c, lvl in comps.items() if lvl is not None}, n))
         return out

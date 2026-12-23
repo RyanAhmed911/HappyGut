@@ -25,7 +25,7 @@ Only licensed sources, each recorded with its licence: open-access IBD guidance 
 | What | Result |
 |---|---|
 | Pattern Finder on 200 **simulated** patients with hidden contributors, 120 days of diary | Found 274 of 400 (68%); 70% of food contributors; 71 false reports |
-| Red-flag check, Bangla and English | 29 of 29 emergency phrases caught; 0 of 30 ordinary messages flagged |
+| Red-flag check, Bangla and English | 70 of 70 phrases in our own test set; 29 of 36 in messages it had never seen |
 | Flare-risk model v1 (LightGBM), 50 held-out **simulated** patients | ROC AUC 0.658 vs 0.558 for the rule-based score; flagging 10% of days catches 31% of flare starts vs 11% |
 | Verdict engine on 109 real dishes × 7 patient profiles | 763 of 763 reproducible; every warning cites a rule; stricture rule 19 of 19 |
 

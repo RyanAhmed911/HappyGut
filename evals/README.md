@@ -28,6 +28,7 @@ Writes [`RESULTS.md`](RESULTS.md) (the report), `summary.json`, and `apps/web/sr
 |---|---|---|
 | Simulated cohort | Whether the Flare Pattern Finder recovers hidden contributors, at 21 to 120 days of diary | Scoring is reproducible |
 | Red flags (`sets/redflag.json`) | Emergency phrases caught and ordinary messages wrongly flagged, by language | Every phrase caught, no false alarm |
+| Red flags, blind (`sets/redflag_blind.json`) | The first run on messages an AI model wrote without seeing the rules: the honest recall. Not recomputed, because the rules were widened with them afterwards; a new measurement needs new messages | None (a recorded result) |
 | Verdict rules | Reproducibility, a rule behind every warning, the stricture rule, on the real dishes | All three hold |
 | Dish names | Every stored name leads back to its own dish | All names resolve |
 

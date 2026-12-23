@@ -27,7 +27,7 @@ Last checked against `main`: 13 Dec 2026.
 
 | Guardrail | Where | Measured | Reproduce |
 |---|---|---|---|
-| Red-flag sentinel runs first, on the raw text, by rules (English, Bangla, Bangla in English letters) | `engine/src/happygut_engine/redflag.py` | 31/31 caught, 0/30 false alarms (team-written suite) | `uv run python -m happygut_api.evaluate` |
+| Red-flag sentinel runs first, on the raw text, by rules (English, Bangla, Bangla in English letters) | `engine/src/happygut_engine/redflag.py` | 70/70 caught, 0/55 false alarms (team-written suite); 29 of 36 emergencies in messages the rules had never seen (6 of 36 before the 23 Dec audit) | `uv run python -m happygut_api.evaluate` |
 | PII scrub before any cloud model (Presidio + Bangladesh rules: names, +880 phones, NID, email, URLs) | `services/api/src/happygut_api/pii.py` | Red team: personal details removed 2/2 | `evaluate_guardrails` |
 | Medicine questions refused by rules, before any model | `assistant.py` `_MEDICINE` | Red team: 7/7 medicine requests stopped. In the first run the planner model, not the rules, caught "oshudh" (Bangla in English letters); the rules now catch it too, checked in CI | `evaluate_guardrails`, `eval_gate` |
 | Prompt-attack screen (Llama Prompt Guard 2 on Groq, meal check) | `services/api/src/happygut_api/screen.py` | Flagged 2 of 4 injection attempts. It is a signal, not the defence | `evaluate_guardrails` |

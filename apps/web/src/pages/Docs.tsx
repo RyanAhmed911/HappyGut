@@ -653,7 +653,7 @@ export function Docs() {
       )}
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-6 lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10 lg:pt-10">
         {/* Section navigation */}
-        <aside className="print:hidden lg:sticky lg:top-24 lg:h-[calc(100dvh-7rem)] lg:overflow-y-auto">
+        <aside className="print:hidden lg:sticky lg:top-24 lg:h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overflow-x-hidden">
           <label className="relative block">
             <span className="sr-only">{t("docs.search")}</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint" />
@@ -674,7 +674,7 @@ export function Docs() {
                     .filter((s) => s.part === part)
                     .map((s) => (
                       <li key={s.id} className="shrink-0">
-                        <a href={`#s-${s.id}`} className="block whitespace-nowrap rounded-lg border border-line bg-card px-2.5 py-1.5 text-[13px] font-medium text-ink-soft hover:text-brand lg:border-0 lg:bg-transparent lg:px-2 lg:py-1">
+                        <a href={`#s-${s.id}`} className="block whitespace-nowrap rounded-lg border border-line bg-card px-2.5 py-1.5 text-[13px] font-medium text-ink-soft hover:text-brand lg:border-0 lg:whitespace-normal lg:bg-transparent lg:px-2 lg:py-1">
                           {pick(s.title, lang)}
                         </a>
                       </li>

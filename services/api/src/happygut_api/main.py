@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import uuid
@@ -25,10 +26,10 @@ from .agents import (Perception, PydanticExplainer, PydanticPerceiver, RoutedExp
 from .auth import AuthError, SupabaseVerifier, Verifier
 from .care import (MAX_APPOINTMENTS, MAX_MEDICATIONS, AppointmentIn, AppointmentOut, DoseIn, MedicationIn, MedicationOut,
                    doses_for)
-from .demo import PERSONAS, DemoVerifier, TestAccounts, seed_demo, seed_persona
+from .demo import PERSONAS, DemoVerifier, TestAccounts, keep_sample_dates_current, seed_demo, seed_persona
 from .diary import (
-    CLOCK, PORTION_FACTOR, DiaryAddIn, DiaryFood, DiaryIn, IndexOut, StressPeriodIn, StressPeriodOut, build_entry, items_of,
-    usual_foods,
+    CLOCK, PORTION_FACTOR, DiaryAddIn, DiaryFood, DiarySaveIn, IndexOut, StressPeriodIn, StressPeriodOut, build_entry,
+    items_of, usual_foods,
 )
 from .flow import Event, MealCheckFlow
 from .explain_cache import ExplanationCache
@@ -247,9 +248,12 @@ def create_app(services: Services | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         s = holder["s"] = services or build_services(get_settings())
+        keeper: asyncio.Task | None = None
         log.info("knowledge loaded: %s (reviewed only: %s)", s.knowledge.counts(), s.knowledge.reviewed_only)
         if s.demo is not None and isinstance(s.knowledge, MemoryKnowledge):  # memory or Postgres (AR25)
-            await seed_demo(s.store, s.knowledge, s.insights, s.flow)
+            await seed_demo(s.store, s.knowledge, s.insights, s.flow, s.settings.sample_dates_move)
+            if s.settings.sample_dates_move:
+                keeper = asyncio.create_task(keep_sample_dates_current(s.store, s.knowledge, s.insights))
             log.info("test accounts ready: %s", ", ".join(p.email for p in PERSONAS))
             for email, password in (s.accounts.generated if s.accounts else {}).items():
                 # Only generated, per-run passwords are printed; configured ones never are.
@@ -260,6 +264,8 @@ def create_app(services: Services | None = None) -> FastAPI:
                                                    environment="demo" if cfg.demo_mode else "production", version=__version__):
             print(f"  tracing to Langfuse at {cfg.langfuse_host}", flush=True)
         yield
+        if keeper:
+            keeper.cancel()
         tracing.shutdown()  # flush what is queued
 
     settings = services.settings if services else get_settings()
@@ -525,7 +531,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         if (today - day).days > DIARY_EDIT_DAYS:
             raise HTTPException(422, "too_late_to_edit")
         entry = await s.store.get_diary(patient.id, day)
-        already = [f for f in (entry.foods if entry else await s.store.pending_foods(patient.id, day))
+        already = [f for f in [*(entry.foods if entry else []), *await s.store.pending_foods(patient.id, day)]
                    if f.meal_check_id == record.id]
         if already:
             return {"day": day.isoformat(), "added": 0, "already": True}
@@ -585,7 +591,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         }
 
     @app.put("/v1/diary/{day}")
-    async def save_diary(day: date, body: DiaryIn, lang: Lang | None = None, patient: Patient = Depends(current_patient),
+    async def save_diary(day: date, body: DiarySaveIn, lang: Lang | None = None, patient: Patient = Depends(current_patient),
                          s: Services = Depends(svc)) -> dict:
         today = check_day(day, s)
         if (today - day).days > DIARY_EDIT_DAYS:
@@ -597,16 +603,14 @@ def create_app(services: Services | None = None) -> FastAPI:
         entry = build_entry(body, day, patient.diagnosis, s.insights.now(), today, bedtimes, patient.is_synthetic,
                             s.scrubber.scrub(body.notes).text if body.notes else "")
         await s.store.save_diary(patient.id, entry)
-        await s.store.clear_pending_foods(patient.id, day)  # the form showed them; what the person kept is in the entry
+        # Waiting meals the form showed: what the person kept is in the entry. Any other keeps waiting.
+        shown = body.shown_pending if body.shown_pending is not None else [f.id for f in entry.foods]
+        await s.store.clear_pending_foods(patient.id, day, shown)
         out: dict = {"entry": entry.model_dump(mode="json"), "red_flag": None, "comparison": None}
         if entry.red_flags:
             # Stop here: no diet or lifestyle feedback, escalate (spec 003 FR-006).
             await s.store.save_red_flag(patient.id, entry.red_flags)
-            out["red_flag"] = {
-                "categories": entry.red_flags, "title": i18n.t(language, "red_flag.title"),
-                "message": i18n.t(language, "red_flag.body"),
-                "reasons": [i18n.t(language, f"red_flag.category.{c}") for c in entry.red_flags],
-            }
+            out["red_flag"] = i18n.red_flag(language, entry.red_flags)
             return out
         recent = sorted(e.index.score for e in earlier[-14:])
         if len(recent) >= 3:
