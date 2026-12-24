@@ -1,0 +1,201 @@
+# Gut-relevant components of single ingredients, used in two places:
+#   1. dishes that aren't in data/seeds/dishes: the person confirms the ingredients, and the engine combines
+#      these levels into an estimate (engine/src/happygut_engine/estimate.py);
+#   2. dish-name matching: a food word in a name is never treated as a misspelling of another food
+#      ("chickpea curry" is not "chicken curry").
+#
+# main:  levels when the ingredient is a main part of the dish. Components not listed are "none".
+# minor: levels when it's used in a small amount (seasoning, garnish, cooking fat). When absent, every main
+#        level counts one step lower (high -> medium -> low -> none).
+# usual: "minor" for things normally used in small amounts (the default is "main").
+# kind:  the ingredient's food group; meat, poultry, fish, egg and pulse also stop a dish name from matching a
+#        dish built on a different one.
+# Levels: low | medium | high. Judged like the dishes (docs/seed-review.md): typical-portion estimates, calibrated
+# on the 109 reviewed dishes, FODMAP levels cross-checked with data/seeds/composition/fodmap_reference.yaml.
+# Validate: cd pipelines && uv run python -m happygut_pipelines.seeds
+
+status: approved
+reviewed_by: llm-judge
+review:
+  method: llm_judge
+  date: 2026-12-23
+  report: data/review/llm_judge/ingredients.md
+sources:
+  - {ref: "llm-judge:typical-recipe", licence: "not applicable (model judgement, no external text copied)"}
+
+# How the dish was cooked: the least fat it then has, whatever the ingredients say. "other" (not sure how it was
+# cooked) leaves the estimate incomplete, so it can warn but never say "Likely OK".
+preparations:
+  - {id: raw, en: "Not cooked, or a drink", bn: "রান্না ছাড়া বা পানীয়", levels: {}}
+  - {id: boiled, en: "Boiled or steamed", bn: "সেদ্ধ বা ভাপানো", levels: {}}
+  - {id: stewed, en: "Soup or stew", bn: "স্যুপ বা স্টু", levels: {}}
+  - {id: grilled, en: "Grilled or roasted", bn: "গ্রিল বা রোস্ট করা", levels: {}}
+  - {id: baked, en: "Baked", bn: "বেক করা", levels: {}}
+  - {id: curry, en: "Curry or gravy", bn: "ঝোল বা তরকারি", levels: {fat: medium}}
+  - {id: pan_fried, en: "Pan-fried or stir-fried", bn: "অল্প তেলে ভাজা", levels: {fat: medium}}
+  - {id: deep_fried, en: "Deep-fried", bn: "ডুবো তেলে ভাজা", levels: {fat: high}}
+  - {id: other, en: "Not sure", bn: "নিশ্চিত নই", levels: {}, unknown: true}
+
+# Gentler dishes to suggest for an estimated meal, by food group of its main ingredients. The engine still picks:
+# only a dish it rates "Likely OK" for this person, with a lower risk, is ever shown.
+alternatives:
+  meat: [dish.murgir_patla_jhol, dish.chicken_stew, dish.plain_rice]
+  poultry: [dish.murgir_patla_jhol, dish.chicken_stew, dish.plain_rice]
+  fish: [dish.rui_macher_patla_jhol, dish.plain_rice]
+  egg: [dish.dim_sheddho, dish.plain_rice]
+  pulse: [dish.patla_khichuri, dish.plain_rice]
+
+# Words that say what kind of dish a name is. One of these left over after matching a dish's name means it's a
+# different dish ("apple pie" isn't apple, "chicken fried rice" isn't fried chicken).
+dish_words: [
+  pie, tart, crumble, cake, cheesecake, cupcake, muffin, brownie, pudding, custard, trifle, halwa, halua, juice, smoothie, shake,
+  milkshake, lassi, latte, frappe, soup, ramen, salad, caesar, burger, sandwich, pizza, pasta, lasagna, lasagne, risotto, curry, korma,
+  masala, biryani, biriyani, polao, pulao, khichuri, rice, noodles, noodle, chowmein, roll, wrap, burrito, taco, tacos, kebab, kabab,
+  roast, stew, casserole, pitha, paratha, porota, naan, bread, toast, pancake, pancakes, waffle, waffles, donut, doughnut, cookie,
+  cookies, biscuit, biscuits, jam, pickle, achar, sauce, dip, chips, fries, nuggets, omelette, sushi, bhorta, bhaji, cereal,
+  vegan, vegetarian, meatless, পাই, কেক, পুডিং, হালুয়া, জুস, শরবত, লাচ্ছি, স্যুপ, সালাদ, বার্গার, স্যান্ডউইচ, পিৎজা, কারি, কোরমা, বিরিয়ানি,
+  পোলাও, খিচুড়ি, ভাত, নুডলস, রোল, কাবাব, রোস্ট, স্টু, পিঠা, পরোটা, নান, রুটি, আচার, ভর্তা, ভাজি, নিরামিষ]
+
+ingredients:
+  # ---- meat and poultry
+  - {id: beef, en: "Beef", bn: "গরুর মাংস", kind: meat, aliases: [beef steak, steak, minced beef, ground beef, beef mince, beef patty, veal, gorur mangsho, brisket, sirloin, ribeye, গরু], main: {fat: medium, red_processed_meat: high}}
+  - {id: mutton, en: "Mutton or lamb", bn: "খাসির মাংস", kind: meat, aliases: [mutton, lamb, goat, goat meat, lamb chops, minced lamb, khashir mangsho, খাসি], main: {fat: medium, red_processed_meat: high}}
+  - {id: pork, en: "Pork", bn: "শূকরের মাংস", kind: meat, aliases: [pork belly, pork chop, minced pork, pork ribs], main: {fat: medium, red_processed_meat: high}}
+  - {id: trotters, en: "Trotters or bone marrow", bn: "পায়া", kind: meat, aliases: [trotters, bone marrow, paya, marrow], main: {fat: medium, red_processed_meat: high}}
+  - {id: liver, en: "Liver", bn: "কলিজা", kind: meat, aliases: [beef liver, kolija, offal], main: {fat: low, red_processed_meat: medium}}
+  - {id: sausage, en: "Sausage or salami", bn: "সসেজ বা সালামি", kind: meat, aliases: [sausage, sausages, salami, pepperoni, frankfurter, chorizo, processed sausage], main: {fat: high, red_processed_meat: high, emulsifiers: low}}
+  - {id: bacon, en: "Bacon or ham", bn: "বেকন বা হ্যাম", kind: meat, aliases: [bacon, ham, prosciutto], main: {fat: high, red_processed_meat: high}}
+  - {id: minced_meat, en: "Minced meat", bn: "কিমা", kind: meat, aliases: [mince, keema, kima, meat, red meat, mixed meat, মাংসের কিমা, মাংস], main: {fat: medium, red_processed_meat: high}}
+  - {id: chicken, en: "Chicken", bn: "মুরগির মাংস", kind: poultry, aliases: [chicken breast, chicken thigh, minced chicken, boneless chicken, chicken wings, murgi, মুরগি], main: {fat: low}, minor: {}}
+  - {id: turkey, en: "Turkey", bn: "টার্কির মাংস", kind: poultry, aliases: [turkey breast], main: {fat: low}, minor: {}}
+  - {id: duck, en: "Duck", bn: "হাঁসের মাংস", kind: poultry, aliases: [duck meat, হাঁস], main: {fat: high}}
+  - {id: processed_chicken, en: "Processed chicken", bn: "প্রক্রিয়াজাত মুরগি", kind: poultry, aliases: [chicken sausage, chicken nugget, chicken nuggets, chicken patty, crumbed chicken], main: {fat: medium, emulsifiers: low}}
+
+  # ---- fish and seafood
+  - {id: white_fish, en: "Fish", bn: "মাছ", kind: fish, aliases: [white fish, rohu, rohu fish, rui, rui fish, katla, cod, tilapia, pomfret, sea bass, basa, catfish, bhetki, fish fillet, রুই, রুই মাছ], main: {fat: low}, minor: {}}
+  - {id: oily_fish, en: "Oily fish", bn: "তেলযুক্ত মাছ", kind: fish, aliases: [salmon, hilsa, ilish, mackerel, sardine, sardines, smoked salmon, eel, ইলিশ, স্যামন], main: {fat: medium}}
+  - {id: tuna, en: "Tuna", bn: "টুনা মাছ", kind: fish, aliases: [canned tuna, tuna fish], main: {fat: low}, minor: {}}
+  - {id: dried_fish, en: "Dried fish", bn: "শুঁটকি", kind: fish, aliases: [shutki, dry fish], main: {fat: low}, minor: {}}
+  - {id: prawn, en: "Prawns or shrimp", bn: "চিংড়ি", kind: fish, aliases: [prawn, prawns, shrimp, shrimps, chingri], main: {}}
+  - {id: shellfish, en: "Crab, squid or shellfish", bn: "কাঁকড়া, স্কুইড বা ঝিনুক", kind: fish, aliases: [shellfish, crab, squid, calamari, octopus, lobster, mussels, clams, oysters, seafood, scallops, কাঁকড়া], main: {}}
+
+  # ---- egg, tofu, pulses
+  - {id: egg, en: "Egg", bn: "ডিম", kind: egg, aliases: [eggs, egg yolk, egg white, boiled egg, fried egg, dim], main: {fat: low}, minor: {}}
+  - {id: tofu, en: "Tofu", bn: "টোফু", kind: pulse, aliases: [firm tofu, bean curd], main: {fat: low, gos: low}}
+  - {id: soya_chunks, en: "Soya chunks", bn: "সয়াবিন বড়ি", kind: pulse, aliases: [soy chunks, soya, soybeans, soybean, edamame, textured soy], main: {gos: high, fructans: low, insoluble_fibre: medium}}
+  - {id: chickpeas, en: "Chickpeas", bn: "ছোলা", kind: pulse, aliases: [chickpea, garbanzo, garbanzo beans, chana, chhola, chola, split chickpeas, hummus, ছোলার ডাল], main: {gos: high, fructans: low, insoluble_fibre: medium, skins_seeds_nuts: low}}
+  - {id: beans, en: "Kidney or other dried beans", bn: "রাজমা বা শুকনো শিম", kind: pulse, aliases: [beans, bean, kidney beans, black beans, baked beans, rajma, pinto beans, white beans, refried beans, black-eyed peas, broad beans, fava beans, lima beans], main: {gos: high, fructans: low, insoluble_fibre: medium, skins_seeds_nuts: low}}
+  - {id: dried_peas, en: "Dried peas", bn: "মটর ডাল", kind: pulse, aliases: [yellow peas, split peas, split pea], main: {gos: high, insoluble_fibre: medium}}
+  - {id: red_lentils, en: "Lentils (dal)", bn: "ডাল", kind: pulse, aliases: [lentil, lentils, red lentils, masoor dal, masoor, mung dal, moong dal, mung beans, dal, daal, lentil paste, mixed lentils, urad dal, black gram, toor dal, মসুর ডাল, মুগ ডাল], main: {gos: medium, insoluble_fibre: low, fructans: low}}
+  - {id: gram_flour, en: "Gram flour", bn: "বেসন", kind: pulse, aliases: [besan, chickpea flour, beshon], main: {gos: medium, fructans: low, insoluble_fibre: low}, minor: {gos: low}}
+
+  # ---- grains and starches
+  - {id: rice, en: "Rice", bn: "ভাত", kind: grain, aliases: [white rice, basmati rice, aromatic rice, steamed rice, sushi rice, jasmine rice, sticky rice, ground rice, chal, চাল], main: {}}
+  - {id: brown_rice, en: "Brown or red rice", bn: "লাল চালের ভাত", kind: grain, aliases: [brown rice, red rice, wild rice], main: {insoluble_fibre: medium}}
+  - {id: rice_products, en: "Puffed or flattened rice, rice flour", bn: "মুড়ি, চিড়া বা চালের গুঁড়া", kind: grain, aliases: [puffed rice, flattened rice, rice flour, rice paper, muri, chira, মুড়ি, চিড়া], main: {}}
+  - {id: rice_noodles, en: "Rice noodles", bn: "রাইস নুডলস", kind: grain, aliases: [rice noodle, rice vermicelli, glass noodles, rice sticks], main: {}}
+  - {id: wheat_flour, en: "White flour", bn: "ময়দা", kind: grain, aliases: [flour, wheat flour, refined wheat flour, all-purpose flour, plain flour, maida, dough, batter, wheat wrapper, wheat dough, dumpling wrapper, spring roll wrapper], main: {fructans: medium}, minor: {fructans: low}}
+  - {id: wholemeal_flour, en: "Whole-wheat flour", bn: "আটা", kind: grain, aliases: [whole wheat flour, whole-wheat flour, wholemeal flour, atta, whole wheat bread, wholemeal bread, brown bread, multigrain bread, whole grain bread, bran, wheat bran, cracked wheat, bulgur, wheat], main: {fructans: medium, insoluble_fibre: medium}}
+  - {id: bread, en: "White bread, bun or wrap", bn: "সাদা পাউরুটি, বান বা র‍্যাপ", kind: grain, aliases: [bread, white bread, bun, wheat bun, burger bun, bread roll, baguette, tortilla, flour tortilla, wrap, pita, pita bread, flatbread, naan, toast, pizza base, pizza dough, bagel, croutons, পাউরুটি], main: {fructans: medium, emulsifiers: low}, minor: {fructans: low}}
+  - {id: pastry, en: "Pastry, paratha or croissant", bn: "পেস্ট্রি, পরোটা বা ক্রোসাঁ", kind: grain, aliases: [pastry, puff pastry, shortcrust pastry, pie crust, crust, filo pastry, paratha, porota, luchi, puri, croissant, পরোটা, লুচি], main: {fat: high, fructans: medium}, minor: {fat: medium, fructans: low}}
+  - {id: biscuits, en: "Biscuits or cake", bn: "বিস্কুট বা কেক", kind: sweet, aliases: [biscuit, biscuits, cookies, cookie, cake, sponge cake, crackers, digestive biscuits, ladyfingers, graham crackers], main: {fat: medium, fructans: medium, lactose: low, emulsifiers: low}}
+  - {id: breadcrumbs, en: "Breadcrumbs", bn: "ব্রেডক্রাম্ব", kind: grain, usual: minor, aliases: [bread crumbs, panko], main: {fructans: medium}, minor: {fructans: low}}
+  - {id: pasta, en: "Pasta or wheat noodles", bn: "পাস্তা বা গমের নুডলস", kind: grain, aliases: [pasta, spaghetti, macaroni, penne, lasagna sheets, lasagne sheets, noodles, wheat noodles, egg noodles, ramen noodles, udon noodles, udon, vermicelli, couscous, wheat pasta, semai, নুডলস, পাস্তা], main: {fructans: medium}, minor: {fructans: low}}
+  - {id: semolina, en: "Semolina", bn: "সুজি", kind: grain, aliases: [suji, sooji, rava], main: {fructans: medium}, minor: {fructans: low}}
+  - {id: oats, en: "Oats", bn: "ওটস", kind: grain, aliases: [oat, oatmeal, rolled oats, granola, muesli], main: {fructans: low, insoluble_fibre: low}}
+  - {id: barley, en: "Barley or rye", bn: "যব বা রাই", kind: grain, aliases: [barley, rye, rye bread, pearl barley], main: {fructans: high, insoluble_fibre: medium}}
+  - {id: quinoa, en: "Quinoa or millet", bn: "কিনোয়া বা মিলেট", kind: grain, aliases: [quinoa, millet, buckwheat], main: {insoluble_fibre: low}}
+  - {id: cornflour, en: "Cornflour or starch", bn: "কর্নফ্লাওয়ার", kind: grain, usual: minor, aliases: [cornflour, starch, potato starch, cornstarch, corn starch, corn flour, tapioca, tapioca starch, tapioca pearls, sago, arrowroot, sabudana], main: {}}
+  - {id: corn_tortilla, en: "Corn tortilla or corn chips", bn: "ভুট্টার টর্টিয়া বা চিপস", kind: grain, aliases: [corn tortilla, corn tortillas, tortilla chips, corn chips, nachos, taco shell, taco shells, polenta, cornmeal], main: {insoluble_fibre: low, fat: low}}
+
+  - {id: fried_snacks, en: "Fries, crisps or chanachur", bn: "ফ্রেঞ্চ ফ্রাই, চিপস বা চানাচুর", kind: fat, aliases: [french fries, fries, chips, crisps, potato chips, potato crisps, chanachur, hash browns, চানাচুর], main: {fat: high, fructans: low}, minor: {fat: medium}}
+
+  # ---- vegetables
+  - {id: potato, en: "Potato", bn: "আলু", kind: vegetable, aliases: [potatoes, mashed potato, mashed potatoes, alu, aloo], main: {}}
+  - {id: sweet_potato, en: "Sweet potato", bn: "মিষ্টি আলু", kind: vegetable, aliases: [sweet potatoes, yam], main: {insoluble_fibre: low, polyols: low}}
+  - {id: onion, en: "Onion", bn: "পেঁয়াজ", kind: allium, usual: minor, aliases: [onions, raw onion, red onion, fried onion, shallot, shallots, leek, leeks, caramelised onion, onion rings, onion powder, piyaj], main: {fructans: high}, minor: {fructans: medium}}
+  - {id: spring_onion, en: "Spring onion or chives", bn: "পেঁয়াজকলি", kind: allium, usual: minor, aliases: [spring onion, spring onions, scallion, scallions, green onion, chives], main: {fructans: medium}, minor: {fructans: low}}
+  - {id: garlic, en: "Garlic", bn: "রসুন", kind: allium, usual: minor, aliases: [garlic powder, garlic paste, roshun], main: {fructans: high}, minor: {fructans: medium}}
+  - {id: tomato, en: "Tomato", bn: "টমেটো", kind: vegetable, aliases: [tomatoes, cherry tomatoes, tomato sauce, tomato paste, tomato puree, marinara, marinara sauce, salsa], main: {insoluble_fibre: low, skins_seeds_nuts: low}, minor: {}}
+  - {id: cucumber, en: "Cucumber or lettuce", bn: "শসা বা লেটুস", kind: vegetable, aliases: [cucumber, lettuce, salad leaves, salad greens, rocket, arugula, শসা, লেটুস], main: {insoluble_fibre: medium, skins_seeds_nuts: low}, minor: {insoluble_fibre: low}}
+  - {id: carrot, en: "Carrot", bn: "গাজর", kind: vegetable, aliases: [carrots, gajor], main: {insoluble_fibre: low}}
+  - {id: eggplant, en: "Aubergine (eggplant)", bn: "বেগুন", kind: vegetable, aliases: [eggplant, aubergine, brinjal, begun], main: {insoluble_fibre: medium, skins_seeds_nuts: medium}, minor: {insoluble_fibre: low, skins_seeds_nuts: low}}
+  - {id: bell_pepper, en: "Sweet pepper (capsicum)", bn: "ক্যাপসিকাম", kind: vegetable, usual: minor, aliases: [capsicum, bell pepper, bell peppers, sweet pepper], main: {insoluble_fibre: medium, fructans: low, skins_seeds_nuts: low}, minor: {insoluble_fibre: low}}
+  - {id: cabbage, en: "Cabbage", bn: "বাঁধাকপি", kind: vegetable, aliases: [white cabbage, red cabbage, kimchi, bok choy, pak choi, chinese cabbage, sauerkraut, coleslaw, brussels sprouts], main: {insoluble_fibre: medium, fructans: medium}}
+  - {id: cauliflower, en: "Cauliflower", bn: "ফুলকপি", kind: vegetable, aliases: [fulkopi], main: {insoluble_fibre: medium, polyols: medium}}
+  - {id: broccoli, en: "Broccoli", bn: "ব্রকলি", kind: vegetable, aliases: [], main: {insoluble_fibre: medium, fructans: low}}
+  - {id: leafy_greens, en: "Leafy greens", bn: "শাক", kind: vegetable, aliases: [spinach, kale, leafy greens, pui shak, lal shak, palong shak, greens, amaranth, mustard greens, seaweed salad, পালং শাক], main: {insoluble_fibre: high}, minor: {insoluble_fibre: low}}
+  - {id: mushroom, en: "Mushrooms", bn: "মাশরুম", kind: vegetable, aliases: [mushroom, button mushroom, shiitake], main: {polyols: high, insoluble_fibre: low}}
+  - {id: green_beans, en: "Green beans", bn: "বরবটি বা সবুজ শিম", kind: vegetable, aliases: [green bean, french beans, string beans, long beans, borboti], main: {insoluble_fibre: medium, polyols: low}}
+  - {id: green_peas, en: "Green peas", bn: "মটরশুঁটি", kind: vegetable, aliases: [peas, pea, garden peas, mangetout, snow peas, motorshuti], main: {gos: medium, insoluble_fibre: medium, skins_seeds_nuts: low}, minor: {gos: low, insoluble_fibre: low}}
+  - {id: sweetcorn, en: "Sweetcorn", bn: "ভুট্টা", kind: vegetable, aliases: [corn, sweet corn, maize, corn on the cob, popcorn, bhutta], main: {insoluble_fibre: high, polyols: medium, skins_seeds_nuts: medium}, minor: {insoluble_fibre: low, polyols: low, skins_seeds_nuts: low}}
+  - {id: soft_gourds, en: "Bottle gourd, courgette or papaya", bn: "লাউ, ঝিঙে বা কাঁচা পেঁপে", kind: vegetable, aliases: [bottle gourd, lau, courgette, zucchini, green papaya, ridge gourd, jhinga, squash, লাউ, কাঁচা পেঁপে], main: {insoluble_fibre: low, fructans: low}, minor: {}}
+  - {id: pumpkin, en: "Pumpkin", bn: "মিষ্টি কুমড়া", kind: vegetable, aliases: [butternut squash, kumra], main: {insoluble_fibre: low, fructans: low}}
+  - {id: okra, en: "Okra", bn: "ঢেঁড়স", kind: vegetable, aliases: [ladies finger, dherosh, bhindi], main: {insoluble_fibre: medium, fructans: low, skins_seeds_nuts: medium}}
+  - {id: bitter_gourd, en: "Bitter gourd or pointed gourd", bn: "করলা বা পটল", kind: vegetable, aliases: [bitter gourd, bitter melon, korola, potol, pointed gourd, করলা, পটল], main: {insoluble_fibre: medium, skins_seeds_nuts: medium, gos: low}}
+  - {id: root_veg, en: "Radish, turnip or beetroot", bn: "মুলা, শালগম বা বিট", kind: vegetable, aliases: [radish, mula, turnip, beetroot, beet, daikon, মুলা], main: {insoluble_fibre: medium, fructans: low}}
+  - {id: celery, en: "Celery or asparagus", bn: "সেলারি বা অ্যাসপারাগাস", kind: vegetable, aliases: [celery, asparagus, artichoke], main: {insoluble_fibre: high, fructans: medium, polyols: medium}}
+  - {id: mixed_vegetables, en: "Mixed vegetables", bn: "মিশ্র সবজি", kind: vegetable, aliases: [vegetables, vegetable, veg, veggie, mixed veg, stir-fry vegetables, veggies, সবজি], main: {insoluble_fibre: medium, fructans: low, polyols: low}}
+  - {id: seaweed, en: "Seaweed (nori)", bn: "সামুদ্রিক শৈবাল (নোরি)", kind: vegetable, usual: minor, aliases: [seaweed, nori, kelp], main: {insoluble_fibre: low}}
+  - {id: olives, en: "Olives", bn: "জলপাই", kind: vegetable, usual: minor, aliases: [olive, black olives, capers], main: {fat: medium, insoluble_fibre: low}}
+  - {id: avocado, en: "Avocado", bn: "অ্যাভোকাডো", kind: fruit, aliases: [guacamole], main: {fat: high, polyols: medium, insoluble_fibre: low}}
+
+  # ---- fruit
+  - {id: banana, en: "Banana", bn: "কলা", kind: fruit, aliases: [bananas, ripe banana, kola], main: {fructans: medium, insoluble_fibre: low}}
+  - {id: apple, en: "Apple or pear", bn: "আপেল বা নাশপাতি", kind: fruit, aliases: [apple, apples, pear, pears, apple with skin, আপেল], main: {insoluble_fibre: medium, polyols: high, excess_fructose: high, skins_seeds_nuts: low}}
+  - {id: mango, en: "Mango", bn: "আম", kind: fruit, aliases: [mangoes, ripe mango, mango pulp, aam], main: {excess_fructose: high, insoluble_fibre: low}}
+  - {id: stone_fruit, en: "Peach, plum or cherry", bn: "পিচ, আলুবোখারা বা চেরি", kind: fruit, aliases: [peach, peaches, plum, plums, cherry, cherries, apricot, nectarine, lychee, litchi, prunes, লিচু], main: {polyols: high, insoluble_fibre: low}}
+  - {id: citrus, en: "Orange or other citrus", bn: "কমলা বা অন্য লেবুজাতীয় ফল", kind: fruit, aliases: [orange, oranges, grapefruit, mandarin, orange juice, malta, pomelo, কমলা], main: {insoluble_fibre: low}}
+  - {id: berries, en: "Berries, grapes or kiwi", bn: "বেরি, আঙুর বা কিউই", kind: fruit, aliases: [strawberry, strawberries, blueberries, blueberry, raspberries, berries, grapes, grape, kiwi, blackberries, pomegranate, স্ট্রবেরি, আঙুর, ডালিম], main: {insoluble_fibre: medium, skins_seeds_nuts: medium}, minor: {insoluble_fibre: low, skins_seeds_nuts: low}}
+  - {id: pineapple, en: "Pineapple", bn: "আনারস", kind: fruit, aliases: [anarosh], main: {insoluble_fibre: medium}}
+  - {id: watermelon, en: "Watermelon", bn: "তরমুজ", kind: fruit, aliases: [tormuj], main: {fructans: medium, polyols: high, excess_fructose: high}}
+  - {id: melon, en: "Melon or ripe papaya", bn: "বাঙ্গি বা পাকা পেঁপে", kind: fruit, aliases: [melon, papaya, ripe papaya, cantaloupe, পেঁপে], main: {insoluble_fibre: low}}
+  - {id: guava, en: "Guava", bn: "পেয়ারা", kind: fruit, aliases: [guavas, peyara], main: {insoluble_fibre: medium, skins_seeds_nuts: high}}
+  - {id: jackfruit, en: "Jackfruit", bn: "কাঁঠাল", kind: fruit, aliases: [kathal], main: {insoluble_fibre: medium, fructans: low}}
+  - {id: dried_fruit, en: "Dates, raisins or dried fruit", bn: "খেজুর, কিশমিশ বা শুকনো ফল", kind: fruit, aliases: [dates, raisins, raisin, sultanas, dried dates, dried fruit, dried figs, figs, খেজুর, কিশমিশ], main: {insoluble_fibre: medium, fructans: high, excess_fructose: medium, skins_seeds_nuts: low}, minor: {fructans: low, skins_seeds_nuts: low}}
+  - {id: coconut, en: "Coconut", bn: "নারকেল", kind: fruit, aliases: [grated coconut, desiccated coconut, coconut flakes, narkel], main: {fat: medium, insoluble_fibre: medium}}
+  - {id: coconut_milk, en: "Coconut milk", bn: "নারকেলের দুধ", kind: fat, aliases: [coconut cream], main: {fat: high, polyols: low}, minor: {fat: medium}}
+  - {id: mixed_fruit, en: "Mixed fruit", bn: "মিশ্র ফল", kind: fruit, aliases: [fruit, fruits, fruit salad, ফল], main: {insoluble_fibre: medium, polyols: medium, excess_fructose: medium, skins_seeds_nuts: low}}
+
+  # ---- nuts and seeds
+  - {id: peanuts, en: "Peanuts or peanut butter", bn: "চিনাবাদাম বা পিনাট বাটার", kind: nut, usual: minor, aliases: [peanut, peanuts, groundnuts, peanut butter, peanut sauce, satay sauce, বাদাম], main: {fat: high, insoluble_fibre: medium, gos: low, skins_seeds_nuts: high}, minor: {fat: low, skins_seeds_nuts: low}}
+  - {id: nuts, en: "Nuts", bn: "কাজু, কাঠবাদাম বা অন্য বাদাম", kind: nut, usual: minor, aliases: [nut, almond, almonds, cashew, cashews, cashew nuts, cashew paste, walnut, walnuts, pistachio, pistachios, hazelnut, hazelnuts, pine nuts, pesto, nut paste, mixed nuts, almond flour], main: {fat: high, insoluble_fibre: medium, gos: medium, fructans: low, skins_seeds_nuts: high}, minor: {fat: low, skins_seeds_nuts: low}}
+  - {id: sesame, en: "Sesame or tahini", bn: "তিল", kind: nut, usual: minor, aliases: [sesame, sesame seeds, tahini, sesame paste, til], main: {fat: high, skins_seeds_nuts: medium}, minor: {skins_seeds_nuts: low}}
+  - {id: seeds, en: "Seeds", bn: "বীজ", kind: nut, usual: minor, aliases: [chia seeds, chia, flax seeds, flaxseed, sunflower seeds, pumpkin seeds, basil seeds, poppy seeds, tokma], main: {fat: medium, insoluble_fibre: high, skins_seeds_nuts: high}, minor: {insoluble_fibre: low, skins_seeds_nuts: medium}}
+
+  # ---- dairy
+  - {id: milk, en: "Milk", bn: "দুধ", kind: dairy, aliases: [whole milk, cow milk, milk powder, evaporated milk, milk solids, dudh, custard], main: {lactose: high, fat: medium}, minor: {lactose: low}}
+  - {id: condensed_milk, en: "Condensed milk", bn: "কনডেন্সড মিল্ক", kind: dairy, aliases: [sweetened condensed milk, khoya, mawa, malai, ক্ষীর], main: {lactose: high, fat: medium}, minor: {lactose: medium, fat: low}}
+  - {id: yogurt, en: "Yogurt", bn: "দই", kind: dairy, aliases: [yoghurt, curd, greek yogurt, doi, raita, tzatziki, sour cream, buttermilk, kefir], main: {lactose: medium, fat: low}, minor: {lactose: low}}
+  - {id: cream, en: "Cream", bn: "ক্রিম", kind: dairy, usual: minor, aliases: [heavy cream, whipped cream, fresh cream, double cream, cream sauce, white sauce, bechamel, béchamel, alfredo sauce], main: {fat: high, lactose: medium}, minor: {fat: medium, lactose: low}}
+  - {id: hard_cheese, en: "Cheese", bn: "চিজ", kind: dairy, aliases: [cheese, cheddar, mozzarella, mozzarella cheese, parmesan, processed cheese, feta, gouda, swiss cheese], main: {fat: high, lactose: low}, minor: {fat: medium, lactose: low}}
+  - {id: soft_cheese, en: "Paneer, ricotta or cream cheese", bn: "পনির, ছানা বা ক্রিম চিজ", kind: dairy, aliases: [paneer, ricotta, cottage cheese, cream cheese, chhana, mascarpone, ponir, ছানা, পনির], main: {fat: high, lactose: medium}, minor: {fat: medium, lactose: low}}
+  - {id: ice_cream, en: "Ice cream", bn: "আইসক্রিম", kind: dairy, aliases: [gelato, kulfi], main: {fat: high, lactose: high, emulsifiers: medium}, minor: {fat: low, lactose: medium, emulsifiers: low}}
+
+  # ---- fats
+  - {id: oil, en: "Oil", bn: "তেল", kind: fat, usual: minor, aliases: [vegetable oil, olive oil, cooking oil, sunflower oil, soybean oil, mustard oil, palm oil, coconut oil, sesame oil, vegetable fat, shorshe tel, সরিষার তেল], main: {fat: high}, minor: {fat: medium}}
+  - {id: butter, en: "Butter or margarine", bn: "মাখন বা মার্জারিন", kind: fat, usual: minor, aliases: [butter, margarine, unsalted butter, makhon, মাখন], main: {fat: high}, minor: {fat: medium}}
+  - {id: ghee, en: "Ghee", bn: "ঘি", kind: fat, usual: minor, aliases: [clarified butter, vanaspati, dalda, animal fat, beef fat, meat fat, shortening, lard, suet, tallow], main: {fat: high}, minor: {fat: high}}
+  - {id: mayonnaise, en: "Mayonnaise or creamy dressing", bn: "মেয়োনিজ বা ক্রিমি ড্রেসিং", kind: fat, usual: minor, aliases: [mayo, mayonnaise, garlic mayonnaise, aioli, creamy dressing, caesar dressing, ranch, ranch dressing, salad dressing], main: {fat: high, emulsifiers: low}, minor: {fat: medium, emulsifiers: low}}
+
+  # ---- chilli, sauces, seasonings
+  - {id: chilli, en: "Chilli", bn: "মরিচ", kind: spice, usual: minor, aliases: [chili, chilies, chillies, green chilli, green chili, dried chilli, red chilli, chilli powder, chili powder, chilli flakes, jalapeno, jalapeño, cayenne, chilli sauce, chili sauce, hot sauce, sriracha, sambal, harissa, gochujang, curry paste, green curry paste, red curry paste, kacha morich, কাঁচা মরিচ, শুকনা মরিচ], main: {capsaicin_spice: high}, minor: {capsaicin_spice: medium}}
+  - {id: spices, en: "Ground spices", bn: "গুঁড়া মসলা", kind: spice, usual: minor, aliases: [spice, garam masala, curry powder, masala, cumin, coriander, turmeric, cinnamon, cardamom, paprika, spice mix, taco seasoning, biryani masala, holud, হলুদ, জিরা, মসলা], main: {capsaicin_spice: low}, minor: {capsaicin_spice: low}}
+  - {id: herbs, en: "Herbs, ginger, pepper or lemon", bn: "ধনেপাতা, আদা, গোলমরিচ বা লেবু", kind: seasoning, usual: minor, aliases: [herbs, ginger, ada, black pepper, pepper, white pepper, lemon, lime, lemon juice, lime juice, mint, basil, parsley, oregano, rosemary, thyme, dill, coriander leaves, cilantro, lemongrass, bay leaf, saffron, vanilla, tamarind, galangal, আদা, লেবু, ধনেপাতা, পুদিনা, তেঁতুল], main: {}}
+  - {id: salt, en: "Salt, sugar, vinegar or water", bn: "লবণ, চিনি, ভিনেগার বা পানি", kind: seasoning, usual: minor, aliases: [salt, sugar, vinegar, rice vinegar, water, yeast, baking powder, baking soda, caramel, brown sugar, molasses, gur, maple syrup, sugar syrup, syrup, icing sugar, gelatin, jelly, msg, balsamic vinegar, mirin, লবণ, চিনি, গুড়], main: {}}
+  - {id: soy_sauce, en: "Soy, fish or oyster sauce", bn: "সয়া, ফিশ বা অয়েস্টার সস", kind: seasoning, usual: minor, aliases: [soy sauce, fish sauce, oyster sauce, teriyaki sauce, teriyaki, hoisin sauce, worcestershire sauce, miso, miso paste, tamari], main: {fructans: low}, minor: {}}
+  - {id: ketchup, en: "Ketchup or barbecue sauce", bn: "কেচাপ বা বারবিকিউ সস", kind: seasoning, usual: minor, aliases: [ketchup, tomato ketchup, bbq sauce, barbecue sauce, gravy], main: {fructans: low}}
+  - {id: mustard, en: "Mustard", bn: "সরিষা", kind: seasoning, usual: minor, aliases: [mustard sauce, dijon mustard, mustard paste, kasundi, mustard seed, mustard seeds, mustard seed paste, wasabi], main: {skins_seeds_nuts: medium, capsaicin_spice: low}, minor: {skins_seeds_nuts: low}}
+  - {id: stock, en: "Stock or bouillon", bn: "স্টক বা বুইয়ন", kind: seasoning, usual: minor, aliases: [stock, broth, chicken stock, chicken broth, beef broth, bone broth, bouillon, stock cube, vegetable stock, dashi, seasoning powder, flavouring powder], main: {fructans: low}, minor: {fructans: low}}
+  - {id: honey, en: "Honey", bn: "মধু", kind: seasoning, usual: minor, aliases: [agave, high fructose corn syrup], main: {excess_fructose: high}, minor: {excess_fructose: low}}
+  - {id: jam, en: "Jam", bn: "জ্যাম", kind: seasoning, usual: minor, aliases: [marmalade, fruit jam, chutney], main: {excess_fructose: low, skins_seeds_nuts: low}}
+  - {id: chocolate, en: "Chocolate or cocoa", bn: "চকলেট বা কোকো", kind: sweet, aliases: [chocolate, dark chocolate, milk chocolate, cocoa, cocoa powder, cocoa butter, chocolate chips, chocolate spread, nutella], main: {fat: high, lactose: medium, caffeine: low, emulsifiers: low}, minor: {fat: low, caffeine: low}}
+  - {id: sweetener, en: "Sugar-free sweetener", bn: "চিনিমুক্ত সুইটনার", kind: seasoning, usual: minor, aliases: [sorbitol, xylitol, mannitol, maltitol, isomalt, sugar alcohol], main: {polyols: high}}
+  - {id: additives, en: "Emulsifiers or stabilisers", bn: "ইমালসিফায়ার বা স্ট্যাবিলাইজার", kind: seasoning, usual: minor, aliases: [emulsifier, emulsifiers, stabiliser, stabilisers, stabilizer, additives, cake gel, bread improver, carrageenan, lecithin], main: {emulsifiers: medium}}
+
+  # ---- drinks
+  - {id: coffee, en: "Coffee", bn: "কফি", kind: drink, aliases: [espresso, black coffee, instant coffee], main: {caffeine: high}}
+  - {id: tea, en: "Tea", bn: "চা", kind: drink, aliases: [black tea, green tea, matcha, cha], main: {caffeine: medium}}
+  - {id: cola, en: "Cola or energy drink", bn: "কোলা বা এনার্জি ড্রিংক", kind: drink, aliases: [cola, coke, pepsi, energy drink, caffeine], main: {caffeine: medium}}
+  - {id: soda, en: "Fizzy water or lemonade", bn: "সোডা পানি বা লেমনেড", kind: drink, aliases: [soda, fizzy water, carbonated water, sparkling water, soda water, lemonade, tonic water], main: {}}
+  - {id: alcohol, en: "Alcohol", bn: "অ্যালকোহল", kind: drink, aliases: [wine, red wine, white wine, beer, whisky, whiskey, vodka, rum, gin, sake, tequila, liquor, liqueur], main: {alcohol: high}, minor: {alcohol: low}}

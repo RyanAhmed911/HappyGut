@@ -399,6 +399,7 @@ export const SECTIONS: DocSection[] = [
     { en: "Which models do what, and how results stay explainable.", bn: "কোন মডেল কী করে, আর ফলাফল কীভাবে ব্যাখ্যাযোগ্য থাকে।" },
     [
       "Perception: Gemini reads a photo or text into dishes as JSON; typed dish names are matched locally without a model call.",
+      "A dish without a recipe: a model lists its usual ingredients, the person corrects the list, and the engine judges it from a reviewed table of 120 ingredients. With anything unknown, it is never \"Likely OK\".",
       "Graph retrieval: dish → ingredients → components → Rule Cards for this patient's diagnosis and state → the paper and its quoted sentence.",
       "Decision: a deterministic engine; stricture rules first; no evidence means \"not sure\".",
       "Explanation: gpt-oss-20b on Groq (Gemini and gpt-oss-120b as fallback and escalation) explains only the engine's verdict and the retrieved evidence, and may quote one paper sentence; a guard checks the text and falls back to a template.",
@@ -407,6 +408,7 @@ export const SECTIONS: DocSection[] = [
     ],
     [
       "পড়া: Gemini ছবি বা লেখা থেকে খাবারগুলো JSON আকারে বের করে; লেখা খাবারের নাম মডেল ছাড়াই মেলানো হয়।",
+      "রেসিপি নেই এমন খাবার: মডেল সাধারণ উপকরণের তালিকা দেয়, মানুষটি তা ঠিক করেন, আর ইঞ্জিন ১২০টি যাচাই করা উপকরণের ছক থেকে বিচার করে। কিছু অজানা থাকলে কখনো \"সম্ভবত ঠিক আছে\" বলে না।",
       "গ্রাফ থেকে খোঁজা: খাবার → উপকরণ → উপাদান → রোগীর রোগ ও অবস্থার নিয়ম-কার্ড → গবেষণাপত্র ও তার উদ্ধৃত বাক্য।",
       "সিদ্ধান্ত: নির্দিষ্ট নিয়মের ইঞ্জিন; আগে স্ট্রিকচারের নিয়ম; প্রমাণ না থাকলে \"নিশ্চিত নই\"।",
       "ব্যাখ্যা: Groq-এ gpt-oss-20b (বিকল্প ও উন্নীতকরণে Gemini ও gpt-oss-120b) শুধু ইঞ্জিনের মতামত আর পাওয়া প্রমাণ ব্যাখ্যা করে, গবেষণাপত্রের একটি বাক্য উদ্ধৃত করতে পারে; একটি যাচাই-ধাপ লেখাটি মিলিয়ে দেখে, না মিললে নির্দিষ্ট ছকের লেখা দেখায়।",
@@ -504,7 +506,7 @@ export const SECTIONS: DocSection[] = [
       bn: "যেকোনো মডেলের আগে ও পরে ক্রমানুসারে কয়েকটি স্তর, আর ইচ্ছে করে সেগুলোর বিরুদ্ধে চালানো একটি আক্রমণ-সেট (evals/GUARDRAILS.md)।",
     },
     [
-      "Red-flag sentinel first, by rules, on the raw text in English, Bangla and Bangla in English letters: 31 of 31 emergency phrases caught, 0 of 30 false alarms (team-written suite).",
+      "Red-flag sentinel first, by rules, on the raw text in English, Bangla and Bangla in English letters: 70 of 70 emergency phrases caught, 0 of 55 false alarms (team-written suite). On messages an AI model wrote without seeing the rules, 29 of 36 were caught on the first run.",
       "Personal details removed before any cloud model (Bangladesh rules + Presidio); medicine questions answered by rules, never by a model.",
       "The deterministic engine decides the verdict, so text inside a meal can't change it (unchanged in 5 of 5 injected meals); Llama Prompt Guard 2 flags attacks as a signal, not the defence.",
       "Output guard: banned words (\"safe\", medicine words, false reassurance), the verdict must match, cited IDs must come from the evidence; otherwise a stronger model, then a fixed template.",
@@ -656,6 +658,13 @@ export const SECTIONS: DocSection[] = [
 
 export const CHANGELOG: { date: string; text: T }[] = [
   {
+    date: "2026-12-23",
+    text: {
+      en: "Dishes we have no recipe for: an AI lists the usual ingredients, the person corrects them, and the rule engine gives an estimate; look-alike dish names no longer match the wrong dish",
+      bn: "রেসিপি নেই এমন খাবার: এআই সাধারণ উপকরণের তালিকা দেয়, মানুষটি তা ঠিক করেন, আর নিয়ম-ইঞ্জিন একটি অনুমান দেয়; কাছাকাছি নামের খাবার আর ভুল খাবারের সঙ্গে মেলে না",
+    },
+  },
+  {
     date: "2026-12-15",
     text: {
       en: "Postgres storage for every record through SQLAlchemy (row-level security, records kept across restarts, tested on real Postgres in CI); food knowledge graph loaded into Neo4j and proved equal to the seeds; security limits and web security headers",
@@ -737,6 +746,7 @@ export const CHANGELOG: { date: string; text: T }[] = [
 export const FEATURE_LABELS: Record<string, T> = {
   meal_check_text: { en: "Meal check by text (Bangla / English)", bn: "লিখে খাবার যাচাই (বাংলা / ইংরেজি)" },
   meal_check_photo: { en: "Meal check by photo", bn: "ছবি দিয়ে খাবার যাচাই" },
+  ingredient_estimates: { en: "Dishes without a recipe: estimate from confirmed ingredients", bn: "রেসিপি নেই এমন খাবার: নিশ্চিত করা উপকরণ থেকে অনুমান" },
   ai_explanation: { en: "AI-written explanation", bn: "এআই-এর লেখা ব্যাখ্যা" },
   red_flags: { en: "Red-flag escalation", bn: "বিপদ সংকেতে সতর্কতা" },
   stricture_rules: { en: "Stricture safety rules", bn: "স্ট্রিকচারের নিরাপত্তা নিয়ম" },

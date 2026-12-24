@@ -2,7 +2,10 @@
 
 sentinel ─┬─ red flag ──► escalate ──► END
           └─ scrub ──► perceive ─┬─ not food ──► END
-                                 └─ resolve ──► decide ──► explain ──► store ──► END
+                                 └─ resolve ──► ingredients ──► decide ──► explain ──► store ──► END
+
+``ingredients`` only does something for a dish we have no recipe for: it proposes what is usually in it, and the
+dish stays "Not sure" until the person confirms the list (``confirm``, estimates.py).
 
 Each node returns a state update; ``MealCheckFlow.stream`` turns those updates into the
 staged events the client renders: dishes → verdict → explanation → done.
@@ -12,7 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
 import time
 from typing import Any, AsyncIterator, Awaitable, Callable, TypedDict
@@ -21,7 +24,7 @@ from langgraph.graph import END, START, StateGraph
 
 from happygut_engine import DEFAULT_CONFIG, DishEvidence, MealVerdict, Verdict, assess_meal, check_red_flags
 
-from . import guard, i18n, tracing
+from . import estimates, guard, i18n, tracing
 from .answer_cache import AnswerCache, cached_route
 from .answer_cache import cache_key as answer_key
 from .agents import Explainer, Explanation, PerceivedItem, Perceiver, Perception, describe_error
@@ -52,6 +55,9 @@ class State(TypedDict, total=False):
     perception_route: dict | None  # the router's trace (models tried and why)
     screen: dict | None  # prompt-injection screen of typed text (logged, never blocking)
     pending: list  # list[_Pending], after resolve
+    ingredients_model: str
+    ingredients_prompt: str
+    ingredients_route: dict | None  # the router's trace when a model proposed ingredients
     contexts: list[DishContext]  # after decide
     meal: MealVerdict
     clarifying_question: str | None
@@ -78,7 +84,8 @@ class Event:
 class MealCheckFlow:
     def __init__(self, knowledge: Knowledge, perceiver: Perceiver, explainer: Explainer, scrubber: Scrubber, store: Store,
                  personal: Callable[[Patient], Awaitable[dict]] | None = None, screener: Screener | None = None,
-                 passages=None, cache: ExplanationCache | None = None, answers: AnswerCache | None = None):
+                 passages=None, cache: ExplanationCache | None = None, answers: AnswerCache | None = None,
+                 breaker: estimates.Breaker | None = None, estimate: bool = False):
         self.knowledge, self.perceiver, self.explainer, self.scrubber, self.store = (
             knowledge, perceiver, explainer, scrubber, store)
         self.cache = cache  # exact-match explanation cache (explain_cache); None = always ask the model
@@ -86,6 +93,9 @@ class MealCheckFlow:
         self.screener = screener  # optional prompt-injection classifier for typed text
         self.personal = personal  # the patient's learned food evidence (spec 003); default: the store's
         self.answers = answers  # meal readings reused for the same words or photo (answer_cache.py); None = off
+        self.breaker = breaker  # proposes the ingredients of a dish we don't have; None = the person picks them
+        table = getattr(knowledge, "ingredients", None)
+        self.table = table if estimate and table is not None and table.ingredients else None  # None = estimates are off
         self.graph = self._build()
 
     # ------------------------------------------------------------ graph
@@ -97,6 +107,7 @@ class MealCheckFlow:
         g.add_node("scrub", self.scrub)
         g.add_node("perceive", self.perceive)
         g.add_node("resolve", self.resolve)
+        g.add_node("ingredients", self.ingredients)
         g.add_node("decide", self.decide)
         g.add_node("explain", self.explain)
         g.add_node("store", self.save)
@@ -105,7 +116,8 @@ class MealCheckFlow:
         g.add_edge("escalate", END)
         g.add_edge("scrub", "perceive")
         g.add_conditional_edges("perceive", self._after_perceive, ["resolve", END])
-        g.add_edge("resolve", "decide")
+        g.add_edge("resolve", "ingredients")
+        g.add_edge("ingredients", "decide")
         g.add_edge("decide", "explain")
         g.add_edge("explain", "store")
         g.add_edge("store", END)
@@ -205,12 +217,82 @@ class MealCheckFlow:
                 evidence = DishEvidence(dish_id=f"unresolved:{i}", components={}, perception_confidence=item.confidence,
                                         resolution_confidence=0.0)
                 name = item.name_bn if lang == "bn" and item.name_bn else item.name_en
-                contexts.append(_Pending(item.name_en, name, evidence, resolved=False, portion=item.portion))
+                contexts.append(_Pending(item.name_en, name, evidence, resolved=False, portion=item.portion,
+                                         preparation=item.preparation))
             else:
                 evidence = self.knowledge.evidence(res.dish_id, item.confidence, res.score)
                 name = res.name_bn if lang == "bn" else res.name_en
                 contexts.append(_Pending(item.name_en, name, evidence, resolved=True, portion=item.portion))
         return {"pending": contexts}
+
+    async def ingredients(self, s: State) -> State:
+        """Propose the usual ingredients of the dishes we have no recipe for. Never judged until confirmed."""
+        unknown = [p for p in s["pending"] if not p.resolved]
+        if self.table is None or not unknown:
+            return {}
+        update: State = {}
+        by_number: dict[int, estimates.DishBreakdown] = {}
+        if self.breaker is not None:
+            names = [f"{p.perceived_name} ({p.preparation})" if p.preparation else p.perceived_name for p in unknown]
+            key = answer_key("ingredients", getattr(getattr(self.breaker, "prompt", None), "ref", ""), names)
+            hit = self.answers.get("ingredients", key) if self.answers is not None else None
+            try:
+                if hit is not None:
+                    out, model, prompt = hit
+                    route = cached_route("dish_ingredients", model)
+                else:
+                    out, model, prompt, route = await asyncio.wait_for(
+                        self.breaker.breakdown(names), estimates.PROPOSAL_TIMEOUT_S)
+                    if self.answers is not None:
+                        self.answers.put(key, (out, model, prompt))
+                by_number = {d.number: d for d in out.dishes}
+                update = {"ingredients_model": model, "ingredients_prompt": prompt, "ingredients_route": route}
+            except Exception as exc:  # the person can still pick the ingredients
+                log.warning("ingredient proposal failed: %s", describe_error(exc))
+        for number, p in enumerate(unknown, start=1):
+            p.estimate = estimates.proposal(self.table, by_number.get(number))
+        return {**update, "pending": s["pending"]}
+
+    async def confirm(self, patient: Patient, record: MealCheckRecord, lang: str,
+                      confirmation: estimates.Confirmation) -> dict:
+        """Judge a saved meal again with the ingredients the person confirmed. Raises ``ValueError`` when a dish in
+        the confirmation isn't one we lack a recipe for. The saved check is updated, not duplicated."""
+        if self.table is None:
+            raise ValueError("estimates_off")
+        given = {d.index: d for d in confirmation.dishes}
+        pending = []
+        for i, dish in enumerate(record.dishes):
+            name, estimate = dish["name"], dish.get("estimate")
+            if dish["dish_id"]:
+                evidence = self.knowledge.evidence(dish["dish_id"], dish["confidence"], dish["confidence"])
+                en, bn = self.knowledge.names(dish["dish_id"])
+                name = bn if lang == "bn" else en
+            elif estimate is None:
+                evidence = DishEvidence(dish_id=f"unresolved:{i}", components={}, resolution_confidence=0.0)
+            else:
+                if i in given:
+                    estimate = estimates.confirmed(self.table, given.pop(i), lambda t: self.scrubber.scrub(t).text if t else "")
+                evidence = estimates.evidence(self.table, estimate, i) if estimate["confirmed"] else \
+                    DishEvidence(dish_id=f"unresolved:{i}", components={}, resolution_confidence=0.0)
+            pending.append(_Pending(dish["perceived_name"], name, evidence, resolved=bool(dish["dish_id"]),
+                                    portion=dish.get("portion"), estimate=estimate))
+        if given:
+            raise ValueError("not_an_unknown_dish")
+        s: dict = {"patient": patient, "lang": lang, "pending": pending}
+        s.update(await self.decide(s))
+        s.update(await self.explain(s))
+        trace = {**(record.explanation.get("trace") or {}), **{k: v for k, v in answer_trace(s).items()
+                                                               if k in ("verdict", "retrieval", "explanation")}}
+        explanation = {**explanation_payload(s), "clarifying_question": s.get("clarifying_question"), "trace": trace}
+        meal: MealVerdict = s["meal"]
+        updated = replace(
+            record, dishes=dishes_payload(s["contexts"], lang), verdict=meal.verdict.value, risk=meal.risk,
+            confidence=meal.confidence, evidence_ids=_evidence_ids(s["contexts"]), explanation=explanation,
+            engine_version=meal.config_version,
+            model_versions={**record.model_versions, "explanation": s.get("explanation_model", "none")},
+            prompt_versions={**record.prompt_versions, "explanation": s.get("explanation_prompt", "none")})
+        await self.store.update_meal_check(updated)
+        return {"meal_check_id": record.id, "verdict": self._verdict_data(s), "explanation": explanation}
 
     async def decide(self, s: State) -> State:
         lang, patient = s["lang"], s["patient"]
@@ -228,7 +310,9 @@ class MealCheckFlow:
                 en, bn = self.knowledge.names(dv.alternative_id)
                 alt_name = bn if lang == "bn" else en
             ctx = DishContext(perceived_name=p.perceived_name, verdict=dv, resolved=p.resolved, name=p.name,
-                              alternative_name=alt_name, portion=p.portion)
+                              alternative_name=alt_name, portion=p.portion, estimate=p.estimate)
+            if ctx.estimated:
+                ctx.estimate_names = ", ".join(estimates.ingredient_names(self.table, p.estimate, lang))
             ctx.evidence = build_evidence(ctx, self.knowledge, lang)
             paper = paper_evidence(ctx, patient.profile, self.passages, shown)
             if paper:
@@ -238,7 +322,11 @@ class MealCheckFlow:
         question = s["perception"].clarifying_question if s.get("perception") else None
         if question and guard.check_text(question, lang):
             question = None  # the model's question failed the wording/language check
-        if meal.verdict == Verdict.NOT_SURE and not question:
+        if any(c.estimate and not c.estimated for c in contexts):
+            question = i18n.t(lang, "clarify.ingredients")  # the app shows the ingredient list under it
+        elif any(c.estimated for c in contexts) and meal.verdict == Verdict.NOT_SURE:
+            question = None  # already answered: the dish's text says what is still unknown
+        elif meal.verdict == Verdict.NOT_SURE and not question:
             question = i18n.t(lang, "clarify.default" if contexts else "no_items")
         return {"contexts": contexts, "meal": meal, "clarifying_question": question}
 
@@ -299,11 +387,13 @@ class MealCheckFlow:
             verdict=meal.verdict.value,
             risk=meal.risk,
             confidence=meal.confidence,
-            evidence_ids=sorted({e for c in s["contexts"] for e in c.verdict.evidence_ids}),
+            evidence_ids=_evidence_ids(s["contexts"]),
             explanation={**explanation_payload(s), "clarifying_question": s.get("clarifying_question")},
             engine_version=meal.config_version,
-            model_versions={"perception": s.get("perception_model", "none"), "explanation": s.get("explanation_model", "none")},
-            prompt_versions={"perception": s.get("perception_prompt", "none"), "explanation": s.get("explanation_prompt", "none")},
+            model_versions={"perception": s.get("perception_model", "none"), "explanation": s.get("explanation_model", "none"),
+                            **({"ingredients": s["ingredients_model"]} if s.get("ingredients_model") else {})},
+            prompt_versions={"perception": s.get("perception_prompt", "none"), "explanation": s.get("explanation_prompt", "none"),
+                             **({"ingredients": s["ingredients_prompt"]} if s.get("ingredients_prompt") else {})},
             is_synthetic=s["patient"].is_synthetic,
         )
         await self.store.save_meal_check(record)
@@ -345,13 +435,7 @@ class MealCheckFlow:
     def _events(self, node: str, s: dict) -> list[Event]:
         lang = s["lang"]
         if node == "escalate":
-            cats = s["red_flags"]
-            return [Event("red_flag", {
-                "categories": cats,
-                "title": i18n.t(lang, "red_flag.title"),
-                "message": i18n.t(lang, "red_flag.body"),
-                "reasons": [i18n.t(lang, f"red_flag.category.{c}") for c in cats],
-            })]
+            return [Event("red_flag", i18n.red_flag(lang, s["red_flags"]))]
         if node == "perceive":
             if s.get("perception_error"):
                 return [Event("error", {"code": s["perception_error"]})]
@@ -365,20 +449,28 @@ class MealCheckFlow:
                 for p in s["pending"]
             ]})]
         if node == "decide":
-            meal: MealVerdict = s["meal"]
-            data = {
-                "verdict": meal.verdict.value, "emoji": meal.verdict.emoji, "label": i18n.t(lang, f"verdict.{meal.verdict.value}"),
-                "risk": meal.risk, "confidence": meal.confidence, "engine_version": meal.config_version,
-                "dishes": dishes_payload(s["contexts"], lang), "clarifying_question": s.get("clarifying_question"),
-            }
-            if not self.knowledge.reviewed_only:
-                data["note"] = i18n.t(lang, "unreviewed_knowledge")
-            return [Event("verdict", data)]
+            return [Event("verdict", self._verdict_data(s))]
         if node == "explain":
             return [Event("explanation", explanation_payload(s))]
         if node == "store":
             return [Event("done", {"meal_check_id": s["meal_check_id"]})]
         return []
+
+
+    def _verdict_data(self, s: dict) -> dict:
+        lang, meal = s["lang"], s["meal"]
+        data = {
+            "verdict": meal.verdict.value, "emoji": meal.verdict.emoji, "label": i18n.t(lang, f"verdict.{meal.verdict.value}"),
+            "risk": meal.risk, "confidence": meal.confidence, "engine_version": meal.config_version,
+            "dishes": dishes_payload(s["contexts"], lang), "clarifying_question": s.get("clarifying_question"),
+        }
+        if not self.knowledge.reviewed_only:
+            data["note"] = i18n.t(lang, "unreviewed_knowledge")
+        return data
+
+
+def _evidence_ids(contexts: list[DishContext]) -> list[str]:
+    return sorted({e for c in contexts for e in c.verdict.evidence_ids})
 
 
 @dataclass
@@ -388,6 +480,8 @@ class _Pending:
     evidence: DishEvidence
     resolved: bool
     portion: str | None = None  # small | medium | large, when the photo or text showed it
+    preparation: str | None = None  # as perceived ("fried"); only used to propose ingredients
+    estimate: dict | None = None  # estimates.proposal / estimates.confirmed
 
 
 def dishes_payload(contexts: list[DishContext], lang: str) -> list[dict]:
@@ -414,6 +508,7 @@ def dishes_payload(contexts: list[DishContext], lang: str) -> list[dict]:
             ],
             "evidence_ids": list(v.evidence_ids),
             "alternative": {"dish_id": v.alternative_id, "name": c.alternative_name} if v.alternative_id else None,
+            **({"estimate": c.estimate} if c.estimate else {}),
         })
     return out
 
@@ -448,6 +543,8 @@ def answer_trace(s: dict) -> dict:
         "input": "photo" if s.get("image") is not None else "text",
         "perception": {"model": perception_model, "route": s.get("perception_route"),
                        "method": "model" if perception_model != "none" else "name_match"},
+        **({"ingredients": {"model": s["ingredients_model"], "route": s.get("ingredients_route")}}
+           if s.get("ingredients_model") else {}),
         "screen": s.get("screen"),
         "pii_removed": sum((s.get("pii_found") or {}).values()),
         "verdict": {"method": "engine", "engine_version": meal.config_version if meal else None},

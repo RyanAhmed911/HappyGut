@@ -1,11 +1,13 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router";
 import { AppShell } from "./components/shell";
 import { About, PublicFrame } from "./pages/About";
 import { AboutAi } from "./pages/AboutAi";
 import { Ask } from "./pages/Ask";
 import { auth } from "./lib/api";
+import { pageTitle, titleKey } from "./lib/title";
 import { CarePage } from "./pages/Care";
 import { Check } from "./pages/Check";
 import { Diary } from "./pages/Diary";
@@ -32,6 +34,7 @@ export function App() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { pathname } = useLocation();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const onSignedOut = (): void => {
@@ -45,6 +48,12 @@ export function App() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [pathname]);
+
+  const name = titleKey(pathname);
+  const title = pageTitle(name && t(name));
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
 
   return (
     <Routes>

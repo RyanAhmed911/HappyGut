@@ -1,0 +1,23 @@
+{
+  "about": "Names that look like one of our dishes but are another food, and real spellings that must keep working. Checked by pipelines/tests/test_ingredients.py. 'not' lists dish ids the name must never resolve to; 'is' is the dish it must resolve to.",
+  "lookalikes": [
+    {"name": "chickpea curry", "not": ["dish.murgir_jhol", "dish.chicken_bhuna"]},
+    {"name": "butter chicken", "not": ["dish.chicken_burger"]},
+    {"name": "mutton biryani", "not": ["dish.chicken_biryani"]},
+    {"name": "milk", "not": ["dish.milk_tea"]},
+    {"name": "cheese", "not": ["dish.pizza"]},
+    {"name": "apple pie", "not": ["dish.apple"]},
+    {"name": "mango lassi", "not": ["dish.mango", "dish.ripe_mango"]},
+    {"name": "chicken fried rice", "not": ["dish.fried_chicken", "dish.chicken_fry"]},
+    {"name": "steak"},
+    {"name": "grilled salmon"},
+    {"name": "beans on toast"}
+  ],
+  "spellings": [
+    {"name": "kacchi", "is": "dish.kacchi_biryani"},
+    {"name": "kachchi biriyani", "is": "dish.kacchi_biryani"},
+    {"name": "beef curry", "is": "dish.beef_bhuna"},
+    {"name": "rice pudding", "is": "dish.payesh"},
+    {"name": "গরুর মাংস", "is": "dish.beef_bhuna"}
+  ]
+}

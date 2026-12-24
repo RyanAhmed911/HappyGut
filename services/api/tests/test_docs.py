@@ -142,6 +142,7 @@ def test_features_follow_the_running_system():
                                                          routed=True, passages=True, assistant_models=True, screen=True)}
     assert all(on[k] == "live" for k in ("model_router", "token_tracking", "paper_rag", "ask_assistant", "prompt_guard", "tracing"))
     assert len(on) == len(set(on))
+    assert on["ingredient_estimates"] == "off"
 
 
 def test_passage_index_summary():

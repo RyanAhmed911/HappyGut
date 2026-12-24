@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import uuid
@@ -18,17 +19,17 @@ from pydantic import BaseModel, Field
 
 from happygut_engine import DEFAULT_CONFIG, DEFAULT_WEIGHT_CONFIG, Diagnosis, ManualFlare, check_red_flags, index_for, usual_bedtime
 
-from . import __version__, docs, foods, i18n, jobs, tracing
+from . import __version__, docs, estimates, foods, i18n, jobs, tracing
 from .limits import UsageLimits, client_ip
 from .agents import (Perception, PydanticExplainer, PydanticPerceiver, RoutedExplainer, RoutedPerceiver, Unavailable,
                      build_model, single_model)
 from .auth import AuthError, SupabaseVerifier, Verifier
 from .care import (MAX_APPOINTMENTS, MAX_MEDICATIONS, AppointmentIn, AppointmentOut, DoseIn, MedicationIn, MedicationOut,
                    doses_for)
-from .demo import PERSONAS, DemoVerifier, TestAccounts, seed_demo, seed_persona
+from .demo import PERSONAS, DemoVerifier, TestAccounts, keep_sample_dates_current, seed_demo, seed_persona
 from .diary import (
-    CLOCK, PORTION_FACTOR, DiaryAddIn, DiaryFood, DiaryIn, IndexOut, StressPeriodIn, StressPeriodOut, build_entry, items_of,
-    usual_foods,
+    CLOCK, PORTION_FACTOR, DiaryAddIn, DiaryFood, DiarySaveIn, IndexOut, StressPeriodIn, StressPeriodOut, build_entry,
+    items_of, usual_foods,
 )
 from .flow import Event, MealCheckFlow
 from .explain_cache import ExplanationCache
@@ -165,7 +166,7 @@ def build_services(settings: Settings) -> Services:
         explainer, models["explanation"] = Unavailable(), False
     scrubber = build_scrubber(settings.pii_presidio, settings.pii_bengali_ner_model, knowledge.all_names())
     flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, passages=load_passages(settings),
-                         answers=_answer_cache(settings))
+                         answers=_answer_cache(settings), estimate=settings.ingredient_estimates)
     verifier: Verifier = demo if demo else SupabaseVerifier(settings.supabase_url, settings.jwt_audience)
     names = {"perception": perception_names if models["perception"] else [],
              "explanation": explanation_names if models["explanation"] else []}
@@ -226,9 +227,12 @@ def _routed_services(settings: Settings, knowledge: MemoryKnowledge, store: Stor
         if injection and settings.groq_api_key else None
     log.info("model routes: %s; injection screen: %s", router.describe(), injection or "off")
     scrubber = build_scrubber(settings.pii_presidio, settings.pii_bengali_ner_model, knowledge.all_names())
+    breaker = estimates.RoutedBreakdown(router, load_prompt(settings.prompts_dir, "dish-ingredients"), knowledge.ingredients,
+                                        settings.model_timeout_s) if settings.ingredient_estimates else None
     cache = ExplanationCache(settings.explanation_cache_size) if settings.explanation_cache_size > 0 else None
     flow = MealCheckFlow(knowledge, perceiver, explainer, scrubber, store, screener=screener,
-                         passages=load_passages(settings), cache=cache, answers=_answer_cache(settings))
+                         passages=load_passages(settings), cache=cache, answers=_answer_cache(settings),
+                         breaker=breaker, estimate=settings.ingredient_estimates)
     verifier: Verifier = demo if demo else SupabaseVerifier(settings.supabase_url, settings.jwt_audience)
     table = router.describe()
     model_names = {"perception": list(dict.fromkeys([table["perceive_photo"]["first"], *table["perceive_photo"]["fallbacks"]])),
@@ -244,9 +248,12 @@ def create_app(services: Services | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         s = holder["s"] = services or build_services(get_settings())
+        keeper: asyncio.Task | None = None
         log.info("knowledge loaded: %s (reviewed only: %s)", s.knowledge.counts(), s.knowledge.reviewed_only)
         if s.demo is not None and isinstance(s.knowledge, MemoryKnowledge):  # memory or Postgres (AR25)
-            await seed_demo(s.store, s.knowledge, s.insights, s.flow)
+            await seed_demo(s.store, s.knowledge, s.insights, s.flow, s.settings.sample_dates_move)
+            if s.settings.sample_dates_move:
+                keeper = asyncio.create_task(keep_sample_dates_current(s.store, s.knowledge, s.insights))
             log.info("test accounts ready: %s", ", ".join(p.email for p in PERSONAS))
             for email, password in (s.accounts.generated if s.accounts else {}).items():
                 # Only generated, per-run passwords are printed; configured ones never are.
@@ -257,6 +264,8 @@ def create_app(services: Services | None = None) -> FastAPI:
                                                    environment="demo" if cfg.demo_mode else "production", version=__version__):
             print(f"  tracing to Langfuse at {cfg.langfuse_host}", flush=True)
         yield
+        if keeper:
+            keeper.cancel()
         tracing.shutdown()  # flush what is queued
 
     settings = services.settings if services else get_settings()
@@ -479,6 +488,28 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise HTTPException(404, "not_found")
         return record.public()
 
+    @app.get("/v1/ingredients")
+    async def ingredient_catalogue(_: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        """The ingredients and cooking methods HappyGut knows, for confirming a dish it has no recipe for."""
+        return estimates.catalogue(s.flow.table) if s.flow.table is not None else {"ingredients": [], "preparations": []}
+
+    @app.post("/v1/meal-checks/{meal_check_id}/ingredients")
+    async def confirm_ingredients(meal_check_id: uuid.UUID, body: estimates.Confirmation, request: Request,
+                                  patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
+        """The person confirmed what is in a dish we have no recipe for: judge the saved meal again with it."""
+        record = await s.store.get_meal_check(patient.id, str(meal_check_id))
+        if record is None:
+            raise HTTPException(404, "not_found")
+        within_usage(s, patient, request, None)
+        try:
+            patient = replace(patient, state=await s.insights.effective_state(patient))
+        except NotSupported:
+            pass
+        try:
+            return await s.flow.confirm(patient, record, body.lang or patient.language, body)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+
     @app.post("/v1/meal-checks/{meal_check_id}/feedback", status_code=201)
     async def feedback(meal_check_id: uuid.UUID, body: Feedback, patient: Patient = Depends(current_patient),
                        s: Services = Depends(svc)) -> dict:
@@ -500,7 +531,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         if (today - day).days > DIARY_EDIT_DAYS:
             raise HTTPException(422, "too_late_to_edit")
         entry = await s.store.get_diary(patient.id, day)
-        already = [f for f in (entry.foods if entry else await s.store.pending_foods(patient.id, day))
+        already = [f for f in [*(entry.foods if entry else []), *await s.store.pending_foods(patient.id, day)]
                    if f.meal_check_id == record.id]
         if already:
             return {"day": day.isoformat(), "added": 0, "already": True}
@@ -560,7 +591,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         }
 
     @app.put("/v1/diary/{day}")
-    async def save_diary(day: date, body: DiaryIn, lang: Lang | None = None, patient: Patient = Depends(current_patient),
+    async def save_diary(day: date, body: DiarySaveIn, lang: Lang | None = None, patient: Patient = Depends(current_patient),
                          s: Services = Depends(svc)) -> dict:
         today = check_day(day, s)
         if (today - day).days > DIARY_EDIT_DAYS:
@@ -572,16 +603,14 @@ def create_app(services: Services | None = None) -> FastAPI:
         entry = build_entry(body, day, patient.diagnosis, s.insights.now(), today, bedtimes, patient.is_synthetic,
                             s.scrubber.scrub(body.notes).text if body.notes else "")
         await s.store.save_diary(patient.id, entry)
-        await s.store.clear_pending_foods(patient.id, day)  # the form showed them; what the person kept is in the entry
+        # Waiting meals the form showed: what the person kept is in the entry. Any other keeps waiting.
+        shown = body.shown_pending if body.shown_pending is not None else [f.id for f in entry.foods]
+        await s.store.clear_pending_foods(patient.id, day, shown)
         out: dict = {"entry": entry.model_dump(mode="json"), "red_flag": None, "comparison": None}
         if entry.red_flags:
             # Stop here: no diet or lifestyle feedback, escalate (spec 003 FR-006).
             await s.store.save_red_flag(patient.id, entry.red_flags)
-            out["red_flag"] = {
-                "categories": entry.red_flags, "title": i18n.t(language, "red_flag.title"),
-                "message": i18n.t(language, "red_flag.body"),
-                "reasons": [i18n.t(language, f"red_flag.category.{c}") for c in entry.red_flags],
-            }
+            out["red_flag"] = i18n.red_flag(language, entry.red_flags)
             return out
         recent = sorted(e.index.score for e in earlier[-14:])
         if len(recent) >= 3:
@@ -779,6 +808,10 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise HTTPException(501, "selfcheck_needs_seed_knowledge")
         return jobs.selfcheck(s.knowledge)
 
+    @app.get("/v1/jobs/unknown-dishes")
+    async def job_unknown_dishes(s: Services = Depends(job_auth)) -> dict:
+        return await jobs.unknown_dishes(s.store)
+
     @app.get("/v1/insights/flare-risk")
     async def risk(patient: Patient = Depends(current_patient), s: Services = Depends(svc)) -> dict:
         return await s.insights.flare_risk(patient)
@@ -818,7 +851,8 @@ def create_app(services: Services | None = None) -> FastAPI:
             "features": docs.features(models, tracing.enabled(), bool(s.settings.jobs_token), card is not None,
                                       routed=bool(routes), passages=index is not None, assistant_models=assistant_models,
                                       screen=s.flow.screener is not None, cache=s.flow.cache is not None,
-                                      postgres=getattr(s.store, "persistent", False)),
+                                      postgres=getattr(s.store, "persistent", False),
+                                      estimates=s.flow.table is not None),
             "endpoints": docs.endpoints(app.routes),
             "routes": routes, "passage_index": index,
             "explanation_cache": s.flow.cache.stats() if s.flow.cache else None,

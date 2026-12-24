@@ -1,7 +1,7 @@
 id: dish.chicken_roast
 name_en: "Wedding-style chicken roast"
 name_bn: "মুরগির রোস্ট"
-aliases: ["roast", "chicken roast", "biye barir roast", "বিয়ের রোস্ট", "biyer roast"]
+aliases: ["roast", "chicken roast", "biye barir roast", "বিয়ের রোস্ট", "biyer roast", "রোস্ট"]
 cuisine: Bangladeshi
 category: curry
 preparation: ["ghee", "fried onion", "yogurt"]

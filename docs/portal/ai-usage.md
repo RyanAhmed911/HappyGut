@@ -14,7 +14,7 @@
 ## Prompt usage
 ```
 Versioned prompt files in prompts/runtime/ (Markdown with a header: id, version, model, temperature, output schema, changelog)
-6 runtime prompts: meal-perception, meal-explanation (v3, may quote one paper sentence), ask-plan and ask-answer (Ask HappyGut, v2), g1-context-header (contextual retrieval headers), g2-dish-aliases (offline spelling job). The live prompts put the fixed rules first and the per-request data in the message, so providers can cache the start
+7 runtime prompts: meal-perception, dish-ingredients (usual ingredients of a dish we have no recipe for; the person confirms them), meal-explanation (v3, may quote one paper sentence), ask-plan and ask-answer (Ask HappyGut, v2), g1-context-header (contextual retrieval headers), g2-dish-aliases (offline spelling job). The live prompts put the fixed rules first and the per-request data in the message, so providers can cache the start
 Every meal check stores which prompt versions produced it
 Role prompting with hard limits: models only read the meal or word an answer from the facts they are given; they never judge, never say "safe", never advise on medicine
 Structured JSON output validated against Pydantic schemas

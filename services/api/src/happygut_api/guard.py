@@ -108,7 +108,7 @@ def _components(ctx: DishContext, lang: str, which: str) -> list[str]:
 
 def template_for(ctx: DishContext, lang: str) -> DishExplanation:
     v = ctx.verdict
-    if not ctx.resolved:
+    if not ctx.resolved and not ctx.estimated:
         return DishExplanation(dish_id=ctx.dish_id, text=i18n.t(lang, "template.unresolved", name=ctx.perceived_name), cited_ids=[])
     cites = [f"dish:{v.dish_id}"]
     reason = v.reason
@@ -125,12 +125,19 @@ def template_for(ctx: DishContext, lang: str) -> DishExplanation:
         if top is not None:
             text += " " + top["recommendation"]
             cites.append(top["id"])
+    elif reason == "margin":
+        text = i18n.t(lang, "template.margin", name=ctx.name,
+                      components=i18n.join(lang, [i18n.t(lang, f"component.{c.value}") for c in v.margin[:3]]))
+    elif reason == "incomplete":
+        text = i18n.t(lang, "template.incomplete", name=ctx.name)
     elif reason == "low_confidence":
         text = i18n.t(lang, "template.low_confidence", name=ctx.name)
     else:
         text = i18n.t(lang, "template.no_risk", name=ctx.name)
     if reason in ("hard_rule", "personal", "guideline"):  # the retrieved paper sentence is shown under "Why?"
         cites += [e["id"] for e in ctx.evidence if e["type"] == "paper"]
+    if ctx.estimated:
+        text += " " + i18n.t(lang, "template.estimated")
     if ctx.alternative_name:
         text += " " + i18n.t(lang, "template.alternative", alternative=ctx.alternative_name)
     return DishExplanation(dish_id=ctx.dish_id, text=text, cited_ids=list(dict.fromkeys(cites)))

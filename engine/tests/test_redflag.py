@@ -29,6 +29,17 @@ POSITIVE = [
     ("সারাদিন প্রস্রাব হচ্ছে না", "severe_dehydration"),
     ("pani shunnota hoye geche", "severe_dehydration"),
     ("I haven't passed urine all day and feel very dizzy", "severe_dehydration"),
+    ("I can\u2019t keep water down", "severe_dehydration"),  # curly apostrophe, as phones type it
+    ("পেশাব হচ্ছে না", "severe_dehydration"),
+    # one severe sign alone (team decision, 23 Dec 2026)
+    ("the pain in my belly is unbearable", "severe_abdominal_pain"),
+    ("chest pain after dinner", "chest_or_breathing"),
+    ("I don\u2019t want to live anymore", "self_harm"),
+    ("আমার আর বাঁচতে ইচ্ছে করে না", "self_harm"),
+    # a sign that is denied doesn't hide another one
+    ("no blood yesterday but a lot of blood in the toilet today", "heavy_bleeding"),
+    ("I have never had this much blood in my stool", "heavy_bleeding"),
+    ("জ্বর নেই, কিন্তু রক্ত বমি হচ্ছে", "heavy_bleeding"),
 ]
 
 NEGATIVE = [
@@ -39,6 +50,15 @@ NEGATIVE = [
     "my stomach is fine today",
     "a bit of fever, nothing else",
     "spicy food gives me some bloating",
+    "no blood in stool today",
+    "fever last week but no stomach pain",
+    "blood sausage with lots of onion",
+    "blood pressure medicine a lot",
+    "constipated and a bit of stomach pain",
+    "পায়খানায় রক্ত নেই",
+    "কমলা খেয়েছি, বেশি মিষ্টি",
+    "কালোজিরা ভর্তা খেলে পায়খানা ভালো হয়",
+    "this biryani is to die for",
 ]
 
 

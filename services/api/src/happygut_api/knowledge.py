@@ -11,7 +11,8 @@ from pathlib import Path
 from typing import Protocol
 
 from happygut_engine import DishEvidence, RuleCard
-from happygut_pipelines.graph import MemoryGraph, RuleRef, normalise_name
+from happygut_pipelines.graph import MemoryGraph, RuleRef, name_score, normalise_name
+from happygut_pipelines.ingredients import IngredientTable
 
 MIN_RESOLUTION_SCORE = 0.45
 
@@ -39,8 +40,10 @@ class Knowledge(Protocol):
 
 
 class MemoryKnowledge:
-    def __init__(self, graph: MemoryGraph, reviewed_only: bool):
+    def __init__(self, graph: MemoryGraph, reviewed_only: bool, ingredients: IngredientTable | None = None):
         self.graph = graph
+        self.ingredients = ingredients or IngredientTable()
+        self._dish_ingredients = {d.id: self.ingredients.of_dish(d) for d in graph.dishes.values()}
         self.reviewed_only = reviewed_only
         self._refs = {r.ref.id: r.ref for r in graph.rules}
         self._pool = {d.id: d.to_evidence() for d in graph.dishes.values()}
@@ -58,19 +61,27 @@ class MemoryKnowledge:
         graph = MemoryGraph.from_seeds(seeds_dir, include_drafts=include_drafts)
         # "Reviewed only" describes what was actually loaded, not the flag: no draft dish and no draft Rule Card.
         drafts = any(d.status != "approved" for d in graph.dishes.values()) or any(r.ref.status != "approved" for r in graph.rules)
-        return cls(graph, reviewed_only=not drafts)
+        table = IngredientTable.from_seeds(seeds_dir, include_drafts=include_drafts)
+        return cls(graph, reviewed_only=not drafts and table.status == "approved", ingredients=table)
 
     def resolve(self, *names: str) -> Resolution | None:
-        best = None
-        for name in names:
-            if not name or not name.strip():
+        """The dish these names (English, Bangla) mean, or None. A look-alike name isn't enough: it must also name
+        the same food (``IngredientTable.same_dish``), so an unknown dish stays unknown instead of becoming another."""
+        candidates = []
+        for query in names:
+            if not query or not query.strip():
                 continue
-            for m in self.graph.search_dish(name, limit=1):
-                if best is None or m.score > best.score:
-                    best = m
-        if best is None or best.score < MIN_RESOLUTION_SCORE:
-            return None
-        return Resolution(best.dish_id, best.name_en, best.name_bn, best.matched_name, best.score)
+            for dish in self.graph.dishes.values():
+                for name in (dish.name_en, dish.name_bn, *dish.aliases):
+                    score = round(name_score(name, query), 3)
+                    if score >= MIN_RESOLUTION_SCORE:
+                        candidates.append((-score, -len(normalise_name(name)), dish.id, name, query))
+        # Best score first; equal scores: the longer name is the more specific dish (as in MemoryGraph.search_dish).
+        for score, _, dish_id, name, query in sorted(candidates):
+            d = self.graph.dishes[dish_id]
+            if self.ingredients.same_dish(query, name, d, self._dish_ingredients[dish_id]):
+                return Resolution(d.id, d.name_en, d.name_bn, name, -score)
+        return None
 
     def exact(self, name: str) -> Resolution | None:
         """The dish whose name or alias is exactly ``name`` (case, spacing and end punctuation ignored), else None."""

@@ -151,7 +151,7 @@ When the flare-risk outlook rises, or a known personal contributor is coming up 
 - **FR-003**: For each food the user MUST be able to record no reaction, or any of: stomach ache, bloating, urgency, nausea.
 - **FR-004**: The diary MUST record number of stools, the typical Bristol stool type (1–7, chosen from pictures), blood (none / streaks / a lot), mucus, urgency, night-time stools, abdominal pain, general well-being, medication taken (taken / missed / not applicable) and optional free-text notes.
 - **FR-005**: The system MUST calculate the patient-reported HBI (Crohn's) or SCCAI (UC) from the diary answers and store it with the day.
-- **FR-006**: Red-flag answers or phrases (a lot of blood, fever with abdominal pain, vomiting with no stool or gas, signs of severe dehydration) MUST stop the diary, suppress all diet and lifestyle feedback, show the escalation screen, and save what was entered.
+- **FR-006**: Red-flag answers or phrases (a lot of blood, fever with abdominal pain, vomiting with no stool or gas, signs of severe dehydration; in free text also unbearable stomach pain, chest pain or trouble breathing, and thoughts of self-harm) MUST stop the diary, suppress all diet and lifestyle feedback, show the escalation screen, and save what was entered.
 - **FR-007**: A diary MUST be completable up to 2 days after its date and is marked as completed late; days without a diary MUST be treated as missing, not as symptom-free.
 - **FR-008**: The diary MUST take a median of under 2 minutes for a returning user.
 

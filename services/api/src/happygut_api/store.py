@@ -9,7 +9,7 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Protocol
+from typing import TYPE_CHECKING, Collection, Protocol
 
 from datetime import date
 
@@ -17,6 +17,9 @@ from happygut_engine import Component, Diagnosis, DiseaseState, ManualFlare, Per
 
 from .care import AppointmentOut, MedicationOut
 from .diary import DiaryEntry, DiaryFood, StressPeriodOut
+
+if TYPE_CHECKING:
+    from .sample_dates import SampleMove
 
 
 class NotSupported(Exception):
@@ -85,6 +88,7 @@ class Store(Protocol):
     async def all_patients(self) -> list[Patient]: ...
     async def personal_evidence(self, patient_id: str) -> dict[Component, PersonalEvidence]: ...
     async def save_meal_check(self, record: MealCheckRecord) -> None: ...
+    async def update_meal_check(self, record: MealCheckRecord) -> None: ...  # judged again with confirmed ingredients
     async def get_meal_check(self, patient_id: str, meal_check_id: str) -> MealCheckRecord | None: ...
     async def save_feedback(self, patient_id: str, meal_check_id: str, answer: str) -> bool: ...
     async def save_red_flag(self, patient_id: str, categories: list[str]) -> None: ...
@@ -98,7 +102,7 @@ class Store(Protocol):
     async def list_diary(self, patient_id: str) -> list[DiaryEntry]: ...
     async def pending_foods(self, patient_id: str, day: date) -> list[DiaryFood]: ...
     async def add_pending_foods(self, patient_id: str, day: date, foods: list[DiaryFood]) -> None: ...
-    async def clear_pending_foods(self, patient_id: str, day: date) -> None: ...
+    async def clear_pending_foods(self, patient_id: str, day: date, ids: Collection[str]) -> None: ...
     async def list_stress_periods(self, patient_id: str) -> list[StressPeriodOut]: ...
     async def add_stress_period(self, patient_id: str, period: StressPeriodOut) -> None: ...
     async def delete_stress_period(self, patient_id: str, period_id: str) -> bool: ...
@@ -121,6 +125,7 @@ class Store(Protocol):
     async def add_patient(self, user_id: str, patient: Patient) -> None: ...
     async def reset_patient(self, patient_id: str, keep_account: bool = True) -> None: ...
     async def retime_meal_check(self, meal_check_id: str, created_at: datetime, input_type: str) -> None: ...
+    async def apply_sample_move(self, patient_id: str, move: SampleMove) -> None: ...
     async def usage(self) -> dict[str, int] | None: ...
 
 
@@ -175,6 +180,29 @@ class MemoryStore:
         record = self.meal_checks[meal_check_id]
         record.created_at, record.input_type = created_at, input_type
 
+    async def apply_sample_move(self, patient_id: str, move: SampleMove) -> None:
+        days = self.diary.setdefault(patient_id, {})
+        for day, completed in move.old_days:
+            if day in days and days[day].completed_at == completed:
+                del days[day]
+        for e in move.entries:
+            days.setdefault(e.day, e)
+        for table, moved in ((self.stress_periods, move.periods), (self.appointments, move.appointments)):
+            new = {x.id: x for x in moved}
+            table[patient_id] = [new.get(x.id, x) for x in table.get(patient_id, [])]
+        self.medications.setdefault(patient_id, {}).update({m.id: m for m in move.medicines})
+        weights = self.weights.setdefault(patient_id, {})
+        for day in move.old_weights:
+            weights.pop(day, None)
+        for day, kg in move.weights:
+            weights.setdefault(day, kg)
+        for check_id, at in move.checks:
+            self.meal_checks[check_id].created_at = at
+        for day, medicine_id, time in move.doses:
+            self.doses.setdefault(patient_id, {}).setdefault(day, set()).add((medicine_id, time))
+        self.decisions[patient_id] = move.decisions
+        self._bump(patient_id)
+
     async def usage(self) -> dict[str, int] | None:
         from .docs import usage
 
@@ -190,6 +218,9 @@ class MemoryStore:
         return self.personal.get(patient_id, {})
 
     async def save_meal_check(self, record: MealCheckRecord) -> None:
+        self.meal_checks[record.id] = record
+
+    async def update_meal_check(self, record: MealCheckRecord) -> None:
         self.meal_checks[record.id] = record
 
     async def get_meal_check(self, patient_id: str, meal_check_id: str) -> MealCheckRecord | None:
@@ -243,8 +274,11 @@ class MemoryStore:
     async def add_pending_foods(self, patient_id: str, day: date, foods: list[DiaryFood]) -> None:
         self.pending.setdefault(patient_id, {}).setdefault(day, []).extend(foods)
 
-    async def clear_pending_foods(self, patient_id: str, day: date) -> None:
-        self.pending.get(patient_id, {}).pop(day, None)
+    async def clear_pending_foods(self, patient_id: str, day: date, ids: Collection[str]) -> None:
+        days = self.pending.get(patient_id, {})
+        days[day] = [f for f in days.get(day, []) if f.id not in ids]
+        if not days[day]:
+            del days[day]
 
     async def list_stress_periods(self, patient_id: str) -> list[StressPeriodOut]:
         return sorted(self.stress_periods.get(patient_id, []), key=lambda p: p.start)

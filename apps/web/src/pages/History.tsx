@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Camera, ChevronRight, ScanLine, Type } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -85,6 +85,7 @@ export function HistoryDetail() {
   const { t } = useTranslation();
   const lang = useLang();
   const { id = "" } = useParams();
+  const queryClient = useQueryClient();
   const check = useQuery({ queryKey: ["mealCheck", id], queryFn: () => api.mealCheckById(id) });
   if (check.isLoading) return <PageLoading />;
   if (check.isError || !check.data) return <LoadError onRetry={() => void check.refetch()} />;
@@ -99,6 +100,13 @@ export function HistoryDetail() {
       <MealResult
         verdict={{ verdict: c.verdict, risk: c.risk, confidence: c.confidence, engine_version: c.engine_version, dishes: c.dishes, clarifying_question: c.explanation.clarifying_question }}
         explanation={c.explanation}
+        confirm={{
+          mealCheckId: id,
+          onUpdated: () => {
+            void check.refetch();
+            void queryClient.invalidateQueries({ queryKey: ["mealChecks"] });
+          },
+        }}
       />
     </div>
   );

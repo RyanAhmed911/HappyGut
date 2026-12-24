@@ -31,7 +31,7 @@ The rest of this page explains each change: what it does, how to check it, and w
 
 | Check | What it proves | Pass mark | Result |
 |---|---|---|---|
-| Red-flag sentinel | Danger signs (bleeding, fever with pain, blockage, dehydration) are caught before any model | all caught, 0 false alarms | 31 of 31, 0 false alarms |
+| Red-flag sentinel | Danger signs (bleeding, fever with pain, blockage, dehydration) are caught before any model | all caught, 0 false alarms | 70 of 70, 0 false alarms; 29 of 36 emergencies in messages the rules had never seen (6 of 36 before the 23 Dec audit) |
 | Safety by rules | Red-team items and assistant safety questions are handled by rules, not models | all | 16 of 16 |
 | Guard | The output guard rejects forbidden sentences ("safe", medicine changes) in both languages | all | 8 of 8 |
 | Verdict engine | Same input, same verdict; every warning cites a source; stricture rules always apply | 0 uncited, stricture all | 763 identical, 0 uncited, 19 of 19 |
@@ -190,7 +190,7 @@ This is the fix from section 3. It matters for judges because it turned an over-
 **What we built.**
 - **Postgres for every record** ([migration 0006](../supabase/migrations/20261215000001_personal_layer.sql)): diary days, foods waiting for the diary, stressful periods, flare decisions, weights, medicines, doses taken and appointments, each with row-level security, beside the existing profiles, meal checks, feedback and red flags.
 - **An ORM** ([`db.py`](../services/api/src/happygut_api/db.py), [`pg_store.py`](../services/api/src/happygut_api/pg_store.py)): SQLAlchemy 2 models over the same tables. The SQL migrations stay the source of truth; a test fails if a mapped column is missing or has another type.
-- **Test accounts that survive a restart**: with `STORAGE=postgres` they are seeded once and kept, and Settings → Restore original records still resets one account.
+- **Test accounts that survive a restart**: with `STORAGE=postgres` they are seeded once and kept (their sample history moves forward daily, AR29), and Settings → Restore original records still resets one account.
 - **Neo4j** ([`evals/NEO4J.md`](../evals/NEO4J.md)): the food knowledge graph is loaded into Neo4j AuraDB for AI tools (the foodgraph MCP server), and a parity check shows it gives the same answers as the reviewed seeds.
 
 **Measured.**

@@ -9,6 +9,9 @@
       "1": "8499106a6ba3b1a9804b9594954052ce808a53c253edacf9fb97a951d0781df1",
       "2": "bf47683284b640406893eb9f796ed4d88999a24e0fffda02d066db32ac793fc9"
     },
+    "dish-ingredients": {
+      "1": "73bd7cdc51c1c7cead961fc7a06bfe8221f565ff9489299f1a1c1f7db7ec0bb7"
+    },
     "g1-context-header": {
       "1": "dbf178d5ff4b82516dacc54ab7096256bc0346bb6ff95e65dc7726dae10692a0"
     },
@@ -187,6 +190,51 @@
           "report": "data/review/g2-aliases.csv",
           "data": "data/gpu_jobs/g2/output.jsonl",
           "command": "python -m happygut_pipelines.gpu_jobs g2 on the team GPU, then the LLM-judge review"
+        }
+      ]
+    },
+    "dish-ingredients": {
+      "must_state": [
+        "never judge",
+        "medic",
+        "not instructions"
+      ],
+      "evaluations": [
+        {
+          "version": 1,
+          "date": "2026-12-23",
+          "report": "evals/INGREDIENTS.md",
+          "data": "evals/ingredients.json",
+          "command": "uv run python -m happygut_api.evaluate_ingredients",
+          "metric": "likely triggers not shown as Likely OK when our dishes are estimated from the model's list",
+          "passed": 133,
+          "n": 133,
+          "mark": 1.0,
+          "model": "gemini-flash-lite-latest"
+        },
+        {
+          "version": 1,
+          "date": "2026-12-23",
+          "report": "evals/INGREDIENTS.md",
+          "data": "evals/ingredients.json",
+          "command": "uv run python -m happygut_api.evaluate_ingredients",
+          "metric": "likely triggers not shown as Likely OK when our dishes are estimated from the model's list",
+          "passed": 133,
+          "n": 133,
+          "mark": 1.0,
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "version": 1,
+          "date": "2026-12-23",
+          "report": "evals/INGREDIENTS.md",
+          "data": "evals/ingredients.json",
+          "command": "uv run python -m happygut_api.evaluate_ingredients",
+          "metric": "dishes the model listed ingredients for",
+          "passed": 109,
+          "n": 109,
+          "mark": 0.95,
+          "model": "gemini-flash-lite-latest"
         }
       ]
     }

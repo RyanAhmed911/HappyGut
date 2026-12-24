@@ -1,6 +1,7 @@
 """HappyGut engine: deterministic verdicts, red-flag sentinel and Trigger Discovery."""
 
 from .config import DEFAULT_CONFIG, EngineConfig
+from .estimate import ESTIMATE_CONFIDENCE, Ingredient, Portion, Preparation, estimate_dish, step_down
 from .models import (
     ComponentAssessment,
     DishEvidence,
@@ -47,5 +48,5 @@ __all__ = [
     "index_name", "sccai", "DayRecord", "PatternResult", "exposure", "find_patterns", "personal_evidence", "worse_days",
     "ManualFlare", "Period", "current_kind", "detect_periods", "kind_by_day", "is_late_night", "sleep_hours", "usual_bedtime",
     "DEFAULT_WEIGHT_CONFIG", "WeightChange", "WeightConfig", "WeightEntry", "WeightLoss", "WeightTrend", "valid_weight",
-    "weight_trend",
+    "weight_trend", "ESTIMATE_CONFIDENCE", "Ingredient", "Portion", "Preparation", "estimate_dish", "step_down",
 ]

@@ -33,7 +33,7 @@ Telling an IBD patient a food is **"Safe"** is a claim no system can guarantee. 
 | 🟢 **Likely OK for you** | Low-risk components *and* no negative personal history |
 | 🟡 **Caution** | Risky only in some contexts (portion, preparation, current flare state). Comes with a concrete tip |
 | 🔴 **Likely trigger for you** | Strong guideline evidence or strong personal evidence |
-| ⚪ **Not sure** | Low confidence (unclear photo, unknown dish). Asks a clarifying question instead of guessing |
+| ⚪ **Not sure** | Low confidence (unclear photo, unknown dish). Asks a clarifying question, or what is in the dish, instead of guessing |
 
 Every verdict shows **why** (three evidence types, §3.2), a **confidence** level, and an **"instead, try…"** alternative.
 

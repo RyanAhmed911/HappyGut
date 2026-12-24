@@ -28,6 +28,7 @@ Writes [`RESULTS.md`](RESULTS.md) (the report), `summary.json`, and `apps/web/sr
 |---|---|---|
 | Simulated cohort | Whether the Flare Pattern Finder recovers hidden contributors, at 21 to 120 days of diary | Scoring is reproducible |
 | Red flags (`sets/redflag.json`) | Emergency phrases caught and ordinary messages wrongly flagged, by language | Every phrase caught, no false alarm |
+| Red flags, blind (`sets/redflag_blind.json`) | The first run on messages an AI model wrote without seeing the rules: the honest recall. Not recomputed, because the rules were widened with them afterwards; a new measurement needs new messages | None (a recorded result) |
 | Verdict rules | Reproducibility, a rule behind every warning, the stricture rule, on the real dishes | All three hold |
 | Dish names | Every stored name leads back to its own dish | All names resolve |
 
@@ -36,6 +37,8 @@ The flare-risk model v1 has its own run and report: `uv run python -m happygut_a
 The 3-day food test has its own run too: `uv run python -m happygut_api.evaluate_food_test` writes [`FOOD_TEST.md`](FOOD_TEST.md), `food_test.json` and `apps/web/src/data/food_test.json` (the numbers the food test screen quotes), about a minute on 4 cores. It reports simulated patients 200–399 by default, because the test's cut-offs were chosen on patients 0–199 (`--first 0` to see those). Design and sources: [`../docs/research/food-test.md`](../docs/research/food-test.md).
 
 Diary mistakes and the learning curve: `uv run python -m happygut_api.evaluate_mistakes` writes [`MISTAKES.md`](MISTAKES.md), `mistakes.json` and the slide charts in [`charts/`](charts/) (SVG, English and Bangla), about 11 minutes on 14 cores. It switches on one diary mistake at a time for the hard-mode patients and cuts the diary at 2-16 weeks. To make PNGs for slides, open an SVG in a browser and take a screenshot, or use any SVG converter.
+
+Dishes we have no recipe for: `uv run python -m happygut_api.evaluate_ingredients` treats each of our 109 dishes as unknown, has a model list its ingredients, and compares the estimated verdict with the reviewed one for 7 profiles ([`INGREDIENTS.md`](INGREDIENTS.md), `ingredients.json`). `--rescore` repeats the scoring on the saved lists without calling a model. Look-alike dish names are in `sets/dish_lookalikes.json`.
 
 Which model for which job: `uv run --extra tracing python -m happygut_api.evaluate_router` sends the 60 typed meals in `sets/router_meals.json` (30 English, 30 Bangla) and 12 explanation drafts to every candidate model and writes [`ROUTER.md`](ROUTER.md) and `router.json`. It calls the real free-tier models, so it needs `GEMINI_API_KEY` and `GROQ_API_KEY` in the repo-root `.env`, and its numbers change with free-tier load. `--models gemini-flash-lite-latest` runs one model; `--skip-write` leaves the report alone. The router's first choices in `settings.py` come from this report.
 

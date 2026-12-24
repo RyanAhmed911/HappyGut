@@ -14,7 +14,7 @@ Every feature in the app and behind it, in the order of the app's menu. For each
 | `rafi@happygut.test` | Ulcerative colitis, in a flare | Stricter verdicts, flare view, weight-loss warning |
 | `ayesha@happygut.test` | Crohn's with a stricture, no diary yet | The first day, the stricture rule |
 
-All three hold simulated data. **Settings → Restore original records** resets one. The live app runs with `STORAGE=postgres`, so they live in Supabase Postgres and keep what was entered across restarts (AR25); a local run with in-memory storage resets all three on restart.
+All three hold simulated data. **Settings → Restore original records** resets one. The live app runs with `STORAGE=postgres`, so they live in Supabase Postgres and keep what was entered across restarts (AR25), and the sample history moves forward daily so it always ends yesterday (AR29); a local run with in-memory storage resets all three on restart.
 
 ---
 
@@ -46,6 +46,13 @@ All three hold simulated data. **Settings → Restore original records** resets 
 **Meal check by photo**
 - **What it does:** the same check, but from a photo of a plate, label or menu. The photo is shrunk and its location data removed before it leaves the server.
 - **How to use it:** tap "Take a photo" or "Choose a photo". This needs `GEMINI_API_KEY` in `.env`.
+
+**A dish HappyGut doesn't know** (new)
+- **What it does:** for a dish without a recipe, such as a steak, an AI lists what is usually in it. You correct the list, and the rule engine gives a verdict marked "Estimated from". If you add something HappyGut doesn't know, the dish is never "Likely OK".
+- **How to use it:**
+  1. Type `steak` and tap "Check this meal". The dish shows ⚪ Not sure with a list of ingredients.
+  2. Remove what isn't in yours, add what's missing, and choose how it was cooked.
+  3. Tap "Check with these ingredients". "Change" lets you correct it later, also from History.
 
 **Different person, different answer**
 - **What it does:** the same dish can get a different verdict depending on diagnosis, flare or remission, stricture, and the person's own diary.

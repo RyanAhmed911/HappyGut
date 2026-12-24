@@ -80,11 +80,14 @@ export const api = {
   },
   mealChecks: async (limit = 30) => (await json(S.MealCheckList, `/v1/meal-checks?limit=${limit}`)).items,
   mealCheckById: (id: string) => json(S.MealCheck, `/v1/meal-checks/${id}`),
+  ingredients: () => json(S.IngredientCatalogue, "/v1/ingredients"),
+  confirmIngredients: (id: string, dishes: { index: number; ingredients: S.Estimate["ingredients"]; preparation: S.PreparationId }[], lang: "bn" | "en") =>
+    json(S.Confirmed, `/v1/meal-checks/${id}/ingredients`, send("POST", { dishes, lang })),
   feedback: (id: string, answer: "right" | "wrong" | "not_sure") => raw(`/v1/meal-checks/${id}/feedback`, send("POST", { answer })),
   addToDiary: (id: string, time: string) => json(S.DiaryAdded, `/v1/meal-checks/${id}/diary`, send("POST", { time })),
 
   diary: (date: string) => json(S.DiaryDay, `/v1/diary/${date}`),
-  saveDiary: (date: string, body: S.DiaryBody, lang: string) => json(S.DiarySaved, `/v1/diary/${date}?lang=${lang}`, send("PUT", body)),
+  saveDiary: (date: string, body: S.DiaryBody & { shown_pending: string[] }, lang: string) => json(S.DiarySaved, `/v1/diary/${date}?lang=${lang}`, send("PUT", body)),
   days: (limit = 180) => json(S.Days, `/v1/diary/days?limit=${limit}`),
 
   stressPeriods: async () => (await json(S.StressPeriodList, "/v1/stress-periods")).items,

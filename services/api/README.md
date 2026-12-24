@@ -25,6 +25,8 @@ It shows whether each key is read and which models will be used, then calls each
 | GET | `/v1/health` | Status, engine version, how much knowledge is loaded |
 | POST | `/v1/meal-checks` | Multipart: `text` and/or `image`, optional `lang` (`bn`/`en`). Streams Server-Sent Events: `dishes` → `verdict` → `explanation` → `done`, or a single `red_flag`, `not_food` or `error` event |
 | GET | `/v1/meal-checks/{id}` | A stored meal check (own only) |
+| GET | `/v1/ingredients` | The ingredients and cooking methods the app can offer, in both languages |
+| POST | `/v1/meal-checks/{id}/ingredients` | Judge a saved meal again with the ingredients confirmed for a dish we have no recipe for: `{"dishes": [{"index", "ingredients": [{"id", "name", "main"}], "preparation"}]}` |
 | POST | `/v1/meal-checks/{id}/feedback` | `{"answer": "right" \| "wrong" \| "not_sure"}` |
 
 All `/v1` calls except health and sign-in need `Authorization: Bearer <token>`. In demo mode the token comes from `POST /v1/auth/login` (email + password of a test account; 8 failed attempts lock that email for 5 minutes) and `POST /v1/account/restore` puts the account's sample records back. Outside demo mode the token is a Supabase access token and the patient is a row in `core.patients`.

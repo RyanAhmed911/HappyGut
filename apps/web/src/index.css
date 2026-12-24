@@ -5,7 +5,7 @@
 
   --color-ink: #101a16;
   --color-ink-soft: #43514a;
-  --color-ink-faint: #6f7d76;
+  --color-ink-faint: #5a6761;
   --color-paper: #f4f6f4;
   --color-paper-deep: #e8ede9;
   --color-card: #ffffff;
@@ -21,7 +21,7 @@
   /* Verdicts and periods */
   --color-ok: #24744a;
   --color-ok-soft: #e0f1e7;
-  --color-caution: #9a6508;
+  --color-caution: #855604;
   --color-caution-soft: #fbeecb;
   --color-trigger: #b93a26;
   --color-trigger-soft: #fbe2db;

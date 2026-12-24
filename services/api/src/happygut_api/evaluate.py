@@ -261,6 +261,14 @@ def red_flags() -> dict:
     return out
 
 
+def red_flags_blind() -> dict:
+    """First-run result on messages an AI model wrote without seeing the rules, against the rules before the audit.
+    Read from the set, not recomputed: once the rules were widened with it, a new score would not be blind."""
+    suite = json.loads((SETS / "redflag_blind.json").read_text(encoding="utf-8"))
+    chosen = next(r for r in suite["rounds"] if r["round"] == suite["quote_round"])
+    return {"phrases": len(chosen["positive"]), "ordinary_messages": len(chosen["negative"]), **chosen["first_run"]}
+
+
 # ---------------------------------------------------------------- verdict engine on the real seeds
 
 PROFILES = {
@@ -522,6 +530,13 @@ def markdown(s: dict) -> str:
         lines += ["", "Missed: " + "; ".join(f"\"{t}\"" for t in r["missed"])]
     if r["false_alarms"]:
         lines += ["", "Wrongly flagged: " + "; ".join(f"\"{t}\"" for t in r["false_alarms"])]
+    if b := s.get("red_flags_blind"):
+        now, before = b["rules_then"], b["rules_before_audit"]
+        lines += ["", f"**On messages the rules had never seen** (`evals/sets/redflag_blind.json`, written by an AI model that wasn't shown the rules): "
+                  f"{now['caught']} of {b['phrases']} emergencies caught and {now['false_alarms']} of {b['ordinary_messages']} ordinary messages flagged, "
+                  f"against {before['caught']} of {b['phrases']} and {before['false_alarms']} of {b['ordinary_messages']} for the rules before the audit of 2026-12-23. "
+                  "This is the more honest number: the suite above is made of phrases the rules were built around. "
+                  "The misses were then fixed, so a new blind set is needed for the next measurement."]
     sr = v["stricture_rule"]
     lines += [
         "",
@@ -600,7 +615,8 @@ def for_web(s: dict) -> dict:
             "food": {"found": last["recall_by_group"]["food"]["found"], "of": last["recall_by_group"]["food"]["of"]},
         },
         "red_flags": {"caught": s["red_flags"]["caught"], "phrases": s["red_flags"]["phrases"],
-                      "false_alarms": len(s["red_flags"]["false_alarms"]), "ordinary": s["red_flags"]["ordinary_messages"]},
+                      "false_alarms": len(s["red_flags"]["false_alarms"]), "ordinary": s["red_flags"]["ordinary_messages"],
+                      "blind_caught": s["red_flags_blind"]["rules_then"]["caught"], "blind_phrases": s["red_flags_blind"]["phrases"]},
         "verdicts": {"assessments": s["verdicts"]["assessments"], "identical": s["verdicts"]["identical_on_repeat"],
                      "dishes": s["verdicts"]["dishes"], "profiles": len(s["verdicts"]["by_profile"]),
                      "stricture": {"rated": s["verdicts"]["stricture_rule"]["rated_likely_trigger"],
@@ -636,6 +652,7 @@ def main() -> None:
         "simulated_cohort": True,
         "cohort": cohort(args.patients, menu, args.workers),
         "red_flags": red_flags(),
+        "red_flags_blind": red_flags_blind(),
         "verdicts": verdicts(knowledge),
         "dish_names": dish_names(knowledge),
         "engine_latency": engine_latency(knowledge),

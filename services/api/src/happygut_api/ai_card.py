@@ -1,6 +1,6 @@
 """The numbers on the AI transparency page (/about/ai), taken from the evaluation files so they can't drift.
 
-Reads ``evals/router.json`` (model router benchmark), ``evals/rag.json`` and ``evals/rag_answers.json`` (paper
+Reads ``evals/router.json`` (model router benchmark), ``evals/ingredients.json`` (dishes we have no recipe for), ``evals/rag.json`` and ``evals/rag_answers.json`` (paper
 search and faithfulness), ``evals/summary.json`` (red flags by language) and the flare model's card, and writes
 ``apps/web/src/data/ai_card.json``. A test checks the web copy is current.
 
@@ -34,6 +34,9 @@ def build() -> dict:
     summary = json.loads((EVALS / "summary.json").read_text(encoding="utf-8"))
     flare = json.loads(FLARE_CARD.read_text(encoding="utf-8"))
     ask = json.loads((EVALS / "assistant.json").read_text(encoding="utf-8"))["summary"]
+
+    listed = {r["model"]: r["score"] for r in json.loads((EVALS / "ingredients.json").read_text(encoding="utf-8"))["results"]}
+    ing = listed[s.ingredients_model]
 
     def read_by_lang(model: str) -> dict:
         rows = router["read"].get(model, [])
@@ -78,12 +81,16 @@ def build() -> dict:
         "routes": {
             "read_text_en": s.text_model_en, "read_text_bn": s.text_model_bn, "read_photo": s.perception_model,
             "read_photo_hard": s.perception_fallback_model, "explain": s.explanation_model,
-            "explain_stronger": s.explanation_fallback_model, "backup": s.backup_model, "screen": s.injection_model,
+            "explain_stronger": s.explanation_fallback_model, "backup": s.backup_model, "ingredients": s.ingredients_model,
+            "ingredients_backup": s.strong_text_model, "screen": s.injection_model,
             "embeddings": rag.get("embedding_model") or "gemini-embedding-001",
         },
         "reading": reading,
         "reading_gap_en_minus_bn": gap,
         "writing": writing,
+        "ingredients": {"dishes": ing["dishes"], "same": _r(ing["same"] / ing["assessments"]),
+                        "stricter": _r(ing["stricter"] / ing["assessments"]), "milder": _r(ing["milder"] / ing["assessments"]),
+                        "triggers": ing["triggers"], "shown_ok": len(ing["trigger_shown_as_ok"])},
         "papers": {
             "papers": rag["papers"], "passages": rag["passages"], "method": "hybrid + headers" if "hybrid + headers" in runs else "hybrid",
             "found_app": hybrid["sets"]["app"]["success"], "found_en": hybrid["sets"]["free_en"]["success"],

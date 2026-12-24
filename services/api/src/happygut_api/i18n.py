@@ -30,5 +30,17 @@ def join(lang: str, items: list[str]) -> str:
     return ", ".join(items[:-1]) + t(lang, "list.and") + items[-1]
 
 
+def red_flag(lang: str, categories: list[str]) -> dict:
+    """The escalation shown instead of any food advice. Thoughts of self-harm get their own words: "contact your
+    doctor" is the wrong message there. With a physical sign as well, both messages are shown."""
+    self_harm = "self_harm" in categories
+    only = self_harm and len(categories) == 1
+    bodies = ([] if only else [t(lang, "red_flag.body")]) + ([t(lang, "red_flag.self_harm.body")] if self_harm else [])
+    return {"categories": list(categories),
+            "title": t(lang, "red_flag.self_harm.title" if only else "red_flag.title"),
+            "message": " ".join(bodies),
+            "reasons": [t(lang, f"red_flag.category.{c}") for c in categories]}
+
+
 def keys(lang: str) -> set[str]:
     return set(_table(lang))

@@ -247,13 +247,14 @@ def usage(store: Any) -> dict[str, int] | None:
 
 def features(models: dict[str, bool], tracing_on: bool, jobs_on: bool, flare_model: bool, *, routed: bool = False,
              passages: bool = False, assistant_models: bool = False, screen: bool = False, cache: bool = False,
-             postgres: bool = False) -> list[dict[str, str]]:
+             postgres: bool = False, estimates: bool = False) -> list[dict[str, str]]:
     """Feature matrix with a status computed from the running system, not typed by hand.
 
     "built" = in the repository and run by CI or offline, not served by this server; "planned" = not built yet."""
     live, off = "live", "off"
     rows = [
         ("meal_check_text", live), ("meal_check_photo", live if models.get("perception") else off),
+        ("ingredient_estimates", live if estimates else off),
         ("ai_explanation", live if models.get("explanation") else "template"), ("red_flags", live),
         ("stricture_rules", live), ("nightly_diary", live), ("pattern_finder", live), ("periods", live),
         ("flare_risk_v0", live), ("flare_risk_v1", live if flare_model else off), ("doctor_report", live),

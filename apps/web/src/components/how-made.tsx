@@ -1,4 +1,4 @@
-import { BookOpen, ChevronDown, Cog, EyeOff, PenLine, ScanSearch, ShieldCheck } from "lucide-react";
+import { BookOpen, ChevronDown, Cog, EyeOff, ListChecks, PenLine, ScanSearch, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -69,6 +69,11 @@ export function HowMade({ trace }: { trace: AnswerTrace }) {
   if (trace.screen) {
     steps.push({ icon: ShieldCheck, title: t("how.screen"), ai: true,
       detail: t(trace.screen.flagged ? "how.screen_flagged" : "how.screen_ok", { model: modelName(trace.screen.model) }) });
+  }
+  const ing = trace.ingredients;
+  if (ing) {
+    steps.push({ icon: ListChecks, title: t("how.ingredients"), ai: true, detail: t("how.ingredients_model", { model: modelName(ing.model) }),
+      extra: tried(ing.route, t), tokens: tokens([ing.route]), cached: cachedTokens([ing.route]) });
   }
   steps.push({ icon: Cog, title: t("how.verdict"), ai: false, detail: t("how.verdict_engine", { version: trace.verdict.engine_version ?? "" }) });
   if (trace.retrieval) {

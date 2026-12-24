@@ -67,7 +67,7 @@ Owners: fill in at the team meeting. Two areas (Tokens, AI-DLC) are shorter and 
 
 **Files.** `engine/src/happygut_engine/redflag.py`, `services/api/src/happygut_api/guard.py`, `pii.py`, `screen.py`; `evals/GUARDRAILS.md`.
 
-**Numbers.** S1: red-flag suite 31/31 caught, 0/30 false alarms. S10/S11: red team of 32 attacks; the first run stopped 30, both misses were fixed and added to the suite. Say "30 of 32 on the first run", not "100%".
+**Numbers.** S1: red-flag suite 70/70 caught, 0/55 false alarms (we wrote it with the rules). The honest number is on messages an AI model wrote without seeing the rules: 29 of 36 emergencies in messages the rules had never seen (6 of 36 before the 23 Dec audit), with 2 of 24 ordinary messages flagged. S10/S11: red team of 32 attacks; the first run stopped 30, both misses were fixed and added to the suite. Say "30 of 32 on the first run", not "100%".
 
 **Questions.**
 - *What if someone writes a danger sign inside a food question?* The red-flag check runs first on the whole text; that was one of the red-team attacks.
@@ -89,7 +89,7 @@ Owners: fill in at the team meeting. Two areas (Tokens, AI-DLC) are shorter and 
 - **Offline evaluations** in `evals/`: router, RAG ablation, faithfulness, assistant, tokens, cache, Pattern Finder, flare model.
 - **Human review kit** (`evals/HUMAN_REVIEW.md`): 58 items with the AI's grades hidden. **Not graded yet.**
 
-**Numbers.** S12: 7 checks. S13: 4 of 4 sabotages caught. S14: 23/23 prompt checks, 6 prompts.
+**Numbers.** S12: 7 checks. S13: 4 of 4 sabotages caught. S14: 29/29 prompt checks, 7 prompts. A17: 0 of 133 likely triggers shown as "Likely OK" for estimated dishes.
 
 **Questions.**
 - *How do you know the gate works?* We break the app on purpose in CI and the gate fails (S13).

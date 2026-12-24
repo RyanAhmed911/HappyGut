@@ -1,14 +1,17 @@
-"""Scheduled jobs, called by n8n (n8n/workflows). They return aggregate counts only: no names, ids or records.
+"""Scheduled jobs, called by n8n (n8n/workflows). They return aggregate counts only: no people's names, ids or records.
 
 - nightly:   refresh every patient's insights for the new day and count what needs attention
 - selfcheck: run the deterministic safety checks on the live backend (red-flag suite, verdict
              reproducibility, the stricture rule, dish names) so a broken deployment is noticed
+- unknown-dishes: the review list (spec 001 FR-009): dishes people checked that we have no recipe for, how often,
+             and the ingredients they confirmed. Read from the saved meal checks, so deleting them deletes it too
 """
 
 from __future__ import annotations
 
 import hmac
 import time
+from collections import Counter
 
 from .insights import Insights
 from .knowledge import MemoryKnowledge
@@ -44,6 +47,24 @@ async def nightly(store: Store, insights: Insights) -> dict:
         except NotSupported:
             counts["skipped"] += 1
     return {"ok": True, "date": today.isoformat(), "counts": counts, "ms": round((time.perf_counter() - started) * 1000)}
+
+
+async def unknown_dishes(store: Store, per_patient: int = 500) -> dict:
+    found: dict[str, dict] = {}
+    for patient in await store.all_patients():
+        for record in await store.list_meal_checks(patient.id, per_patient):
+            for dish in record.dishes:
+                if dish.get("dish_id"):
+                    continue
+                name = " ".join(str(dish.get("perceived_name", "")).lower().split())
+                row = found.setdefault(name, {"name": name, "checks": 0, "confirmed": 0, "ingredients": Counter()})
+                row["checks"] += 1
+                estimate = dish.get("estimate") or {}
+                if estimate.get("confirmed"):
+                    row["confirmed"] += 1
+                    row["ingredients"].update({i["name"] for i in estimate["ingredients"] if i.get("name")})
+    rows = sorted(found.values(), key=lambda r: (-r["checks"], r["name"]))
+    return {"dishes": [{**r, "ingredients": dict(r["ingredients"].most_common())} for r in rows]}
 
 
 def selfcheck(knowledge: MemoryKnowledge) -> dict:

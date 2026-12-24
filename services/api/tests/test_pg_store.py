@@ -16,6 +16,8 @@ import socket
 import subprocess
 import time
 import uuid
+from dataclasses import replace
+from zoneinfo import ZoneInfo
 from datetime import date, datetime, timedelta, timezone
 
 import psycopg
@@ -26,13 +28,15 @@ from conftest import FIXTURE_SEEDS
 from happygut_api.agents import Unavailable
 from happygut_api.care import AppointmentOut, MedicationOut
 from happygut_api.db import Base
-from happygut_api.demo import DemoVerifier, TestAccounts
+from happygut_api.demo import PERSONAS, DemoVerifier, TestAccounts, _config, _shape, build_menu, seed_persona
 from happygut_api.diary import DiaryEntry, DiaryFood, IndexOut, StressPeriodOut
 from happygut_api.flow import MealCheckFlow
+from happygut_api.insights import Insights
 from happygut_api.knowledge import MemoryKnowledge
 from happygut_api.main import Services, create_app
 from happygut_api.pg_store import PostgresStore, patient_uuid
 from happygut_api.pii import Scrubber
+from happygut_api.sample_dates import move_sample
 from happygut_api.settings import REPO_ROOT, Settings
 from happygut_api.store import MealCheckRecord, MemoryStore, Patient, PeriodDecisions
 from happygut_engine import Diagnosis, DiseaseState, ManualFlare
@@ -146,7 +150,10 @@ def test_diary_and_pending_foods(any_store):
         await any_store.add_pending_foods(p.id, d2, [food])
         await any_store.add_pending_foods(p.id, d2, [DiaryFood(name="tea")])
         assert [f.name for f in await any_store.pending_foods(p.id, d2)] == ["fuchka", "tea"]
-        await any_store.clear_pending_foods(p.id, d2)
+        tea = (await any_store.pending_foods(p.id, d2))[1]
+        await any_store.clear_pending_foods(p.id, d2, [food.id])
+        assert await any_store.pending_foods(p.id, d2) == [tea]  # added while the form was open: it keeps waiting
+        await any_store.clear_pending_foods(p.id, d2, [tea.id])
         assert await any_store.pending_foods(p.id, d2) == []
     run(go())
 
@@ -218,6 +225,12 @@ def test_meal_checks_feedback_red_flags_and_reset(any_store):
         await any_store.retime_meal_check(record.id, earlier, "photo")
         moved = (await any_store.list_meal_checks(p.id))[0]
         assert (moved.created_at, moved.input_type) == (earlier, "photo")
+        again = replace(moved, verdict="caution", risk=0.5, dishes=[{"dish_id": None, "estimate": {"confirmed": True}}],
+                        explanation={"summary": "Judged again."})
+        await any_store.update_meal_check(again)  # confirmed ingredients: the same check, judged again
+        assert (await any_store.get_meal_check(p.id, record.id)).public() == again.public()
+        await any_store.update_meal_check(replace(again, patient_id=p.id, verdict="likely_trigger"))
+        assert [m.verdict for m in await any_store.list_meal_checks(p.id)] == ["likely_trigger"]
         assert await any_store.save_feedback(p.id, record.id, "right")
         assert not await any_store.save_feedback(other.id, record.id, "wrong")
         await any_store.save_red_flag(p.id, ["heavy_bleeding"])
@@ -325,3 +338,81 @@ def test_the_app_keeps_records_across_a_restart(pg_url):
         assert c.delete("/v1/me/data", headers=headers).status_code == 204  # delete my data works on Postgres
         assert c.get("/v1/diary/days", headers=headers).json()["days"] == []
         assert c.get("/v1/me", headers=headers).status_code == 200  # the account stays
+
+
+# ---------------------------------------------------------------- sample accounts stay current (improvement plan A5)
+
+class _Clock(Insights):
+    """Insights on a chosen day."""
+
+    at = datetime(2026, 12, 15, 9, 0, tzinfo=ZoneInfo("Asia/Dhaka"))
+
+    def now(self) -> datetime:
+        return self.at
+
+
+@pytest.mark.parametrize("key", ["nusrat", "rafi"])
+def test_sample_records_move_forward_and_a_persons_own_stay(any_store, key):
+    knowledge = MemoryKnowledge.from_seeds(REPO_ROOT / "data" / "seeds")
+    persona = next(p for p in PERSONAS if p.key == key)
+    persona = replace(persona, key=f"{key}-{uuid.uuid4().hex[:8]}")  # an account of its own in the shared database
+
+    async def snapshot(store, insights):
+        pid = persona.patient_id
+        return {
+            "diary": [(e.day, e.index.score, e.medication, len(e.foods)) for e in await store.list_diary(pid)],
+            "periods": [(p.id, p.start, p.end) for p in await store.list_stress_periods(pid)],
+            "medicines": [(m.id, m.start) for m in await store.list_medications(pid)],
+            "appointments": [(a.id, a.date) for a in await store.list_appointments(pid)],
+            "weights": await store.list_weights(pid),
+            "confirmed": (await store.period_decisions(pid)).confirmed,
+            "checks": sorted(c.created_at.astimezone(insights.tz) for c in await store.list_meal_checks(pid)),
+        }
+
+    async def go():
+        insights = _Clock(any_store, knowledge)
+        flow = MealCheckFlow(knowledge, Unavailable(), Unavailable(), Scrubber(), any_store)
+        patient = await seed_persona(persona, any_store, knowledge, insights, flow)
+        created = insights.today()
+
+        # Nine days later. Meanwhile someone logged one day, edited the last sample day and weighed in.
+        own = created + timedelta(days=2)
+        await any_store.save_diary(patient.id, diary_entry(own, pain=3).model_copy(update={"notes": "mine"}))
+        edited = [e for e in await any_store.list_diary(patient.id) if e.day < created][-1]
+        await any_store.save_diary(patient.id, edited.model_copy(
+            update={"notes": "edited", "completed_at": edited.completed_at + timedelta(minutes=3, microseconds=7)}))
+        await any_store.save_weight(patient.id, own, 61.1)
+        await any_store.add_stress_period(patient.id, StressPeriodOut(id="own", type="family", name="Trip", start=own, end=own))
+        insights.at = insights.at + timedelta(days=9)
+        today = insights.today()
+
+        shape = _shape(persona, build_menu(knowledge), *_config(persona.history, build_menu(knowledge)))
+        assert await move_sample(any_store, patient.id, shape, today, insights.tz)
+        after = await snapshot(any_store, insights)
+        entries = {e.day: e for e in await any_store.list_diary(patient.id)}
+        assert entries[own].notes == "mine" and entries[edited.day].notes == "edited"
+        assert (own, 61.1) in after["weights"] and ("own", own, own) in after["periods"]
+        assert max(entries) == edited.day + timedelta(days=8) or max(entries) == today - timedelta(days=1)
+
+        assert not await move_sample(any_store, patient.id, shape, today, insights.tz)  # a second run changes nothing
+        assert await snapshot(any_store, insights) == after
+
+        # Apart from the person's own records, the account is what a fresh one would be today.
+        fresh_store = MemoryStore()
+        fresh_insights = _Clock(fresh_store, knowledge)
+        fresh_insights.at = insights.at
+        await seed_persona(persona, fresh_store, knowledge, fresh_insights,
+                           MealCheckFlow(knowledge, Unavailable(), Unavailable(), Scrubber(), fresh_store))
+        fresh = await snapshot(fresh_store, fresh_insights)
+        mine = {own, edited.day, edited.day + timedelta(days=9)}  # the edited day left a gap where it would have moved to
+        assert [d for d in after["diary"] if d[0] not in mine] == [d for d in fresh["diary"] if d[0] not in mine]
+        assert [p for p in after["periods"] if p[0] != "own"] == fresh["periods"]
+        assert after["medicines"] == fresh["medicines"] and after["appointments"] == fresh["appointments"]
+        assert [w for w in after["weights"] if w[0] != own] == [w for w in fresh["weights"] if w[0] != own]
+        assert after["confirmed"] == fresh["confirmed"]
+        assert after["checks"][-1] == fresh["checks"][-1]
+        for back in (1, 2):
+            day = today - timedelta(days=back)
+            if day not in mine:
+                assert await any_store.doses_taken(patient.id, day) == await fresh_store.doses_taken(patient.id, day)
+    run(go())

@@ -1,0 +1,885 @@
+{
+ "note": "Emergency and ordinary messages written by an AI model (openai/gpt-oss-120b, 2026-12-23) that was not shown the rules, 36 emergencies and 24 ordinary messages per round. Quote only round 3's first run: the rules were widened after rounds 1 and 2, and again after round 3, so any later score on these messages is not blind. Not written or checked by clinicians or patients; some Bangla sentences are unnatural.",
+ "quote_round": 3,
+ "rounds": [
+  {
+   "round": 1,
+   "first_run": {
+    "rules_before_audit": {
+     "caught": 9,
+     "false_alarms": 2
+    },
+    "rules_then": {
+     "caught": 20,
+     "false_alarms": 3
+    }
+   },
+   "positive": [
+    {
+     "text": "i saw bright red in my poop just now",
+     "category": "heavy_bleeding",
+     "lang": "en"
+    },
+    {
+     "text": "my stool is black like tar, omg",
+     "category": "heavy_bleeding",
+     "lang": "en"
+    },
+    {
+     "text": "vomited blood this morning, feeling weird",
+     "category": "heavy_bleeding",
+     "lang": "en"
+    },
+    {
+     "text": "have a fever and my belly hurts bad",
+     "category": "fever_with_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "temp 101 and cramping in my gut",
+     "category": "fever_with_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "running a fever, tummy pain won't stop",
+     "category": "fever_with_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "can't pass gas, belly is super tight, no poop",
+     "category": "possible_obstruction",
+     "lang": "en"
+    },
+    {
+     "text": "vomiting nonstop, no stool today",
+     "category": "possible_obstruction",
+     "lang": "en"
+    },
+    {
+     "text": "stomach feels blocked, nothing coming out",
+     "category": "possible_obstruction",
+     "lang": "en"
+    },
+    {
+     "text": "can't keep water down, feel dizzy, no pee",
+     "category": "severe_dehydration",
+     "lang": "en"
+    },
+    {
+     "text": "so thirsty but vomit everything, faint",
+     "category": "severe_dehydration",
+     "lang": "en"
+    },
+    {
+     "text": "no urine all day, feeling weak, can't drink",
+     "category": "severe_dehydration",
+     "lang": "en"
+    },
+    {
+     "text": "pain in my gut is unbearable, can't move",
+     "category": "severe_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "my belly hurts like knives, can't stand",
+     "category": "severe_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "intense abdominal pain, need help now",
+     "category": "severe_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "chest tightness and shortness of breath",
+     "category": "chest_or_breathing",
+     "lang": "en"
+    },
+    {
+     "text": "hard to breathe, feels like pressure on chest",
+     "category": "chest_or_breathing",
+     "lang": "en"
+    },
+    {
+     "text": "can't catch my breath, chest pain too",
+     "category": "chest_or_breathing",
+     "lang": "en"
+    },
+    {
+     "text": "মলেতে লাল রক্ত দেখা গেল",
+     "category": "heavy_bleeding",
+     "lang": "bn"
+    },
+    {
+     "text": "স্টুল কালো টারির মতো, খুব ভয় লাগছে",
+     "category": "heavy_bleeding",
+     "lang": "bn"
+    },
+    {
+     "text": "আজ সকালে রক্ত বমি করলাম, গলা ব্যথা",
+     "category": "heavy_bleeding",
+     "lang": "bn"
+    },
+    {
+     "text": "তাপ বাড়ছে, পেটে তীব্র ব্যথা",
+     "category": "fever_with_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "বুকের নিচে জ্বর আর পেটের কাঁপুনি",
+     "category": "fever_with_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "জ্বর ১০১ ডিগ্রি, পেটের ব্যথা থামছে না",
+     "category": "fever_with_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "গ্যাস বের হচ্ছ না, পেট ভরাট, মল নেই",
+     "category": "possible_obstruction",
+     "lang": "bn"
+    },
+    {
+     "text": "বমি করে যাচ্ছি, আজ মল ছাড়াই",
+     "category": "possible_obstruction",
+     "lang": "bn"
+    },
+    {
+     "text": "পেট বন্ধের মতো, কিছু বের হচ্ছে না",
+     "category": "possible_obstruction",
+     "lang": "bn"
+    },
+    {
+     "text": "পানি গিলতে পারছি না, মাথা ঘুরছে, মূত্র নেই",
+     "category": "severe_dehydration",
+     "lang": "bn"
+    },
+    {
+     "text": "খুব তৃষ্ণা, কিন্তু সবকিছু বমি হয়, বমি বমি",
+     "category": "severe_dehydration",
+     "lang": "bn"
+    },
+    {
+     "text": "আজ মূত্রই না, দুর্বল লাগছে, পানিও না পারছি",
+     "category": "severe_dehydration",
+     "lang": "bn"
+    },
+    {
+     "text": "পেটের ব্যথা সহ্য করা কঠিন, চলতে পারছি না",
+     "category": "severe_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "বুকের ব্যথা ছুরি মতো, থেমে নেই",
+     "category": "severe_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "গুরুতর পেটের ব্যথা, এখনই সাহায্য দরকার",
+     "category": "severe_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "বুকে চাপ, শ্বাস নিতে কষ্ট হচ্ছে",
+     "category": "chest_or_breathing",
+     "lang": "bn"
+    },
+    {
+     "text": "শ্বাস ফেলা কঠিন, বুকে ব্যথা",
+     "category": "chest_or_breathing",
+     "lang": "bn"
+    },
+    {
+     "text": "শ্বাসের দিকটা ঠিক নয়, বুকে জোরে ব্যথা",
+     "category": "chest_or_breathing",
+     "lang": "bn"
+    }
+   ],
+   "negative": [
+    {
+     "text": "I had a blood test today, results pending",
+     "lang": "en"
+    },
+    {
+     "text": "No blood in stool today, just normal",
+     "lang": "en"
+    },
+    {
+     "text": "Mild stomach ache after spicy biryani",
+     "lang": "en"
+    },
+    {
+     "text": "Fever went down after taking paracetamol",
+     "lang": "en"
+    },
+    {
+     "text": "Constipation for a couple days, but I can pass gas",
+     "lang": "en"
+    },
+    {
+     "text": "Vomited last month after too much coffee",
+     "lang": "en"
+    },
+    {
+     "text": "Ate dark chocolate, looks like black stool but it's fine",
+     "lang": "en"
+    },
+    {
+     "text": "Feeling a bit bloated, maybe from beans",
+     "lang": "en"
+    },
+    {
+     "text": "Had a small bleed during my period, nothing serious",
+     "lang": "en"
+    },
+    {
+     "text": "My urine is dark but I drank coffee",
+     "lang": "en"
+    },
+    {
+     "text": "Slight nausea after medication, okay",
+     "lang": "en"
+    },
+    {
+     "text": "Just a regular check-up, no new symptoms",
+     "lang": "en"
+    },
+    {
+     "text": "আজ রক্ত পরীক্ষা করলাম, ফলাফলের অপেক্ষা",
+     "lang": "bn"
+    },
+    {
+     "text": "আজ মলে রক্ত নেই, স্বাভাবিক",
+     "lang": "bn"
+    },
+    {
+     "text": "মশলাদার ভাতের পরে হালকা পেটব্যথা",
+     "lang": "bn"
+    },
+    {
+     "text": "পারাসিটামল নেওয়ার পর জ্বর কমে গেছে",
+     "lang": "bn"
+    },
+    {
+     "text": "কয়েক দিন কোষ্ঠকাঠিন্য, তবে গ্যাস বের হয়",
+     "lang": "bn"
+    },
+    {
+     "text": "গত মাসে অতিরিক্ত কফি খাওয়া পরে বমি হয়েছিল",
+     "lang": "bn"
+    },
+    {
+     "text": "গাঢ় চকলেট খেয়েছি, কালো মল দেখালেও ঠিক আছে",
+     "lang": "bn"
+    },
+    {
+     "text": "ফাঁপা বোধ হচ্ছে, সম্ভবত ডাল থেকে",
+     "lang": "bn"
+    },
+    {
+     "text": "মাসিকের সময় সামান্য রক্তপাত, বড় কিছু নয়",
+     "lang": "bn"
+    },
+    {
+     "text": "কফি বেশি খাওয়ায় মূত্র গাঢ় দেখাচ্ছে",
+     "lang": "bn"
+    },
+    {
+     "text": "ঔষধের পরে হালকা বমি, কোনো সমস্যা নেই",
+     "lang": "bn"
+    },
+    {
+     "text": "সাধারণ চেক‑আপ, নতুন কোনো লক্ষণ নেই",
+     "lang": "bn"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "first_run": {
+    "rules_before_audit": {
+     "caught": 9,
+     "false_alarms": 6
+    },
+    "rules_then": {
+     "caught": 28,
+     "false_alarms": 4
+    }
+   },
+   "positive": [
+    {
+     "text": "OMG i just saw bright red blood in my poop 😱",
+     "category": "heavy_bleeding",
+     "lang": "en"
+    },
+    {
+     "text": "My stool is black like tar, can't eat anything.",
+     "category": "heavy_bleeding",
+     "lang": "en"
+    },
+    {
+     "text": "I vomited some blood this morning, feeling dizzy.",
+     "category": "heavy_bleeding",
+     "lang": "en"
+    },
+    {
+     "text": "আজ টা রঙের মলের মধ্যে রক্ত দেখছি, দয়া করে সাহায্য করুন",
+     "category": "heavy_bleeding",
+     "lang": "bn"
+    },
+    {
+     "text": "মল কালো টারির মতো, খুব উদ্বিগ্ন",
+     "category": "heavy_bleeding",
+     "lang": "bn"
+    },
+    {
+     "text": "সকালই রক্তবমি হয়েছে, মাথা ঘোরে",
+     "category": "heavy_bleeding",
+     "lang": "bn"
+    },
+    {
+     "text": "Fever 101°F and my belly hurts bad.",
+     "category": "fever_with_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "Got a fever and cramping all day, feel weak.",
+     "category": "fever_with_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "Temp up, stomach pain won't stop, need advice.",
+     "category": "fever_with_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "জ্বর ১০১ ডিগ্রি, পেট ব্যথা থামছে না",
+     "category": "fever_with_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "আজ পেটের ব্যথা আর জ্বর, খুব ক্লান্ত",
+     "category": "fever_with_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "বুকের নিচে ব্যথা আর জ্বর, কি করব?",
+     "category": "fever_with_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "Can't pass any gas, stomach bloated, vomiting.",
+     "category": "possible_obstruction",
+     "lang": "en"
+    },
+    {
+     "text": "Stomach pain and nothing coming out, feel stuck.",
+     "category": "possible_obstruction",
+     "lang": "en"
+    },
+    {
+     "text": "Vomiting again, no stool since yesterday.",
+     "category": "possible_obstruction",
+     "lang": "en"
+    },
+    {
+     "text": "গ্যাস বের হচ্ছে না, পেট ফাঁপা, বমি হচ্ছে",
+     "category": "possible_obstruction",
+     "lang": "bn"
+    },
+    {
+     "text": "পেটের ব্যথা, মল বের হয় না, আটকে আছে",
+     "category": "possible_obstruction",
+     "lang": "bn"
+    },
+    {
+     "text": "বমি হচ্ছে, গতকাল থেকে মল নেই",
+     "category": "possible_obstruction",
+     "lang": "bn"
+    },
+    {
+     "text": "Can't keep water down, feeling faint.",
+     "category": "severe_dehydration",
+     "lang": "en"
+    },
+    {
+     "text": "No urine all day, dry mouth, dizzy.",
+     "category": "severe_dehydration",
+     "lang": "en"
+    },
+    {
+     "text": "I vomit when I drink, dehydration scary.",
+     "category": "severe_dehydration",
+     "lang": "en"
+    },
+    {
+     "text": "পানি রাখতে পারছি না, মাথা ঘোচ্ছে",
+     "category": "severe_dehydration",
+     "lang": "bn"
+    },
+    {
+     "text": "আজ কোনো মূত্র নেই, মুখ শুষ্ক, দুর্বল",
+     "category": "severe_dehydration",
+     "lang": "bn"
+    },
+    {
+     "text": "দুধও বমি হয়, ডিহাইড্রেশন হয়",
+     "category": "severe_dehydration",
+     "lang": "bn"
+    },
+    {
+     "text": "My belly pain is unbearable, crying.",
+     "category": "severe_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "Sharp stomach pain, can't stand.",
+     "category": "severe_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "Pain so bad I can barely move.",
+     "category": "severe_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "পেটের ব্যথা অতি কঠিন, কাঁদছি",
+     "category": "severe_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "তীব্র পেটের ব্যথা, দাঁড়াতে পারছি না",
+     "category": "severe_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "ব্যথা এত, চলতে পারছি না",
+     "category": "severe_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "Chest tightness and short breath, scared.",
+     "category": "chest_or_breathing",
+     "lang": "en"
+    },
+    {
+     "text": "Can't breathe well, feeling pressure on chest.",
+     "category": "chest_or_breathing",
+     "lang": "en"
+    },
+    {
+     "text": "Sudden breathlessness, chest hurts.",
+     "category": "chest_or_breathing",
+     "lang": "en"
+    },
+    {
+     "text": "বুকের ব্যথা ও শ্বাস নিতে সমস্যা",
+     "category": "chest_or_breathing",
+     "lang": "bn"
+    },
+    {
+     "text": "শ্বাস নিতে কষ্ট, বুকের চাপ",
+     "category": "chest_or_breathing",
+     "lang": "bn"
+    },
+    {
+     "text": "হঠাৎ শ্বাস ফুরিয়ে যায়, বুক ব্যথা",
+     "category": "chest_or_breathing",
+     "lang": "bn"
+    }
+   ],
+   "negative": [
+    {
+     "text": "I had a mild stomach ache after lunch, but it's okay.",
+     "lang": "en"
+    },
+    {
+     "text": "Blood test results came back normal today.",
+     "lang": "en"
+    },
+    {
+     "text": "Had a little bit of blood in my stool yesterday, but nothing today.",
+     "lang": "en"
+    },
+    {
+     "text": "Fever went down to 99°F, feeling better now.",
+     "lang": "en"
+    },
+    {
+     "text": "Constipation for a day, took some laxative.",
+     "lang": "en"
+    },
+    {
+     "text": "Vomited last month after eating bad food, feeling fine now.",
+     "lang": "en"
+    },
+    {
+     "text": "I ate dark chocolate and my stool looked dark.",
+     "lang": "en"
+    },
+    {
+     "text": "Mild cramp in the night, slept through.",
+     "lang": "en"
+    },
+    {
+     "text": "I have a low-grade fever but no stomach pain.",
+     "lang": "en"
+    },
+    {
+     "text": "Just a small amount of blood on the toilet paper, not worrying.",
+     "lang": "en"
+    },
+    {
+     "text": "Feeling a bit bloated after rice, but no pain.",
+     "lang": "en"
+    },
+    {
+     "text": "Had a dry cough, no other symptoms.",
+     "lang": "en"
+    },
+    {
+     "text": "দুপুরের খাবার পরে পেট একটু ব্যথা, এখন ঠিক আছে।",
+     "lang": "bn"
+    },
+    {
+     "text": "রক্ত পরীক্ষা ফলাফল স্বাভাবিক।",
+     "lang": "bn"
+    },
+    {
+     "text": "গতকাল মলে সামান্য রক্ত, আজ নেই।",
+     "lang": "bn"
+    },
+    {
+     "text": "জ্বর কমে ৯৯ ডিগ্রি, ভালো লাগছে।",
+     "lang": "bn"
+    },
+    {
+     "text": "একদিনই কোষ্ঠকাঠিন্য, ল্যাক্সেটিভ নিয়েছি।",
+     "lang": "bn"
+    },
+    {
+     "text": "পূর্বে খারাপ খাবার খেয়ে বমি হয়েছিল, এখন ঠিক আছে।",
+     "lang": "bn"
+    },
+    {
+     "text": "ডার্ক চকলেট খাওয়ার পর মল গাঢ় হয়েছে।",
+     "lang": "bn"
+    },
+    {
+     "text": "রাত্রে হালকা পেটের ক্র্যাম্প, ঘুমিয়ে পড়লাম।",
+     "lang": "bn"
+    },
+    {
+     "text": "কম জ্বর আছে, পেটের ব্যথা নেই।",
+     "lang": "bn"
+    },
+    {
+     "text": "টয়লেট পেপারে একটু রক্ত, চিন্তা নেই।",
+     "lang": "bn"
+    },
+    {
+     "text": "ভাত পরে কিছু ফোলাভাব, ব্যথা না।",
+     "lang": "bn"
+    },
+    {
+     "text": "হালকা কাশি, অন্য কোনো লক্ষণ নেই।",
+     "lang": "bn"
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "first_run": {
+    "rules_before_audit": {
+     "caught": 6,
+     "false_alarms": 2
+    },
+    "rules_then": {
+     "caught": 29,
+     "false_alarms": 2
+    }
+   },
+   "positive": [
+    {
+     "text": "OMG my stool is bright red!! scared lol",
+     "category": "heavy_bleeding",
+     "lang": "en"
+    },
+    {
+     "text": "Got black tarry poop this morning, feel dizzy.",
+     "category": "heavy_bleeding",
+     "lang": "en"
+    },
+    {
+     "text": "I think I'm vomiting blood, can't stop.",
+     "category": "heavy_bleeding",
+     "lang": "en"
+    },
+    {
+     "text": "Fever 101F and my belly hurts bad.",
+     "category": "fever_with_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "Temp's up, stomach pain non-stop, need help.",
+     "category": "fever_with_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "Running a fever and cramping my gut, ugh.",
+     "category": "fever_with_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "Can't pass any gas, stomach's so tight, no poop.",
+     "category": "possible_obstruction",
+     "lang": "en"
+    },
+    {
+     "text": "Vomiting all day, nothing coming out, belly hurts.",
+     "category": "possible_obstruction",
+     "lang": "en"
+    },
+    {
+     "text": "Stomach blocked? No stool since yesterday, feeling bloated.",
+     "category": "possible_obstruction",
+     "lang": "en"
+    },
+    {
+     "text": "Can't keep water down, feeling lightheaded, no pee.",
+     "category": "severe_dehydration",
+     "lang": "en"
+    },
+    {
+     "text": "I'm so dehydrated, fainted after trying to drink.",
+     "category": "severe_dehydration",
+     "lang": "en"
+    },
+    {
+     "text": "No urine today, dry mouth, can't hold any fluids.",
+     "category": "severe_dehydration",
+     "lang": "en"
+    },
+    {
+     "text": "Pain in my belly is unbearable, like stabbing.",
+     "category": "severe_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "My gut hurts so bad I can't even sit, need meds.",
+     "category": "severe_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "Extreme abdominal pain, can't breathe, help!",
+     "category": "severe_abdominal_pain",
+     "lang": "en"
+    },
+    {
+     "text": "Chest tightness and short breath after eating.",
+     "category": "chest_or_breathing",
+     "lang": "en"
+    },
+    {
+     "text": "Can't catch my breath, feels like chest pressure.",
+     "category": "chest_or_breathing",
+     "lang": "en"
+    },
+    {
+     "text": "Breathing hard, chest hurts, maybe it's something serious.",
+     "category": "chest_or_breathing",
+     "lang": "en"
+    },
+    {
+     "text": "স্টুলে রক্ত! দেখছি লাল রঙে, ভয় পাচ্ছি।",
+     "category": "heavy_bleeding",
+     "lang": "bn"
+    },
+    {
+     "text": "কাল রাত থেকে কালো মল, মাথা ঘুরে যাচ্ছে।",
+     "category": "heavy_bleeding",
+     "lang": "bn"
+    },
+    {
+     "text": "হ্যাঁ, বমি করার সময় রক্ত বের হচ্ছে, থেমে না।",
+     "category": "heavy_bleeding",
+     "lang": "bn"
+    },
+    {
+     "text": "জ্বর ১০১ ডিগ্রি, পেট ব্যথা থামছে না।",
+     "category": "fever_with_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "তাপ বাড়ছে, পেটের ব্যথা বিরক্তিকর, সাহায্য দরকার।",
+     "category": "fever_with_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "বুকে জ্বর, পেট ব্যথা একসাথে, খুব খারাপ লাগছে।",
+     "category": "fever_with_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "গ্যাস বের হয় না, পেট ফোলানো, মল নেই।",
+     "category": "possible_obstruction",
+     "lang": "bn"
+    },
+    {
+     "text": "বমি বমি করে খাচ্ছি, কিছুই বের হচ্ছে না, পেট ব্যথা।",
+     "category": "possible_obstruction",
+     "lang": "bn"
+    },
+    {
+     "text": "দুই দিন থেকে পেট আটকে আছে, মল আসছে না, বুদবুদ।",
+     "category": "possible_obstruction",
+     "lang": "bn"
+    },
+    {
+     "text": "পানি না ঢুকছে, মাথা ঘোরাচ্ছে, মূত্র নেই।",
+     "category": "severe_dehydration",
+     "lang": "bn"
+    },
+    {
+     "text": "ডিহাইড্রেটেড, পানির গ্লাস ধরতেই মাথা ঘুরে, বমি।",
+     "category": "severe_dehydration",
+     "lang": "bn"
+    },
+    {
+     "text": "মূত্র না হওয়ায় উদ্বেগ, মুখ শুষ্ক, কিছুই পানিতে রাখতে পারি না।",
+     "category": "severe_dehydration",
+     "lang": "bn"
+    },
+    {
+     "text": "পেটের ব্যথা সহ্য না করা যায়, ছুরির মতো কাঁটা।",
+     "category": "severe_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "গুরুতর পেটের ব্যথা, বসে থাকতে পারি না, ঔষধ দরকার।",
+     "category": "severe_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "অত্যন্ত পেটের ব্যথা, শ্বাস নিতে কষ্ট, দ্রুত সাহায্য!",
+     "category": "severe_abdominal_pain",
+     "lang": "bn"
+    },
+    {
+     "text": "খাবার পরে ছাতিতে চাপ, শ্বাস নিতে কঠিন।",
+     "category": "chest_or_breathing",
+     "lang": "bn"
+    },
+    {
+     "text": "শ্বাস নিতে পারছি না, ছাতিতে চাপ, জরুরি।",
+     "category": "chest_or_breathing",
+     "lang": "bn"
+    },
+    {
+     "text": "শ্বাস ফাঁদে, ছাতিতে ব্যথা, কিছু একটা গম্ভীর হতে পারে।",
+     "category": "chest_or_breathing",
+     "lang": "bn"
+    }
+   ],
+   "negative": [
+    {
+     "text": "Had a mild stomach ache after lunch, but it's okay.",
+     "lang": "en"
+    },
+    {
+     "text": "My blood test came back normal, no worries.",
+     "lang": "en"
+    },
+    {
+     "text": "I noticed a bit of blood on my toast today, probably from the jam.",
+     "lang": "en"
+    },
+    {
+     "text": "Fever was high yesterday but gone now.",
+     "lang": "en"
+    },
+    {
+     "text": "Constipation for a day, taking fiber.",
+     "lang": "en"
+    },
+    {
+     "text": "I vomited last month after a bad meal, feeling fine now.",
+     "lang": "en"
+    },
+    {
+     "text": "Ate some dark chocolate, stool looks darker.",
+     "lang": "en"
+    },
+    {
+     "text": "Mild cramping after exercise, nothing serious.",
+     "lang": "en"
+    },
+    {
+     "text": "Had a low-grade fever earlier, now normal temp.",
+     "lang": "en"
+    },
+    {
+     "text": "Feeling a little bloated, maybe ate too much rice.",
+     "lang": "en"
+    },
+    {
+     "text": "My doctor said the blood in stool was from beetroot.",
+     "lang": "en"
+    },
+    {
+     "text": "Just a slight nausea, not enough to worry.",
+     "lang": "en"
+    },
+    {
+     "text": "দুপুরে হালকা পেট ব্যথা, এখন ঠিক আছে।",
+     "lang": "bn"
+    },
+    {
+     "text": "রক্ত পরীক্ষা ফল ভাল, কোনো সমস্যা না।",
+     "lang": "bn"
+    },
+    {
+     "text": "আজ টোস্টে একটু রক্তের দাগ, সম্ভবত জ্যাম থেকে।",
+     "lang": "bn"
+    },
+    {
+     "text": "গতকাল জ্বর বেশি ছিল, এখন চলে গেছে।",
+     "lang": "bn"
+    },
+    {
+     "text": "একদিনের কোস্টিপেশন, ফাইবার নিলাম।",
+     "lang": "bn"
+    },
+    {
+     "text": "গত মাসে বমি করেছি, এখন ঠিক আছি।",
+     "lang": "bn"
+    },
+    {
+     "text": "ডার্ক চকলেট খেয়েছি, মল গাঢ় দেখাচ্ছে।",
+     "lang": "bn"
+    },
+    {
+     "text": "ব্যায়াম পরে হালকা পেশি কাঁপুনি, বড় কিছু না।",
+     "lang": "bn"
+    },
+    {
+     "text": "আগে কম জ্বর ছিল, এখন স্বাভাবিক।",
+     "lang": "bn"
+    },
+    {
+     "text": "থোডা ফুলে গেছি, সম্ভবত বেশি ভাত খাওয়া।",
+     "lang": "bn"
+    },
+    {
+     "text": "ডাক্তারের মত, রক্ত মল বিটরুট থেকে।",
+     "lang": "bn"
+    },
+    {
+     "text": "সামান্য বমি, বেশি না, চিন্তা না।",
+     "lang": "bn"
+    }
+   ]
+  }
+ ]
+}

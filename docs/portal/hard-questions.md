@@ -1,4 +1,4 @@
-# The 18 hardest questions, with answers
+# The 19 hardest questions, with answers
 
 For the finals Q&A (26 Dec). Owner: Nusayba; drafted 11 Dec. Each answer is short enough to say in about 20 seconds, then points to a row in [`claims.md`](claims.md) or a file a judge can open. If an answer needs a number, it uses only numbers from the claims list.
 
@@ -24,7 +24,7 @@ No to both. It's a self-management companion, and it says so. Our dish and rule 
 We remove names, phone numbers and addresses inside our backend before any AI sees the text. The verdict and the pattern learning run on our own server, with no AI involved. Bangladesh's Personal Data Protection Ordinance 2025 treats health data as sensitive and needs explicit consent. Our consent draft follows that, including withdrawing consent and deleting your data (`docs/portal/consent-draft.md`).
 
 **8. What happens if someone has a serious symptom?**
-The red-flag check runs first, on every message, in English and Bangla. Heavy bleeding, fever with belly pain, signs of obstruction or severe dehydration stop all food advice and send the person to care. On our test suite it caught 29 of 29 phrases with no false alarms (S1). The suite was written by our team (S2).
+The red-flag check runs first, on every message, in English and Bangla. Heavy bleeding, fever with belly pain, signs of obstruction or severe dehydration stop all food advice and send the person to care. Unbearable stomach pain, chest pain, trouble breathing and thoughts of self-harm do the same on their own; self-harm gets its own message and a support line. On our own test suite it catches 70 of 70 phrases with no false alarms (S1), but we wrote that suite with the rules (S2). So on 23 December we had an AI model write 36 emergencies without seeing the rules: the version we had submitted caught 6, and the current one caught 29 on its first run. The 7 misses were then used to widen it. The check is a safety net, and it can miss things; the app never tells anyone they are fine.
 
 **9. People don't log properly. Doesn't that break it?**
 It does cost accuracy, and we measured how much. Forgotten dishes cost the most: 93 → 76 of 173 food triggers found (C5). Wrong blame barely matters, because the app ignores "bothered me" ticks and trusts symptom scores (C6). That tells us what to fix in the app: prompting for forgotten side dishes.
@@ -55,6 +55,9 @@ Most of the work needs no model: the engine decides, and 13 of 30 typed meals we
 
 **18. How do you stop a bad prompt change reaching users?**
 Two gates in CI. The evaluation gate fails the build if red flags, safety rules, the guard, verdicts, dish names, retrieval or the Pattern Finder drop below their marks, and CI proves it notices by breaking each layer on purpose (S12, S13). The prompt gate pins every prompt by its contents, so a new version can't merge without a recorded score above its pass mark (S14).
+
+**19. What if I eat something that isn't in your 109 dishes?**
+Try it with a steak. An AI lists what is usually in it, you correct the list, and our rule engine gives an estimate from a reviewed table of 120 ingredients. If anything is unknown to us, it never says "Likely OK". We tested it by treating our own 109 dishes as unknown: none of the 133 likely triggers came out as "Likely OK". It leans strict: 28% of verdicts were stricter than our reviewed ones (A17).
 
 ## If asked for a source on the spot
 

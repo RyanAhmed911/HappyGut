@@ -61,6 +61,13 @@ class DishEvidence:
     perception_confidence: float = 1.0
     resolution_confidence: float = 1.0
     alternatives: tuple[str, ...] = ()
+    # An estimate with something unknown in it (estimate.py): the levels are a lower bound, so the engine can
+    # warn about the dish but never rates it "Likely OK".
+    incomplete: bool = False
+    # Levels estimated from ingredients: they may be one step low, so "Likely OK" needs a margin (verdict.py).
+    estimated: bool = False
+    # Components an estimate can't rule out even when no ingredient has them (whole spices or nuts in a mixed dish).
+    possible: tuple[Component, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -82,13 +89,14 @@ class DishVerdict:
     verdict: Verdict
     risk: float
     confidence: float
-    reason: str  # hard_rule | guideline | personal | low_confidence | no_risk
+    reason: str  # hard_rule | guideline | personal | low_confidence | incomplete | margin | no_risk
     components: tuple[ComponentAssessment, ...]
     hard_rule_ids: tuple[str, ...]
     evidence_ids: tuple[str, ...]
     guideline_contribution: float
     personal_contribution: float
     alternative_id: str | None = None
+    margin: tuple[Component, ...] = ()  # an estimate's components that would matter if there is more than estimated
 
 
 @dataclass(frozen=True)

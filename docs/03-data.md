@@ -643,7 +643,7 @@ HappyGut's prototype combines six types of data source, each with a documented l
 - Synthetic cohort as test oracle: injected ground-truth triggers make trigger discovery measurable
 
 **Agent-driven data ops**
-- Knowledge-gap loop: every ⚪ "Not sure" or unmatched dish is queued; an enrichment agent drafts graph facts → LLM-judge review → graph update
+- Knowledge-gap loop: unmatched dishes are listed for review with the ingredients people confirmed (`GET /v1/jobs/unknown-dishes`, built 23 Dec); planned: an enrichment agent drafts graph facts → LLM-judge review → graph update
 - Data flywheel: "was this right for you?" feedback feeds Trigger Discovery and grows the evaluation sets
 - Curation via MCP: a coding agent uses the Neo4j and Supabase MCP servers to find orphan nodes and unmatched ingredients and propose fixes as reviewable diffs
 

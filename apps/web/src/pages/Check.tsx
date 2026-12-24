@@ -189,7 +189,17 @@ export function Check() {
           </Card>
         )}
 
-        {verdict && <MealResult verdict={verdict} explanation={explanation} />}
+        {verdict && (
+          <MealResult
+            verdict={verdict}
+            explanation={explanation}
+            confirm={stage.name === "done" ? { mealCheckId: stage.id, onUpdated: (r) => {
+              setStage({ name: "done", id: r.meal_check_id, verdict: r.verdict, explanation: r.explanation });
+              setFeedback(null);
+              void queryClient.invalidateQueries({ queryKey: ["mealChecks"] });
+            } } : undefined}
+          />
+        )}
 
         {stage.name === "done" && (
           <div className="animate-rise mt-5 space-y-3">

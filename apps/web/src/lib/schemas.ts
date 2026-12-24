@@ -25,6 +25,30 @@ export const Citation = z.looseObject({
 });
 export type Citation = z.infer<typeof Citation>;
 
+export const PreparationId = z.enum(["raw", "boiled", "stewed", "grilled", "baked", "curry", "pan_fried", "deep_fried", "other"]);
+export type PreparationId = z.infer<typeof PreparationId>;
+
+/** A dish we have no recipe for: the ingredients proposed to the person, or confirmed by them. id null = one we don't know. */
+export const Estimate = z.object({
+  confirmed: z.boolean(),
+  ingredients: z.array(z.object({ id: z.string().nullable(), name: z.string(), main: z.boolean() })),
+  preparation: PreparationId,
+});
+export type Estimate = z.infer<typeof Estimate>;
+
+export const IngredientInfo = z.object({
+  id: z.string(),
+  name_en: z.string(),
+  name_bn: z.string(),
+  main: z.boolean(),
+  aliases: z.array(z.string()),
+});
+export type IngredientInfo = z.infer<typeof IngredientInfo>;
+export const IngredientCatalogue = z.object({
+  ingredients: z.array(IngredientInfo),
+  preparations: z.array(z.object({ id: PreparationId, name_en: z.string(), name_bn: z.string() })),
+});
+
 export const DishVerdict = z.object({
   dish_id: z.string().nullable(),
   name: z.string(),
@@ -47,6 +71,7 @@ export const DishVerdict = z.object({
   ),
   evidence_ids: z.array(z.string()),
   alternative: z.object({ dish_id: z.string(), name: z.string().nullable() }).nullable(),
+  estimate: Estimate.optional(),
 });
 export type DishVerdict = z.infer<typeof DishVerdict>;
 
@@ -91,6 +116,7 @@ export const AnswerTrace = z.object({
   input: z.enum(["photo", "text"]),
   perception: z.object({ model: z.string(), method: z.enum(["model", "name_match"]), route: RouteTrace.nullable().optional() }),
   screen: z.object({ model: z.string(), score: z.number(), flagged: z.boolean(), ms: z.number() }).nullable().optional(),
+  ingredients: z.object({ model: z.string(), route: RouteTrace.nullable().optional() }).optional(),
   pii_removed: z.number(),
   verdict: z.object({ method: z.literal("engine"), engine_version: z.string().nullable() }),
   retrieval: z.object({ method: z.string(), found: z.number(), cited: z.number(), passages: z.array(z.string()) }).optional(),
@@ -116,6 +142,10 @@ export const ExplanationEvent = z.object({
   trace: AnswerTrace.optional(),
 });
 export type ExplanationEvent = z.infer<typeof ExplanationEvent>;
+
+/** A meal judged again after the person confirmed what is in a dish we have no recipe for. */
+export const Confirmed = z.object({ meal_check_id: z.string(), verdict: VerdictEvent, explanation: ExplanationEvent });
+export type Confirmed = z.infer<typeof Confirmed>;
 
 export const RedFlag = z.object({
   categories: z.array(z.string()),
@@ -513,7 +543,7 @@ export const Risk = z.object({
   enough_data: z.boolean(),
   drivers: z.array(RiskDriver),
   upcoming_periods: z.array(
-    z.object({ id: z.string(), type: z.string(), name: z.string(), start: z.string(), end: z.string(), days_until: z.number() }),
+    z.object({ id: z.string(), type: z.string(), name: z.string(), start: z.string(), end: z.string(), days_until: z.number(), linked: z.boolean().default(false) }),
   ),
   /** The machine-learning estimate (v1), shown next to the rule-based score; null when the model isn't installed. */
   model: z

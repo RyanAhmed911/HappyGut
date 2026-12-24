@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, CircleCheck, Clock, GraduationCap, LoaderCircle, Pencil, Plus, ScanLine, Search, Trash2 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router";
 import { LoadError, PageLoading, useLang } from "@/components/shell";
@@ -8,31 +8,14 @@ import { Badge, Button, Card, Chip, Field, inputClass, PageTitle, Segmented, She
 import { Escalation } from "@/components/verdict";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { type DiaryForm, initialForm, takeWaiting, waitingIds } from "@/lib/diary";
 import { addDays, clock, longDate, nowClock, num, shortDate, slotOf } from "@/lib/format";
 import { PERSONAL_KEYS, useToday } from "@/lib/hooks";
 import { WhyDayPrompt, WhyIfWorse } from "@/components/why";
 import portionUnits from "@/data/portion_units.json";
-import { PORTIONS, REACTIONS, TIMES_OF_DAY, type DiaryBody, type DiaryDay, type DiaryFood, type DiarySaved, type FoodMatch, type UsualFood } from "@/lib/schemas";
+import { PORTIONS, REACTIONS, TIMES_OF_DAY, type DiaryBody, type DiaryFood, type DiarySaved, type FoodMatch, type UsualFood } from "@/lib/schemas";
 
 const STEPS = ["food", "stool", "feel", "sleep", "review"] as const;
-
-function initial(day: DiaryDay): DiaryBody {
-  if (day.entry) {
-    const { foods, stool, pain, wellbeing, medication, notes, sleep, stress, signs } = day.entry;
-    return { foods: [...foods, ...day.prefill], stool, pain, wellbeing, medication, notes, sleep, stress, signs };
-  }
-  return {
-    foods: day.prefill,
-    stool: { count: 1, night_count: 0, bristol: null, blood: "none", mucus: false, urgency: "none" },
-    pain: 0,
-    wellbeing: 0,
-    medication: day.usual.medication === "na" ? "na" : "taken",
-    notes: "",
-    sleep: { bedtime: day.usual.bedtime, wake_time: null, quality: null },
-    stress: null,
-    signs: { fever: false, vomiting: false, no_stool_or_gas: false, dizzy_or_little_urine: false },
-  };
-}
 
 // ---------------------------------------------------------------- Bristol stool chart (drawn, not photographed)
 
@@ -326,31 +309,49 @@ function Result({ saved, date, onEdit }: { saved: DiarySaved; date: string; onEd
 // ---------------------------------------------------------------- page
 
 export function Diary() {
-  const { t } = useTranslation();
-  const lang = useLang();
   const params = useParams();
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const today = useToday();
   const date = params.date ?? today;
-  const day = useQuery({ queryKey: ["diary", date], queryFn: () => api.diary(date!), enabled: !!date });
+  return date ? <DiaryEditor key={date} date={date} today={today} /> : <PageLoading />; // a new form for each day
+}
 
-  const [form, setForm] = useState<DiaryBody | null>(null);
+function DiaryEditor({ date, today }: { date: string; today: string | undefined }) {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  // Always ask the server on opening: a copy cached by another page may miss a meal added since.
+  const day = useQuery({ queryKey: ["diary", date], queryFn: () => api.diary(date), refetchOnMount: "always" });
+
+  const [form, setForm] = useState<DiaryForm | null>(null);
+  const [shown, setShown] = useState<string[]>([]); // waiting meals this form has had; saving clears only these
   const [step, setStep] = useState(0);
   const [sheet, setSheet] = useState<{ index: number | null } | null>(null); // index null: adding a new food
   const [saved, setSaved] = useState<DiarySaved | null>(null);
 
   useEffect(() => {
-    setForm(null);
-    setStep(0);
-    setSaved(null);
-  }, [date]);
+    if (!day.data || day.isFetching) return;
+    if (!form) {
+      setForm(initialForm(day.data));
+      setShown(waitingIds(day.data.prefill));
+      return;
+    }
+    const next = takeWaiting(form, shown, day.data.prefill);
+    if (next.form !== form) {
+      setForm(next.form);
+      setShown(next.shown);
+    }
+  }, [day.data, day.isFetching, form, shown]);
+
+  // Show each step from its top, once it is on the page (scrolling in the click runs before the new step is there).
+  const firstStep = useRef(true);
   useEffect(() => {
-    if (day.data && !form) setForm(initial(day.data));
-  }, [day.data, form]);
+    if (firstStep.current) firstStep.current = false;
+    else window.scrollTo({ top: 0 });
+  }, [step]);
 
   const save = useMutation({
-    mutationFn: (body: DiaryBody) => api.saveDiary(date!, body, lang),
+    mutationFn: (body: DiaryBody) => api.saveDiary(date, { ...body, shown_pending: shown }, lang),
     onSuccess: (result) => {
       setSaved(result);
       window.scrollTo({ top: 0 });
@@ -371,12 +372,12 @@ export function Diary() {
     return TIMES_OF_DAY.filter((x) => groups.has(x)).map((x) => [x, groups.get(x)!] as const);
   }, [form?.foods]);
 
-  if (!date || day.isLoading) return <PageLoading />;
+  if (day.isLoading) return <PageLoading />;
   if (day.isError || !day.data) return <LoadError onRetry={() => void day.refetch()} />;
   if (!form) return <PageLoading />;
   if (saved) return <Result saved={saved} date={date} onEdit={() => setSaved(null)} />;
 
-  const set = <K extends keyof DiaryBody>(key: K, value: DiaryBody[K]): void => setForm({ ...form, [key]: value });
+  const set = <K extends keyof DiaryForm>(key: K, value: DiaryForm[K]): void => setForm({ ...form, [key]: value });
   const editable = day.data.editable;
   const dates = today ? [today, addDays(today, -1), addDays(today, -2)] : [];
   const stepName = STEPS[step]!;
@@ -558,6 +559,14 @@ export function Diary() {
 
         {stepName === "review" && (
           <div>
+            {form.medication === null && (
+              <div className="mb-6 rounded-2xl border border-caution/40 bg-caution-soft/50 p-4 pb-0">
+                <Field label={dq("medication")}>
+                  <p className="mb-2.5 text-[13px] text-ink-soft">{t("diary.medication_needed")}</p>
+                  <Segmented value={form.medication} onChange={(v) => set("medication", v)} options={(["taken", "missed", "na"] as const).map((v) => ({ value: v, label: t(`diary.med_${v}`) }))} />
+                </Field>
+              </div>
+            )}
             <h2 className="mb-4 text-xl font-bold">{t("diary.q_notes")}</h2>
             <textarea
               value={form.notes}
@@ -576,7 +585,7 @@ export function Diary() {
                   [t("diary.stool_count"), n(form.stool.count)],
                   [t("diary.bristol"), form.stool.bristol ? n(form.stool.bristol) : "–"],
                   [t("diary.pain"), t(`diary.pain_${form.pain}`)],
-                  [dq("medication"), t(`diary.med_${form.medication}`)],
+                  [dq("medication"), form.medication ? t(`diary.med_${form.medication}`) : "–"],
                   [t("diary.bedtime"), form.sleep.bedtime ? clock(form.sleep.bedtime, lang) : "–"],
                   [t("diary.stress"), form.stress === null ? "–" : n(form.stress)],
                 ].map(([k, v]) => (
@@ -604,7 +613,7 @@ export function Diary() {
             <ArrowRight className="h-5 w-5" />
           </Button>
         ) : (
-          <Button size="lg" className="flex-1" disabled={!editable || save.isPending} onClick={() => save.mutate(form)}>
+          <Button size="lg" className="flex-1" disabled={!editable || save.isPending || form.medication === null} onClick={() => form.medication && save.mutate({ ...form, medication: form.medication })}>
             {save.isPending ? <LoaderCircle className="h-5 w-5 animate-spin" /> : <Check className="h-5 w-5" />}
             {t("diary.save")}
           </Button>
