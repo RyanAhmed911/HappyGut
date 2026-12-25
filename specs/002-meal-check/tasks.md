@@ -26,6 +26,6 @@
 - [x] T017 Meal history and "Was this right for you?" feedback
 
 ## Phase 4: Proof and wiring
-- [ ] T018 Live smoke test against Gemini/Groq on Windows with real keys; record latency (p90 < 5 s)
-- [ ] T019 Neo4j knowledge adapter and guideline hybrid RAG in the evidence packet (after 001 T008, T009, T013)
-- [ ] T020 Eval sets: 200-food verdict set, red-flag suite, 30 typed inputs, photo set → `run-evals`
+- [ ] T018 Live smoke test against Gemini/Groq on Windows with real keys; record latency (p90 < 5 s). **Smoke test done** (`live_check.py`); the p90 was not recorded
+- [ ] T019 Neo4j knowledge adapter and guideline hybrid RAG in the evidence packet (after 001 T008, T009, T013). **Hybrid RAG done** (AR20); the Neo4j adapter was not built, and the app reads the seeds from memory
+- [ ] T020 Eval sets: 200-food verdict set, red-flag suite, 30 typed inputs, photo set → `run-evals`. **Red-flag and typed-meal sets done** (`evals/sets/`); the photo set and a dietitian-labelled verdict set are open

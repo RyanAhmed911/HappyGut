@@ -17,7 +17,7 @@
 - [x] T010 Insights: patterns (all / remission / flare), periods + confirm / reject / manual, flare risk; learned food evidence and the confirmed flare state feed the meal verdict [US3, US4]
 - [x] T011 Pre-visit report data [US5]
 - [x] T012 Demo mode: one-tap login, simulated persona (120 days), labelled `is_synthetic`
-- [ ] T013 Supabase migration and `PostgresStore` methods for diary, stressful periods and period decisions (these endpoints answer 501 on Postgres today)
+- [x] T013 Supabase migration and `PostgresStore` methods for diary, stressful periods and period decisions (AR25, live since 15 Dec)
 - [ ] T014 Reminder and nudge delivery (web push / n8n) [US5]
 
 ## Web (`apps/web`)
@@ -40,6 +40,6 @@
 - [x] T031 Whole-site UX round (`docs/research/site-ux-review.md`): verdict confidence in words, one outlook on Today, Food guide grouped by verdict, questions for the visit on the report, two-tap delete, confirmed Restore, side-by-side remission / flare table, Meal history filter
 
 ## Proof (step 4)
-- [ ] T020 Simulated cohort (≥ 200 patients × 180 days) and the recovery metrics SC-002 to SC-004 in the Eval Lab
+- [ ] T020 Simulated cohort (≥ 200 patients × 180 days) and the recovery metrics SC-002 to SC-004 in the Eval Lab. **Done with 120 days**, reported in `evals/RESULTS.md`; no Eval Lab page
 - [x] T021 Flare-risk v1 (LightGBM + SHAP on the cohort) against v0 (SC-005): ROC AUC 0.658 vs 0.558 on 50 held-out simulated patients (`evals/FLARE_MODEL.md`)
 - [ ] T022 Timed diary walkthrough with 5 testers (SC-001)

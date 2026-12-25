@@ -1,6 +1,8 @@
 # HappyGut: team handover
 
-**Read this first if you are joining the project.** It explains what HappyGut is, what is already built, how the work follows the AIBC Participants Guide, how to run the code, and what is left to do. It was written on **18 November 2026**, when everything up to [pull request 22](https://github.com/RyanAhmed911/HappyGut/pull/22) was merged into `main`.
+> **Written on 18 Nov, for the preliminary round.** For today's state, start with [`docs/HANDOFF.md`](docs/HANDOFF.md). The rules, wording and roles here still hold (sections 2, 6 and 9). The to-do list (section 8) is finished or overtaken.
+
+**This is the background for someone joining the project.** It explains what HappyGut is, what is already built, how the work follows the AIBC Participants Guide, how to run the code, and what is left to do. It was written on **18 November 2026**, when everything up to [pull request 22](https://github.com/RyanAhmed911/HappyGut/pull/22) was merged into `main`.
 
 > 🆕 **Added since this was written:** weight tracking, medicines & tests, three more MCP servers, Langfuse tracing, n8n workflows and the machine-learning flare model. See [`WHATS-NEW.md`](WHATS-NEW.md) for what they do and how to set them up.
 
@@ -69,7 +71,7 @@ These come from the project rules in [`.specify/memory/constitution.md`](.specif
 
 ## 3. What is built today
 
-Everything below works when you run the app locally (section 5). Nothing is deployed online yet.
+Everything marked ✅ works locally (section 5) and on the live site: https://happygut-web.vercel.app. Table updated 25 Dec.
 
 | Area | Status | Notes |
 |---|---|---|
@@ -90,15 +92,17 @@ Everything below works when you run the app locally (section 5). Nothing is depl
 | Knowledge layer: 109 dishes (Bangladeshi home cooking, fast food, snacks, drinks, fruit), 25 cited Rule Cards | ✅ | All reviewed by an LLM judge against retrieved sentences from papers |
 | Evaluation with measured numbers | ✅ | [`evals/RESULTS.md`](evals/RESULTS.md) |
 | MCP servers | ✅ | Four, read-only: food graph, guidelines (cited Rule Cards), evals (results and a red-flag check), journal (one patient's records with their own sign-in). `services/mcp/README.md` |
-| Automated tests and CI | ✅ | About 250 tests; every pull request runs them, plus a secret scan |
-| **Deployment (public link)** | ❌ **Not done** | Needed for judges; see section 8 |
+| Automated tests and CI | ✅ | Engine, pipelines, API, MCP, web and database tests; every pull request runs them, plus a secret scan |
+| Deployment (public link) | ✅ | Web app on Vercel, API on Render; a merge to `main` deploys both |
 | Every record in Supabase Postgres | ✅ | Live on Render (`STORAGE=postgres`): profiles, meal checks, diary, periods, weight, medicines, doses, appointments; row-level security on each table (AR25) |
 | Food knowledge graph in Neo4j | ✅ | AuraDB Free, read by the foodgraph MCP server; 0 mismatches against the seeds (`evals/NEO4J.md`, AR26). The app itself reads its in-memory copy for speed |
 | Supabase sign-up for real users | ❌ | Only the three test accounts can sign in |
 | Langfuse tracing | ✅ | Turns on when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set; one trace per meal check with the model calls inside; no photos or names |
 | n8n workflows | ✅ | Four, in `n8n/workflows`: keep-awake health check, nightly refresh, weekly safety self-check, failure email. Need n8n running (Docker locally; optional in production); see `n8n/README.md` |
 | Server push notifications (reminders while the app is closed) | ❌ Designed only | |
-| Guideline corpus with retrieval (RAG) | ❌ Designed only | Rule Cards carry the cited sentences instead |
+| Paper search (RAG) | ✅ | 30 open-access papers, 842 passages, hybrid search ([`evals/RAG.md`](evals/RAG.md)) |
+| Ask HappyGut (questions about your own diary and the papers) | ✅ | [`evals/ASSISTANT.md`](evals/ASSISTANT.md) |
+| Dishes we have no recipe for | ✅ | The person confirms an ingredient list and the engine estimates ([`evals/INGREDIENTS.md`](evals/INGREDIENTS.md)) |
 | Machine-learning flare model (LightGBM) | ✅ | Second opinion beside the rule-based outlook, top three SHAP reasons; trained on simulated patients; `evals/FLARE_MODEL.md` |
 | Wearables, voice, federated learning | ❌ Roadmap | |
 
@@ -157,7 +161,7 @@ Passwords are not in the repository. Each person sets their own in `.env` (secti
 | Hosting | Backend: FastAPI in Docker on Render (free). Web app: Vercel (Hobby). Live documentation: `/docs` |
 | CI | GitHub Actions: engine, pipelines, MCP, API, web, database tests; GitGuardian secret scan |
 
-The full design, including the parts not built yet, is in [`docs/02-architecture.md`](docs/02-architecture.md). **Read section 3 above for what is real**: the architecture document describes the target, not today's state.
+The system as built is in section 0 of [`docs/02-architecture.md`](docs/02-architecture.md). Its sections 1–2 are the October design, which includes parts we never built.
 
 **Repository map**
 
@@ -197,8 +201,8 @@ Ask the team leader to add you as a collaborator on GitHub, then:
 gh auth login
 gh repo clone RyanAhmed911/HappyGut
 cd HappyGut
-Copy-Item .env.example .env
 ```
+Then create a file called `.env` in this folder (`.env.example` is no longer in the repo).
 
 ### Fill in `.env`
 For demo mode you need only these lines (choose your own throw-away passwords):
@@ -334,6 +338,8 @@ The guide forbids "fabricated demos" and "fake or simulated results" (§20.4) bu
 ---
 
 ## 8. What is left to do
+
+> **Out of date.** We submitted, were selected, and deployed. What is left now: [`docs/HANDOFF.md`](docs/HANDOFF.md) section 8.
 
 ### A. Before we submit (19 Nov; hard deadline 20 Nov)
 

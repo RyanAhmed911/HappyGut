@@ -1,5 +1,7 @@
 # HappyGut Roadmap: from plan to finals
 
+> For the current state and what is left, read [`HANDOFF.md`](HANDOFF.md). This page is the dated plan and what came of it.
+
 > Living document. Tick steps off as they finish. Dates are targets. **Fixed dates (AIBC Participants Guide):** team preliminary submission closes **20 Nov 2026**, selection announced **25 Nov**, finals **26 Dec**. We submit a day early, on **19 Nov**.
 
 ## Planning and design steps
@@ -22,7 +24,7 @@ Scope = tiers A and B in [`portal/submission-scope.md`](portal/submission-scope.
 | Nov 9–11 | **2. Hero flow** | [002](../specs/002-meal-check/spec.md) | Photo/text (Bangla or English) → Bangla verdict card with citations, end to end on a phone | 🟡 Backend and PWA built and working in demo mode (typed meals; photos need the Gemini key). Photo checks confirmed working with the team's keys (2026-11-15); sign-in with three test accounts. Next: deployment |
 | Nov 11–14 | **3. Personal layer** | [003](../specs/003-personal-layer/spec.md) | Nightly diary (foods, reactions, stool, HBI/SCCAI, sleep, stress, doses), stressful periods, simulated cohort + demo persona, Flare Pattern Finder, remission / flare timeline and tabs, flare-risk v0, "My Gut" | 🟡 Built and working in demo mode on the simulated persona: nightly diary, sleep, stress, stressful periods, Flare Pattern Finder, remission / flare periods, flare-risk v0, doctor's report. Open: Postgres storage for the diary, web push, simulated cohort (200 patients) |
 | Nov 14–15 | **4. Proof** | 004 | Eval sets, red-flag suite, trigger / pattern recovery on the simulated cohort, LightGBM + SHAP outlook (B), RAG ablation, Eval Lab | 🟡 Measured on 2026-11-17 ([`../evals/RESULTS.md`](../evals/RESULTS.md)): Pattern Finder on 200 simulated patients, red-flag suite by language, verdict rules, dish names. LightGBM flare-risk v1 trained and evaluated (2026-11-18, [`../evals/FLARE_MODEL.md`](../evals/FLARE_MODEL.md)). Open: photo accuracy, dietitian-labelled verdict set, RAG ablation |
-| Nov 16–17 | **5. Ship** | — | Deployed URL, demo account, /docs, clinician PDF, Figma prototype | ⏳ |
+| Nov 16–17 | **5. Ship** | — | Deployed URL, demo account, /docs, clinician PDF, Figma prototype | ✅ Web app on Vercel, API on Render, `/docs`, three accounts, printable doctor's report. Figma: not recorded here |
 | Nov 18 | **6. Video** | — | 180s video on YouTube + Facebook, 1-page summary | 🟡 Script: [`portal/video-script.md`](portal/video-script.md); summary draft: [`portal/one-page-summary.md`](portal/one-page-summary.md). Recording is open |
 | Nov 19 | **7. Reconcile & submit** | — | Checklist in `portal/submission-scope.md` §4 done; submitted a day early | ⏳ |
 
@@ -48,6 +50,7 @@ Selected for the finals; Congress Day is **26 Dec 2026**, and the portal locks o
 | Dec 13 | **F8. Polish** | Bangla check of every new screen; final evaluation run; slides numbers | ⏳ |
 | Dec 14 | **F9. Rehearse, freeze** | Demo rehearsed twice; no new features | ⏳ |
 | Dec 23 | **F10. Dishes we have no recipe for** ([004](../specs/004-unknown-dishes/spec.md)) | Look-alike names no longer match the wrong dish; an unknown dish gets a proposed ingredient list, the person corrects it, the engine gives an estimate; Bangla and English; can be switched off | ✅ Built and tested: 0 of 133 likely triggers shown as "Likely OK" ([`../evals/INGREDIENTS.md`](../evals/INGREDIENTS.md)). Not in the mobile app |
+| Dec 23–24 | **F11. Audit and fixes** | Code, features, ease of use and looks checked across the web app, live site and Android source; the most serious items fixed | ✅ [`improvement-plan.md`](improvement-plan.md): Part A merged and live (pull request 59). Parts B and C are for after the finals |
 | After Dec 15 | Roadmap | Recipe datasets for more dishes (licences in `03-data.md` first), the pooled model across users (priors from many people), real sign-up with Supabase Auth, real-user pilot with consent | — |
 
 **Cut order if behind:** smolagents → CrewAI → DSPy → embedding fine-tune → research MCP → dietitian agent → LightGBM outlook (keep the Bayesian Pattern Finder) → per-period patterns (keep the period timeline). Never cut: hero flow, nightly diary, evals, video.

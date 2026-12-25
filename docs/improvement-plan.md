@@ -4,7 +4,7 @@ Audit date: 23 Dec 2026. Congress Day: 26 Dec 2026. Code audited: branch `feat/u
 
 ## Status
 
-**Part A is done in code** (branch `feat/unknown-dishes`, 24 Dec), except the steps only the team can do: merging, the walk-through on a real phone, and restoring the live accounts. Parts B and C haven't been started.
+**Part A is done and live** (pull request 59, merged 24 Dec), except the steps only the team can do: the walk-through on a real phone, and restoring the live accounts. Parts B and C haven't been started.
 
 | Item | What changed | Checked by |
 |---|---|---|
@@ -12,7 +12,7 @@ Audit date: 23 Dec 2026. Congress Day: 26 Dec 2026. Code audited: branch `feat/u
 | A2 | The diary loads fresh and clears only the meals it showed; Android drafts are per account | API and unit tests; repeated in a browser, on the web app and the Android app's web build |
 | A3 | The food test leaves out dishes a hard rule forbids | A test that fails without the fix |
 | A4 | The exam warning says symptoms get worse only when the diary shows it | API test and browser, web; type check, Android |
-| A5 | Sample records move forward daily and keep what people added | Same result as a fresh account, in memory and on Postgres; not yet run on the live database |
+| A5 | Sample records move forward daily and keep what people added | Same result as a fresh account, in memory and on Postgres. Seen working on the live database on 25 Dec |
 | A6 | Ask HappyGut and How it works are in Today's "More" on phones | Browser |
 | A7 | A message with Reload and Today instead of a white page | A forced error, web; type check only, Android |
 | A8 | All seven quick wins | Browser: no contrast failures on 24 page views. Submitted portal texts keep their old numbers |

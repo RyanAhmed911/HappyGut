@@ -32,7 +32,7 @@ Writes [`RESULTS.md`](RESULTS.md) (the report), `summary.json`, and `apps/web/sr
 | Verdict rules | Reproducibility, a rule behind every warning, the stricture rule, on the real dishes | All three hold |
 | Dish names | Every stored name leads back to its own dish | All names resolve |
 
-The flare-risk model v1 has its own run and report: `uv run python -m happygut_api.flare_model train` writes the model, its card and [`FLARE_MODEL.md`](FLARE_MODEL.md) (about 2 minutes on 4 cores; a test checks the shipped model still beats the rules).
+The flare-risk model v1 has its own run and report: `uv run python -m happygut_api.flare_model train` writes the model, its card and [`FLARE_MODEL.md`](FLARE_MODEL.md) (about 2 minutes on 4 cores; a test checks the shipped model still beats the rules). The published result is from the food data of 18 Nov; re-tested on 24 Dec it ties with the rules, see the note in the report.
 
 The 3-day food test has its own run too: `uv run python -m happygut_api.evaluate_food_test` writes [`FOOD_TEST.md`](FOOD_TEST.md), `food_test.json` and `apps/web/src/data/food_test.json` (the numbers the food test screen quotes), about a minute on 4 cores. It reports simulated patients 200–399 by default, because the test's cut-offs were chosen on patients 0–199 (`--first 0` to see those). Design and sources: [`../docs/research/food-test.md`](../docs/research/food-test.md).
 

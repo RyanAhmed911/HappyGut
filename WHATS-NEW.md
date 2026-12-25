@@ -2,6 +2,8 @@
 
 This covers everything merged after [`TEAM-HANDOVER.md`](TEAM-HANDOVER.md) was written: pull requests 24 to 31. Read the handover first if you're new; this file only adds to it.
 
+> **Written 18–20 Nov.** Later changes are in [`docs/00-roadmap.md`](docs/00-roadmap.md) and the decision log in [`docs/02-architecture.md`](docs/02-architecture.md). For today's state read [`docs/HANDOFF.md`](docs/HANDOFF.md). The setup steps in Part B still apply; the test counts have grown.
+
 | # | Change | Where | Needs setup? |
 |---|---|---|---|
 | 1 | Video script v2.1 with the team's story and verified sources | `docs/portal/video-script.md` | No |
@@ -95,7 +97,7 @@ The two job endpoints are protected by a separate `JOBS_TOKEN`, and are switched
 ## 8. Machine-learning flare model (LightGBM)
 - **What it predicts:** whether a new flare starts within 3 days, from 24 diary inputs.
 - **Training:** only on 200 simulated patients.
-- **Results:** on 50 simulated patients it never saw, ROC AUC **0.658**, against 0.558 for the rule-based score. When it flags the riskiest 10% of days, it catches **31%** of flare starts, against 11% for the rule-based score. Full report: `evals/FLARE_MODEL.md`.
+- **Results:** on 50 simulated patients it never saw, ROC AUC **0.658**, against 0.558 for the rule-based score. When it flags the riskiest 10% of days, it catches **31%** of flare starts, against 11% for the rule-based score. Re-tested on 24 Dec with the dishes added since, it only ties with the rules (0.607 against 0.594). Full report: `evals/FLARE_MODEL.md`.
 - **In the app:** the flare-risk card has a new **"Machine-learning estimate"** section under the existing score. It shows a level and the three things that raised it most (exact SHAP values).
 - **When it pauses:** during a flare (Rafi), and until there are two weeks of diary (Ayesha).
 - **Labelling:** the card says it was trained on simulated patients and is not a diagnosis.
@@ -106,7 +108,7 @@ The two job endpoints are protected by a separate `JOBS_TOKEN`, and are switched
 - **Live:** the feature matrix, API endpoint list, knowledge counts, models in use, flare-model metrics, uptime and usage counts come from the running backend (`GET /v1/docs`), so they can't drift from the code. Evaluation results come from `evals/RESULTS.md`.
 - **Tools on the page:** search, section links, Markdown download, print / save as PDF, copy link.
 - **Admin page:** `/docs/admin`, signed in with `DOCS_ADMIN_PASSWORD`. Switch the page on or off, set an opening and closing time (Dhaka time), fill in each member's role, email and photo link, replace any section's text in both languages, reorder sections, see the edit history and download the settings as JSON.
-- **Keep in mind:** admin edits live in memory like the rest of the prototype, so a server restart returns to the defaults. Put lasting changes (for example the team's roles) in `services/api/src/happygut_api/docs.py` (`DEFAULT_TEAM`) or the page text in `apps/web/src/data/docsContent.ts`.
+- **Keep in mind:** admin edits live in memory, so a server restart returns to the defaults. Put lasting changes (for example the team's roles) in `services/api/src/happygut_api/docs.py` (`DEFAULT_TEAM`) or the page text in `apps/web/src/data/docsContent.ts`.
 
 ---
 

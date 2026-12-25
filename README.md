@@ -38,7 +38,7 @@ Every answer has a "How this answer was made" panel showing which steps used AI,
 | **Guardrails** | Red-flag rules first, PII scrub, medicine rules, prompt-attack screen (Llama Prompt Guard 2), output guard, read-only tools | Red-flag suite 70/70 caught, 0/55 false alarms; 29 of 36 emergencies in messages the rules had never seen; red team: 30/32 attacks stopped on the first run, both misses fixed ([GUARDRAILS](evals/GUARDRAILS.md)) |
 | **Token use** | Rules before models, local dish matching, offline query embeddings, small models first, an exact-match explanation cache and an answer cache for meal reading and Ask HappyGut (both checked again on reuse), prompts ordered for the provider's cache | Typed meal check ≈ 3,200 tokens; 13 of 30 test meals read with no model; danger signs 0 tokens; the same 30 meals sent again reused every checked answer (0 tokens against 95,496); explanation reuse 12–21% on simulated patients ([CACHE](evals/CACHE.md)); deciding verdicts with a model would need 55,505 tokens of knowledge per request ([TOKENS](evals/TOKENS.md)) |
 | **Pattern Finder** | Bayesian N-of-1 over food components, sleep, stress and missed doses | With realistic diary mistakes, finds 39% of hidden food triggers after 120 days (older version 14%), on 200 simulated patients ([MISTAKES](evals/MISTAKES.md)) |
-| **Flare-risk model** | LightGBM with SHAP drivers | ROC AUC 0.658 vs 0.558 for rules, held-out simulated patients ([FLARE_MODEL](evals/FLARE_MODEL.md)) |
+| **Flare-risk model** | LightGBM with SHAP drivers, shown as a second opinion | Held-out simulated patients: ROC AUC 0.658 vs 0.558 for rules on the food data it was trained with (18 Nov); re-tested on today's, it ties with the rules, 0.607 vs 0.594 ([FLARE_MODEL](evals/FLARE_MODEL.md)) |
 | **MCP servers** | 4 read-only servers: food graph, guidelines, evaluations, a patient's own journal | 28 tests ([services/mcp](services/mcp)) |
 | **Data** | Every record in Supabase Postgres through SQLAlchemy (row-level security on each table); the food knowledge graph also in Neo4j for AI tools | Same behaviour as the in-memory store, records kept across a restart (13 tests on real Postgres); Neo4j gives the same answers as the seeds, 0 mismatches ([NEO4J](evals/NEO4J.md)) |
 
@@ -68,6 +68,8 @@ With a coding agent (Claude Code) inside an AI-DLC loop: specs (GitHub Spec-Kit)
 
 | Doc | Contents |
 |---|---|
+| [Handoff](docs/HANDOFF.md) | Start here to work on the code: current state, commands, traps, what is left |
+| [How it works](docs/how-it-works.md) | The whole system explained from start to finish, with one worked example |
 | [Criteria map](docs/criteria-map.md) | Each judging topic → code, command, number, limits |
 | [Judging gaps](docs/judging-gaps.md) | What we changed for the AI-led judging, and which gap each change closes |
 | [Architecture](docs/02-architecture.md) | As built (system, data flow, assistant, RAG), then the original design and the decision log |

@@ -19,7 +19,7 @@ Owner: Nusayba (stream D). Drafted 11 Dec from the repo; re-check each row after
 | C7 | Patterns appear over time: food triggers found after 2, 4, 8, 12, 16 weeks: 0%, 1%, 16%, 31%, 33% | see row | `evals/MISTAKES.md` §2; chart `evals/charts/learning_curve.png` | `evaluate_mistakes` |
 | C8 | Habits are found sooner: food and habits together 8%, 26%, 38%, 47%, 51% at the same weeks | see row | `evals/MISTAKES.md` §2 | `evaluate_mistakes` |
 | C9 | The 3-day food test confirmed 63% of real triggers and cleared 70% of false links; 5% of false links were wrongly confirmed | 71/112; 165/237; 13/237 | `evals/FOOD_TEST.md` (patients 200–399, not the ones it was tuned on) | `uv run python -m happygut_api.evaluate_food_test` |
-| C10 | The flare-risk model beats the rules: ROC AUC 0.658 vs 0.558; flagging the top 10% of days catches 31% of flare starts vs 11% | AUC 0.658 / 0.558 | `evals/FLARE_MODEL.md` | `uv run python -m happygut_api.flare_model train` |
+| C10 | The flare-risk model is an experimental second opinion. **Don't say it beats the rules.** On the food data it was trained with (18 Nov): ROC AUC 0.658 vs 0.558. Re-tested on 24 Dec with the dishes added since: 0.607 vs 0.594, a tie | 0.607 / 0.594 (24 Dec); 0.658 / 0.558 (18 Nov, submitted) | `evals/FLARE_MODEL.md` | The 18 Nov figure: `flare_model train` at commit `8eaa647` (it overwrites the model). The 24 Dec re-test was a one-off script, not in the repo |
 
 ## Nusrat's story (one simulated patient)
 
@@ -30,7 +30,7 @@ Owner: Nusayba (stream D). Drafted 11 Dec from the repo; re-check each row after
 | N3 | She ticked milk tea 31 times, and the app found no link (milk does nothing to her by design) | 31 | `docs/demo-nusrat.md` | On screen |
 | N4 | She forgot to log 38 dishes over 4 months | 38 | `docs/demo-nusrat.md` | — |
 
-Numbers on Nusrat's screens change if `demo.py` or the simulator changes. Re-read them on the live link on 14 Dec.
+Numbers on Nusrat's screens change if `demo.py` or the simulator changes, or if someone adds to her live account. On 25 Dec the live account showed 109 logged days. **Settings → Restore original records** resets it; then re-read N1 to N4 on screen.
 
 ## Safety, rules and knowledge
 

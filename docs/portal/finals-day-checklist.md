@@ -15,6 +15,8 @@ For the finals on 26 Dec. Written 13 Dec. The demo itself is in [`demo-script-fi
 
 ## 25 Dec: full live test
 
+> **So far on 25 Dec:** the script's quick version passed 16 of 16. **Still to do:** the full version, the phone walk-through, and Restore on the three accounts. Live Nusrat shows 109 logged days and a flare risk of 56 ("raised"); a fresh account three days before exams shows 67 ("high").
+
 ### 1. The script (5 minutes, on Windows)
 
 ```bash
@@ -56,7 +58,7 @@ It reads the three test passwords from the repo's `.env` (the same values as on 
 - **Keep the server awake.** Check the uptime ping (UptimeRobot or similar) is still running against `/v1/health`. Open the live link 15 minutes before your slot anyway.
 - **Free-tier limits.** Each provider has a daily request limit (Groq's is about 1,000 a day for our models; Gemini's free tier also caps requests per day). Judges and the audience share them, so don't run test loops on the day. If a quota runs out, the router moves to the next model; if all are out, the app shows a fixed template explanation and the verdict is unchanged.
 - **Google's models can be "overloaded"** (seen on 10 and 13 Dec). Explanations go to Groq first, so this mostly affects photos. If a photo fails, type the dishes instead: typed dish names need no model.
-- **A server restart** (Render redeploys or wakes from sleep) resets the sample accounts, the explanation cache and its counters on `/docs`, and any edits made on `/docs/admin`. Team details and section text in the code survive. Don't redeploy on the day unless something is broken.
+- **A server restart** (Render redeploys or wakes from sleep) clears the explanation cache, its counters on `/docs`, and any edits made on `/docs/admin`. Accounts and their records survive: they are in the database. Team details and section text in the code survive too. Don't redeploy on the day unless something is broken.
 - **Backup:** the recorded video on the presenting laptop (offline copy) and screenshots in the deck. If the live link fails, switch to the video at the same timestamp and say so.
 - **Who does what:** one person presents, one drives the app, one watches the live check output and Render logs on a laptop, ready to switch to the backup.
 
@@ -67,4 +69,4 @@ It reads the three test passwords from the repo's `.env` (the same values as on 
 | Explanation from the template | "The models are busy, so the app used its fixed explanation. The verdict never depends on a model." |
 | Photo not read | "I'll type it instead: typed dish names don't need AI." |
 | Slow first load | "The free server was asleep; it takes a minute." |
-| A number differs from the slide | Read the screen. "Nusrat's screens are generated when the server starts; the cohort numbers are in our claims list." |
+| A number differs from the slide | Read the screen. "Her sample diary moves forward every day; the cohort numbers are in our claims list." |

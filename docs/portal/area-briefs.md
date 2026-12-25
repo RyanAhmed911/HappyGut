@@ -108,7 +108,7 @@ Owners: fill in at the team meeting. Two areas (Tokens, AI-DLC) are shorter and 
 
 **Files.** `engine/src/happygut_engine/patterns.py`, `dose_model.py`, `food_test.py`, `flare_risk.py`; `evals/MISTAKES.md`, `evals/FOOD_TEST.md`, `evals/FLARE_MODEL.md`.
 
-**Numbers (all simulated, say so).** C2: with realistic diary mistakes, 39% of hidden food triggers found after 120 days (v0.1: 14%), with 15 false links in 200 patients (C3). C9: the food test confirmed 63% of real triggers and cleared 70% of false links. C10: flare model ROC AUC 0.658 vs 0.558 for the rules.
+**Numbers (all simulated, say so).** C2: with realistic diary mistakes, 39% of hidden food triggers found after 120 days (v0.1: 14%), with 15 false links in 200 patients (C3). C9: the food test confirmed 63% of real triggers and cleared 70% of false links. C10: the flare model is an experimental second opinion that ties with the rules on today's food data (ROC AUC 0.607 vs 0.594); the 0.658 vs 0.558 we submitted was on the food data of 18 Nov.
 
 **Questions.**
 - *Isn't this just correlation?* Yes, which is why it says "linked to" and offers a 3-day food test to check.

@@ -56,7 +56,7 @@ Last checked against `main`: 13 Dec 2026.
 | Token use | `evals/TOKENS.md` | see Token optimization | `evaluate_tokens` |
 | Pattern Finder on 200 simulated patients, clean and with diary mistakes | `evals/RESULTS.md`, `evals/MISTAKES.md` | 39% of hidden food triggers with mistakes (v0.1: 14%) | `evaluate`, `evaluate_mistakes` |
 | 3-day food test, held-out simulated patients | `evals/FOOD_TEST.md` | Confirmed 63% of real triggers, cleared 70% of false links | `evaluate_food_test` |
-| Flare-risk model (LightGBM + SHAP) | `evals/FLARE_MODEL.md` | ROC AUC 0.658 vs 0.558 | `flare_model train` |
+| Flare-risk model (LightGBM + SHAP) | `evals/FLARE_MODEL.md` | ROC AUC 0.658 vs 0.558 on the food data of 18 Nov; a tie, 0.607 vs 0.594, re-tested on 24 Dec | `flare_model train` at commit `8eaa647` |
 
 **Limits:** no clinician has graded answers yet; patient data is simulated; test sets are ours.
 

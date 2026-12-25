@@ -5,6 +5,7 @@ This file is the shared memory for every coding agent on this repo (Claude Code,
 HappyGut is an AI-native chronic-care companion for people with Inflammatory Bowel Disease (Crohn's disease, ulcerative colitis), built for the International AI Builders Congress 2026 (HealthSphere AI · ChronicCare AI). Team preliminary deadline: **2026-11-20** (selection announced 2026-11-25, per the AIBC Participants Guide). Portal submissions (video, self-judgement, submission text) lock **2026-12-14 11:59 BST**; the repo and the live app can still change until Congress Day (confirmed 14 Dec). Finals (Congress Day): **2026-12-26**. Finals plan: `docs/00-roadmap.md`.
 
 ## Read first
+- `docs/HANDOFF.md`: what is true now, how to run and check things, which documents are out of date, what is left
 - `.specify/memory/constitution.md`: the rules (they override everything else)
 - `docs/02-architecture.md`: system, verdict engine, repo layout, decisions
 - `docs/portal/submission-scope.md`: what is tier A / B / C for the preliminary prototype

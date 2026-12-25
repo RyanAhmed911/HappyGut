@@ -199,7 +199,7 @@ All three hold simulated data. **Settings → Restore original records** resets 
 - **What it does:** plans a test of one suspect, using your own dishes:
   - Days 1–3: eat more of it.
   - Day 4: not scored.
-  - Days 5–7: eat none of it.
+  - Days 5–6: eat none of it.
 
   Other suspects are kept low, and "Before you start" rules come first. It isn't offered during a flare or for stricture foods. In the demo accounts, simulated test days show a result.
 - **How to use it:** My patterns → "Test a food for 3 days" tile, or go to `/patterns/test`. Pick a suspect and read the plan.
@@ -308,7 +308,7 @@ All three hold simulated data. **Settings → Restore original records** resets 
 - **How to use it:** use the language switch in Settings or the header.
 
 **Your data: download and delete (new)**
-- **What it does:** "Download my data" saves everything stored about you as one file: meal checks, diary, medicines, appointments, weights and periods. "Delete my data" removes all of it but keeps the account, and asks twice. It works on the demo server; the database version isn't built yet.
+- **What it does:** "Download my data" saves everything stored about you as one file: meal checks, diary, medicines, appointments, weights and periods. "Delete my data" removes all of it but keeps the account, and asks twice. It works the same in memory and on the live database.
 - **How to use it:**
   1. Settings → Your data → "Download my data".
   2. Tap "Delete my data", then "Yes, delete".
@@ -367,7 +367,7 @@ All of these run in `services/api`, and each writes its report into `evals/`.
 | Pattern Finder, red flags, verdict rules, dish names | `uv run python -m happygut_api.evaluate` | `RESULTS.md` | Finds 39% of food triggers vs 14% before (simulated) |
 | Which diary mistake hurts most, learning curve | `uv run python -m happygut_api.evaluate_mistakes` | `MISTAKES.md`, `charts/` | Forgotten dishes and plainer food after a bad day hurt most; food links appear around week 8 |
 | 3-day food test | `uv run python -m happygut_api.evaluate_food_test` | `FOOD_TEST.md` | Confirms 63% of real triggers, clears 70% of false ones |
-| Flare model | `uv run python -m happygut_api.flare_model train` | `FLARE_MODEL.md` | Catches 31% of flare starts in its riskiest 10% of days, vs 11% for rules |
+| Flare model | `uv run python -m happygut_api.flare_model train` | `FLARE_MODEL.md` | ROC AUC 0.658 vs 0.558 for rules on the food data of 18 Nov; a tie (0.607 vs 0.594) when re-tested on 24 Dec |
 | Model router (new) | `uv run --extra tracing python -m happygut_api.evaluate_router` | `ROUTER.md` | Flash-Lite reads typed meals best; gpt-oss-20b writes the best explanations |
 | Paper search (new) | `uv run python -m happygut_api.evaluate_rag` | `RAG.md` | Combined search finds an answering passage for 82% of questions; embeddings with context headers 89% |
 | Ask HappyGut (new) | `uv run python -m happygut_api.evaluate_assistant` | `ASSISTANT.md` | Right tool for 24 of 24 questions; safety questions 4 of 4 with no model |

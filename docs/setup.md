@@ -1,8 +1,8 @@
 # Setup (Step 0): accounts and development
 
-> **Note (20 Nov 2026):** deployment now uses Render (backend) and Vercel (web app), not Hugging Face Spaces, whose Docker Spaces need a paid plan. Step-by-step deployment: [`../WHATS-NEW.md`](../WHATS-NEW.md) Part C. Local setup below still applies; parts that mention Neo4j or Hugging Face describe the original plan.
+> **Note (20 Nov 2026):** deployment now uses Render (backend) and Vercel (web app), not Hugging Face Spaces, whose Docker Spaces need a paid plan. Step-by-step deployment: [`../WHATS-NEW.md`](../WHATS-NEW.md) Part C. For the shortest way to run the app, see [`HANDOFF.md`](HANDOFF.md) section 4. The account steps below still apply. Parts that mention Hugging Face hosting describe the original plan.
 
-All free tiers, **no card needed anywhere**. Put every key in `.env` (copy `.env.example`). Never commit `.env`.
+All free tiers, **no card needed anywhere**. Put every key in a file called `.env` at the repo root (the names are in the table below and in [`HANDOFF.md`](HANDOFF.md) section 4; `.env.example` is no longer in the repo). Never commit `.env`.
 
 ## 1. Accounts (one person each, share keys privately)
 | # | Service | What to do | `.env` keys |
@@ -62,10 +62,10 @@ After the project is created:
 - **NCBI key**: sign in at https://www.ncbi.nlm.nih.gov/account/ → Account Settings (https://account.ncbi.nlm.nih.gov/settings/) → API Key Management → Create → `NCBI_API_KEY`
 
 ### Until the repo is cloned
-Keep every key in a password manager or private note (not chat, email or GitHub). On the first clone, copy `.env.example` to `.env` and paste them in.
+Keep every key in a password manager or private note (not chat, email or GitHub). On the first clone, create `.env` at the repo root and paste them in.
 
 ## 2. Development on Windows
-**Treat the project as having no local GPU.** The live app runs entirely on free cloud services (Hugging Face Spaces, Supabase, Neo4j, Gemini, Groq), and all development happens on Windows.
+**Treat the project as having no local GPU.** The live app runs entirely on free cloud services (Render, Vercel, Supabase, Gemini, Groq), and all development happens on Windows.
 
 **1. Tools** (PowerShell)
 ```powershell
@@ -74,7 +74,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ```
 Close and reopen PowerShell afterwards.
 
-**2. Get the code** (after PR #9 is merged)
+**2. Get the code**
 ```powershell
 gh auth login                     # GitHub.com → HTTPS → login with a web browser
 gh repo clone RyanAhmed911/HappyGut
@@ -83,7 +83,7 @@ cd HappyGut
 
 **3. Secrets**
 ```powershell
-Copy-Item .env.example .env
+New-Item .env                     # in the repo root
 python -c "import secrets;print(secrets.token_urlsafe(32))"   # run twice: MCP_BEARER_TOKEN, N8N_ENCRYPTION_KEY
 code .env                         # paste every key, save
 ```
@@ -98,9 +98,9 @@ ngrok config add-authtoken <your-token>     # dashboard → Your Authtoken
 cd engine; uv run --group dev pytest -q; cd ..
 cd pipelines; uv run python -m happygut_pipelines.seeds; uv run --group dev pytest -q; cd ..
 ```
-Expected: 62 passed and 9 passed, and the validator prints `OK`.
+Expected: every test passes, and the validator prints `OK`.
 
-Docker Desktop is optional: install it only if you want to run n8n locally (`docker compose up -d`). Production n8n runs on Hugging Face Spaces.
+Docker Desktop is optional: install it only if you want to run n8n locally (`docker compose up -d`). The live app doesn't need n8n; `.github/workflows/keepalive.yml` keeps the databases awake.
 
 ## 2b. Run the app in demo mode (no accounts needed)
 The whole app runs on one PC with a sample patient ("Nusrat") held in memory. Add this line to the repo-root `.env`:
